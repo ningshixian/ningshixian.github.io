@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Clawdbot“自动化记忆”工程实践 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Hello-Agents教程</p>
+<h1 class="title">Clawdbot“自动化记忆”工程实践</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-01-29<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Hello-Agents教程</p>
+<article class="article"><p>OpenClaw的内存系统设计出奇地简洁而高效，它结合了用于存储会话记录的<code>.jsonl</code>文件和用于长期记忆的<code>Markdown</code>文件。代理通过标准的“写入文件”工具直接与Markdown记忆文件交互。其检索机制采用向量搜索（用于语义匹配）和关键字搜索（用于精确匹配）的混合模式，确保了信息检索的全面性。</p>
+<p><strong>特点：</strong> </p>
+<ul>
+<li>无记忆合并、无定期压缩 </li>
+<li>旧记忆与新记忆权重相等（无遗忘曲线） </li>
+<li>新会话开始时自动生成上一次对话的摘要</li>
+</ul>
+<h2 id="_1">实现机制拆解：</h2>
+<p>OpenClaw通过一个简洁且可解释的双重系统来处理记忆，避免了复杂的记忆合并或压缩机制。</p>
+<p><strong>1）双重系统</strong></p>
+<ul>
+<li>会话记录 (Session Transcripts)：以<code>.jsonl</code>文件的形式存储，每一行是一个JSON对象，记录了单次交互的完整信息。这构成了其基于会话的短期记忆。</li>
+<li>长期记忆文件 (Long-term Memory Files)：以<code>Markdown</code>文件的形式存储在<code>MEMORY[.]md</code>或<code>memory/</code>文件夹中。代理通过一个标准的“写入文件”工具直接创建和修改这些文件，而非依赖特殊的记忆写入API。当新对话开始时，一个钩子（hook）会触发，抓取并总结上一次对话，并将其写入Markdown记忆文件。</li>
+</ul>
+<p><strong>2） 混合搜索机制</strong></p>
+<p>为了从记忆中检索信息，系统采用了向量搜索和关键字搜索的混合方法，以兼顾语义相似性和精确匹配。</p>
+<ul>
+<li>向量搜索：使用SQLite实现，用于捕捉语义相关的内容（例如，搜索“authentication bug”可以找到提及“auth issues”的文档）。</li>
+<li>关键字搜索：使用SQLite的FTS5扩展实现，用于查找精确的短语匹配。</li>
+</ul>
+<p><strong>3） 上下文重建</strong></p>
+<p>最精妙的地方在于，它不是简单地把搜到的文本堆在前面。Clawdbot 会尝试重构一个连贯的上下文。例如，它可能会生成一个摘要：“基于我们之前的交流，您正在进行的项目A遇到了X问题，曾尝试Y方案，这是当时的记录：[记忆片段]”。这使得AI的理解和回复更加自然和连贯。</p>
+<p><strong>4） 系统特点</strong></p>
+<ul>
+<li>智能同步：当文件监视器检测到记忆文件发生变化时，会自动触发同步。</li>
+<li>可解释的简单性：设计理念倾向于简单明了，而非复杂的“意大利面式”架构。</li>
+<li>无遗忘曲线：记忆被永久保存，且旧记忆与新记忆具有同等权重。</li>
+</ul>
+<h2 id="_2">与“聊天记录”的本质区别：</h2>
+<p>Clawdbot做了关键的工程化升级：</p>
+<ul>
+<li>*从“线性存档”到“智能索引”：普通的聊天记录是线性的、冗长的。Clawdbot通过向量化和切片，将其变成了一个可按语义快速查询的数据库。</li>
+<li>*从“全部加载”到“按需加载”：它突破了模型上下文长度的限制。不再是笨拙地把所有历史记录塞给AI，而是精准投喂“最相关”的记忆，极大提高了token利用效率和AI的理解准确性。</li>
+<li>*主动与被动：传统的聊天记录是被动的历史；Clawdbot的记忆系统是主动的、可被查询和组装的资源。</li>
+</ul>
+<p>简单来说，Clawdbot构建的不是一个记事本，而是一个私人专属的、支持语义检索的“记忆图书馆”，并配备了自动化的“图书管理员”（生命周期钩子和搜索逻辑），能在你需要时，把最相关的“书籍”（记忆片段）送到你（AI）面前。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="tU5hZwhSAGRRlVI9.html">构建智能文档问答助手</a></span><span><a href="tsE3newv9a-5hOTT.html">下一篇：第六章 上下文工程🔥</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

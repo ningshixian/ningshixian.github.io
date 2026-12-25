@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Codex 使用教程 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Personal Agent</p>
+<h1 class="title">Codex 使用教程</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-07-28<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Personal Agent</p>
+<article class="article"><h2 id="_1">前言</h2>
+<p>2026 年我把大部分工作流从 Claude Code 迁移到了 Codex Desktop，原因有几个：</p>
+<ol>
+<li>第一，<strong>模型能力打平</strong>。GPT 5.5 之后，写代码的效果不再是 Claude 一家独大。</li>
+<li>第二，<strong>产品体验更顺</strong>。Claude Code 的工程能力很强，但 Codex Desktop 的产品打磨更细致，交互体验、多 Agent 并行、长任务管理都做得很到位。</li>
+<li>第三，<strong>Anthropic 经常封号 + 价格贵</strong>。Claude 系列是目前价格最贵的模型，而且账号被封的概率很高。在能力和产品都不分上下的情况下，这是很多开发者转向 Codex 的现实原因。</li>
+</ol>
+<p><strong>站在 2026 年这个时间点，如果你是新手不知道从哪开始，我的建议是：用 Codex Desktop，从使用体验和效果来看都是非常好的选择</strong>。</p>
+<h2 id="kimi-api">第三方模型接入（Kimi API）</h2>
+<p><strong><mark>Claude Code 换模型靠改环境变量；Codex 换模型靠改配置文件里的「模型提供商」，</mark>****<mark>认 OpenAI 协议（且力推 Responses API）</mark></strong></p>
+<p><strong><mark>装个第三方代理工具（社区方案）</mark></strong></p>
+<ul>
+<li><a href="https://github.com/farion1231/cc-switch">CC Switch</a>（一款免费开源的跨平台桌面工具）：在本机起代理，把 Codex 的请求透明转发到你选的后端，还内置了 DeepSeek 等常见平台的预设，省得你手填。</li>
+</ul>
+<h2 id="computer-use"><mark>Computer Use</mark></h2>
+<p><mark>Codex 碰图形界面的</mark><strong><mark>三条路</mark></strong><mark>（内置浏览器 / Chrome 扩展 / 电脑操控）：</mark></p>
+<ul>
+<li><strong><mark>内置浏览器（</mark></strong><code>@Browser</code><strong><mark>）</mark></strong><mark> ——Codex 窗口里</mark><strong><mark>自带的一个浏览器</mark></strong><mark>，你和它共享同一个渲染页面的视图。它专管：</mark><strong><mark>本地开发服务器（localhost）、文件预览、不用登录的公开页</mark></strong><mark>。</mark></li>
+<li><strong><mark>Chrome 扩展（</mark></strong><code>@Chrome</code><strong><mark>）</mark></strong><mark> ——当任务</mark><strong><mark>需要你已经登录好的浏览器状态</mark></strong><mark>时才用它。</mark></li>
+<li><strong><mark>电脑操控（Computer Use）</mark></strong><mark> —— </mark><strong><mark>让 Codex 像人一样「看屏幕、动鼠标键盘」操作图形界面</mark></strong><mark>——它能看你 macOS 上的窗口、菜单、按钮，能点击、能打字、能翻菜单。范围最大，也最慢。</mark></li>
+</ul>
+<p><mark>一句话分工：</mark><strong><mark>本地网页用内置浏览器，登录态网站用 Chrome 扩展，连桌面都得碰才上电脑操控</mark></strong><mark>。</mark></p>
+<h2 id="_2"><mark>命令与配置速查表</mark></h2>
+<h3 id="slash-command"><mark>斜杠命令（slash command）</mark></h3>
+<p><mark>在输入框打</mark><mark> </mark><code><mark>/</mark></code><mark> </mark><mark>会冒出一个列表，这是不离开对话框就能控制 Codex 的快捷开关。</mark></p>
+<p><mark>目前常用的有几个：</mark></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>斜杠命令</strong></th>
+<th><strong>作用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark>/init</mark></code></td>
+<td><mark>在当前目录生成 </mark><code><mark>AGENTS.md</mark></code><mark> 脚手架</mark></td>
+</tr>
+<tr>
+<td><code><mark>/status</mark></code></td>
+<td>看当前线程 ID、上下文用量、限额情况</td>
+</tr>
+<tr>
+<td><code><mark>/compact</mark></code></td>
+<td>将当前对话历史进行智能摘要，<strong>压缩上下文</strong></td>
+</tr>
+<tr>
+<td><code><mark>/review</mark></code></td>
+<td>完成代码改动后，启动代码审查模式，审未提交改动或跟基线分支比</td>
+</tr>
+<tr>
+<td><code><mark>/side</mark></code></td>
+<td>发起侧边对话，不影响主线，完成后可合并、丢弃或保留</td>
+</tr>
+<tr>
+<td><code><mark>/plan</mark></code></td>
+<td>（计划模式）先出执行计划，你看着顺了再放行，针对大任务。</td>
+</tr>
+<tr>
+<td><code><mark>/goal</mark></code></td>
+<td>（目标模式）不达标不手工（可先用 <code><mark>/plan</mark></code><mark> </mark>把它捋清楚再设）</td>
+</tr>
+<tr>
+<td><code><mark>/mcp</mark></code></td>
+<td><mark>列出当前会话能调的 MCP 工具（加 </mark><code><mark>verbose</mark></code><mark> 看详情）</mark></td>
+</tr>
+<tr>
+<td><code><mark>/skills</mark></code></td>
+<td>浏览并选用本地 skill</td>
+</tr>
+</tbody>
+</table></div>
+<p><mark>补充：在输入框打 </mark><code><mark>$</mark></code><mark> 能显式调用 Skills；启用的 Skills 也会出现在斜杠命令列表里。</mark></p>
+<p><strong><mark>斜杠命令里 </mark></strong><code><strong><mark>/status</mark></strong></code><strong><mark> 看用量、</mark></strong><code><strong><mark>/review</mark></strong></code><strong><mark> 开审查最值钱；</mark></strong></p>
+<p><strong><mark></mark></strong></p>
+<h3 id="configtoml"><mark>config.toml 常用配置项</mark></h3>
+<p><mark>配置文件在</mark><mark> </mark><code><mark>~/.codex/config.toml</mark></code><mark> </mark><mark>（TOML 格式），是 Codex 的「长期记忆」。</mark></p>
+<p><mark>项目里还能放 </mark><code><mark>.codex/config.toml</mark></code><mark> 做项目级覆盖（需先信任该项目）。</mark></p>
+<hr />
+<p><mark>一个Codex 省钱的 </mark><code><mark>~/.codex/config.toml</mark></code><mark> 长这样：主模型负责规划，所以使用 Sol；Review 的任务比较明确，交给 Luna 即可。</mark></p>
+<pre><code class="language-plain">model = &quot;gpt-5.6-sol&quot;
+model_reasoning_effort = &quot;high&quot;
+review_model = &quot;gpt-5.6-luna&quot;
+
+sandbox_mode = &quot;workspace-write&quot;
+approval_policy = &quot;on-request&quot;
+
+[sandbox_workspace_write]
+network_access = false
+</code></pre>
+<p>在下面的目录中新建 <code>~/.codex/agents/worker.toml</code>，写入：</p>
+<pre><code class="language-plain">model = &quot;gpt-5.6-luna&quot;
+model_reasoning_effort = &quot;medium&quot;
+</code></pre>
+<p>子 Agent 负责写代码、改文件和跑测试，调用量通常比较大。换成 Luna 后，这部分成本更容易降下来。</p>
+<p><mark></mark></p>
+<h2 id="_3">最佳实践</h2>
+<h3 id="agentsmd"><code>AGENTS.md</code> 该怎么写？</h3>
+<blockquote>
+<p><a href="https://coding.stormzhang.ai/codex/11-agents-md">项目说明书 AGENTS.md：把规矩焊进 Codex 的开工流程</a></p>
+</blockquote>
+<p>:::info
+<strong>💡**** 一句话总结：</strong><code><strong>AGENTS.md</strong></code><strong>是给 AI 看的 README，告诉它你们这儿的规矩、雷区和「干完算数的标准」。****是 Codex 每轮开工/每启动一个新会话 必读的交接清单，它跟 Claude Code 的 <strong><code></strong>CLAUDE.md</strong></code>** 是同一个概念，换了个名字。**</p>
+<p>:::</p>
+<p>写什么？</p>
+<p><strong><mark>写「Codex 在每一轮里都该保持的事实」（概述 / 技术栈 / 命令 / 约定 / 禁区），</mark><strong><strong><mark>删掉一切 Codex 看代码能自证的东西</mark></strong></strong><mark>；</mark></strong></p>
+<p><strong><mark></mark></strong></p>
+<p><strong><mark>怎么写？</mark>****<mark></mark></strong><mark>官方建议一份好的 </mark><code><mark>AGENTS.md</mark></code><mark> 覆盖这几块，照着列就行：</mark></p>
+<ul>
+<li>项目一句话概述</li>
+<li>项目技术栈</li>
+<li><mark>项目结构和重要目录在哪</mark></li>
+<li><mark>怎么把项目跑起来</mark></li>
+<li><mark>构建、测试、lint 各用什么命令</mark></li>
+<li><mark>工程约定和提 PR 的要求（如“字符串一律用双引号”）</mark></li>
+<li><mark>约束和「绝对别做」的红线</mark></li>
+<li><mark>「干完算数」的标准是什么、怎么验证</mark></li>
+</ul>
+<p><mark></mark></p>
+<p><mark>注意事项：</mark></p>
+<ol>
+<li><mark>最快的起步方式是在 CLI 里敲 </mark><code><mark>/init</mark></code><mark>，它会在当前目录脚手架一份初始 </mark><code><mark>AGENTS.md</mark></code><mark>。</mark></li>
+<li><code>AGENTS.md</code> 还能分层：放在 <code>~/.codex/</code> 里的是你个人默认；放在项目根目录的是团队共享规范；放在子目录里的是局部规则。<strong>离当前目录越近的越优先生效。</strong></li>
+<li><mark>一次性的要求写进提示，「持久的规矩」才写进 </mark><code><mark>AGENTS.md</mark></code>，<strong><mark>短、准、真实，比写一长篇空话管用。</mark></strong></li>
+<li><mark>当 Codex 同一个错误犯了第二次，就让它做个复盘、把教训补进 </mark><code><mark>AGENTS.md</mark></code><mark>。</mark></li>
+</ol>
+<h3 id="_4"><mark>提示词：目标 + 上下文 + 约束 + 验收</mark></h3>
+<blockquote>
+<p><a href="https://coding.stormzhang.ai/codex/13-prompting#_02-%E5%86%99%E9%9C%80%E6%B1%82%E7%9A%84%E3%80%8C%E5%9B%9B%E4%BB%B6%E5%A5%97%E3%80%8D-%E7%9B%AE%E6%A0%87-%E8%8C%83%E5%9B%B4-%E7%BA%A6%E6%9D%9F-%E9%AA%8C%E8%AF%81">Codex 提示词写法：目标、上下文与验收 | AI 编程指南</a></p>
+</blockquote>
+<p><strong><mark>Codex 现在很强，你提示写得糙它也能凑合给个结果；但在大项目、高风险的活儿上，提示糊一点，它就得多猜，猜错了你返工。</mark></strong></p>
+<p><strong><mark></mark></strong></p>
+<p><mark>官方给的「好提示默认配方」是四件套：目标 + 范围 + 约束 + 验证</mark></p>
+<ul>
+<li><mark>我要它干嘛、相关的上下文材料在哪、有什么不能碰、怎么算干完了。</mark></li>
+<li><mark>示例：「改 <code>average</code></mark>（<mark>范围），空列表返 0（目标），别引库（约束），补俩测试跑通（验证）」</mark></li>
+</ul>
+<p>注意<mark>范围约束直接喂料，包括点名文件、IDE 选中、整段贴报错、粘截图</mark></p>
+<h3 id="_5"><mark>复杂活儿先出计划，再动手</mark></h3>
+<ol>
+<li>对于简单任务/需求，直接上四件套，干就完了；</li>
+<li><mark>对于复杂模糊的大任务</mark><strong><mark>——别整吞，切成自带验证的小块。</mark>****<mark>不会拆的可以用 </mark></strong><code><strong><mark>/plan</mark></strong></code><strong><mark> 让 Codex 帮你把它捋清楚</mark></strong><mark>，再转成目标；</mark></li>
+<li><mark>想让 Codex「不达标不收工、自己一轮轮改到达标」，用 </mark><code><mark>/goal</mark></code><mark> </mark><mark>钉死标准</mark><mark>——</mark><mark>目标得写成它自己能判「是 / 否」的可量化标准</mark><mark>；</mark>
+   * <mark>不会定目标先 </mark><code><mark>/plan</mark></code><mark> 捋。</mark><mark>让</mark><mark>Codex</mark><mark>反过来「采访」你，帮你拟一个带清晰成功标准的目标。</mark>
+   * <mark>想看进度又不想打断主线，用</mark><code><mark>/side</mark></code><mark> 加上你想问的话（比如 </mark><code><mark>/side 现在做到哪一步了？</mark></code><mark>），Codex 会开一段独立于主线的临时对话，问完回车返回主线，主任务照跑不误；</mark></li>
+</ol>
+<pre><code class="language-python">/goal 把首页的可交互时间（TTI）降到 1 秒以内
+/goal 把这个代码库从 JavaScript 迁到 TypeScript，要求在 strict 模式下编译通过，且不出现显式的 any 类型
+</code></pre>
+<h3 id="_6"><mark>让它自验证：测试+审查，别只让它「写完」</mark></h3>
+<p><strong><mark>为什么要这么做。</mark></strong><mark> 这是我认为含金量最高的一条。</mark><strong><mark>别让 Codex 写完代码就停</mark></strong><mark>——让它顺手把测试写了、把相关检查跑了、把改动 review 一遍，再交给你。这一步做到位，你省下的是一轮轮「它写、你测、报错、再让它修」的来回。</mark></p>
+<p><mark>但有个前提：</mark><strong><mark>它得知道「好」长什么样。</mark></strong><mark> 这份标准从哪来？要么写在提示里，要么写在 </mark><code><mark>AGENTS.md</mark></code><mark> 里</mark></p>
+<p><strong><mark>怎么做。</mark></strong><mark> </mark><mark>官方说的「让它闭环自查」包含这些动作，你可以直接写进要求里：</mark></p>
+<ul>
+<li><mark>给这次改动写或更新测试</mark></li>
+<li><mark>跑对应的测试套件</mark></li>
+<li><mark>跑 lint、格式化、类型检查</mark></li>
+<li><mark>确认最终行为真的对得上你的需求</mark></li>
+<li><mark>把 diff review 一遍，找 bug、找回归、找危险写法</mark></li>
+</ul>
+<p><mark>CLI 里有个</mark><mark> </mark><code><mark>/review</mark></code><mark> </mark><mark>命令特别值这一节：它能按 PR 风格跟基线分支对比着审、审未提交的改动、审某个 commit，或者按你的自定义指令审。如果你们团队有一份</mark><mark> </mark><code><mark>code_review.md</mark></code><mark> </mark><mark>并在</mark><mark> </mark><code><mark>AGENTS.md</mark></code><mark> </mark><mark>里引用了它，Codex review 时就会照着那份标准走——团队多人协作时，这能让审查口径保持一致。</mark></p>
+<p><mark></mark></p>
+<h3 id="_7"><mark>线上任务先拿证据链，再谈修复</mark></h3>
+<p>:::info
+<strong>线上任务别让 Codex 先猜原因，先让它拿证据链；修完以后从原用户路径复查，脱敏时隐藏敏感值但保留状态码、时间和错误形状。</strong></p>
+<p>:::</p>
+<p><strong><mark>为什么要这么做。</mark></strong><mark> </mark><mark>本地功能开发可以靠测试收口。线上故障还要回答几个硬问题：用户看到的原始症状是什么、你怎么复现、哪条日志对应这次请求、改完以后有没有从同一条用户路径重新验证。</mark></p>
+<p><mark>我现在把这条写进项目规矩里：</mark><strong><mark>线上问题先取证，再判断，再修。</mark></strong><mark> </mark><mark>Codex 会顺着线索查代码，但你一上来就说「帮我修一下」，它会把最像原因的地方当原因，把能跑的本地测试当修复完成。线上任务里，这两个判断都不够。</mark></p>
+<p><strong><mark>怎么做。</mark></strong><mark> </mark><mark>先让它别改代码，只做证据收集。提示可以这么写：</mark></p>
+<pre><code class="language-markdown">先不要改代码。请按证据链排查这个线上问题：
+
+1. 复现用户路径，记录请求方式、状态码、关键响应摘要和时间。
+2. 查对应时间段的应用日志，只摘出相关错误行。
+3. 找到涉及的配置、路由、任务或数据表，但不要修改生产状态。
+4. 给出「已验证事实 / 待确认假设 / 下一步验证」三段结论。
+5. 输出时脱敏，隐藏 token、私有访问链接、邮箱、手机号、订单号和内部地址。
+</code></pre>
+<p><mark>这段话把 Codex 从「直接修」拉回「先证明」。它最后给你的判断，必须能从证据里追回去：哪个请求失败、日志哪一行报错、哪个配置参与了这个路径、下一步要用什么动作证伪假设。</mark></p>
+<p><mark>我会在</mark><mark> </mark><code><mark>AGENTS.md</mark></code><mark> </mark><mark>里放一段长期规则，专门约束这类任务：</mark></p>
+<pre><code class="language-markdown">## 线上问题处理
+
+- 先复现原问题，记录状态码、关键响应摘要、日志时间和验证路径。
+- 未经确认，不要改生产数据、权限、可见性、计费、通知或工单状态。
+- 输出内容必须脱敏，不要贴 token、用户信息、私有链接、密钥、完整 IP 或订单号。
+- 修复后必须用原用户路径复查；本地测试通过不等于线上恢复。
+- 如果不能复查，说明缺哪条证据、为什么缺、下一步谁能补。
+</code></pre>
+<p><mark></mark></p>
+<h3 id="_8"><mark>小结</mark></h3>
+<p><mark>这一篇没给你正确的废话，给的是八条我自己验证过、能直接改变用法的实践：</mark></p>
+<ul>
+<li><strong><mark>换心态</mark></strong><mark>：把 Codex 当持续调教的队友，是一切的地基。</mark></li>
+<li><strong><mark>写</mark>****<mark> </mark></strong><code><strong><mark>AGENTS.md</mark></strong></code><mark>：把持久的规矩沉淀进去，短、准、真实。</mark></li>
+<li><strong><mark>提示四件套</mark></strong><mark>：目标 + 上下文 + 约束 + 验收，照着填，别漏验收。</mark></li>
+<li><strong><mark>先计划后动手</mark></strong><mark>：复杂活先</mark><mark> </mark><code><mark>/plan</mark></code><mark>，便宜的纠偏机会别省。</mark></li>
+<li><strong><mark>权限分档</mark></strong><mark>：默认从严，看清楚再放行。</mark></li>
+<li><strong><mark>让它自验证</mark></strong><mark>：测、查、审一起干，前提是告诉它「好」的标准。</mark></li>
+<li><strong><mark>线上先取证</mark></strong><mark>：复现、日志、状态码、脱敏、原路径复查，一条都别省。</mark></li>
+<li><strong><mark>管好线程</mark></strong><mark>：一条线程一件事，重活甩给子代理。</mark></li>
+</ul>
+<p><mark></mark></p>
+<hr />
+<h2 id="codexchatgpt-plus"><mark>Codex/</mark>ChatGPT Plus 订阅与代充</h2>
+<p><mark>Codex 同一个工具有</mark><strong><mark>两套完全不同的付费逻辑</mark></strong><mark>：用 ChatGPT 账号登录走「订阅 + 额度」，用 API key 登录走「按 token 实时扣费」</mark></p>
+<ol>
+<li><strong><mark>ChatGPT 订阅</mark></strong><mark> 是绝大多数个人开发者该走的路。Codex 就在订阅范围内、跟着限额走，</mark><strong><mark>不用单独绑卡、不用盯实时账单</mark></strong><mark>，撞到限额了再决定要不要买积分。</mark></li>
+<li><strong><mark>API key</mark></strong><mark> 是给「机器」用的，不是给「人」日常聊天用的。官方明确推荐它用在</mark><strong><mark>程序化场景，比如 CI/CD 流水线、</mark></strong>CLI 自动化或 <code><mark>codex exec</mark></code> 场景。</li>
+</ol>
+<p>具体实操在：ChatGPT Plus 订阅实操</p>
+<hr />
+<h2 id="token">附录：省 token 习惯</h2>
+<ol>
+<li><strong><mark>给 Codex 精确的指令，移除不必要的上下文。</mark></strong><mark>比如</mark>「帮我改进下这个项目」→「改 src/auth.ts 的 login 加输入校验」</li>
+<li><strong><mark>给项目说明书 </mark></strong><code><strong><mark>AGENTS.md</mark></strong></code><strong><mark> 瘦身。</mark></strong><mark>官方建议大项目用「嵌套」的方式分层放（不同子目录放各自的小 </mark><code><mark>AGENTS.md</mark></code><mark>），别在根目录堆一份几百行的巨无霸。</mark></li>
+<li><strong><mark>少挂 MCP server。</mark></strong><mark>用得着才开，别一股脑全挂着。</mark></li>
+<li><strong><mark>常规任务换小模型：</mark></strong><mark>旗舰 </mark><code><mark>sol</mark></code><mark> 啃硬活、</mark><code><mark>terra</mark></code><mark> 快省跑杂活、</mark><code><mark>luna</mark></code><mark> 求秒回</mark></li>
+<li><strong><mark>降低推理强度（日常 </mark></strong><code><strong><mark>medium</mark></strong></code><strong><mark> 就够了）：</mark></strong><mark>嫌笨往上提一档、嫌慢往下降一档，常比换模型更快见效。</mark></li>
+</ol>
+<h2 id="im-codex">附录：飞书等 IM 远程连接 Codex</h2>
+<blockquote>
+<p><a href="https://x.com/op7418/status/2029563318973952221">将你的 IM 机器人连接到 Claude Code 或 Codex 会话</a></p>
+</blockquote>
+<p>安装Claude-to-IM Skill</p>
+<pre><code class="language-markdown">git clone https://github.com/op7418/Claude-to-IM-skill.git ~/code/Claude-to-IM-skill
+bash ~/code/Claude-to-IM-skill/scripts/install-codex.sh
+</code></pre>
+<p>安装脚本会把 Skill 放到 <code><mark>~/.codex/skills/claude-to-im</mark></code>，并自动安装依赖、构建 daemon。</p>
+<p>安装完成后，直接对 Codex 说：</p>
+<pre><code class="language-markdown">claude-to-im setup
+帮我接飞书/微信桥接
+</code></pre>
+<h2 id="_9">参考</h2>
+<ul>
+<li><a href="https://codex.bozhouai.com/"><strong>Codex 橙皮书</strong></a><strong>：</strong>从安装到实战案例的全链路 Codex 使用指南（非官方开源，含可下载 PDF）</li>
+<li><a href="https://coding.stormzhang.ai/codex/01-what-is-codex"><strong>张哥 Codex 小白教程</strong></a>****</li>
+<li><a href="https://cdn.openai.com/pdf/6a2631dc-783e-479b-b1a4-af0cfbd38630/how-openai-uses-codex.pdf">OpenAI 如何使用 Codex: How OpenAI Uses Codex</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="-NFkrEHxWoTYYBaE.html">Claude Code 使用教程</a></span><span><a href="OFaa3E0AGrb08DJ-.html">下一篇：第一章 初识Agent</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

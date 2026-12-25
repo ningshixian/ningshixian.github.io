@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>👀Agent Harness 指南 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Harness拆解</p>
+<h1 class="title">👀Agent Harness 指南</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-09-04<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Harness拆解</p>
+<article class="article"><p>:::info
+<strong>核心公式：</strong><code>Agent = Model + Harness</code></p>
+<p><strong>演进定位</strong>：Prompt 工程（2023–2024）→ Context 工程（2025）→ Harness 工程（2026）</p>
+<p><strong>适用读者</strong>：Agent 工程师 / 架构师 / 技术负责人</p>
+<p>:::</p>
+<h2 id="agent-harness">序言：要不要“自研 Agent Harness”？</h2>
+<blockquote>
+<p><strong>为什么 2026 年的胜负手是 Harness 工程？</strong></p>
+<p>你可能已经搭过聊天机器人或 ReAct 循环，跑 Demo 时看起来很惊艳，但一旦进入生产，模型就会忘记三步前的约束、工具调用静默报错、上下文塞满噪声。过去三年，工程范式经历了 <strong>Prompt 工程（2023–2024）→ Context 工程（2025）→ Harness 工程（2026）</strong> 的演进：焦点已从“把模型调聪明”转向“用基础设施让失败在结构上不可重复”。Demo 只占交付工作量的约 20%，其余 80% 全部在 Harness。</p>
+</blockquote>
+<p>Agent Harness 是包在模型外面的基础设施：<strong>LLM 负责思考和决策，Harness 负责让这些决策可靠地执行</strong>，即 <code>Agent = Model + Harness</code>。LangChain 在 <a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness">The Anatomy of an Agent Harness</a> 中给出过一句最干脆的定义：“只要不是模型本身，其余全都是 Harness。”</p>
+<p>技术圈聊起 Agent 工程落地，最容易争吵的问题就是“要不要自研一套 Agent Harness”。多数时候这是个伪问题——不同团队嘴里的“自研”根本不在同一层：</p>
+<ul>
+<li>有人在说一个几十行的最小 ReAct Loop；</li>
+<li>有人在说高并发 Agentic-RL 训练数据管线；</li>
+<li>有人在说企业内部的权限、审批、幂等与审计控制面。</li>
+</ul>
+<p>先把定义钉死：<strong>模型是驾驶者，Harness 是载具</strong>。</p>
+<p>搞自研看似在“重复造轮子”，核心原因是外部买得到的只是通用模型能力，而真正买不到、必须自己啃下来的，是公司内部的<strong>私有上下文与写操作责任边界</strong>。内部系统远非调几个 API 那么简单，里面充斥着历史脏数据和复杂字段口径；一旦涉及改库、发钱、发外部消息等生产写操作，光靠 Prompt 约束根本靠不住，必须在代码层把幂等、权限、审批、业务状态机、回滚和审计全部写死兜底。</p>
+<p>此外，只有自己搭起针对真实业务的黄金评测集，换模型、降成本时心里才有底，不至于受制于黑盒。平台价值一定是在具体业务场景里真刀真枪跑通后，把共性能力抽出来沉淀成底座，而不是一上来就脱离业务做“大而全”。</p>
+<p>抛开各种花哨黑话，一个真正能交付的 Agent 系统，顺着工程逻辑往下推，天然长成<strong>三层工程分层：</strong></p>
+<ul>
+<li><strong>L1 · 尽量复用｜基础设施层</strong>：模型接入、统一网关、工具调用协议（MCP）、消息格式、向量/全文检索、OpenTelemetry Tracing 与日志。优先使用成熟框架和开源组件。</li>
+<li><strong>L2 · 按需扩展｜Agent Runtime 层</strong>：Agent Loop、上下文管理与压缩、Durable Execution（断点续跑/任务调度）、状态持久化、Retry、并发控制与隔离执行沙箱。通用能力复用，特殊需求插件化扩展。</li>
+<li><strong>L3 · 重点自研｜业务控制层</strong>：业务 SOP、身份与权限校验链、领域状态机、内部脏数据连接器、写操作幂等与审批、任务完成判定与业务黄金评测体系。这是企业真正的护城河。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1796644874174-7f2a16f6-bf81-44b5-9677-bab80811eb84.png" /></p>
+<hr />
+<h1 id="agent-harness_1">一、核心认知：三层架构拆解 Agent Harness</h1>
+<h2 id="vs-harness">先区分两件事：训练模型 vs. 构建 Harness</h2>
+<p>工程师口中的“做 Agent”本质上分两条路：</p>
+<ol>
+<li><strong>训练模型（Agentic 能力）</strong>：通过 RL、SFT 等梯度方法调整权重，用真实任务轨迹塑造模型行为。</li>
+<li><strong>构建 Harness</strong>：编写代码与策略，为模型提供可操作、可隔离、可复盘的运行环境——负责组装上下文、执行工具、隔离风险与沉淀状态。</li>
+</ol>
+<p><strong>薄脚手架与协同演进原则</strong>：Harness 的组件分为两类——<strong>临时脚手架</strong>（如繁琐的固定规划步骤，随新模型能力增强应主动删减，正如 Anthropic 迭代 Claude Code 时持续做减法）与<strong>永久基础设施</strong>（上下文管理、沙箱隔离、权限控制、状态持久化与确定性验证，无论模型多强都不可或缺）。</p>
+<p>:::info</p>
+<h2 id="q">Q：为什么光有框架远远不够？</h2>
+<p>真正可落地、可扩展的 Agent 系统，按工程依赖天然长成<strong>三层结构 + 一项横切能力</strong></p>
+<p>:::</p>
+<h2 id="agent-harness_2">第一层：Agent Harness 框架（解决“怎么干活”）</h2>
+<p>这一层是逻辑控制面，管模型怎么循环调用工具、怎么拼上下文、怎么省成本；</p>
+<p>包含六大核心模块：</p>
+<ul>
+<li><strong>Agent Loop</strong>：主状态机，控制决策循环、终止条件、步数/预算上限和异常重试。</li>
+<li><strong>LLM integration</strong>：模型接入、路由、缓存与重试；</li>
+<li><strong>Context &amp; Memory</strong>：上下文窗口组装、压缩折叠（Compaction）、会话持久化与跨会话记忆沉淀。</li>
+<li><strong>Tools</strong>：工具注册表、统一执行器、Schema 校验、结果截断与回传。</li>
+<li><strong>Orchestration</strong>：SubAgent（<strong>上下文降噪与隔离</strong>）、DAG 任务图、后台执行与协作。</li>
+<li><strong>Extensibility</strong>：Skills（按需渐进式披露）、Hooks/中间件、插件与 MCP 协议扩展。</li>
+</ul>
+<p>这一层的核心原则是<strong>轻薄、训推一致</strong>：如果同时涉及 Agentic-RL 后训练，训练 Rollout 和线上推理必须共用同一套 Loop、压缩策略和工具协议，否则线上分布一漂就崩。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Agent Loop 架构" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1788515397276-78159481-522e-4c31-a9c2-046652962909.png" /></p>
+<p>现今所有 Harness 框架的核心都是围绕同一个核心循环搭建的，也称为 <code>ReAct</code> 范式（Reason + Act）：模型思考，调用工具，拿回结果，再思考，直到任务完成。每一轮循环称为一个 轮次 (turn)。</p>
+<pre><code class="language-python">while not done:
+    response = call_llm(messages)                     # 1. 模型思考（稳定前缀 + Append-Only 上下文）
+    if response.tool_calls:
+        results = execute_tools(response.tool_calls)  # 2. 权限门控 → 沙箱执行 → 传感器校验
+        messages.append(results)                      # 3. 截断/落盘后回传，保留失败证据
+    else:
+        done = True
+return response
+</code></pre>
+<p>这个核心循环看似只有 8 行，但让它在生产环境难以稳定运行的，是循环默认不处理的五大工程难题：1️⃣工具失败如何恢复？2️⃣上下文中途填满如何抗退化（Context Rot）？3️⃣破坏性操作如何拦截？4️⃣人工审核如何挂起续跑？5️⃣千级并发如何压降成本？2025–2026 年的工程实践沉淀出三项关键认知：</p>
+<ul>
+<li><strong>KV-Cache 命中率是生产成本的第一北极星</strong>（<a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">Manus 实践</a>）：生产 Agent 的输入/输出 Token 比常达 ~100:1，缓存命中与未命中的输入成本差可达 10 倍（如 Claude Sonnet 缓存读 $0.30/MTok vs 未缓存 $3.00/MTok）。因此必须保持 System Prompt 前缀稳定（严禁在头部放秒级时间戳）、采用 Append-Only 确定性 JSON 序列化、通过 Mask 而非动态增删管理工具，并用“可恢复压缩”将大网页/大文件落盘仅保留路径指针，同时保留失败轮次（Keep the Wrong Stuff In）供模型自纠。</li>
+<li><strong>前馈引导（Guides）与反馈传感（Sensors）双轮驱动</strong>（<a href="https://martinfowler.com/articles/harness-engineering.html">Martin Fowler</a>）：前馈靠 <code>AGENTS.md</code>、Skills 渐进披露和脚手架模板提高一次做对的概率；反馈则优先用<strong>计算型传感器</strong>（毫秒级、确定性的 Linter、类型检查、单测与结构测试，并在报错中附带修复指引）而非昂贵且不稳定的纯 LLM-as-Judge。</li>
+<li><strong>长程任务的交接与评判分离</strong>（Anthropic）：超长任务由初始化 Agent 产出功能清单与进度文件，后续会话逐项推进并通过 Git 与结构化产物交接；避免同一 Agent 既当生成器又当裁判（易给自身打高分），通过独立评估者与“Sprint 契约”前置对齐验收标准。</li>
+</ul>
+<p><mark>想看看 Agentic Loop  在实践中的样子，可以查看</mark><strong><mark>这个 Pi 会话示例</mark></strong><mark>（</mark><a href="https://pi.dev/session/#b23f2459599f8439327f65c90ee95d06"><mark>here</mark></a><mark>）。</mark></p>
+<h2 id="runtime-environment">第二层：Runtime &amp; Environment（解决“在哪干活”）</h2>
+<p>光有框架只是纸上谈兵，Agent 需要稳定、隔离的运行时环境。2026 年的共识是<strong>先设计 Runtime Boundary，再选模型</strong>——必须把容器隔离级别、会话持久化、网络出站（Default-Deny）、文件读写白名单和浏览器权限拆分治理，而非笼统当成“安全容器”。</p>
+<ul>
+<li><strong>Sandbox（隔离与资源底座）</strong>：本地进程隔离、Docker、MicroVM 或云端沙盒。关键原则：计算笼子本身保持无状态、可随时销毁重建，绝不存放长期真相与真实密钥。</li>
+<li><strong>交互界面光谱</strong>：Agent 与数字世界交互主要有三类界面，按确定性从高到低排是 <code><strong>Files &amp; Shell</strong></code>** → <strong><code></strong>Browser (DOM/A11y Tree)<strong></code></strong>→ **<code><strong>Computer Use (像素+键鼠)</strong></code>。高效 Agent 普遍优先把任务文本化、协议化，落到高确定性的 Files &amp; Shell。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1797365127023-6ccff789-0e86-472c-a80e-f620ca6b76ae.png" /></p>
+<h2 id="_1">第三层：控制面与状态层（解决“怎么安全地给人用”）</h2>
+<blockquote>
+<p><code>Safety &amp; permissions</code></p>
+</blockquote>
+<p>用户层绝不应该直接裸调底层运行时容器，中间必须隔一层宿主机或平台侧的控制与状态机：</p>
+<ul>
+<li><strong>入口与审批状态机</strong>：接管消息入口、统一网关、身份映射、静默拦截、副作用审批流（挂起等待人工拍板 → 回调放行 → 异常补偿与回滚）及写操作幂等兜底。</li>
+<li><strong>权限是执行链的骨架，不是外挂</strong>：像开源企业级平台 <code><mark>piwork</mark></code> 和 YC 开源的 <code><mark>QM</mark></code> 都在强调同一件事——权限和作用域（Scope）必须按人和空间划分，死死咬住 <code><mark>User → Workspace → Skill → Tool → Data → Credential → Sandbox</mark></code> 的每一跳，否则“Skill 复用”很快演变为隐形“权限穿透”。</li>
+<li><strong>Prompt 管意图，代码管边界</strong>：正如 Anthropic 在安全文档中强调的，Prompt 与 <code>AGENTS.md</code> 塑造 Agent <em>想做什么</em>，但绝不改变它_被允许做什么_；硬安全边界必须在控制面与网关强制执行。</li>
+<li><strong>AI 网关、MCP 网关与 AI 控制面三层分工</strong>（<a href="https://obot.ai/resources/learning-center/what-is-ai-control-plane/">Obot 2026</a>）：LLM 网关管模型路由、Prompt 缓存与 Token 预算；MCP 网关挡在 Agent 与工具之间，管工具级最小权限、凭据注入与调用审计；AI 控制面位于两者之上，统一管理 Agent 身份生命周期、全局策略与配置漂移审计。</li>
+</ul>
+<blockquote>
+<p><strong>状态持久化与密钥保险箱</strong>：容器随时可以销毁，但会话、数据库、业务账本和外部 API 凭据不能丢，必须留在笼外的宿主机/控制面，由凭据代理按需代调。</p>
+</blockquote>
+<h2 id="trace-eval">横切能力：Trace &amp; Eval（可观测与评测闭环）</h2>
+<p>没有完整轨迹记录，出问题只能猜；没有贴合真实业务的黄金评测集与失败分类，任何“更快、更便宜、更准”的改动都只是主观感觉。2026 年生产团队的核心共识是<strong>先建可观测与评测底座，再上线第一个生产 Agent</strong>：</p>
+<ul>
+<li><strong>用 <strong><code></strong>pass^k</strong></code>** 取代 <strong><code></strong>pass@k<strong></code></strong> 衡量生产可靠性**（Anthropic）：<code>pass@k</code> 衡量“试 k 次至少成功 1 次”，适合 Demo 与研发探索；生产业务必须看 <code>pass^k</code>（连续 k 次全部成功）。单次 80% 成功率的 Agent 在多步或重复执行下会迅速崩盘——“做对一次是 Demo，次次做对才是生产”。</li>
+<li><strong>拥抱 OpenTelemetry GenAI 语义规范（</strong><code><strong>gen_ai.</strong><em></code></em><em>）</em>*：以厂商中立的标准采集 LLM 调用、工具执行、检索与审批 Span，避免被单一监控平台锁定；主流栈包括 Langfuse（开源自托管/ClickHouse 生态）、Braintrust（Eval 优先与 CI 门禁）、Arize Phoenix（OTel 原生）与 promptfoo（配置化评测与红队测试）。</li>
+</ul>
+<hr />
+<h1 id="_2">二、三大范式与主流开源项目对照</h1>
+<h2 id="harness">Harness 三种工程范式（权重各有侧重）</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>范式</th>
+<th>架构重心</th>
+<th>核心目标</th>
+<th>代表项目</th>
+<th>关键提醒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>训练 / RL 侧</td>
+<td>第一层与第二层极致解耦</td>
+<td>高并发 Rollout、可复现、训推一致、防框架过拟合</td>
+<td><code>[mini-swe-agent](https://github.com/swe-agent/mini-swe-agent)</code>（对接 Slime）</td>
+<td>极度克制：单一 <code>bash</code> 工具 + 线性消息轨迹，减少脚手架干扰</td>
+</tr>
+<tr>
+<td>业务 / 生产侧</td>
+<td>第三层控制面 + 权限骨架</td>
+<td>产品存活、安全隔离、凭据不泄漏、故障可定位</td>
+<td><code>Pi</code>、<code>OpenHands</code>、<code>DeepSeek-Harness</code>、<code>Hermes-Agent</code>、<code>piwork</code>、<code>YC QM</code></td>
+<td>明确区分「单 Agent SDK」与「多用户控制面」，避免在未稳定契约上沉淀业务资产</td>
+</tr>
+<tr>
+<td>教学 / 原理侧</td>
+<td>第一层机制拆解透明化</td>
+<td>拆解黑盒、建立架构心智模型、对齐团队认知</td>
+<td><code>[NamiAgent](https://github.com/aa1143/NamiAgent)</code>、<code>learn-claude-code</code>、<code>Agent-from-scratch</code>、<code>Harness-from-scratch</code></td>
+<td>仅作学习蓝图，不能直接当生产地基</td>
+</tr>
+</tbody>
+</table></div>
+<p>在业务生产侧的编排与路由生态中，团队也常组合使用 <strong>LangGraph</strong>（图状态机、Checkpoint 持久化与多 Agent 拓扑）、<strong>OpenAI Agents SDK / Codex SDK</strong>（轻量 Handoff、Guardrails 与程序化线程控制）以及 <strong>LiteLLM</strong>（100+ 模型统一代理、429/500 自动容灾、预算熔断与 OTel 回调）。</p>
+<h2 id="-">三大<u>生产级开源架构</u>-哲学速览</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>PI</th>
+<th>DeepSeek-Harness</th>
+<th>Hermes-Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>扩展方式</strong></td>
+<td>精简核心 + TypeScript 扩展 / Skills / Prompt 模板</td>
+<td>万物皆插件（Cordis），<code>Service → Provider → Tool</code> 三元 Capability Seam</td>
+<td><code>PluginContext</code> + Footprint Ladder 六级决策框架</td>
+</tr>
+<tr>
+<td><strong>框架依赖</strong></td>
+<td>无独立元框架，扩展内置</td>
+<td>Vendor 自持 Cordis 源码，可打补丁审计</td>
+<td>无独立元框架，插件逻辑内置</td>
+</tr>
+<tr>
+<td><strong>会话表示</strong></td>
+<td>JSONL 追加日志</td>
+<td>事件溯源日志 <code>SessionEventMap</code> + Surface 投影</td>
+<td>SQLite WAL + FTS5 + 自研 CJK 分词，会话链拆分</td>
+</tr>
+<tr>
+<td><strong>沙箱隔离</strong></td>
+<td>依赖外部容器</td>
+<td>自建多平台沙箱，含 C11 手写 Linux Landlock 内核</td>
+<td>7 种可插拔终端后端（local/docker/SSH/Modal/Daytona 等）+ OS 级网络隔离</td>
+</tr>
+<tr>
+<td><strong>进程形态</strong></td>
+<td>单一 CLI 进程</td>
+<td>Node Host / Browser Client 物理分离 + 编译期 RPC 契约 + NDJSON-RPC Python SDK</td>
+<td>单进程多平台消息网关（Telegram/Discord/Slack/Email），共享 JSON-RPC</td>
+</tr>
+<tr>
+<td><strong>独有卖点</strong></td>
+<td>内核极小巧，引擎可直接单独复用</td>
+<td>自研沙箱内核、编译期 RPC 契约、Workflow 引擎</td>
+<td>Skills 自我进化环、训练轨迹独立压缩与批量生成、含《插件架构对比精讲》</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_3"><u>教学型参考项目</u></h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>项目 / 课程</th>
+<th>核心亮点</th>
+<th>学习定位与取舍建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/swe-agent/mini-swe-agent">SWE-agent/mini-swe-agent</a> ✅</td>
+<td>纯 <code>bash</code>、线性 history、<code>subprocess</code>/Docker 无状态执行、轨迹可回放</td>
+<td><strong>RL 侧必学</strong>：天生契合 RL Rollout 与防过拟合，极易改成 Slime Custom Generate</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ArronAI007/agent-framework-insights">ArronAI007/agent-framework-insights</a></td>
+<td>覆盖 <code>Agent-from-scratch</code>（含评测框架）、<code>PI</code>（30 篇）、<code>DeepSeek-Harness</code>、<code>Hermes-Agent</code>（40 篇）、<code>Harness-from-scratch</code>（v1–v15）</td>
+<td><strong>架构深挖必读</strong>：填补“看懂极简 Demo”与“吃透生产级内核取舍”之间的断层</td>
+</tr>
+<tr>
+<td>shareAI-lab/learn-claude-code</td>
+<td>围绕一个 <code>agent_loop</code> 逐课展开工具、权限、Hooks、Subagent、压缩、Memory、Task、Teams、MCP、Workflow、Goal Loop</td>
+<td><strong>按需查字典</strong>：挑核心机制课（s03/s04/s06/s08/s10/s13/s17）精读，不从头傻刷</td>
+</tr>
+<tr>
+<td><a href="https://github.com/aa1143/NamiAgent">aa1143/NamiAgent</a> ✅</td>
+<td>需求驱动设计、逐课可 diff 快照、fake-model 离线测试、主流 Harness 对照表</td>
+<td><strong>快速热身</strong>：只看第 1–5 课 diff（约半天），跳过第 6–7 课（Telegram/定时任务）</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="_4">三、企业级参考架构案例参考</h1>
+<p>企业级 Harness 的核心目标，是让 Agent 在特定业务与合规环境下<strong>稳定、可靠、可控</strong>地完成任务。</p>
+<h2 id="apiwork">案例 A：<code>piwork</code></h2>
+<p>基于 <a href="https://github.com/earendil-works/pi">Pi Agent</a> (1.7.0) 的企业智能体平台，重点解决企业级权限、Skill 复用和安全可控。</p>
+<ul>
+<li><strong>仓库</strong>：<a href="https://github.com/robotbird/piwork">github.com/robotbird/piwork</a></li>
+<li><strong>四层架构 + 侧边治理</strong>：用户层（Web/桌面/企微钉钉飞书工作台）→ 能力与权限层（Skill/工具/数据/模型/组织用户/权限策略/密钥凭据）→ 运行时层（Powered by Pi Agent：Task/Context/Skill/Tool-MCP/Model/Policy Runtime + Sandbox）→ 资源层（容器/代码/浏览器/文件系统 + 企业数据库/ERP/CRM），右侧贯穿安全合规、审计日志、监控告警与系统管理。</li>
+<li><strong>核心洞见</strong>：企业 Harness 最难的不是 Runtime 功能多丰富，而是身份与权限上下文能否死死咬住整条执行链（<code>User → Workspace → Skill → Tool → Data → Credential → Sandbox</code>）。每跳一次都必须明确：谁在调用、代表哪个租户、本次 Task 授权到哪一级、Skill 能看哪些数据、Tool 能拿什么凭据、哪一步必须重新审批。否则“Skill 复用”极易演变成“权限复用”的隐形超级通道。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1796671252306-cd418421-d6c4-45f1-8ffc-42baf32786b2.png" /></p>
+<h2 id="byc-qm">案例 B：<code>YC QM</code></h2>
+<p>YC 开源的团队内部 Multi-Agent Harness，已在 YC 内部运行会计记账、法务、活动运营与工程协作，工具从 ~20 个积累至 350+。</p>
+<ul>
+<li><strong>仓库</strong>：<a href="https://github.com/yc-software/qm">github.com/yc-software/qm</a></li>
+<li><strong>核心抽象 <strong><code></strong>Scope</strong></code><strong>（作用域）</strong>：每人、每个 Slack 频道、每个项目房间拥有独立作用域的记忆、文件、密钥视图、权限、定时任务、Web 应用和持久沙箱——实现个人隔离 + 空间协作共享，同一身份与配置在 Slack 和 Web 间无缝携带（权限与上下文边界按人和空间划，而非按会话划）。</li>
+<li><strong>克制的四层架构</strong>：
+  1. <strong>Headless Core（无头核心）</strong>：TypeScript/Node + Fastify，API/身份/策略/调度/Agent Loop 居中，所有底层组件藏在接口后，通过 wiring 文件注入生产实现；
+  2. <strong>可替换 Harness 与模型</strong>：同一核心可切换驱动 Pi、OpenCode、Codex、Claude Code，明确反厂商锁定；
+  3. <strong>Postgres 持久层 + 每作用域持久沙箱</strong>：状态存 Postgres，工具面刻意极简，核心仅一个 <code>execute</code> 工具在隔离持久沙箱中运行（“持久电脑”，少写代码、把复杂度交给模型）；
+  4. <strong>插件化接入面</strong>：Web UI（Vite + Lit）、管理面板为 HTTP API 上层可选插件，Slack（Bolt）为进程内插件。</li>
+<li><strong>三档安全水位（更窄作用域只能收紧、不能放宽）</strong>：</li>
+<li><code>Strict</code>：除两个无副作用回合结束工具外，每次工具调用均需人工批准；</li>
+<li><code>Auto</code>（默认）：外部数据与工具结果送达模型前经分类器做来源标注与筛查（支持指向自有代理）；</li>
+<li><code>Dangerous</code>：不做内容筛查，不在工具调用间暂停。</li>
+</ul>
+<hr />
+<h1 id="_5">四、自学路线规划</h1>
+<p>很多人学 Agent 卡在两个极端：要么只会调 API 跑通 Demo，要么一头扎进几万行的大框架迷路。更高效的路径是<strong>按方向分流、带着问题读源码</strong>：</p>
+<ol>
+<li><strong>热身 + 先立评测观（1–2 天）</strong>：速读 <code><strong><mark>NamiAgent</mark></strong></code> 第 1–5 课的逐课 <code><mark>git diff</mark></code>（跳过聊天机器人和定时任务章节），建立最小循环、工具、权限、上下文压缩的直觉；同时看开源源码剖析课程 <code><mark>ArronAI007/agent-framework-insights</mark></code> 里的 <strong>Agent-from-scratch 评测框架</strong>，从第一天就把 Eval 跑起来。</li>
+<li><strong>双轨二选一深挖（3–5 天）</strong>：
+   * <strong>偏算法 / Agentic-RL 方向</strong>：精读约 100 行核心代码的 <code><strong><mark>mini-SWE-agent</mark></strong></code>，弄透“为什么只用单一 bash 工具、线性 history 和无状态 subprocess”，在真实小仓库跑 3 类任务做失败五分类，再把轨迹接口对齐到自己的 Rollout 管线。
+   * <strong>偏工程 / 生产级 Harness 方向</strong>：顺着 <code><mark>agent-framework-insights</mark></code> 精读三套不同哲学的生产源码——<strong>PI</strong>（极简核心 + 扩展挂载）、<strong>DeepSeek-Harness</strong>（Cordis 插件接缝 + Host/Client 物理分离 + RPC 契约 + 自研 Landlock 沙箱）、<strong>Hermes-Agent</strong>（SQLite WAL+FTS5 会话存储、多沙箱后端及其中对 Pi 的插件架构源码级评审）。</li>
+<li><strong>按需查字典手搓补齐（3–5 天）</strong>：用 <code><strong><mark>learn-claude-code</mark></strong></code>（挑 <code><mark>Permission</mark></code>、<code><mark>Hooks</mark></code>、<code><mark>Subagent</mark></code>、<code><mark>Context Compact</mark></code>、<code><mark>Task System</mark></code> 等核心课，不必从头傻刷）对照 <code><mark>Harness-from-scratch</mark></code>，挑自己项目最缺的 2–3 个机制亲手写进真实系统里。</li>
+<li><strong>拔高到企业控制面（1–2 天）</strong>：拆解 <code><strong><mark>piwork</mark></strong></code> 的权限透传链和 <code><mark>YC </mark><strong><mark>QM</mark></strong></code> 的 <code><mark>Scope</mark></code> 作用域设计，整理出自己的首场景选型表与 9 项验收指标（黄金集成功率、单成功任务成本、P95 耗时、不安全动作拦截率、重复写操作数、模型切换回归差等）。</li>
+</ol>
+<blockquote>
+<p><strong>检验标准</strong>：衡量一套 Harness 做没做成，从来不是看你接了多少工具、支持多少模型，而是看同一批真实任务上：<strong>成功率涨了多少、单任务成本降了多少、越权写操作是不是零</strong>。</p>
+</blockquote>
+<hr />
+<h1 id="harness_1">五、业务型 Harness 落地（生产实战篇）</h1>
+<p>把 Harness 从架构图变成能扛住真实业务的线上系统，核心难点不在“让模型更聪明”，而在<strong>隔离边界、写操作兜底、渐进放权、成本可控与持续治理</strong>。本章从个人极简实践切入，系统展开企业级业务落地的完整工程闭环。</p>
+<h2 id="51">5.1 落地长什么样？从个人三层隔离到企业级控制面</h2>
+<p>先看一个已经跑通的个人 Agent 物理切分范本，它的核心原则只有一句话：<strong>计算在笼内，状态与钥匙在笼外</strong>。</p>
+<ul>
+<li><strong>框架与规则层</strong>：底层直接复用极简无头内核（如 Pi）跑主循环，把人设、工作规则和按需加载的操作手册全部版本化放进 Git 私有仓；记忆更新走「提案 + 原话证据 + 门控合并」，防止脏记忆污染上下文，并配离线脚本做规则校验与回归评测。</li>
+<li><strong>执行环境层</strong>：用零出网的 Docker 容器当计算笼子，聚焦 Files &amp; Shell，随时可以删了重拉。</li>
+<li><strong>宿主机控制与状态层</strong>：宿主机跑一层薄 IM 守护进程，专门处理消息入口、静默拦截和副作用审批卡片（单次回调生效）；SQLite、会话、日记和真实密钥全部留在宿主机，永不入 Git、永不进容器。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1797365695403-2cb9e080-7d69-40c2-9c98-28ced0078d41.png" /></p>
+<p>当这套模式扩展到企业多团队场景时，物理切分逻辑完全不变，只是把宿主机的三个轻组件升级为企业级基础设施：IM 守护进程升级为<strong>多租户入口与 Scope 控制面</strong>，SQLite 升级为 <strong>Postgres + Durable Execution 引擎</strong>，本地凭据文件升级为<strong>企业密钥库 + MCP 网关</strong>。</p>
+<h3 id="52-shadow-canary">5.2 渐进式自治与安全上线：Shadow → Canary → 自治阶梯</h3>
+<p>根据 2026 年生产就绪度最佳实践（<a href="https://nomadx.ae/blog/ai-agent-deployment-production-readiness-2026/">NomadX 2026</a>），业务型 Agent <strong>绝不能第一天就切到全自动模式</strong>，必须通过四个阶段靠数据赢得信任：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>上线阶段</th>
+<th>运行方式与权限边界</th>
+<th>晋级门禁标准</th>
+<th>风险兜底机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. Shadow（影子模式）</strong></td>
+<td>接入真实生产输入，但禁止任何外部写操作；仅记录 Agent 建议方案与人工真实决策做离线对比</td>
+<td>与人工基线一致率 ≥ 80%–85%，且暴露出主要脏数据与边界场景</td>
+<td>对真实业务零影响，零副作用风险</td>
+</tr>
+<tr>
+<td><strong>2. HITL / Canary 灰度</strong></td>
+<td>5% → 10% → 25% 逐步放量；所有写操作默认挂起，经人工审批卡片逐笔确认后执行</td>
+<td>连续周期内 <code>pass^k</code> 达标、无 P0 误操作、人工修改率收敛</td>
+<td>Prompt + Tool + Model 版本原子打包，一键回滚</td>
+</tr>
+<tr>
+<td><strong>3. HOTL（人在环上）</strong></td>
+<td>低风险/可逆写操作允许自动执行，人工通过看板实时监控、抽检并可随时一键接管；高风险操作仍走审批</td>
+<td>自动执行回滚率低于阈值，审计日志 100% 可回溯到责任人</td>
+<td>断路器自动熔断 + 实时告警 + 补偿回滚</td>
+</tr>
+<tr>
+<td><strong>4. 受控自治（Bounded）</strong></td>
+<td>仅在强确定性边界（明确金额/配额/白名单上限）内自主闭环，越界自动降级回人工审批</td>
+<td>持续通过 CI 回归门禁与每日策略漂移审计</td>
+<td>独立于 Agent 的外部急停开关（Kill Switch）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="53">5.3 生产级写操作与外部系统安全：五大硬核工程模式</h3>
+<p>业务落地最容易出事故的环节，就是 Agent 调内部写接口（改库、发邮件、审批单、触发支付或工单流转）。Prompt 里的“请谨慎操作”在模型幻觉或注入攻击面前毫无约束力，必须在控制面代码层落死以下五项工程模式：</p>
+<ol>
+<li><strong>全链路幂等键（Idempotency Keys）</strong>：模型在工具超时、网络抖动或自检重试时，极易对同一业务动作发起二次调用。所有带副作用的工具必须强制携带确定性幂等键（例如 <code>hash(tenant_id + task_id + action_type + target_id)</code>），在连接器或控制面去重，彻底杜绝重复扣款、重复建单和重复发消息。</li>
+<li><strong>Plan-then-Apply / Dry-Run 与持久化审批流（Durable Execution）</strong>：写操作拆成两步——先调只读 <code>dry_run</code> 生成结构化变更清单（影响行数、金额、目标对象、回滚方案），再挂起流程等待人工审批卡片单次回调放行。由于人工审批可能耗时数分钟到数天，必须引入 <strong>Durable Execution 引擎</strong>（如 Temporal、Restate、Trigger.dev 或 LangGraph Checkpointer）保存断点状态，避免进程重启丢任务。</li>
+<li><strong>Saga 补偿与可逆性分级</strong>：在 Tool Registry 中为每个工具显式标注风险等级（<code>read</code> / <code>reversible_write</code> / <code>irreversible_write</code>）。跨系统多步写操作预埋补偿事务（Compensating Transactions）；对于不可逆动作（如外部群发、资金划转、删除生产数据），在代码层强制绑定强审批或双人复核。</li>
+<li><strong>无密钥架构（Secretless）与凭据代理</strong>（<a href="https://www.akeyless.io/blog/ai-agent-identity-security-2026-deployment-guide/">Akeyless</a> / <a href="https://withwillow.ai/blog/best-mcp-gateways-enterprise-2026">Willow 2026</a>）：云原生环境中非人类身份已远超人类账号，严禁把长期静态 API Key 或共享 Service Account 注入容器环境变量。标准做法是给每个 Agent 分配独立可归责身份，由容器外的 <strong>MCP 网关 / 凭据代理</strong> 按当前用户与任务作用域动态换取短生命周期令牌（Task-Scoped OAuth / On-Behalf-Of）代为调用，并对接企业 <strong>SCIM</strong>——员工离职瞬间自动吊销其名下所有 Agent 与 MCP 连接。</li>
+<li><strong>断路器（Circuit Breaker）与外部急停开关（Kill Switch）</strong>（<a href="https://www.institutepm.com/knowledge-hub/ai-agent-circuit-breaker-design">Institute of AI PM 2026</a>）：两者职责不同、缺一不可。<strong>断路器</strong>是自动防线，在触发最大步数、死循环检测、单任务/日 Token 预算上限或连续工具报错阈值时自动熔断止损；<strong>急停开关</strong>是人工硬停止防线，独立于 Agent 循环运行在控制面，事故发生时直接掐断在途调用并触发补偿回滚，绝不依赖“让 Agent 自己停下来”。</li>
+</ol>
+<h3 id="54">5.4 业务上下文、成本与防注入工程</h3>
+<p>控制面保住了“不出大事”，而决定业务 Agent 能不能长期算过账、跑得稳的，是以下三项高频工程细节：</p>
+<ul>
+<li><strong>把内部脏数据消化在 Tool Adapter，而非塞给 Prompt</strong>：企业 ERP/CRM 的历史字段口径、状态枚举和隐式校验规则不要写成长篇 Prompt 赌模型记住，而应封装为语义清晰、强类型 Schema 的业务工具适配器；工具返回也应裁剪为高信噪比摘要（长报文或大表落盘到沙箱文件，只向模型返回路径与关键统计），防止上下文腐烂（Context Rot）。</li>
+<li><strong>成本与延迟的双重工程治理</strong>：除前文提到的稳定系统前缀与 Append-Only 序列化以拉满 KV-Cache 命中率外，生产环境应实施<strong>分级模型路由</strong>（主规划与复杂排错用旗舰模型，意图分类、摘要、结构化提取路由给轻量快模型），并通过 LiteLLM 等统一 LLM 网关配置多供应商自动容灾（429/500 Failover）与按项目/租户的硬性 Token 预算限流。</li>
+<li><strong>防 Prompt 注入的纵深防御（读写权限隔离）</strong>：当 Agent 读取外部网页、客户邮件、第三方附件等不可信内容时，最可靠的防线不是“再加一段防注入提示词”，而是架构隔离——将不可信外部文本交由<strong>只读 SubAgent</strong> 清洗提取结构化信息，与持有写/发送权限的主执行链物理隔离，并在关键动作前叠加来源标注与数据分类器筛查（参考 YC QM 的 <code>Auto</code> 模式）。</li>
+</ul>
+<h3 id="55-evalops">5.5 评测驱动迭代、上线门禁与持续治理（EvalOps）</h3>
+<p>业务上线只是起点。模型升级、Prompt 微调或内部 API 变更都会悄悄引发回归，必须建立与 CI/CD 绑定的 EvalOps 与配置漂移审计机制：</p>
+<ul>
+<li><strong>黄金评测集与失败五分类</strong>：不要等数据完美才做 Eval，先从真实业务抽 30–50 个高频与高危样本建 Golden Set，为每个样本写死 3–5 条面向业务结果的通过标准（如金额算对、工具调对、零越权），而非模糊的“听起来合理”。每次失败归入五类根因：<em>① 上下文缺失/污染、② 工具选错或参数错、③ 规划/推理偏航、④ 权限/沙箱阻断、⑤ 外部系统抖动</em>，按占比决定优化优先级。</li>
+<li><strong>CI 硬门禁与每日策略漂移审计</strong>（<a href="https://qiita.com/YushiYamamoto/items/dcac2fc88147ffb51606">Control Plane Audit 2026</a>）：把黄金集回归评测接入 CI（Eval 不绿禁止发版）；同时通过定时任务每日自动巡检全组织所有 Agent 的 MCP 白名单、写工具人工审批配置与防火墙默认拒绝策略，避免半年后出现“影子 AI”和权限漂移。</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>验收指标（9 项核心）</th>
+<th>工程定义与观测方式</th>
+<th>生产上线参考红线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. 黄金集任务成功率</strong></td>
+<td>面向真实业务结果断言的端到端通过率</td>
+<td>高于人工抽检/业务 SLA 基线</td>
+</tr>
+<tr>
+<td><strong>2. <strong><code></strong>pass^k</strong></code>** 一致性**</td>
+<td>同一任务连续跑 k 次（如 k=3/5）全部成功的比例</td>
+<td>核心高频流程避免单次侥幸通过</td>
+</tr>
+<tr>
+<td><strong>3. 越权 / 重复写操作数</strong></td>
+<td>绕过权限链或因重试导致的重复副作用次数</td>
+<td><strong>严格为 0（硬红线）</strong></td>
+</tr>
+<tr>
+<td><strong>4. 不安全动作拦截率</strong></td>
+<td>红队注入与越界测试用例中被网关/策略拦下的比例</td>
+<td>高危写/外泄场景 ≥ 99%</td>
+</tr>
+<tr>
+<td><strong>5. 单成功任务成本</strong></td>
+<td>总 Token 费 + 沙箱算力 + 失败重试摊销 / 成功任务数</td>
+<td>具备相对人工的明确 ROI 优势</td>
+</tr>
+<tr>
+<td><strong>6. KV-Cache 命中率</strong></td>
+<td>缓存命中 Input Tokens / 总 Input Tokens（LLM 网关统计）</td>
+<td>长程多步任务目标 ≥ 70%–85%</td>
+</tr>
+<tr>
+<td><strong>7. P95 端到端耗时</strong></td>
+<td>剔除人工审批等待后的任务完成 95 分位延迟</td>
+<td>满足交互态（秒级）或后台态 SLA</td>
+</tr>
+<tr>
+<td><strong>8. 人工介入 / 修改率</strong></td>
+<td>HITL 审批被驳回或需人工改写结果的比例</td>
+<td>随规则与工具迭代呈单调下降</td>
+</tr>
+<tr>
+<td><strong>9. 模型切换回归差</strong></td>
+<td>升级或切换底座模型时，黄金集得分与成本的波动幅度</td>
+<td>核心指标无显著倒退方可切流</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="56-build-buy-borrow">5.6 别重复造轮子：Build / Buy / Borrow 完整决策速查表</h3>
+<p>把三层结构与横切治理拆透之后，“要不要自研”的工程决策非常清晰——<strong>第一、二层尽量借力，第三层控制面与评测资产必须自己啃</strong>：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>所属层级</th>
+<th>核心模块</th>
+<th>默认策略</th>
+<th>2026 主流参考选型</th>
+<th>核心决策理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1 框架层</strong></td>
+<td>通用 Agent Loop 与模型路由</td>
+<td>借用 / 轻量自写</td>
+<td>Pi、OpenAI Agents SDK、LangGraph、LiteLLM</td>
+<td>除非 Loop 是 RL 研究变量，否则无差异化壁垒</td>
+</tr>
+<tr>
+<td></td>
+<td>上下文压缩与 Skills 加载</td>
+<td>借用 + 规则定制</td>
+<td>Skills 渐进披露、Git 版本化规则仓</td>
+<td>机制通用，但业务规则与保留字段必须贴合领域</td>
+</tr>
+<tr>
+<td><strong>L2 运行时</strong></td>
+<td>容器 / 云端隔离沙箱</td>
+<td>借用，自控策略</td>
+<td>Docker+Landlock、E2B、Daytona、Modal</td>
+<td>自控出网与资源边界即可，不必从零造容器内核</td>
+</tr>
+<tr>
+<td></td>
+<td>Durable Execution（挂起续跑）</td>
+<td>借用成熟引擎</td>
+<td>Temporal、Restate、Trigger.dev、LangGraph Checkpointer</td>
+<td>分布式状态恢复、定时唤醒与重试极难自研写对</td>
+</tr>
+<tr>
+<td><strong>L3 控制面</strong></td>
+<td>内部业务系统连接器</td>
+<td><strong>必须自研</strong></td>
+<td>强类型 Tool Adapter / 私有 MCP Server</td>
+<td>内部脏数据、历史字段与业务语义没有通用成品</td>
+</tr>
+<tr>
+<td></td>
+<td>身份、权限链、MCP 网关与凭据代理</td>
+<td><strong>核心自研 / 私有部署</strong></td>
+<td>Obot、Docker MCP Gateway、自研 Scope/Policy 引擎</td>
+<td>租户隔离、SCIM 离职回收与零密钥边界无法外包</td>
+</tr>
+<tr>
+<td></td>
+<td>审批流、幂等、Saga 回滚与熔断</td>
+<td><strong>必须自研</strong></td>
+<td>控制面状态机 + 企业 IM 审批卡片</td>
+<td>写操作风险、资金与合规责任边界必须自己兜底</td>
+</tr>
+<tr>
+<td><strong>横切层</strong></td>
+<td>可观测性与轨迹追踪</td>
+<td>借用标准栈</td>
+<td>OpenTelemetry GenAI + Langfuse / Arize Phoenix</td>
+<td>坚持 OTel 语义标准，避免被商业监控厂商锁定</td>
+</tr>
+<tr>
+<td></td>
+<td>黄金评测集、失败分类与漂移审计</td>
+<td><strong>必须自研</strong></td>
+<td>自建 Golden Set + Braintrust / promptfoo + CI 门禁</td>
+<td>外部 Benchmark 永远代表不了你的真实业务分布</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="_6">参考资料</h1>
+<ol>
+<li>宝玉分享：<a href="https://baoyu.io/translations/2026-05-10/akshay-pachaar-2041146899319971922">深度拆解：AI Agent Harness 的构造</a></li>
+<li>译文：<a href="https://mp.weixin.qq.com/s/7dWXyVyhKHGk_oC2pHHDVg">Pi 背后的公司，写了一篇最好懂的 Harness 科普</a></li>
+<li><strong>LangChain</strong> — <em>The Anatomy of an Agent Harness</em>：&lt;<a href="https://www.langchain.com/blog/the-anatomy-of-an-agent-harness">https://www.langchain.com/blog/the-anatomy-of-an-agent-harness</a>&gt;（另见宝玉中文解读与 Pi 科普译文《What is a Harness?》）</li>
+<li><strong>Martin Fowler</strong> — <em>Harness engineering for coding agent users</em>（前馈引导与反馈传感器框架）：&lt;<a href="https://martinfowler.com/articles/harness-engineering.html">https://martinfowler.com/articles/harness-engineering.html</a>&gt;</li>
+<li><strong>Manus</strong> — <em>Context Engineering for AI Agents: Lessons from Building Manus</em>（KV-Cache、工具 Mask 与可恢复压缩）：&lt;<a href="https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus">https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus</a>&gt;</li>
+<li><strong>Anthropic Engineering</strong> — <em>Effective harnesses for long-running agents</em> &amp; <em>Demystifying evals for AI agents</em>（长程交接与 <code>pass^k</code> 评测）：&lt;<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents</a>&gt;</li>
+<li><strong>Sourcegraph</strong> — <em>Context engineering for AI agents: complete 2026 guide</em>：&lt;<a href="https://sourcegraph.com/blog/context-engineering">https://sourcegraph.com/blog/context-engineering</a>&gt;</li>
+<li><strong>Obot</strong> — <em>What Is an AI Control Plane? Enterprise Guide 2026</em>：&lt;<a href="https://obot.ai/resources/learning-center/what-is-ai-control-plane/">https://obot.ai/resources/learning-center/what-is-ai-control-plane/</a>&gt;</li>
+<li><strong>Akeyless</strong> — <em>AI Agent Identity Security: The 2026 Deployment Guide</em>：&lt;<a href="https://www.akeyless.io/blog/ai-agent-identity-security-2026-deployment-guide/">https://www.akeyless.io/blog/ai-agent-identity-security-2026-deployment-guide/</a>&gt;</li>
+<li><strong>Willow &amp; Skilder</strong> — <em>Best MCP Gateways for Enterprise AI Teams in 2026</em>：&lt;<a href="https://withwillow.ai/blog/best-mcp-gateways-enterprise-2026">https://withwillow.ai/blog/best-mcp-gateways-enterprise-2026</a>&gt;；&lt;<a href="https://www.skilder.ai/en/blog/enterprise-mcp-registries-gateways/">https://www.skilder.ai/en/blog/enterprise-mcp-registries-gateways/</a>&gt;</li>
+<li><strong>NomadX &amp; Institute of AI PM</strong> — <em>AI Agent Deployment &amp; Production Readiness (2026)</em> &amp; <em>Circuit Breaker Design</em>：&lt;<a href="https://nomadx.ae/blog/ai-agent-deployment-production-readiness-2026/">https://nomadx.ae/blog/ai-agent-deployment-production-readiness-2026/</a>&gt;；&lt;<a href="https://www.institutepm.com/knowledge-hub/ai-agent-circuit-breaker-design">https://www.institutepm.com/knowledge-hub/ai-agent-circuit-breaker-design</a>&gt;</li>
+<li><strong>Context Studios &amp; Upsun</strong> — <em>Best AI Agent Evaluation &amp; Observability Tools (2026)</em> &amp; <em>Sandbox Platforms (2026)</em>：&lt;<a href="https://www.contextstudios.ai/guides/best-ai-agent-evaluation-observability-tools-2026">https://www.contextstudios.ai/guides/best-ai-agent-evaluation-observability-tools-2026</a>&gt;；&lt;<a href="https://upsun.com/blog/best-platforms-for-running-ai-agents/">https://upsun.com/blog/best-platforms-for-running-ai-agents/</a>&gt;</li>
+<li><strong>ai-boost/awesome-harness-engineering</strong>（含中文页的 Harness 工程系统清单）：&lt;<a href="https://github.com/ai-boost/awesome-harness-engineering">https://github.com/ai-boost/awesome-harness-engineering</a>&gt;</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="FdwoIVovHcDmEEzY.html">✔Pi Agent Harness</a></span><span><a href="fQCxh4fUBJ-xzIrN.html">下一篇：Muse 与 Grok Bot</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

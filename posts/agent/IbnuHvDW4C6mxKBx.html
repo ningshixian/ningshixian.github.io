@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Agent Sandbox · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Agent基础</p>
+<h1 class="title">Agent Sandbox</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-03-06<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Agent基础</p>
+<article class="article"><h2 id="_1">快速了解</h2>
+<h3 id="why-use-sandboxes">Why use sandboxes?</h3>
+<p>沙盒用于安全目的。它们允许代理执行任意代码、访问文件和使用网络，而不会泄露您的凭证、本地文件或主机系统。这种隔离在代理自主运行时至关重要。</p>
+<h3 id="_2">提供哪些能力？</h3>
+<p>agent sandbox 需要满足以下几个核心需求。首先是冷启动时间要快，理想情况下在 100ms 以内。其次是安全性要高，能够有效隔离不可信代码，防止越权访问和攻击。第三是要能支持 python 这种主流的 agent 开发语言，能够兼容常见的 python 库和工具。第四是要有一个方便的镜像构建流程，能够让用户快速构建和部署自己的 agent 镜像。</p>
+<h3 id="_3">典型应用场景</h3>
+<ul>
+<li>编程代理：可以使用 shell、git、克隆仓库（许多提供者提供原生的 git API，例如 Daytona 的 git 操作），实现"生成-执行-反馈-修正"闭环</li>
+<li>浏览器自动化：可以使用 chrome 和 playwright，实现网页数据采集、自动化测试等</li>
+<li>强化学习训练：管理的沙箱生命周期和资源控制</li>
+</ul>
+<h2 id="_4">业界沙箱方案对比</h2>
+<h3 id="e2b-manus">E2B / (Manus 的底层)</h3>
+<p><strong>GitHub</strong>: <a href="https://link.zhihu.com/?target=https%3A//github.com/e2b-dev/E2B"><mark>https://github.com/e2b-dev/E2B</mark></a></p>
+<ul>
+<li><strong>定位</strong>: 基于 Firecracker 的 microVM 平台</li>
+<li><strong>优点</strong>: 冷启动快，近 VM 级隔离强</li>
+<li><strong>缺点</strong>: 管理微VM 的复杂度和成本高于纯容器</li>
+<li><strong>适用</strong>: 生产环境想兼顾隔离和启动延迟</li>
+</ul>
+<p>e2b 是最近比较火的一个 agent sandbox 方案，它的设计目标是为 agent 提供一个轻量级、安全的运行环境，支持快速启动和高密度部署。我们来看看它是怎么构建 sandbox 的。</p>
+<pre><code class="language-python">from e2b_code_interpreter import Sandbox
+
+sbx = Sandbox.create()
+print('Sandbox created', sbx.sandbox_id)
+
+# Pause the sandbox
+# You can save the sandbox ID in your database to resume the sandbox later
+sbx.beta_pause()
+print('Sandbox paused', sbx.sandbox_id)
+
+# Connect to the sandbox (it will automatically resume the sandbox, if paused)
+same_sbx = sbx.connect()
+print('Connected to the sandbox', same_sbx.sandbox_id)
+</code></pre>
+<p>配合LLM使用</p>
+<pre><code class="language-python"># pip install openai e2b-code-interpreter
+from openai import OpenAI
+from e2b_code_interpreter import Sandbox
+
+# Create OpenAI client
+client = OpenAI()
+system = &quot;You are a helpful assistant that can execute python code in a Jupyter notebook. Only respond with the code to be executed and nothing else. Strip backticks in code blocks.&quot;
+prompt = &quot;Calculate how many r's are in the word 'strawberry'&quot;
+
+# Send messages to OpenAI API
+response = client.chat.completions.create(
+    model=&quot;gpt-4o&quot;,
+    messages=[
+        {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: system},
+        {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: prompt}
+    ]
+)
+
+# Extract the code from the response
+code = response.choices[0].message.content
+
+# Execute code in E2B Sandbox
+if code:
+    with Sandbox() as sandbox:
+        execution = sandbox.run_code(code)
+        result = execution.text
+
+    print(result)
+</code></pre>
+<h3 id="k7kata">k7（kata）</h3>
+<p>看完 e2b 基于自己维护的 docker image 转 kernel image 用 firecracker 和自己的 orchestrator 来管理 sandbox 的方案，再来看一个基于 kata 的实现 <a href="https://link.zhihu.com/?target=https%3A//github.com/Katakate/k7">k7</a>。国内也有很多大厂的 agent sandbox 方案也是基于 kata 来实现的，我们可以把 k7 作为一个代表来分享一下观点。</p>
+<p>k7 的实现相对简单了很多。它的 sandbox 镜像构建流程也非常简单，基本上就是基于 dockerfile 来构建一个 docker 镜像，然后直接用这个镜像来启动 sandbox 就好了。相比 e2b 那种需要把 docker 镜像 extract 成 ext4 rootfs 的方式，k7 的方式要简单很多了。</p>
+<pre><code class="language-python">from katakate import Client
+
+k7 = Client(
+    endpoint='https://&lt;your-endpoint&gt;', 
+    api_key='your-key')
+
+# Create sandbox
+sb = k7.create({
+    &quot;name&quot;: &quot;my-sandbox&quot;,
+    &quot;image&quot;: &quot;alpine:latest&quot;
+})
+
+# Execute code
+result = sb.exec('echo &quot;Hello World&quot;')
+print(result['stdout'])
+
+# List all sandboxes
+sandboxes = k7.list()
+
+# Delete sandbox
+sb.delete()
+</code></pre>
+<h3 id="anthropic-sandbox-runtime">Anthropic — sandbox-runtime</h3>
+<ul>
+<li><strong>GitHub</strong>: <a href="https://link.zhihu.com/?target=https%3A//github.com/anthropic-experimental/sandbox-runtime">https://github.com/anthropics/anthropic-quickstarts/tree/main/sandbox-runtime</a></li>
+<li><strong>定位</strong>: OS 原生隔离（Linux 用 bubblewrap，macOS 用 sandbox-exec）</li>
+<li><strong>优点</strong>: 本地运行延迟极低、开源、易集成</li>
+<li><strong>缺点</strong>: 隔离强度不如 microVM，默认配置网络权限太宽松</li>
+<li><strong>适用</strong>: 本地开发、低延迟场景</li>
+</ul>
+<pre><code class="language-python">npm install -g @anthropic-ai/sandbox-runtime
+
+# Network restrictions
+$ srt &quot;curl anthropic.com&quot;
+Running: curl anthropic.com
+&lt;html&gt;...&lt;/html&gt;  # Request succeeds
+
+$ srt &quot;curl example.com&quot;
+Running: curl example.com
+Connection blocked by network allowlist  # Request blocked
+
+# Filesystem restrictions
+$ srt &quot;cat README.md&quot;
+Running: cat README.md
+# Anthropic Sandb...  # Current directory access allowed
+
+$ srt &quot;cat ~/.ssh/id_rsa&quot;
+Running: cat ~/.ssh/id_rsa
+cat: /Users/ollie/.ssh/id_rsa: Operation not permitted  # Specific file blocked
+</code></pre>
+<h3 id="langchain-sandboxes-for-deep-agents">LangChain — Sandboxes for Deep Agents</h3>
+<ul>
+<li><strong>官方文档</strong>: <a href="https://docs.langchain.com/oss/python/deepagents/sandboxes"><mark>https://docs.langchain.com/oss/python/deepagents/sandboxes</mark></a></li>
+<li><strong>定位</strong>: 为 Deep Agents 提供远程沙箱执行环境</li>
+<li><strong>特点</strong>: 支持多种沙箱后端（Docker、E2B、自定义）</li>
+<li><strong>适用</strong>: 需要灵活切换沙箱后端的场景</li>
+</ul>
+<pre><code class="language-python">from langchain_deepagents import SandboxedAgent
+
+agent = SandboxedAgent(
+    sandbox_type=&quot;e2b&quot;,
+    setup_script=&quot;pip install numpy pandas&quot;
+)
+
+result = agent.run(&quot;分析这个 CSV 文件&quot;)
+</code></pre>
+<h3 id="opensandbox">阿里 OpenSandbox</h3>
+<ul>
+<li><strong>GitHub</strong>: <a href="https://link.zhihu.com/?target=https%3A//github.com/alibaba/OpenSandbox"><mark>https://github.com/alibaba/OpenSandbox</mark></a></li>
+<li><strong>定位</strong>: 面向 AI 应用场景的通用沙箱平台，专注 LLM 和 AI Agent 安全执行。为编程智能体、图形界面Agent、AI代码执行、强化学习训练等场景提供了完整的隔离环境。</li>
+<li><strong>特点</strong>: 多语言 SDK、Docker 和 K8s 支持、统一沙箱协议、<strong>内置</strong>shell/文件系统/浏览器自动化（ Chrome+Playwright）</li>
+<li><strong>适用</strong>: 企业内部部署、生产环境沙箱调度、多租户隔离</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>技术路线</th>
+<th>成本</th>
+<th>隔离强度</th>
+<th><mark>OpenSandbox优势</mark></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2B</td>
+<td>Firecracker microVM</td>
+<td>$0.10/小时</td>
+<td>高</td>
+<td>自托管，无持续费用</td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>本地运行时</td>
+<td>免费</td>
+<td>弱</td>
+<td>生产级隔离，K8s原生</td>
+</tr>
+<tr>
+<td>K8s Agent</td>
+<td>原生K8s</td>
+<td>运维成本高</td>
+<td>高</td>
+<td>开箱即用，中文支持</td>
+</tr>
+<tr>
+<td>Byte AIO</td>
+<td>Docker</td>
+<td>免费</td>
+<td>中</td>
+<td>统一协议，多语言SDK</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="aio-sandbox-all-in-one">字节 AIO Sandbox / All-in-One</h3>
+<ul>
+<li><strong>GitHub</strong>: <a href="https://link.zhihu.com/?target=https%3A//github.com/agent-infra/sandbox"><mark>https://github.com/agent-infra/sandbox</mark></a></li>
+<li><strong>定位</strong>: 集成浏览器、VSCode Server、VNC、终端的一体化沙箱，</li>
+<li><strong>优点</strong>: 快速上手、演示/PoC 与开发体验完整</li>
+<li><strong>缺点</strong>: 隔离仅容器级，生产场景需再套 VM</li>
+<li><strong>适用</strong>: 演示、本地开发</li>
+</ul>
+<p><strong>我的体验</strong>：做 Demo 神器，但别直接上生产。容器隔离对生产环境来说不够硬。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1772767337235-86fde3f0-f320-4a03-abe0-3321eea24e00.png" /></p>
+<h2 id="_5">实践建议</h2>
+<p>别一开始就上 K8s + Kata + 分布式调度。我的建议：</p>
+<ol>
+<li><strong>PoC 阶段</strong>：用 Anthropic sandbox-runtime 或 Docker，验证核心功能</li>
+<li><strong>小规模测试</strong>：<ol>
+<li>需要强隔离 → 接入 E2B 或 OpenSandbox</li>
+<li>快速迭代 → 选 LangChain Sandboxes + OpenSandbox</li>
+</ol>
+</li>
+<li><strong>生产环境</strong>：根据 QPS 和隔离要求，选方案 A/B/C</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="dsuA1yXPbmrj0ILj.html">第八章 Agentic-RL（备份）</a></span><span><a href="eyDzzJ8xwy9isW2R.html">下一篇：Agent Skills 指南</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

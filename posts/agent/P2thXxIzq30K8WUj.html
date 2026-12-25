@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>教学型项目-学习笔记 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Agent基础</p>
+<h1 class="title">教学型项目-学习笔记</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Agent基础</p>
+<article class="article"><h3 id="namiagent">NamiAgent 热身（半天）🚧</h3>
+<blockquote>
+<p><a href="https://github.com/aa1143/NamiAgent">https://github.com/aa1143/NamiAgent</a></p>
+</blockquote>
+<p>跑 NamiAgent 第 1–5 课快照（loop/工具/权限/上下文/Skills），逐课 diff；第 6–7 课跳过（Telegram / 定时任务，与求职无关，跳过）。</p>
+<p>依赖只有 openai、默认 DeepSeek，第 3 课起的 fake-model 测试不需要 API key 就能跑</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1795436100373-1d04b02b-736d-4329-919b-f5050fc39f71.png" /></p>
+<p>一新手如何从零实现一个 Agent？</p>
+<p>我的答案是：别一上来就看项目代码\
+很多人学 Agent 的路径是\
+找个开源项目，从入口文件一行行往下读\
+读完好像懂了，合上代码，自己写不出来</p>
+<p>因为这是被动学习，你看到的是别人“怎么写”\
+但不知道他“为什么要这么写”</p>
+<p>我想到了一种新方式：先当产品经理，写需求文档\
+问自己一个问题：</p>
+<blockquote>
+<p>一个能用的 Agent，最少需要什么？</p>
+</blockquote>
+<p>我列出来是 6 条核心：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>课</strong></th>
+<th><strong>文章</strong></th>
+<th><strong>代码</strong></th>
+<th><strong>这一课新增</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td>最小循环</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-01">lesson-01</a></td>
+<td><code><mark>agent.py</mark></code>：三个工具 + 一个 while 循环</td>
+</tr>
+<tr>
+<td>02</td>
+<td>工具系统</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-02">lesson-02</a></td>
+<td><code><mark>tools.py</mark></code>：注册表、统一执行器</td>
+</tr>
+<tr>
+<td>03</td>
+<td>权限</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-03">lesson-03</a></td>
+<td><code><mark>permissions.py</mark></code>：硬规则 → 风险分级 → 人工确认</td>
+</tr>
+<tr>
+<td>04</td>
+<td>上下文管理</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-04">lesson-04</a></td>
+<td><code><mark>context.py</mark></code>：截断 → 清理 → 摘要，会话持久化</td>
+</tr>
+<tr>
+<td>05</td>
+<td>Skills</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-05">lesson-05</a></td>
+<td><code><mark>skills.py</mark></code>：AGENTS.md 常驻，技能按需加载</td>
+</tr>
+<tr>
+<td>06</td>
+<td>接入聊天软件</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-06">lesson-06</a></td>
+<td><code><mark>telegram.py</mark></code>、<code><mark>bot.py</mark></code>：常驻、聊天确认、白名单</td>
+</tr>
+<tr>
+<td>07</td>
+<td>定时任务与心跳</td>
+<td><a href="https://github.com/aa1143/NamiAgent/blob/main/lessons/lesson-07">lesson-07</a></td>
+<td><code><mark>scheduler.py</mark></code>：无人值守的预授权、心跳</td>
+</tr>
+</tbody>
+</table></div>
+<p>列完再往下想：\
+这 6 块怎么组装在一起？换模型怎么不改循环？\
+卸一个工具怎么撤得干净？一个模块出错怎么不拖垮全部？</p>
+<p>每个问题，都会逼出一个设计\
+插件、服务、事件、生命周期\
+都不是凭空出现的概念，是被需求一个个逼出来的</p>
+<p>先有需求，再有设计，最后才是代码\
+像搭积木一样，一块一块往上加\
+这才是我认为最好的学习方式：\
+你写的每一行代码，都知道它是为了解决哪个问题</p>
+<hr />
+<h3 id="learn-claude-code">learn-claude-code</h3>
+<blockquote>
+<p><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/README-zh.md">https://github.com/shareAI-lab/learn-claude-code/blob/main/README-zh.md</a></p>
+</blockquote>
+<p>Web 平台从根目录课程生成内容。s16、s17 提供阅读、源码、模拟和架构视图；仅专用首屏可视化保持精简。</p>
+<pre><code class="language-powershell">cd web &amp;&amp; npm install &amp;&amp; npm run dev   # http://localhost:3000
+</code></pre>
+<p>当一个人说 "我在开发 Agent" 时，他只可能是两个意思之一：</p>
+<p><strong>1. 训练模型。</strong> 通过强化学习、微调、RLHF 或其他基于梯度的方法调整权重。收集任务过程数据 -- 真实领域中感知、推理、行动的实际序列 -- 用它们来塑造模型的行为。这是 DeepMind、OpenAI、腾讯 AI Lab、Anthropic 在做的事。这是最本义的 Agent 开发。</p>
+<p><strong>2. 构建 Harness。</strong> 编写代码，为模型提供一个可操作的环境。</p>
+<p>Harness 是 agent 在特定领域工作所需要的一切：模型做决策。Harness 执行。模型做推理。Harness 提供上下文。模型是驾驶者。Harness 是载具。</p>
+<p>把 Claude Code 剥到本质来看：</p>
+<pre><code class="language-plain">Claude Code = 一个 agent loop
+            + 工具 (bash, read, write, edit, glob, grep, browser...)
+            + 按需 skill 加载
+            + 上下文压缩
+            + 子 agent 派生
+            + 带依赖图的任务系统
+            + 异步邮箱的团队协调
+            + 任务绑定的 worktree 并行执行
+            + 权限治理
+            + hooks 扩展系统
+            + memory 持久化
+            + MCP 外部能力路由
+</code></pre>
+<p>就这些。这就是全部架构。每一个组件都是 harness 机制，Harness 没有让 Claude 变聪明。Claude 本来就聪明。Harness 给了 Claude 双手、双眼和一个工作空间。</p>
+<p>**核心设计：**所有版本都围绕一个 agent loop 展开，即模型生成 tool_calls，宿主执行工具，再把结果回填到 messages。对理解 Cursor Agent、Claude Code、Kode CLI 背后的共性机制很有帮助，也适合拿来作为自研 Agent 的最小参考实现。</p>
+<pre><code class="language-python">def agent_loop(messages):
+    while True:
+        response = client.messages.create(
+            model=MODEL, system=SYSTEM,
+            messages=messages, tools=TOOLS,
+        )
+        messages.append({&quot;role&quot;: &quot;assistant&quot;,
+                         &quot;content&quot;: response.content})
+
+        tool_calls = [
+            block for block in response.content if block.type == &quot;tool_use&quot;
+        ]
+        if not tool_calls:
+            return
+
+        results = []
+        for block in tool_calls:
+            output = TOOL_HANDLERS[block.name](**block.input)
+            results.append({
+                &quot;type&quot;: &quot;tool_result&quot;,
+                &quot;tool_use_id&quot;: block.id,
+                &quot;content&quot;: output,
+            })
+        messages.append({&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: results})
+</code></pre>
+<p>每个课程围绕这个循环单独展开一个 harness 机制。</p>
+<p>学习路径</p>
+<p>根目录 <code><mark>s01-s17</mark></code><mark> </mark>17 个递进式课程以及可运行的 <code><mark>code.py</mark></code>, 从简单循环到目标闭环。 </p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>章节</strong></th>
+<th><strong>主题</strong></th>
+<th><strong>关键概念</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s01_agent_loop">s01</a></td>
+<td>Agent Loop</td>
+<td><code><mark>messages</mark></code>/ <code><mark>while True</mark></code>/ <code><mark>tool_use</mark></code></td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s02_tool_use">s02</a></td>
+<td>Tool Use</td>
+<td><code><mark>TOOL_HANDLERS</mark></code>/ dispatch map / 并发</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s03_permission">s03</a></td>
+<td>Permission</td>
+<td><code><mark>PermissionRule</mark></code>/ 审批管线</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s04_hooks">s04</a></td>
+<td>Hooks</td>
+<td><code><mark>PreToolUse</mark></code>/ <code><mark>PostToolUse</mark></code>/ 扩展点</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s05_todo_write">s05</a></td>
+<td>TodoWrite</td>
+<td><code><mark>TodoItem</mark></code>/ 先计划后执行</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s06_subagent">s06</a></td>
+<td>Subagent</td>
+<td><code><mark>fresh messages[]</mark></code>/ 上下文隔离</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s07_skill_loading">s07</a></td>
+<td>Skill Loading</td>
+<td><code><mark>SkillLoader</mark></code>/ 技能目录 / 按需注入</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s08_context_compact">s08</a></td>
+<td>Context Compact</td>
+<td>budget / snip / micro / summary 四步压缩</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s09_memory">s09</a></td>
+<td>Memory</td>
+<td>selection / extraction / consolidation</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s10_task_system">s10</a></td>
+<td>Task System</td>
+<td><code><mark>TaskRecord</mark></code>/ <code><mark>blockedBy</mark></code>/ 磁盘持久化</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s11_background_tasks">s11</a></td>
+<td>Background Tasks</td>
+<td>线程执行 / 通知队列</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s12_cron_scheduler">s12</a></td>
+<td>Cron Scheduler</td>
+<td>持久化调度 / 会话级触发</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s13_agent_teams">s13</a></td>
+<td>Agent Teams</td>
+<td>持久队友 / 原子认领 / 任务绑定的 Worktree / 类型协议</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s14_mcp_plugin">s14</a></td>
+<td>MCP Plugin</td>
+<td>工具发现 / 命名空间 / 工具池组装</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s15_integrated_harness">s15</a></td>
+<td>Agent Harness 集成</td>
+<td>工具、运行时上下文、任务、团队、调度和 MCP 归到一个循环</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s16_workflow_runtime">s16</a></td>
+<td>Workflow Runtime</td>
+<td>脚本编排 / 生命周期事件 / journal 续跑</td>
+</tr>
+<tr>
+<td><a href="https://github.com/shareAI-lab/learn-claude-code/blob/main/s17_goal_loop">s17</a></td>
+<td>Goal Loop</td>
+<td>目标闸门 / 对话判断 / 自动续轮</td>
+</tr>
+</tbody>
+</table></div>
+<p>学习思维导图</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/__mermaid_v3/70ab571264672de939ebe97651f2125d.svg" /></p>
+<hr />
+<h3 id="mini-swe-agent23">mini-SWE-agent（2–3 天）🚧</h3>
+<blockquote>
+<p><a href="https://github.com/swe-agent/mini-swe-agent">https://github.com/swe-agent/mini-swe-agent</a></p>
+</blockquote>
+<p><strong>第 1 天：****精读 + 跑通</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>内容</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上午</td>
+<td>源码地图：agent 类主循环（约 100 行）、model 层（litellm 接入）、environment 层（local/docker）、config。重点三问：①为什么只用 bash、连原生 tool-calling 接口都不用？②线性 history 的好处和代价？③subprocess 无状态执行对沙箱和复现意味着什么？</td>
+<td>源码地图笔记（三问各一段自己的话）</td>
+</tr>
+<tr>
+<td>下午</td>
+<td>本地跑通：pip 装好，接 DeepSeek（OpenAI 兼容，litellm 配置），在一个小仓库上跑一个真实小任务，全程看轨迹输出</td>
+<td>一次完整运行记录：任务、步数、成败、轨迹文件</td>
+</tr>
+<tr>
+<td>晚上</td>
+<td>对照笔记：它的轨迹格式 vs 自己 D2 包的 JSONL 轨迹，字段对齐表</td>
+<td>轨迹字段对齐表（后面收敛 harness 的接口依据）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第 2 天 · 改造 + 对接自己的 Rollout</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>时段</th>
+<th>内容</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>上午</td>
+<td>在 llm_from_scratch 或另一个小仓库上再跑 2–3 个真实小任务（换任务类型：修 bug / 加小功能 / 改文档代码），记录每条的步数、失败点</td>
+<td>运行记录 ×2–3，失败点按五分类先粗分（沙箱限制 / 格式协议 / 工具执行 / Observation 利用 / 推理错误）</td>
+</tr>
+<tr>
+<td>下午</td>
+<td>合并设计：以 mini-SWE-agent 为骨架标准，写自己 harness v0 的接口定义 — core 对外只暴露 generate/trajectory 一个入口，形状对齐 Slime --custom-generate-function-path；权限门和上下文管理从 NamiAgent 笔记里挑要补的，列差异清单</td>
+<td>harness v0 接口定义 + 差异清单（learn-claude-code 主线段要补的课从这张清单出）</td>
+</tr>
+<tr>
+<td>收尾</td>
+<td>复盘：这 2.5 天的产出能不能支撑面试讲法（架构图 + 一轮真实运行 + failure 粗分）；定 12 月 3–4 日是补 learn-claude-code 重点课还是先全力备 12 月 5 日投递</td>
+<td>一段复盘结论，二选一当场定</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pn"><span>← 上一篇：<a href="bswAGel6j2hyl.html">CLI vs MCP vs SKILL</a></span><span><a href="aHK6TMWJjsRpvCl4.html">下一篇：你不知道的 Claude Code</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

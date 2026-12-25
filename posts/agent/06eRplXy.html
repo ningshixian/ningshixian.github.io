@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Agent框架调研 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / 框架调研</p>
+<h1 class="title">Agent框架调研</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-03-24<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>框架调研</p>
+<article class="article"><p>本章的目标，就是探讨如何利用业界主流的一些<strong>智能体框架</strong>，来高效、规范地构建可靠的智能体应用。我们将首先概览当前市面上主流的智能体框架，然后并对几个具有代表性的框架，通过一个完整的实战案例，来体验框架驱动的开发模式。</p>
+<h2 id="_1">低代码平台</h2>
+<p>本章将聚焦于如何利用图形化、模块化的低代码平台，来快速、直观地搭建、调试和部署智能体应用，将我们的重心从“实现细节”转向“业务逻辑”。</p>
+<p>当前，智能体与 LLM 应用的低代码平台市场呈现出百花齐放的态势，每个平台都有其独特的定位和优势。选择哪个平台，往往取决于你的核心需求、技术背景以及项目的最终目标。我们将重点介绍并实操三个各具代表性的平台：Coze、Dify和 n8n。在此之前，我们先对它们进行一个概要性的介绍。</p>
+<p><strong>Coze</strong></p>
+<ul>
+<li><strong>核心定位</strong>：由字节跳动推出的 Coze<sup>[1]</sup>，主打零代码/低代码的 Agent 的构建体验，让不具备编程背景的用户也能轻松创造。</li>
+<li><strong>特点分析</strong>：Coze 拥有极其友好的可视化界面，用户可以像搭建乐高积木一样，通过拖拽插件、配置知识库和设定工作流来创建智能体。其内置了极为丰富的插件库，并支持一键发布到抖音、飞书、微信公众号等多个主流平台，极大地简化了分发流程。</li>
+<li><strong>适用人群</strong>：AI 应用的入门用户、产品经理、运营人员，以及希望快速将创意变为可交互产品的个人创作者。</li>
+</ul>
+<p><strong>Dify</strong></p>
+<ul>
+<li><strong>核心定位</strong>：Dify 是一个开源的、功能全面的 LLM 应用开发与运营平台<sup>[2]</sup>，旨在为开发者提供从原型构建到生产部署的一站式解决方案。</li>
+<li><strong>特点分析</strong>：它融合了后端服务和模型运营的理念，支持 Agent 工作流、RAG Pipeline、数据标注与微调等多种能力。对于追求专业、稳定、可扩展的企业级应用而言，Dify 提供了坚实的基础。</li>
+<li><strong>适用人群</strong>：有一定技术背景的开发者、需要构建可扩展的企业级 AI 应用的团队。</li>
+</ul>
+<p><strong>n8n</strong></p>
+<ul>
+<li><strong>核心定位</strong>：n8n 本质上是一个开源工作流自动化工具<sup>[3]</sup>，而非纯粹的 LLM 平台。近年来，它积极集成了 AI 能力。</li>
+<li><strong>特点分析</strong>：n8n 的强项在于“连接”。它拥有数百个预置的节点，可以轻松地将各类 SaaS 服务、数据库、API 连接成复杂的自动化业务流程。你可以在这个流程中嵌入 LLM 节点，使其成为整个自动化链路中的一环。虽然在 LLM 功能的专一度上不如前三者，但其通用自动化能力是独一无二的。不过，其学习曲线也相对陡峭。</li>
+<li><strong>适用人群</strong>：需要将 AI 能力深度整合进现有业务流程、实现高度定制化自动化的开发者和企业。</li>
+</ul>
+<p><strong>平台的选型与对比</strong></p>
+<ul>
+<li><strong>快速原型验证、非技术用户</strong>→ 优先选择 Coze</li>
+<li><strong>企业级应用、复杂业务逻辑</strong>→ 优先选择 Dify</li>
+<li><strong>深度业务集成、多系统自动化</strong>→ 优先选择 n8n</li>
+<li>高要求RAG效果→ RAGFlow</li>
+</ul>
+<p>值得强调的是，低代码平台并非要取代代码开发，而是提供了一种互补的选择。在实际项目中，我们完全可以根据不同阶段的需求灵活切换:<mark>用低代码平台快速验证想法，用代码实现精细化控制;用平台处理标准化流程，用代码处理特殊逻辑</mark>。这种"混合开发"的思维，才是智能体工程化的最佳实践。</p>
+<p>下一章，我们将进一步探讨更加底层的智能体框架，帮助开发者构建更加可靠、有趣的应用。</p>
+<h2 id="agent-sdk"><strong>Agent SDK/框架</strong><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_612-%e4%b8%bb%e6%b5%81%e6%a1%86%e6%9e%b6%e7%9a%84%e9%80%89%e5%9e%8b%e4%b8%8e%e5%af%b9%e6%af%94">选型与对比</a></h2>
+<p>智能体框架的生态正在以前所未有的速度发展。如果说 LangChain 和 LlamaIndex 定义了第一代通用 LLM 应用框架的范式，那么新一代的框架则更加专注于解决特定领域的深层挑战，尤其是多智能体协作 (Multi-Agent Collaboration) 和 复杂工作流控制 (Complex Workflow Control)。</p>
+<p><strong>主流智能体框架对比：</strong></p>
+<ul>
+<li><a href="https://www.codeagents.dev/"><strong>AI agent frameworks by example.</strong></a></li>
+<li><a href="https://github.com/e2b-dev/awesome-ai-agents"><strong>awesome-ai-agents</strong></a></li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>框架名称</strong></th>
+<th style="text-align: left;"><strong>核心概念</strong></th>
+<th><strong>主要优势</strong></th>
+<th style="text-align: left;">典型应用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/openai/openai-agents-python">OpenAI Agents</a></td>
+<td style="text-align: left;">Agentic Workflow</td>
+<td>极简设计、低学习曲线，内置 Responses API 与 AgentKit，高度可扩展且具备安全护栏机制</td>
+<td style="text-align: left;">企业自动化流程、客服/电商等复杂任务分配</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://langchain-ai.github.io/langgraph/">LangGraph</a></td>
+<td style="text-align: left;">状态图流程控制</td>
+<td>天然支持循环和条件分支，精准控制复杂工作流。</td>
+<td style="text-align: left;">多轮对话、迭代式优化、需要人工介入的流程</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/microsoft/autogen">AutoGen</a></td>
+<td style="text-align: left;">对话式智能体</td>
+<td>多智能体自动协作的对话流，高度可定制交互模式</td>
+<td style="text-align: left;">自动化代码生成与测试、模拟产品开发流程。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/joaomdmoura/CrewAI">CrewAI</a></td>
+<td style="text-align: left;">团队协作</td>
+<td>将任务分解为多角色协作，支持任务分配、结果合并与上下文共享，适配不同技能的智能体</td>
+<td style="text-align: left;">内容创作团队、市场调研协作、AI项目管理</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/camel-ai/owl">CAMEL-AI（OWL）</a></td>
+<td style="text-align: left;">角色扮演驱动</td>
+<td>极简的多智能体协作设定，支持多模态数据，通过初始提示驱动自主对话。</td>
+<td style="text-align: left;">探索性任务、创意生成、模拟特定领域专家协作。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/huggingface/smolagents">smolagents</a></td>
+<td style="text-align: left;">轻量化模块编排</td>
+<td>CodeAgent 代码驱动、执行效率高、安全沙箱、huggingface深度集成，可快速组合模块执行任务</td>
+<td style="text-align: left;">快速原型开发和教学，复杂应用需额外扩展</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a href="https://github.com/agno-agi/agno">agno</a></td>
+<td style="text-align: left;">声明式自治配置</td>
+<td>号称构建 Agentic Systems “最简单、最快、功能最全的开源项目。使用声明式配置定义智能体能力和目标，支持长时上下文与自治任务规划</td>
+<td style="text-align: left;">可持续运行的自治Agent、信息监控与自动报告生成</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="openai-agents-sdk">一、OpenAI Agents SDK</h3>
+<p>OpenAI 推出的 Agents SDK 是目前最轻量、最直接的 Agent 开发方式。它原生支持 Python 和 TypeScript，语法简洁，几行代码就能让 LLM 调用外部函数、工具或执行任务。</p>
+<ul>
+<li>与 OpenAI 模型的无缝集成，尤其是函数调用、上下文管理等特性。</li>
+<li>支持 multi-agent handoff 与任务链式调用，便于扩展复杂逻辑。</li>
+<li>具备生产友好的可观测性与追踪机制。\
+  它非常适合快速原型和中小规模生产项目，是“入门写 agent” 的理想起点。</li>
+</ul>
+<h3 id="langchain">二、LangChain</h3>
+<p>LangChain 几乎是 LLM 应用开发的“标准库”。其 Agents 模块为 LLM 封装了链式推理、工具调用、上下文记忆等能力。</p>
+<ul>
+<li>概念丰富——有 Chain、Tool、Memory、Agent、Retriever 等模块，适合构建复杂系统。</li>
+<li>插件与生态极其庞大，几乎支持所有主流模型与数据源。</li>
+<li>提供跨语言支持（Python 与 JavaScript/TypeScript）。\
+  LangChain 上手门槛略高，但生态完整，非常适合需要可扩展架构的项目。</li>
+</ul>
+<h3 id="langgraph">三、LangGraph</h3>
+<p>LangGraph 是 LangChain 的“升级版本”，它将 Agent 系统抽象为<code><strong>状态机＋有向图</strong></code>，可以显式地控制 Agent 间的消息流与执行路径。</p>
+<p>用“流程图”思维管理 Agent 状态。在传统的链式结构中，信息只能单向流动。而 LangGraph 将每一步操作（如调用LLM、执行工具）定义为图中的一个节点 (Node)，并用边 (Edge) 来定义节点之间的跳转逻辑。这种设计天然支持循环 (Cycles)，使得实现如 Reflection 这样的迭代、修正、自我反思的复杂工作流变得异常简单和直观。</p>
+<ul>
+<li>天然适合多 agent 协作、任务编排和状态回溯。</li>
+<li>支持持久化与可视化，能直观看到系统执行流程。</li>
+<li>面向生产级场景，具备清晰的错误恢复与检查点机制。\
+  如果你想做一个“多 Agent 系统”，LangGraph 几乎是最强大的开源选择。</li>
+</ul>
+<h4 id="deepagent"><mark>DeepAgent</mark></h4>
+<p>langchain出了点有用的东西，<a href="https://docs.langchain.com/oss/python/deepagents/overview?ref=blog.langchain.com\&amp;ajs_aid=89855e59-ff57-43bb-9118-50289eaeef26\&amp;ajs_uid=ningshixian1994%40gmail.com">DeepAgent</a> framework， orch+subagent， persistent memory， ce+plan，基本照着cc抄了一圈。95%的场景不需要你设计grpah的node和边，全部在上层用子agents的描述就可以实现（或者导入你subagents的complie好的grpah）</p>
+<p>一套现成的深度代理骨架”——默认包含规划、虚拟文件系统、子代理、总结等这些玩意都做了，middleware 各种钩子还是挺方便的，也不用你自己调试 langgraph 了，一个小的代码文件涵盖95%以上的 multi-agent 场景，除了比如「多模型并行投票、规则引擎混合、复杂状态机」这种基本不太可能用到的复杂场景，效率非常高。</p>
+<h3 id="google-adk">四、Google ADK</h3>
+<p>Google 的 ADK（Agent Development Kit） 主打可扩展性与安全性。它不是轻量原型工具，而是企业级 Agent 平台。</p>
+<ul>
+<li>多语言支持，深度集成 Google 生态（Vertex AI、Gemini 等）。</li>
+<li>工具调用能力极强，可直接对接云服务、API 与企业系统。</li>
+<li>自带日志、监控、可观测性与治理能力。\
+  适合需要在企业内部署、具备高可靠性要求的 Agent 系统。</li>
+</ul>
+<h3 id="smolagents">五、SmolAgents</h3>
+<p>SmolAgents 是Hugging Face推出的一款轻量 Python 库，设计理念是“最小可行 Agent”。</p>
+<ul>
+<li>安装简单、API 极少，几分钟即可跑通一个工具调用示例。</li>
+<li>灵活支持 tool 注册与函数调用，但不追求完整框架。</li>
+<li>适合快速原型、实验性项目或教育用途。\
+  如果你希望“几行代码让 LLM 动起来”，SmolAgents 是最轻便的起点。</li>
+</ul>
+<h3 id="autogen">六、AutoGen</h3>
+<p>AutoGen 最初由 Microsoft 研究团队推出，用于多 Agent 间的对话协作。它以“角色对话”为核心，支持 LLM 代理之间互相交流、分工、调度任务。</p>
+<ul>
+<li>多 agent 结构灵活，可模拟协作团队（如 <code><mark>Coder</mark></code>, <code><mark>ProductManager</mark></code>, <code><mark>Tester</mark></code>）</li>
+<li>支持复杂任务分配与循环反馈。</li>
+<li>对研究者和实验系统尤其友好。\
+  如果你的目标是研究 agent 交互机制或自动化工作流，AutoGen 是很好的基础。</li>
+</ul>
+<h3 id="metagpt">七、MetaGPT</h3>
+<p>角色驱动的 Agent 系统。 MetaGPT 是一个以“AI 团队”为核心的框架，设计理念是让多个 agent 分别扮演项目经理、工程师、设计师等角色，共同产出结果。</p>
+<ul>
+<li>多角色、结构化协作，任务拆解逻辑强。</li>
+<li>擅长长链路流程（如产品需求分析→代码生成→测试）。</li>
+<li>适合自动化软件工程类场景。\
+  如果你希望让 LLM 们“像一个团队一样协作”，MetaGPT 是不错的模板。</li>
+</ul>
+<h3 id="haystack-agents">八、Haystack Agents</h3>
+<p>RAG 与 Agent 的结合体。Haystack 原本是一套开源 RAG 框架，如今扩展出了 Agents 模块。它擅长将检索、知识库与 LLM 推理结合。</p>
+<ul>
+<li>内置文档检索、索引、管道机制。</li>
+<li>适合企业知识问答、文档助手类 agent。</li>
+<li>与 LLM 、数据库和 vector store 的集成成熟。\
+  如果你的 agent 核心任务是“带知识的问答”，Haystack 是现成方案。</li>
+</ul>
+<h3 id="claude-agent-sdk">九、Claude Agent SDK</h3>
+<p>Anthropic 推出的开发包。它基于其先前产品 Claude Code 的 agent 引擎（agent harness）构建，目的在于为开发者提供“从模型调用 + 工具调用 + 流程控制 + 状态管理”这一整套能力。</p>
+<ul>
+<li>上下文管理自动化：自带对话／会话上下文的压缩与管理机制，避免因上下文过长导致模型性能下降。</li>
+<li>丰富的工具生态：包含文件操作、代码执行、网络搜索等内置工具，并支持扩展自定义工具／插件。</li>
+<li>权限与安全机制：可以细粒度控制 agent 可使用的工具、权限模式（例如 allowedTools、disallowedTools）等。</li>
+<li>生产化准备特性：例如会话管理、错误处理、监控能力、模型优化／提示缓存机制。</li>
+<li>插件和扩展支持：通过插件机制（如自定义命令、子 agent、技能集、MCP 服务器）可创建复杂系统。</li>
+</ul>
+<h3 id="minimax-mini-agent">十、Minimax Mini-Agent</h3>
+<blockquote>
+<p><a href="https://github.com/MiniMax-AI/Mini-Agent/blob/main/README_CN.md">https://github.com/MiniMax-AI/Mini-Agent/blob/main/README_CN.md</a></p>
+</blockquote>
+<p><strong>Mini Agent</strong> 是一个极简但专业的演示项目，旨在展示使用 MiniMax M2 模型构建 Agent 的最佳实践。项目通过兼容 Anthropic 的 API，完全支持交错思维（interleaved thinking），从而解锁 M2 模型在处理长而复杂的任务时强大的推理能力。</p>
+<p>该项目具备一系列为稳健、智能的 Agent 开发而设计的特性：</p>
+<ul>
+<li>✅ <strong>完整的 Agent 执行循环</strong>：一个完整可靠的执行框架，配备了文件系统和 Shell 操作的基础工具集。</li>
+<li>✅ <strong>持久化记忆</strong>：通过内置的 <strong>Session Note Tool</strong>，Agent 能够在多个会话中保留关键信息。</li>
+<li>✅ <strong>智能上下文管理</strong>：自动对会话历史进行摘要，可处理长达可配置 Token 上限的上下文，从而支持无限长的任务。</li>
+<li>✅ <strong>集成 Claude Skills</strong>：内置 15 种专业技能，涵盖文档处理、设计、测试和开发等领域。</li>
+<li>✅ <strong>集成 MCP 工具</strong>：原生支持 MCP 协议，可轻松接入知识图谱、网页搜索等工具。</li>
+<li>✅ <strong>全面的日志记录</strong>：为每个请求、响应和工具执行提供详细日志，便于调试。</li>
+<li>✅ <strong>简洁明了的设计</strong>：美观的命令行界面和易于理解的代码库，使其成为构建高级 Agent 的理想起点。</li>
+</ul>
+<h3 id="_2"><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_612-%e4%b8%bb%e6%b5%81%e6%a1%86%e6%9e%b6%e7%9a%84%e9%80%89%e5%9e%8b%e4%b8%8e%e5%af%b9%e6%af%94">主流框架的选型与对比</a></h3>
+<ul>
+<li>初学者：从 <code>OpenAI Agents SDK</code> 或 <code>smolagent</code> 开始，轻量级且易学习。</li>
+<li>企业应用：<code>AutoGen</code> 或 <code>langgraph</code> 更合适，提供完整的企业级功能。</li>
+<li>原型验证：<code>OpenAI Agents SDK</code> 、<code>SmolAgents</code>、<code>Agnos</code></li>
+<li>分布式应用：<code>uagents</code> 去中心化特性使其在这些场景中具有独特优势。</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="KkEviEmqxxuQTdLp.html">第九章 agent性能评估</a></span><span><a href="lbNAzefUwNqp8RTD.html">下一篇：✔DeepAgent 与 Claude Agent SDK</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

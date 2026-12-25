@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Haystack Agent 实践 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / 框架调研</p>
+<h1 class="title">Haystack Agent 实践</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-08-19<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>框架调研</p>
+<article class="article"><blockquote>
+<p><a href="https://www.yuque.com/ningshixian/xa7g6q/ez5b8dn4al6y21c8?singleDoc#">haystack2.0框架 · 语雀</a></p>
+</blockquote>
+<p><strong>目标： 探索 LLM-Based Agent Planning 在人力多轮场景下的效果</strong></p>
+<hr />
+<h2 id="agent">单 Agent 模式</h2>
+<ol>
+<li>从指定 API 接口动态拉取可用的工具列表</li>
+<li>执行【考勤-查询员工信息】工具，提前获取employee_info</li>
+<li>根据获取的工具列表 创建工具集 <strong>List[Tool]</strong> 以及执行器 <strong>ToolInvoker</strong></li>
+<li>工具类<code>ToolFunction</code>封装了工具的调用逻辑，通过HTTP POST请求调用外部API。</li>
+<li>每个工具都有一个名称、描述、参数和执行函数。</li>
+<li>工具调用器<code>ToolInvoker</code>管理多个工具实例，并负责调用它们。</li>
+<li>创建LLM 处理用户的输入消息，生成推理链</li>
+<li>定义一个动态工作流，在循环中检查是否需要调用工具，并将工具的结果整合回推理链中。</li>
+<li>当LLM生成包含工具调用的响应时，ToolInvoker会解析这些调用并执行相应的工具函数，然后将结果返回给LLM进行进一步处理。</li>
+<li>工具调用流程：<code>tool calls + parameters</code> → <code>ToolInvoker</code>→<code>ToolFunction</code></li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1755609329343-5c13f8f0-5f9e-4e44-a7a3-941455411405.png" /></p>
+<h2 id="agent_1">多 Agent 模式</h2>
+<p><strong>采用 swarm 架构：****创建和编排多智能体系统的轻量级技术</strong></p>
+<ul>
+<li>swarm 介绍：<a href="https://levelup.gitconnected.com/openais-swarm-the-future-of-multi-agent-ai-systems-explained-7983ab1f15c5">OpenAI’s Swarm: The Future of Multi-Agent AI Systems Explained</a></li>
+<li>示例代码：<a href="https://haystack.deepset.ai/cookbook/swarm">https://haystack.deepset.ai/cookbook/swarm</a></li>
+</ul>
+<h2 id="multi-agent">Multi-Agent 项目实战</h2>
+<p><strong>针对复杂跨流程指令，进行自主规划与与执行，从而将员工从重复性、流程化的工作中解放出来。采用主Agent+子Agent (执行者) 的 <strong>Handoffs <strong>架构</strong></strong>，实现了从意图分发、全局状态管理到工具执行的完整闭环，在【HR ____考勤助手】____业务中实现了员工个人假期信息自助查询和办理。</strong></p>
+<hr />
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1768981275073-eab7ebc2-8ef7-4f6f-b46a-f07f401fc5c1.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="哈啰出行助手架构" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1768981820524-7e48b1af-69a7-490b-9a5d-5c5a779d61f1.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="swarm: 创建和编排多智能体系统的轻量级技术" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1752032203085-9b8ac645-b553-4052-8204-5a78e5f84329.png" /></p>
+<h3 id="swarmagent">SwarmAgent 类实现</h3>
+<p><strong>核心工作流 (</strong><code>ReAct</code>** Loop)**：</p>
+<ol>
+<li>输入 -&gt; LLM 生成思考链 -&gt; 工具/路由处理 -&gt; </li>
+<li>Case A (转接指令) -&gt; 拦截<code>transfer_to_</code>开头的工具调用 -&gt; 更新next_agent 指针 -&gt; 返回</li>
+<li>Case B (业务工具调用) -&gt; <code>ToolInvoker</code> 执行 -&gt; 调用底层业务 API -&gt; 工具结果回填至消息流 -&gt; 触发下一次ReAct循环</li>
+<li>Case C (无工具调用) -&gt; 直接返回文本结果（直接回复）</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="https://haystack.deepset.ai/cookbook/swarm" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1752032185805-c3083f29-b0bd-47cd-9836-9c802227e75d.png" /></p>
+<h3 id="swarmsystem">SwarmSystem 编排实现</h3>
+<p>**采用主Agent+子Agent (执行者) 的 **Handoffs <strong>架构。主 Agent 负责任务分配，子Agent 负责具体执行：</strong></p>
+<ul>
+<li>Triage Agent 负责意图识别与路由，不处理具体业务。</li>
+<li>路由目标：闲聊、转人工、或分发给 Worker。</li>
+<li>5+ 个 Worker Agents：每个子智能体负责具体的业务逻辑，拥有各自专属的 prompt 和工具集。</li>
+<li>LeaveAgent（职责: 负责处理员工发起的各种类型的假期申请）</li>
+<li>StatusQueryAgent（职责: 负责查询员工的个人考勤记录、假期余额、排班信息等）</li>
+<li>LeaveManagementAgent（职责: 负责管理已提交的请假申请，如撤销申请或提前结束假期）</li>
+<li>PolicyQueryAgent（职责: 负责解释公司的考勤｜假期相关的政策、计算规则和资格条件）</li>
+<li>SystemSupportAgent（职责: 负责提供系统故障排查支持）</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1755609604629-66526525-21d4-4378-98c6-40194a673445.png" /></p>
+<p><strong>具体代码实现逻辑</strong></p>
+<ol>
+<li><strong>资源初始化与工具构建</strong>
+   * 从 API 动态拉取工具列表，递归清洗 JSON Schema（修正类型、处理 <code>ai_required</code>）以适配 LLM。
+   * 集成 RAG 工具用于非结构化政策文档检索。
+   * 使用 <code>ToolFactory</code> 将 API 配置转换为包含闭包函数的 <code>Tool</code> 对象。
+   * 实例化 <code>UserProfile</code>，加载员工基础信息，作为全局只读上下文。</li>
+<li>**<u>全局状态管理</u>****： **</li>
+<li>通过维护一个全局状态 <code>State</code> 来实现跨 Agent 的信息流转和槽位继承。</li>
+<li>特点是全局共享和动态更新，实时将各子 Agent 所需的状态信息动态注入到 System Prompt 中。确保接手的 Agent 知道“发生了什么”，避免重复询问用户。且减少 Token 消耗。</li>
+<li>**多智能体初始化\
+   ****&gt; **提前定义 <code>SwarmAgent</code> 基类：实现 ReAct 循环、错误自修正 (Reflection) 及工具调用逻辑。
+   * <code>TriageAgent</code> (中控)：配置【llm、路由 Prompt、<code>transfer_to_*</code>工具】，负责意图识别与任务分发；
+   * <code>Worker Agents</code> (专家)：每个子智能体配置【llm、任务 Prompt、专属工具集】，并在 Prompt 中动态注入当前时间、用户信息、<u>历史摘要及已知槽位参数</u>。</li>
+<li><strong>系统流转控制 (<strong><strong>Single Turn</strong></strong>)</strong></li>
+<li>Agent 激活：根据 <code>context.next_agent</code> 调度对应 Agent。</li>
+<li>执行与更新：执行<code>agent.run()</code>开始 ReAct Loop，追加新产生的 User/Assistant 消息到全局历史。</li>
+<li>处理 Agent 切换<ol>
+<li>if Back to Triage: 清空业务参数 <code>slots</code></li>
+<li>if 转接任务 Agent：继承状态</li>
+</ol>
+</li>
+<li>返回 response</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="r9iwtJECPwt1XlGh.html">smolAgents 实践</a></span><span><a href="kwe7Zbgpd-glLjJ7.html">下一篇：OpenAI AgentKit</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>多 Agent 编程工作台选型 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / Personal Agent</p>
+<h1 class="title">多 Agent 编程工作台选型</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-23<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>Personal Agent</p>
+<article class="article"><blockquote>
+<p>并排运行 Codex、Claude Code、OpenCode 或 Pi，相互隔离不影响，并统一跟踪。</p>
+</blockquote>
+<h2 id="_1">一、三大核心基建</h2>
+<p>现代多 Agent 编程工作台的「三大核心基建」——<strong>多 CLI</strong>、<strong>worktree</strong>、<strong>图形化 Diff</strong>——它们分别解决：“谁来干活”、“怎么隔离不打架”、“干完怎么安全验收”。</p>
+<p>三个工程痛点：</p>
+<ol>
+<li><strong>多 CLI（Multi-CLI Support）—— 多工种统一调度台</strong>
+   * <strong>概念</strong>：CLI（命令行工具）指本地安装的各类 AI 编程助手本体（如 Claude Code、Codex CLI、Gemini CLI、OpenCode、Pi、Aider，以及 Qwen / Kimi 等 CLI）。工作台本身不绑定特定大模型，而是<mark>作为统一控制面收编本地所有 CLI</mark>。
+   * <strong>价值</strong>：在同一界面内按任务特性异构派发（如后端交由 Claude Code、前端交由 Codex、单测交由 Gemini CLI），并支持在单任务执行中途切换模型或跨 Agent 接力。</li>
+<li><strong>Worktree（Git Worktree）—— 物理级任务隔离沙箱</strong>
+   * <strong>概念</strong>：<code>git worktree</code> 允许在不重新克隆完整仓库的前提下，将同一 Git 仓库的不同分支同时挂载到多个独立本地目录（共享底层 <code>.git</code> 对象库，工作区文件与进程环境物理隔离）。
+   * <strong>价值</strong>：彻底避免多 Agent 并行修改同一项目时的文件覆盖、分支错乱与构建缓存冲突。工作台通常将「<mark>新建任务 → 自动拉取新分支与 Worktree → 分配独立终端与端口 → 合并后自动清理目录</mark>」全流程自动化。</li>
+<li><strong>图形化 Diff（Visual Side-by-Side Diff）—— 交互式验收闭环</strong>
+   * <strong>概念</strong>：将底层枯燥的命令行 <code>git diff</code> 转化为类似 GitHub Pull Request（PR）的左右分屏对照视图，高亮标出增删改代码块。
+   * <strong>价值</strong>：在多 Agent 时代，开发者的核心角色转变为 Code Reviewer。图形化 Diff 支持逐文件审查、行级批注打回返工，以及一键 Accept / Reject 与发起 PR，构成完整的安全审批闭环。</li>
+</ol>
+<hr />
+<p><strong>典型并行工作流闭环：</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1797442535410-29d2fd34-f16e-4d07-b7c7-9da7dac3a3d8.png" /></p>
+<hr />
+<h2 id="agent">二、主流多 Agent 工作台横向对比</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>一句话</th>
+<th>强项</th>
+<th>短板</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>### <a href="https://github.com/stablyai/orca">orca</a></td>
+<td>worktree 优先的并行 Agent 舰队</td>
+<td>30+ 家 CLI（含 Pi、Hermes、Kimi、Qwen）；每任务独立 Worktree + 终端 + 浏览器；支持 SSH 远程、手机伴侣、Orca CLI 可被 Agent 反向驱动</td>
+<td>Electron 壳，体量大；默认预填跳过审批的启动参数（破坏人工审批防线，安装后需第一时间手动修改）</td>
+</tr>
+<tr>
+<td><strong>T3 Code</strong></td>
+<td>Theo 做的开源控制面，颜值和传播最强</td>
+<td>支持 Pi 和任意 ACP Agent，中途换模型/跨 Agent 交棒不断上下文，worktree+一键 PR</td>
+<td>还在 pre-1.0 快速迭代、夜版一天好几个，Electron+本地 server，<u>最近遥测翻车事件</u></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Orkas-AI/Orkas"><strong>Orkas</strong></a></td>
+<td><strong>指挥官</strong> 带 16 个专家 Agent 的桌面 AI 团队</td>
+<td>能调度 Claude / Code / Codex / Hermes，带定时自动化、连接器、非代码任务（调研/文档/视频）</td>
+<td>它想做的是 personal agent 本体；编码 worktree 不是它的主线；打包版要登录、免费版有使用分析上报</td>
+</tr>
+<tr>
+<td></td>
+<td>****</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Bencra</strong></td>
+<td>专注「谁在等你」的 Mac 多项目看板</td>
+<td>Hook 级等待状态识别 + 飞书消息推送；终端旁内置 Diff 审阅与真机/设备运行验证；审批闭环完整、文档合规齐全</td>
+<td>仅支持两三家主力 CLI，扩展性受限；商业付费且仅限 macOS 平台</td>
+</tr>
+<tr>
+<td><strong>One</strong></td>
+<td>Rust 原生高性能工作台</td>
+<td>Rust 原生开发无 Electron 沉重感；支持五家主流 CLI 与严格多账号隔离；拥有最精细的 Token 用量与缓存命中率 Dashboard</td>
+<td>偏重底层执行引擎与资源账本，外围生态与泛用自动化能力相对克制</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_2">三、 设计哲学与产品流派分类</h2>
+<p>按架构取舍与解决的核心痛点，上述工作台可划分为 <strong>三大流派（四种典型形态）</strong>：</p>
+<h3 id="agent_1">重型全能：「一个软件管所有 Agent、所有设备、所有场景」</h3>
+<ul>
+<li><strong>代表产品</strong>：<code><strong>Orca</strong></code>、<code><strong>T3 Code</strong></code>、<code><strong>Superset</strong></code></li>
+<li><strong>核心特征</strong>：普遍基于 Electron 构建，追求在一个桌面壳内囊括所有 CLI、浏览器预览、终端与工作流。</li>
+<li><strong>代偿代价</strong>：资源占用高；部分产品为了追求「全自动爽感」默认绕过人工审批（如预填跳过权限参数），或在快速商业化过程中引入遥测数据上报。</li>
+</ul>
+<h3 id="ade-cli-tui">专注原生**终端派 ADE：**「保留 CLI 原生 TUI」</h3>
+<p>这类工具拒绝臃肿的全家桶，专注打磨编程工作流中的关键卡点，商业模式清晰，无静默遥测包袱：</p>
+<ul>
+<li><code><strong>Bencra</strong></code>：解决「多 Agent 并行时漏掉审批导致算力空转」的问题，强调状态感知、即时推送与顺手的 Diff 验收。</li>
+<li><code><strong>One</strong></code>：用 Rust 保证多开流畅度，死磕多账号隔离防串号，并通过精细的缓存命中率与用量监控控制算力成本。</li>
+</ul>
+<h3 id="ai">「通用桌面 AI 团队」（非纯代码开发路线）</h3>
+<ul>
+<li><strong>代表产品</strong>：<code><strong>Orkas</strong></code></li>
+<li><strong>核心特征</strong>：以「人类指挥官 + 预设专家角色」为核心隐喻，覆盖信息调研、文档撰写、音视频处理与定时任务。与专注 Git 仓库隔离的编程工作台处于不同赛道。</li>
+</ul>
+<hr />
+<h2 id="_3">四、 综合选型建议🔥</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>你的核心痛点/倾向</strong></th>
+<th><strong>最佳推荐工具</strong></th>
+<th><strong>推荐理由与取舍</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>既要多 CLI 兼容极限，又要远程/反向驱动</strong></td>
+<td><code><strong>Orca</strong></code></td>
+<td><strong>极客舰队首选</strong>。功能最顶、能调度 30+ 种 Agent 的超级旗舰；⚠️<strong>Electron 内存黑洞</strong></td>
+</tr>
+<tr>
+<td>**追求原生流畅、强账号隔离与 **<strong><u>Token 账本监控</u></strong></td>
+<td><code><strong>One</strong></code></td>
+<td><strong>Rust 原生首选</strong>。无 Electron 笨重感，自带最细的缓存命中率 Dashboard，适合核心使用主流 CLI 的效率派。</td>
+</tr>
+<tr>
+<td><strong>Mac 平台，爱看顺手 Diff + 怕漏掉审批导致 Agent 挂机空转</strong></td>
+<td><code><strong>Bencra</strong></code><strong>✅</strong></td>
+<td>1、<strong>Hook 精准识别</strong> <code><mark>Waiting</mark></code> 状态并联动<strong>飞书推送</strong>，解决卡在审批或报错等待；   2、<strong>终端旁审 Diff</strong>，高频小步的 Code Review   3、<strong>原生 macOS 体验</strong>与工程克制</td>
+</tr>
+<tr>
+<td><strong>坚决要求 100% 开源无遥测 + 图形化 Diff 审阅</strong></td>
+<td><code><strong>Superset</strong></code></td>
+<td><strong>开源生态首选</strong>。Superset 支持一键切回本地 IDE（VS Code/Cursor）审阅；Nimbalyst 纯 MIT 无账号墙带 iOS 伴侣。</td>
+</tr>
+<tr>
+<td><strong>极致极简、零内存开销、绝对尊重本地安全策略</strong></td>
+<td><code><strong>Claude Squad</strong></code></td>
+<td><strong>纯终端 TUI 首选</strong>。Go + tmux 驱动，不改任何启动参数，零侵入，老派黑客最爱。</td>
+</tr>
+</tbody>
+</table></div>
+<p>当前的技术栈：Mac + Python 开发， 多模型混编（Antigravity 付费主力 + Codex / Gemini / DeepSeek 免费额度），需要 Worktree 并行隔离，要解决「看不过来、审核麻烦」。**如果愿意花钱，最省心就是 <strong><code></strong>Bencra<strong></code></strong>！ **<mark>使用建议：</mark></p>
+<ul>
+<li><strong>算力分工</strong> ：Antigravity（付费主力）：日常的主战力，负责核心架构设计、强上下文关联的复杂 Python 业务逻辑以及深度重构；<strong>Bencra + 免费额度</strong>： 付费额度用完，或者独立功能模块、数据处理脚本等。DeepSeek 额度可以通过 Claude Code 这类支持自定义 API 端点的 CLI 接入，伪装成主力 CLI 挂进 Bencra 里跑白嫖任务。</li>
+<li><strong>验收闭环：</strong> 启用后第一时间把终端状态 Hook 和飞书 Webhook 通知接好，派发完多个并发任务后即可放心切走，只在收到「等待审批 / 任务完成」的提醒时再切回处理。保留 CLI 默认的权限确认策略，收到提醒后先通过 Bencra 的终端旁审 Diff 面板扫一遍增删改，确认没有误删代码或幻觉逻辑后，直接在隔离终端里跑一遍 <code><mark>pytest</mark></code> 局部测试，绿灯通过再执行合并。</li>
+<li><strong>优化 Python 多任务并发环境与颗粒度：</strong> 由于多个并发任务会同时拉起独立的 Worktree 工作目录，切忌在每个新任务里重复执行 <code><mark>pip install</mark></code>，建议项目统一使用 <code><mark>uv</mark></code> 依赖管理工具实现秒级硬链接环境初始化，或在任务启动脚本中自动将主仓库的 <code><mark>.venv</mark></code> 软链接到临时目录。同时在派活时尽量按独立文件或独立模块拆分任务边界（例如一个 Agent 写接口路由、另一个写对应单测），从源头上避免多路并行修改同一文件导致的合并冲突。</li>
+</ul>
+<hr />
+<h2 id="ps-orca-0-1">ps: Orca 保姆级从 0 到 1 教程</h2>
+<p><a href="https://x.com/Pluvio9yte/status/2128488283781116005">https://x.com/Pluvio9yte/status/2128488283781116005</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="d2ErAWfu9WBr_luB.html">Coding Agent</a></span><span><a href="-NFkrEHxWoTYYBaE.html">下一篇：Claude Code 使用教程</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Dive into LangGraph · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / 框架调研</p>
+<h1 class="title">Dive into LangGraph</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-13<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>框架调研</p>
+<article class="article"><p>:::info
+待学习资料：</p>
+<ul>
+<li><a href="https://www.luochang.ink/dive-into-langgraph/">Dive into LangGraph | LangGraph 1.0 完全指南</a></li>
+<li><a href="https://mp.weixin.qq.com/s/8PMnEyECJo-csoHtn5_jQw">LLM之Agent（三十）｜使用 LangGraph 构建可用于生产环境的智能聊天机器人：完整工程指南</a></li>
+<li><a href="https://www.bestblogs.dev/article/a8347476">ReAct 范式深度解析：从理论到 LangGraph 实践 | BestBlogs.dev</a></li>
+</ul>
+<p>:::</p>
+<h2 id="langgraph"><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_65-%e6%a1%86%e6%9e%b6%e5%9b%9b%ef%bc%9alanggraph">LangGraph</a></h2>
+<blockquote>
+<p><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_65-%e6%a1%86%e6%9e%b6%e5%9b%9b%ef%bc%9alanggraph">第六章-框架开发实践-langgraph</a></p>
+</blockquote>
+<h3 id="langgraph_1">LangGraph 是什么？</h3>
+<p>LangGraph 作为 LangChain 生态系统的重要扩展，代表了智能体框架设计的一个全新方向。与基于“对话”的框架（如 AutoGen 和 CAMEL）不同，LangGraph 将智能体的执行流程建模为一种<strong>状态机（State Machine）</strong>，并将其表示为<strong>有向图（Directed Graph）</strong>，去显式地控制 Agent 间的消息流与执行路径。</p>
+<ul>
+<li><strong>Node（节点）</strong>：一个“动作”或“思考步骤”（如调用 LLM、执行工具）。</li>
+<li><strong>Edge（连线）</strong>：节点之间的跳转条件（比如“如果需要检索就去检索节点”）。</li>
+<li><strong>AgentState（状态）</strong>：全局共享的字典：input、retrieved_docs、memory、决策结果。</li>
+<li><strong>Tools（工具）</strong>：向外部系统发请求的封装（检索、数据库、API、计算器）。</li>
+<li><strong>Graph（图）</strong>：由节点和连线组成的执行计划。</li>
+</ul>
+<p>在传统的链式结构中，信息只能单向流动。而 LangGraph 将每一步操作（如调用LLM、执行工具）定义为图中的一个节点 (Node)，并用边 (Edge) 来定义节点之间的跳转逻辑。这种设计天然支持循环 (Cycles)，使得实现如 Reflection 这样的迭代、修正、自我反思的复杂工作流变得异常简单和直观。</p>
+<h3 id="langgraph_2"><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_653-langgraph-%e7%9a%84%e4%bc%98%e5%8a%bf%e4%b8%8e%e5%b1%80%e9%99%90%e6%80%a7%e5%88%86%e6%9e%90">LangGraph 的主要优势</a></h3>
+<ul>
+<li>状态管理：跨对话回合保持状态持久化</li>
+<li>条件逻辑：基于对话上下文的动态路由</li>
+<li>多智能体编排：协调多个专业智能体</li>
+<li>人机协同：无缝整合人工监督</li>
+<li>容错性：内置错误处理和恢复机制</li>
+</ul>
+<h3 id="langgraph_3">LangGraph 的局限性</h3>
+<ul>
+<li>对于简单任务而言，开发过程显得更为繁琐。</li>
+<li>工作流的方式固然确定和可靠，但缺少了灵活性和自主性；</li>
+<li>调试过程同样存在挑战。这要求开发者对整个图的运行机制有全局性的理解，能够清晰判断异常点。</li>
+</ul>
+<h3 id="langgraph_4"><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_651-langgraph-%e7%9a%84%e7%bb%93%e6%9e%84%e6%a2%b3%e7%90%86">LangGraph 核心概念和架构</a></h3>
+<p>要理解 LangGraph，我们需要先掌握它的三个基本构成要素。</p>
+<p><strong>首先，是****<mark>全局状态（State）</mark></strong>。整个图的执行过程都围绕一个共享的状态对象进行。这个状态通常被定义为一个 <code><mark>TypedDict</mark></code>类型，它可以<u>包含任何你需要追踪的信息，如对话历史、中间结果、迭代次数等</u>。所有的节点都能读取和更新这个中心状态。</p>
+<pre><code class="language-python">from typing import TypedDict, List
+
+# 定义全局状态的数据结构
+class AgentState(TypedDict):
+    # chatbot类信息
+    messages: List[dict]
+    user_context: dict
+    current_task: str                        # 当前任务/intent
+    final_answer: Optional[str]              # 最终答案，可以是 None 表示尚未生成
+
+    # # 任务处理相关
+    # intermediate_results: Dict[str, Any]     # 中间结果（例如某个节点的计算结果）
+    # iteration_count: int                     # 当前迭代次数
+    # task_status: str                         # 任务状态，如 'pending', 'in_progress', 'completed'
+
+    # # 外部服务或工具交互
+    # api_responses: Dict[str, Any]             # 存储各外部 API 的返回
+    # tool_usage: List[str]                     # 已使用的工具列表
+
+    # 其他自定义信息
+    metadata: Optional[Dict[str, Any]]        # 其他元数据，例如模型版本、用户信息等
+
+    # ... 任何其他需要追踪的状态
+</code></pre>
+<p><strong>其次，是****<mark>节点（Nodes）</mark></strong>。每个节点都是一个<u>接收当前状态作为输入、并返回一个更新后的状态作为输出</u>的 Python 函数。节点是执行具体工作的单元。</p>
+<pre><code class="language-python"># 定义一个“规划者”节点函数
+def planner_node(state: AgentState) -&gt; AgentState:
+    &quot;&quot;&quot;根据当前任务制定计划，并更新状态。&quot;&quot;&quot;
+    current_task = state[&quot;current_task&quot;]
+    # ... 调用LLM生成计划 ...
+    plan = f&quot;为任务 '{current_task}' 生成的计划...&quot;
+
+    # 将新消息追加到状态中
+    state[&quot;messages&quot;].append(plan)
+    return state
+
+# 定义一个“执行者”节点函数
+def executor_node(state: AgentState) -&gt; AgentState:
+    &quot;&quot;&quot;执行最新计划，并更新状态。&quot;&quot;&quot;
+    latest_plan = state[&quot;messages&quot;][-1]
+    # ... 执行计划并获得结果 ...
+    result = f&quot;执行计划 '{latest_plan}' 的结果...&quot;
+
+    state[&quot;messages&quot;].append(result)
+    return state
+</code></pre>
+<p><strong>最后，是****<mark>边（Edges）</mark></strong>。边负责连接节点，定义工作流的方向。最简单的边是常规边，它指定了一个节点的输出总是流向另一个固定的节点。而 LangGraph 最强大的功能在于<strong><u>条件边（Conditional Edges）</u></strong>，<u>通过一个函数来判断当前的状态，然后动态地决定下一步应该跳转到哪个节点</u>。这正是实现循环和复杂逻辑分支的关键。</p>
+<pre><code class="language-python">def should_continue(state: AgentState) -&gt; str:
+    &quot;&quot;&quot;条件函数：根据状态决定下一步路由。&quot;&quot;&quot;
+    # 假设如果消息少于3条，则需要继续规划
+    if len(state[&quot;messages&quot;]) &lt; 3:
+        # 返回的字符串需要与添加条件边时定义的键匹配
+        return &quot;continue_to_planner&quot;
+    else:
+        state[&quot;final_answer&quot;] = state[&quot;messages&quot;][-1]
+        return &quot;end_workflow&quot;
+</code></pre>
+<p><strong><mark>有向</mark>****<mark>图结构</mark></strong></p>
+<ul>
+<li>节点代表处理和修改状态的函数</li>
+<li>边定义了节点之间的流</li>
+<li>条件边支持基于状态的动态路由</li>
+</ul>
+<pre><code class="language-python">from langgraph.graph import StateGraph, END
+
+# 初始化一个状态图，并绑定我们定义的状态结构
+workflow = StateGraph(AgentState)
+
+# 将节点函数添加到图中
+workflow.add_node(&quot;planner&quot;, planner_node)
+workflow.add_node(&quot;executor&quot;, executor_node)
+
+# 设置图的入口点
+workflow.set_entry_point(&quot;planner&quot;)
+
+# 添加常规边，连接 planner 和 executor
+workflow.add_edge(&quot;planner&quot;, &quot;executor&quot;)
+
+# 添加条件边，实现动态路由
+workflow.add_conditional_edges(
+    # 起始节点
+    &quot;executor&quot;,
+    # 判断函数
+    should_continue,
+    # 路由映射：将判断函数的返回值映射到目标节点
+    {
+        &quot;continue_to_planner&quot;: &quot;planner&quot;, # 如果返回&quot;continue_to_planner&quot;，则跳回planner节点
+        &quot;end_workflow&quot;: END               # 如果返回&quot;end_workflow&quot;，则结束流程
+    }
+)
+
+# 编译图，生成可执行的应用
+app = workflow.compile()
+
+# 运行图
+inputs = {&quot;current_task&quot;: &quot;分析最近的AI行业新闻&quot;, &quot;messages&quot;: []}
+for event in app.stream(inputs):
+    print(event)
+</code></pre>
+<h2 id="_1">实操</h2>
+<h3 id="faq">公司 FAQ 问答示例</h3>
+<p><strong>目标</strong>：做一个能回答公司 FAQ 的 LangGraph Agent（最小可运行原型）</p>
+<p><strong>方法</strong>：LangGraph Agentic RAG (分步 + memory + tool) <a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag?utm_source=chatgpt.com">LangChain 文档</a></p>
+<p><strong>指标</strong>：Accuracy, HallucinationRate (人工标注), ResponseTime, Precision@5。</p>
+<p><strong>🗂</strong>** data.txt（最小 FAQ 示例，可自行替换）**</p>
+<pre><code class="language-plain">LangGraph是什么？ 
+LangGraph 是一个用图结构来构建 Agent 流程的框架。
+
+LangGraph能做什么？
+它可以做多步骤决策、使用工具、带记忆的智能代理。
+
+LangGraph和RAG有什么关系？
+LangGraph 可以让 RAG 变成“可控的、多步骤的 Agent 结构”。
+</code></pre>
+<p>🧰 tools.py — 简易工具（计算器 + 假天气查询）</p>
+<pre><code class="language-python"># tools.py
+def tool_calculator(expression: str):
+    try:
+        return str(eval(expression))
+    except:
+        return &quot;表达式错误&quot;
+
+def tool_weather(city: str):
+    # 假的天气工具，用于演示
+    return f&quot;{city} 今天 20°C，多云。&quot;
+
+def tool_retrieve(q):
+    import faiss
+    import numpy as np
+    from langchain_openai import OpenAIEmbeddings
+
+    # 读取文本库
+    with open(&quot;data.txt&quot;, &quot;r&quot;, encoding=&quot;utf8&quot;) as f:
+        docs = f.read().split(&quot;\n\n&quot;)
+
+    # 简易 embedding
+    embed = OpenAIEmbeddings()
+
+    doc_vectors = embed.embed_documents(docs)
+    index = faiss.IndexFlatL2(len(doc_vectors[0]))
+    index.add(np.array(doc_vectors).astype(&quot;float32&quot;))
+
+    q_vec = np.array(embed.embed_query(q), dtype=&quot;float32&quot;).reshape(1, -1)
+    scores, ids = index.search(q_vec, 1)
+    return scores, ids
+</code></pre>
+<p>🛠️ 定义“共享记事本” (State)</p>
+<pre><code class="language-python"># 导入工具包
+from typing import TypedDict, Annotated, Sequence
+from pydantic import BaseModel
+from langgraph.graph.message import add_messages
+import operator
+
+# ---- State ----
+class AgentState(BaseModel):
+    question: str
+    controller_decision: str = &quot;&quot;
+    tool_result: str = &quot;&quot;
+    final_answer: str = &quot;&quot;
+    memory: str = &quot;&quot;
+    messages: Annotated[Sequence[BaseMessage], add_messages]
+
+    # 比如你做研究机器人，还可以加几栏：
+    # task: str  # 当前的任务是啥
+    # report: str # 写好的报告草稿
+</code></pre>
+<p>🧠 nodes.py（最关键部分 — 多轮对话 + 工具调度 + Memory）</p>
+<p>必须接受“记事本” (state) 作为输入，然后返回一个<strong>字典</strong>，告诉“记事本”要<strong>更新</strong>什么内容。</p>
+<pre><code class="language-python"># nodes.py
+import json
+from tools import tool_calculator, tool_weather
+from langchain_openai import ChatOpenAI
+
+llm = ChatOpenAI(model=&quot;gpt-4o-mini&quot;)  # 你可换成任何兼容模型
+
+# ---- Node 1：判断是否需要检索 ----
+def node_decide(state):
+    prompt = f&quot;&quot;&quot;
+你是一个智能管控器，需要决定下一步动作。
+用户的问题：{state[&quot;question&quot;]}
+
+历史记忆：
+{state[&quot;memory&quot;]}
+
+你只能输出 JSON，不要解释：
+{{
+  &quot;action&quot;: &quot;tool&quot; 或 &quot;chat&quot; 或 &quot;memorize&quot;,
+  &quot;tool_name&quot;: &quot;calculator/weather/retrieve&quot;,
+  &quot;tool_args&quot;: &quot;...&quot;,
+  &quot;chat_response&quot;: &quot;...&quot;,
+  &quot;memory_to_write&quot;: &quot;...&quot;
+}}
+    &quot;&quot;&quot;
+    decision = llm.invoke(prompt).content.strip()
+    return {&quot;controller_decision&quot;: decision}
+
+# ---- Node2: 检索 FAQ ----
+def node_retrieve(state):
+    question = state[&quot;question&quot;]
+    scores, ids = tool_retrieve(question)
+    best_doc = docs[ids[0][0]]
+    return {&quot;retrieved&quot;: best_doc}
+
+# ---- Node3: 工具执行 ----
+def node_tool(state):
+    decision = json.loads(state[&quot;controller_decision&quot;])
+    tool = decision[&quot;tool_name&quot;]
+    args = decision[&quot;tool_args&quot;]
+
+    if tool == &quot;calculator&quot;:
+        result = tool_calculator(args)
+    elif tool == &quot;weather&quot;:
+        result = tool_weather(args)
+    else:
+        result = &quot;未知工具&quot;
+
+    return {&quot;tool_result&quot;: result}
+
+# ---- Node 3：最终回答 ----
+def node_answer(state):
+    question = state[&quot;question&quot;]
+    doc = state.get(&quot;retrieved&quot;, &quot;&quot;)
+
+    prompt = f&quot;&quot;&quot;
+你是一个简易回答机器人。
+如果我给了你参考资料，请结合回答，如果没有参考资料，就依靠常识回答。
+
+问题：{question}
+
+参考资料：
+{doc}
+
+现在给出最终回答（不要解释流程）。
+    &quot;&quot;&quot;
+    answer = llm.invoke(prompt).content
+    return {&quot;answer&quot;: answer}
+
+# ---- Node: 写入记忆 ----
+def node_memory(state):
+    decision = json.loads(state[&quot;controller_decision&quot;])
+    if decision[&quot;memory_to_write&quot;]:
+        save_memory(decision[&quot;memory_to_write&quot;])
+    return {&quot;memory_written&quot;: &quot;ok&quot;}
+</code></pre>
+<p>🛠️定义“条件边” (Conditional Edge)</p>
+<p>仍然是“记事本” (state) 作为输入，然后返回一个<strong>字符串</strong>，告诉流程图“下一步去哪”。</p>
+<pre><code class="language-python"># 路由
+def route_after_decide(state):
+    last_message = state[&quot;messages&quot;][-1]
+    act = json.loads(state[&quot;controller_decision&quot;])[&quot;action&quot;]
+    return act
+</code></pre>
+<p>🚀 main.py（组装“工厂流水线” Graph）</p>
+<pre><code class="language-python"># main.py
+from langgraph.graph import StateGraph, END
+from nodes import node_decide, node_retrieve, node_answer
+
+# ---- 图定义 ----
+workflow = StateGraph(AgentState)
+
+workflow.add_node(&quot;decide_node&quot;, node_decide)
+workflow.add_node(&quot;retrieve_node&quot;, node_retrieve)
+workflow.add_node(&quot;tool&quot;, node_tool)
+workflow.add_node(&quot;answer_node&quot;, node_answer)
+workflow.add_node(&quot;memory&quot;, node_memory)
+
+# 设置“起点”
+workflow.set_entry_point(&quot;decide_node&quot;)
+
+# 设置状态转移条件
+workflow.add_conditional_edges(
+    start_key=&quot;decide_node&quot;,
+    condition=route_after_decide, 
+    path_map={
+        &quot;retrieve&quot;: &quot;retrieve_node&quot;,
+        &quot;tool&quot;: &quot;tool&quot;,        # 如果喊 &quot;call_tool&quot;，就去 &quot;action&quot; 工人
+        &quot;retrieve&quot;: &quot;retrieve_node&quot;, 
+        &quot;answer&quot;: &quot;answer_node&quot;,       # 如果喊 &quot;end&quot;，就去 END (结束)
+        &quot;memorize&quot;: &quot;memory&quot;
+    }
+)
+
+# 检索后 → 回答
+workflow.add_edge(&quot;retrieve_node&quot;, &quot;answer_node&quot;)
+workflow.add_edge(&quot;tool&quot;, &quot;chat&quot;)  # 工具后 → 回答
+workflow.add_edge(&quot;memory&quot;, &quot;chat&quot;)
+# 结束
+workflow.add_edge(&quot;chat&quot;, END)
+workflow.add_edge(&quot;answer_node&quot;, END)
+
+# ---- 编译 ----
+app = workflow.compile()
+
+# ---- 运行 ----
+if __name__ == &quot;__main__&quot;:
+    question = input(&quot;请输入你的问题：&quot;)
+    result = app.invoke({&quot;question&quot;: question, &quot;memory&quot;: load_memory()})
+    print(&quot;\n=== 最终回答 ===&quot;)
+    print(result[&quot;final_answer&quot;])
+</code></pre>
+<h3 id="agentic-rag">Agentic RAG</h3>
+<ul>
+<li><a href="https://langchain-ai.github.io/langgraph/tutorials/rag/langgraph_agentic_rag/">LangChain AI - langgraph_agentic_rag</a>\
+  LangGraph 框架实现具备自主检索和反思的代理 RAG</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_adaptive_rag.ipynb">langgraph_adaptive_rag.ipynb</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_adaptive_rag_local.ipynb">langgraph_adaptive_rag_local.ipynb</a></li>
+<li>langgraph_agentic_rag.md</li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_crag.ipynb">langgraph_crag.ipynb</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_crag_local.ipynb">langgraph_crag_local.ipynb</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_self_rag.ipynb">langgraph_self_rag.ipynb</a></li>
+<li><a href="https://github.com/langchain-ai/langgraph/blob/main/docs/docs/tutorials/rag/langgraph_self_rag_local.ipynb">langgraph_self_rag_local.ipynb</a></li>
+</ul>
+<h3 id="customer-support-workflow">Customer Support 示例（完整 workflow）</h3>
+<ul>
+<li><a href="https://github.com/mayooear/ai-pdf-chatbot-langchain">mayooear/ai-pdf-chatbot-langchain</a>\
+  PDF chatbot template with LangChain/LangGraph and vector storage</li>
+<li><a href="https://langchain-ai.github.io/langgraph/tutorials/customer-support/customer-support/?utm_source=chatgpt.com">LangChain AI - Build a Customer Support Bot¶</a>\
+  借助 LangGraph 构建一个航空公司的客服机器人，帮助用户研究和安排旅行。</li>
+<li><a href="https://github.com/lucasboscatti/sales-ai-agent-langgraph">sales-ai-agent-langgraph</a>\
+  使用 LangGraph 模拟客户交互的虚拟销售代理。该代理可以回答产品问题、创建订单、检查订单状态并提供个性化推荐。这些工具被分为安全和敏感两类。对于敏感工具（如创建订单），实现了人工审核机制，在继续操作前需要批准或拒绝。</li>
+</ul>
+<h3 id="deepresearch-agent">DeepResearch（研究型 agent）</h3>
+<ul>
+<li><a href="https://www.siddharthbharath.com/build-deep-research-agent-langgraph/?utm_source=chatgpt.com">Building a Deep Research Agent with LangGraph And Exa</a>\
+  如何使用 LangGraph 创建深度研究代理 - 智能体。</li>
+<li><a href="https://mp.weixin.qq.com/s/F_3h7ltPvxYxXJIXIEqf3w">Gemini Fullstack LangGraph Quickstart</a>\
+  Gemini DeepResearch采用了基于状态图（StateGraph）的多节点协作架构，通过LangGraph框架实现了一个完整的研究工作流。</li>
+<li><a href="https://academy.langchain.com/courses/deep-research-with-langgraph">LangChain Course - Deep Research with LangGraph</a>\
+  【LangGraph的免费课程】架构简单，外部依赖非常少，一个大模型一个搜索API就完了。</li>
+<li>项目链接：<a href="https://github.com/langchain-ai/deep_research_from_scratch">https://github.com/langchain-ai/deep_research_from_scratch</a></li>
+<li><a href="https://mp.weixin.qq.com/s/H-E-lgF6d-CVMFTwFrcG1Q">Agent实战教程：如何从头开始使用LangGraph构建自己的DeepResearch(上)</a></li>
+<li><a href="https://mp.weixin.qq.com/s/eJ4ud8BEeLj4xFBMtmIR_Q">Agent实战教程：如何从头开始使用LangGraph构建自己的DeepResearch(下)</a></li>
+</ul>
+<h3 id="_2"><a href="https://datawhalechina.github.io/hello-agents/#/./chapter6/%E7%AC%AC%E5%85%AD%E7%AB%A0%20%E6%A1%86%E6%9E%B6%E5%BC%80%E5%8F%91%E5%AE%9E%E8%B7%B5?id=_652-%e4%b8%89%e6%ad%a5%e9%97%ae%e7%ad%94%e5%8a%a9%e6%89%8b">三步问答助手</a></h3>
+<p>在理解了 LangGraph 的核心概念之后，我们将通过一个实战案例来巩固所学。我们将构建一个简化的问答对话助手，它会遵循一个清晰、固定的三步流程来回答用户的问题：</p>
+<ol>
+<li><strong>理解 (Understand)</strong>：首先，分析用户的查询意图。</li>
+<li><strong>搜索 (Search)</strong>：然后，模拟搜索与意图相关的信息。</li>
+<li><strong>回答 (Answer)</strong>：最后，基于意图和搜索到的信息，生成最终答案。</li>
+</ol>
+<p>这个案例将清晰地展示如何定义状态、创建节点以及将它们线性地连接成一个完整的工作流。我们将代码分解为四个核心步骤：定义状态、创建节点、构建图、以及运行应用。</p>
+<p><mark>（1）定义全局状态</mark></p>
+<p>首先，我们需要定义一个贯穿整个工作流的全局状态。<strong>这是一个共享的数据结构，它在图的每个节点之间传递，作为工作流的持久化上下文。</strong> 每个节点都可以读取该结构中的数据，并对其进行更新。</p>
+<pre><code class="language-python">from typing import TypedDict, Annotated
+from langgraph.graph.message import add_messages
+
+class SearchState(TypedDict):
+    messages: Annotated[list, add_messages]
+    user_query: str      # 经过LLM理解后的用户需求总结
+    search_query: str    # 优化后用于Tavily API的搜索查询
+    search_results: str  # Tavily搜索返回的结果
+    final_answer: str    # 最终生成的答案
+    step: str            # 标记当前步骤
+</code></pre>
+<p>我们创建了 <code><mark>SearchState</mark></code> 这个 <code><mark>TypedDict</mark></code>，为状态对象定义了一个清晰的数据模式（Schema）。一个关键的设计是同时包含了 <code><mark>user_query</mark></code> 和 <code><mark>search_query</mark></code> 字段。这允许智能体先将用户的自然语言提问，优化成更适合搜索引擎的精炼关键词，从而显著提升搜索结果的质量。</p>
+<p><mark>（2）定义工作流节点</mark></p>
+<p>定义好状态结构后，下一步是创建构成我们工作流的各个节点。在 LangGraph 中，每个节点都是一个执行具体任务的 Python 函数。这些函数接收当前的状态对象作为输入，并返回一个包含更新后字段的字典。</p>
+<p>在开始定义节点之前，我们先完成项目的初始化设置，包括加载环境变量和实例化大语言模型。</p>
+<pre><code class="language-python">import os
+from dotenv import load_dotenv
+from langchain_openai import ChatOpenAI
+from langchain_core.messages import HumanMessage, AIMessage, SystemMessage
+from tavily import TavilyClient
+
+# 加载 .env 文件中的环境变量
+load_dotenv()
+
+# 初始化模型
+# 我们将使用这个 llm 实例来驱动所有节点的智能
+llm = ChatOpenAI(
+    model=os.getenv(&quot;LLM_MODEL_ID&quot;, &quot;gpt-4o-mini&quot;),
+    api_key=os.getenv(&quot;LLM_API_KEY&quot;),
+    base_url=os.getenv(&quot;LLM_BASE_URL&quot;, &quot;https://api.openai.com/v1&quot;),
+    temperature=0.7
+)
+# 初始化Tavily客户端
+tavily_client = TavilyClient(api_key=os.getenv(&quot;TAVILY_API_KEY&quot;))
+</code></pre>
+<p>现在，我们来逐一创建三个核心节点。</p>
+<p>（1） 理解与查询节点</p>
+<p>此节点是工作流的第一步，此节点的职责是理解用户意图，并为其生成一个最优化的搜索查询。</p>
+<pre><code class="language-python">def understand_query_node(state: SearchState) -&gt; dict:
+    &quot;&quot;&quot;步骤1：理解用户查询并生成搜索关键词&quot;&quot;&quot;
+    user_message = state[&quot;messages&quot;][-1].content
+
+    understand_prompt = f&quot;&quot;&quot;分析用户的查询：&quot;{user_message}&quot;
+请完成两个任务：
+1. 简洁总结用户想要了解什么
+2. 生成最适合搜索引擎的关键词（中英文均可，要精准）
+
+格式：
+理解：[用户需求总结]
+搜索词：[最佳搜索关键词]&quot;&quot;&quot;
+
+    response = llm.invoke([SystemMessage(content=understand_prompt)])
+    response_text = response.content
+
+    # 解析LLM的输出，提取搜索关键词
+    search_query = user_message # 默认使用原始查询
+    if &quot;搜索词：&quot; in response_text:
+        search_query = response_text.split(&quot;搜索词：&quot;)[1].strip()
+
+    return {
+        &quot;user_query&quot;: response_text,
+        &quot;search_query&quot;: search_query,
+        &quot;step&quot;: &quot;understood&quot;,
+        &quot;messages&quot;: [AIMessage(content=f&quot;我将为您搜索：{search_query}&quot;)]
+    }
+</code></pre>
+<p>该节点通过一个结构化的提示，要求 LLM 同时完成“意图理解”和“关键词生成”两个任务，并将解析出的专用搜索关键词更新到状态的 <code><mark>search_query</mark></code> 字段中，为下一步的精确搜索做好准备。</p>
+<p>（2）搜索节点</p>
+<p>该节点负责执行智能体的“工具使用”能力，它将调用 Tavily API 进行真实的互联网搜索，并具备基础的错误处理功能。</p>
+<pre><code class="language-python">def tavily_search_node(state: SearchState) -&gt; dict:
+    &quot;&quot;&quot;步骤2：使用Tavily API进行真实搜索&quot;&quot;&quot;
+    search_query = state[&quot;search_query&quot;]
+    try:
+        print(f&quot;🔍 正在搜索: {search_query}&quot;)
+        response = tavily_client.search(
+            query=search_query, search_depth=&quot;basic&quot;, max_results=5, include_answer=True
+        )
+        # ... (处理和格式化搜索结果) ...
+        search_results = ... # 格式化后的结果字符串
+
+        return {
+            &quot;search_results&quot;: search_results,
+            &quot;step&quot;: &quot;searched&quot;,
+            &quot;messages&quot;: [AIMessage(content=&quot;✅ 搜索完成！正在整理答案...&quot;)]
+        }
+    except Exception as e:
+        # ... (处理错误) ...
+        return {
+            &quot;search_results&quot;: f&quot;搜索失败：{e}&quot;,
+            &quot;step&quot;: &quot;search_failed&quot;,
+            &quot;messages&quot;: [AIMessage(content=&quot;❌ 搜索遇到问题...&quot;)]
+        }
+</code></pre>
+<p>此节点通过 <code><mark>tavily_client.search</mark></code> 发起真实的 API 调用。它被包裹在 <code><mark>try...except</mark></code> 块中，用于捕获可能的异常。如果搜索失败，它会更新 <code><mark>step</mark></code> 状态为 <code><mark>"search_failed"</mark></code>，这个状态将被下一个节点用来触发备用方案。</p>
+<p>（3）回答节点</p>
+<p>最后的回答节点能够根据上一步的搜索是否成功，来选择不同的回答策略，具备了一定的弹性。</p>
+<pre><code class="language-python">def generate_answer_node(state: SearchState) -&gt; dict:
+    &quot;&quot;&quot;步骤3：基于搜索结果生成最终答案&quot;&quot;&quot;
+    if state[&quot;step&quot;] == &quot;search_failed&quot;:
+        # 如果搜索失败，执行回退策略，基于LLM自身知识回答
+        fallback_prompt = f&quot;搜索API暂时不可用，请基于您的知识回答用户的问题：\n用户问题：{state['user_query']}&quot;
+        response = llm.invoke([SystemMessage(content=fallback_prompt)])
+    else:
+        # 搜索成功，基于搜索结果生成答案
+        answer_prompt = f&quot;&quot;&quot;基于以下搜索结果为用户提供完整、准确的答案：
+用户问题：{state['user_query']}
+搜索结果：\n{state['search_results']}
+请综合搜索结果，提供准确、有用的回答...&quot;&quot;&quot;
+        response = llm.invoke([SystemMessage(content=answer_prompt)])
+
+    return {
+        &quot;final_answer&quot;: response.content,
+        &quot;step&quot;: &quot;completed&quot;,
+        &quot;messages&quot;: [AIMessage(content=response.content)]
+    }
+</code></pre>
+<p>该节点通过检查 <code><mark>state["step"]</mark></code> 的值来执行条件逻辑。如果搜索失败，它会利用 LLM 的内部知识回答并告知用户情况。如果搜索成功，它则会使用包含实时搜索结果的提示，来生成一个有时效性且有据可依的回答。</p>
+<p><mark>（4）构建图</mark></p>
+<p>我们将所有节点连接起来。</p>
+<pre><code class="language-python">from langgraph.graph import StateGraph, START, END
+from langgraph.checkpoint.memory import InMemorySaver
+
+def create_search_assistant():
+    workflow = StateGraph(SearchState)
+
+    # 添加节点
+    workflow.add_node(&quot;understand&quot;, understand_query_node)
+    workflow.add_node(&quot;search&quot;, tavily_search_node)
+    workflow.add_node(&quot;answer&quot;, generate_answer_node)
+
+    # 设置线性流程
+    workflow.add_edge(START, &quot;understand&quot;)
+    workflow.add_edge(&quot;understand&quot;, &quot;search&quot;)
+    workflow.add_edge(&quot;search&quot;, &quot;answer&quot;)
+    workflow.add_edge(&quot;answer&quot;, END)
+
+    # 编译图
+    memory = InMemorySaver()
+    app = workflow.compile(checkpointer=memory)
+    return app
+</code></pre>
+<p><mark>（5）运行案例展示</mark></p>
+<p>运行此脚本后，您可以提出一些需要实时信息的问题，例如我们第一章中的案例：<code><mark>明天我要去北京，天气怎么样？有合适的景点吗</mark></code></p>
+<p>您会看到终端清晰地展示出智能体的“思考”过程：</p>
+<pre><code class="language-python">🔍 智能搜索助手启动！
+我会使用Tavily API为您搜索最新、最准确的信息
+支持各种问题：新闻、技术、知识问答等
+(输入 'quit' 退出)
+
+🤔 您想了解什么: 明天我要去北京，天气怎么样？有合适的景点吗
+
+============================================================
+🧠 理解阶段: 我理解您的需求：理解：用户想了解明天北京的天气情况以及合适的景点推荐。  
+搜索词：北京 明天 天气 景点推荐 Beijing weather tomorrow attractions
+🔍 正在搜索: 北京 明天 天气 景点推荐 Beijing weather tomorrow attractions
+🔍 搜索阶段: ✅ 搜索完成！找到了相关信息，正在为您整理答案...
+
+💡 最终回答:
+明天（2025年9月17日）北京的天气预报显示，预计将是多云，气温范围在17°C（62°F）到25°C（77°F）之间。这种温和的天气非常适合户外活动。
+
+### 合适的景点推荐：
+1. **长城**：作为中国最著名的历史遗址之一，长城是必游之地。你可以选择八达岭或慕田峪这些较为受欢迎的段落进行游览。
+
+2. **故宫**：故宫是明清两代的皇宫，拥有丰富的历史和文化，适合对中国历史感兴趣的游客。
+
+3. **天安门广场**：这是中国的象征之一，广场上有许多重要的建筑和纪念碑，适合拍照留念。
+
+4. **颐和园**：一个非常美丽的皇家园林，适合漫步和欣赏自然风光，尤其是湖泊和古建筑。
+
+5. **798艺术区**：如果你对现代艺术感兴趣，798艺术区是一个集艺术、文化和创意于一体的地方，适合探索和拍摄。
+
+### 小贴士：
+- 由于明天天气良好，建议提前规划出行路线，并准备一些水和小吃，以便在游览时保持充足的体力。
+- 由于天气变化可能会影响游览体验，建议查看实时天气更新。
+
+希望这些信息能帮助你安排一个愉快的北京之旅！如果你需要更多关于景点的信息或者旅行建议，欢迎随时询问。
+
+============================================================
+
+🤔 您想了解什么:
+</code></pre>
+<p>并且他是一个可以持续交互的助手，你也可以继续向他发问。</p>
+<h3 id="_3">多智能体医疗健康服务</h3>
+<ul>
+<li><a href="https://github.com/jayrodge/ai-agents/tree/main/smart_health_agent">Smart Health Agent</a>（多智能体健康服务）\
+  基于 LangGraph 的轻量级项目、结构清晰、实现一整套健康服务链路。\
+  user 提出健康查询 → 意图识别 agent → 触发后续的指标监测、数据解析、异常提醒、建议生成 agent → 最后串起来反馈给用户。 每个 agent 各司其职，用 memory 和 routing 串起整个链路，很简单的方式实现了一个轻量版健康助手流水线。你要做宠物版、老年版、员工健康监测版，换 agent 就行，套娃一样扩。</li>
+</ul>
+<h2 id="_4">更多代码资源</h2>
+<ul>
+<li>LangGraph 官方 repo + examples（Customer Support, Agentic RAG, Quickstart）→ <a href="https://github.com/langchain-ai/langgraph/tree/main/examples"><strong>GitHub</strong></a></li>
+<li>精选项目列表 <a href="https://github.com/von-development/awesome-LangGraph">Awesome LangGraph</a></li>
+<li>社区模板（FastAPI + LangGraph production template）可直接拿来做 demo。</li>
+<li><a href="https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template">https://github.com/wassim249/fastapi-langgraph-agent-production-ready-template</a> 一个用于构建集成LangGraph的AI代理应用程序的生产就绪FastAPI模板。</li>
+<li><a href="https://github.com/JoshuaC215/agent-service-toolkit">Full toolkit for running an AI agent service built with LangGraph, FastAPI and Streamlit</a> 一个使用LangGraph、FastAPI和Streamlit构建的AI代理服务完整工具包</li>
+<li><a href="https://github.com/langchain-ai/deepagents">Deep Agents（LangChain 深度 Agent 工具包）</a>：基于LangGraph支持复杂长远任务的深度AI代理，支持多工具调用、子代理任务分解及虚拟文件系统，提升任务规划与执行能力。 提供完整示例涵盖深度调研型代理，设计理念源自 Claude Code</li>
+</ul>
+<h2 id="_5">常见错误和陷阱</h2>
+<ol>
+<li><strong>把所有逻辑塞进一个超长 prompt</strong> → 容易出错且不可控。LangGraph 就是为了解耦。<a href="https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph?utm_source=chatgpt.com">LangChain 文档</a></li>
+<li><strong>检索（embedding）质量差</strong> → 检索差，RAG 就没用。一定要调好 chunk size、embedding model。</li>
+<li><strong>忽视人工评估</strong> → 自动指标不够，人工标注是必须的。</li>
+<li><strong>工具接口不稳定 / 无错误处理</strong> → 在 Node 加上超时和异常处理。LangGraph 支持 checkpointers/interrupts 用来处理长流程。<a href="https://langchain-ai.github.io/langgraph/tutorials/customer-support/customer-support/?utm_source=chatgpt.com">LangChain AI</a></li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="lbNAzefUwNqp8RTD.html">✔DeepAgent 与 Claude Agent SDK</a></span><span><a href="tFp6uOLLRhzgAUW1.html">下一篇：LangChain ChatBot Agent实践经验</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
