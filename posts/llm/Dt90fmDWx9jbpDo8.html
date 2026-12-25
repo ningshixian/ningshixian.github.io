@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>🤗HuggingFace-Transformers手册 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -119,26 +203,26 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </li>
 </ul>
 <h2 id="_3">二、安装教程</h2>
-<pre><code class="language-bash"># 安装核心依赖
-pip install transformers==4.42.4  # 固定版本避免兼容性问题
-pip install torch==2.2.0         # PyTorch
-pip install datasets==2.20.0     # 数据集工具
-pip install accelerate==0.32.1   # 加速训练工具
-pip install peft==0.11.1
+<pre><code class="language-bash hl"><span class="c1"># 安装核心依赖</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">transformers</span><span class="o">==</span><span class="m">4</span>.42.4<span class="w">  </span><span class="c1"># 固定版本避免兼容性问题</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">torch</span><span class="o">==</span><span class="m">2</span>.2.0<span class="w">         </span><span class="c1"># PyTorch</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">datasets</span><span class="o">==</span><span class="m">2</span>.20.0<span class="w">     </span><span class="c1"># 数据集工具</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">accelerate</span><span class="o">==</span><span class="m">0</span>.32.1<span class="w">   </span><span class="c1"># 加速训练工具</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="nv">peft</span><span class="o">==</span><span class="m">0</span>.11.1
 </code></pre>
 <p>安装完成后，验证环境：</p>
-<pre><code class="language-python">import transformers
-import torch
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">transformers</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-def verify_environment():
-    &quot;&quot;&quot;验证环境配置&quot;&quot;&quot;
-    print(f&quot;transformers version: {transformers.__version__}&quot;)
-    print(f&quot;PyTorch version: {torch.__version__}&quot;)
-    print(f&quot;CUDA available: {torch.cuda.is_available()}&quot;)
-    if torch.cuda.is_available():
-        print(f&quot;CUDA device: {torch.cuda.get_device_name(0)}&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">verify_environment</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""验证环境配置"""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"transformers version: </span><span class="si">{</span><span class="n">transformers</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"PyTorch version: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">__version__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CUDA available: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CUDA device: </span><span class="si">{</span><span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">get_device_name</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-verify_environment()
+<span class="n">verify_environment</span><span class="p">()</span>
 </code></pre>
 <p>运行后，系统会输出各库的版本信息以及是否支持 CUDA。如果 CUDA 未启用，请检查你的 GPU 驱动和 CUDA Toolkit 是否正确安装。</p>
 <h2 id="_4">三、主要组件介绍</h2>
@@ -163,8 +247,8 @@ verify_environment()
 </ol>
 <hr />
 <p><strong>加载分词器</strong></p>
-<pre><code class="language-python">from transformers import AutoTokenizer
-tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-cased&quot;)
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"bert-base-cased"</span><span class="p">)</span>
 </code></pre>
 <p>AutoTokenizer 默认参数介绍：</p>
 <ul>
@@ -188,7 +272,7 @@ tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-cased&quot;)
 </ul>
 <hr />
 <p><strong>保存分词器</strong></p>
-<pre><code class="language-python">tokenizer.save_pretrained(&quot;./models/bert-base-cased/&quot;)
+<pre><code class="language-python hl"><span class="n">tokenizer</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="s2">"./models/bert-base-cased/"</span><span class="p">)</span>
 </code></pre>
 <p>调用 <code><mark>Tokenizer.save_pretrained()</mark></code> 函数会在保存路径下创建三个文件：</p>
 <ul>
@@ -197,61 +281,60 @@ tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-cased&quot;)
 <li><em>vocab.txt</em>：词表，一行一个 token，行号就是对应的 token ID（从 0 开始）。</li>
 </ul>
 <h4 id="_5">基本用法</h4>
-<pre><code class="language-python">from transformers import AutoTokenizer
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span>
 
-def tokenizer_basics():
-    # 加载预训练分词器
-    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
-    print(tokenizer.vocab)
-    print(tokenizer.vocab_size)
+<span class="k">def</span><span class="w"> </span><span class="nf">tokenizer_basics</span><span class="p">():</span>
+    <span class="c1"># 加载预训练分词器</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">vocab_size</span><span class="p">)</span>
 
-    # 原始文本
-    text = &quot;Using a Transformer network is simple&quot;
+    <span class="c1"># 原始文本</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">"Using a Transformer network is simple"</span>
 
-    # 1. 分词
-    tokens = tokenizer.tokenize(text)
-    print(f&quot;分词结果: {tokens}&quot;)
-    # ['using', 'a', 'transform', '##er', 'network', 'is', 'simple']
+    <span class="c1"># 1. 分词</span>
+    <span class="n">tokens</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"分词结果: </span><span class="si">{</span><span class="n">tokens</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># ['using', 'a', 'transform', '##er', 'network', 'is', 'simple']</span>
 
-    # 2. 转换为 ID
-    token_ids = tokenizer.convert_tokens_to_ids(tokens)
-    print(f&quot;Token IDs: {token_ids}&quot;)
-    #[7993, 170, 13809, 23763, 2443, 1110, 3014]
+    <span class="c1"># 2. 转换为 ID</span>
+    <span class="n">token_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">convert_tokens_to_ids</span><span class="p">(</span><span class="n">tokens</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Token IDs: </span><span class="si">{</span><span class="n">token_ids</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1">#[7993, 170, 13809, 23763, 2443, 1110, 3014]</span>
 
-    # 3. 编码（包括特殊标记）
-    # 101 和 102 分别是 [CLS] 和 [SEP] 对应的 token IDs
-    encoded = tokenizer(text, return_tensors=&quot;pt&quot;)  # .to('cuda')
-    print(f&quot;编码结果: {encoded}&quot;)
-    # {'input_ids': [101, 7993, 170, 13809, 23763, 2443, 1110, 3014, 102], 
-     # 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0], 
-     # 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1]}
+    <span class="c1"># 3. 编码（包括特殊标记）</span>
+    <span class="c1"># 101 和 102 分别是 [CLS] 和 [SEP] 对应的 token IDs</span>
+    <span class="n">encoded</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>  <span class="c1"># .to('cuda')</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"编码结果: </span><span class="si">{</span><span class="n">encoded</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># {'input_ids': [101, 7993, 170, 13809, 23763, 2443, 1110, 3014, 102], </span>
+     <span class="c1"># 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0], </span>
+     <span class="c1"># 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1]}</span>
 
-    # 4. 解码
-    decoded = tokenizer.decode(encoded[&quot;input_ids&quot;][0])
-    print(f&quot;解码结果: {decoded}&quot;)
-    # [CLS] Using a Transformer network is simple [SEP]
+    <span class="c1"># 4. 解码</span>
+    <span class="n">decoded</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">encoded</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">][</span><span class="mi">0</span><span class="p">])</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"解码结果: </span><span class="si">{</span><span class="n">decoded</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="c1"># [CLS] Using a Transformer network is simple [SEP]</span>
 
-tokenizer_basics()
+<span class="n">tokenizer_basics</span><span class="p">()</span>
 </code></pre>
 <p>注意，解码过程不是简单地将 token IDs 映射回 tokens，还需要合并那些被分为多个 token 的单词。</p>
 <h4 id="_6">高级用法</h4>
 <h5 id="_7">批处理与长文本处理</h5>
 <p><strong>：</strong> 在实际应用中，我们常需要对多个文本进行批量处理，或者处理超过模型最大长度的长文本。以下是批处理 (batch) 和长文本处理的示例：</p>
-<pre><code class="language-python">def batch_and_long_text_processing():
-    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">batch_and_long_text_processing</span><span class="p">():</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
 
-    # 批处理
-    texts = [&quot;这是第一段文本&quot;, &quot;这是第二段文本&quot;]
-    batch_encoding = tokenizer(texts, padding=True, truncation=True, return_tensors=&quot;pt&quot;)
-    print(f&quot;批处理结果: {batch_encoding}&quot;)
+    <span class="c1"># 批处理</span>
+    <span class="n">texts</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"这是第一段文本"</span><span class="p">,</span> <span class="s2">"这是第二段文本"</span><span class="p">]</span>
+    <span class="n">batch_encoding</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"批处理结果: </span><span class="si">{</span><span class="n">batch_encoding</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    # 长文本处理
-    long_text = &quot;这是一个非常非常长的文本。&quot; * 50
-    truncated = tokenizer(long_text, max_length=128, truncation=True)
-    print(f&quot;截断后的结果: {truncated['input_ids']}&quot;)
+    <span class="c1"># 长文本处理</span>
+    <span class="n">long_text</span> <span class="o">=</span> <span class="s2">"这是一个非常非常长的文本。"</span> <span class="o">*</span> <span class="mi">50</span>
+    <span class="n">truncated</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">long_text</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">128</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"截断后的结果: </span><span class="si">{</span><span class="n">truncated</span><span class="p">[</span><span class="s1">'input_ids'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-batch_and_long_text_processing()
-
+<span class="n">batch_and_long_text_processing</span><span class="p">()</span>
 </code></pre>
 <p><strong>Padding 操作解释</strong></p>
 <blockquote>
@@ -267,30 +350,30 @@ batch_and_long_text_processing()
 <ol>
 <li><a href="https://huggingface.co/docs/transformers/v4.25.1/en/internal/tokenization_utils#transformers.SpecialTokensMixin.add_tokens"><strong>add_tokens()</strong></a>** 添加普通token 到Tokenizer的词汇表中：**参数是新 token 列表，如果 token 不在词表中，就会被添加到词表的最后。</li>
 </ol>
-<pre><code class="language-python">special_token = ['&lt;event&gt;', '&lt;ent_satrt&gt;', &lt;ent_end&gt;]
-tokenizer.add_tokens(special_token)
+<pre><code class="language-python hl"><span class="n">special_token</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'&lt;event&gt;'</span><span class="p">,</span> <span class="s1">'&lt;ent_satrt&gt;'</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">ent_end</span><span class="o">&gt;</span><span class="p">]</span>
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">add_tokens</span><span class="p">(</span><span class="n">special_token</span><span class="p">)</span>
 </code></pre>
 <p>检查新词汇是否在词表中添加成功</p>
-<pre><code class="language-python">special_token_id = tokenizer.convert_tokens_to_ids(special_token)   # 获取该特殊标记的ID
-print(f&quot;The token ID for '{special_token}' is: {special_token_id}&quot;)
+<pre><code class="language-python hl"><span class="n">special_token_id</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">convert_tokens_to_ids</span><span class="p">(</span><span class="n">special_token</span><span class="p">)</span>   <span class="c1"># 获取该特殊标记的ID</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"The token ID for '</span><span class="si">{</span><span class="n">special_token</span><span class="si">}</span><span class="s2">' is: </span><span class="si">{</span><span class="n">special_token_id</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre>
 <ol start="2">
 <li><a href="https://huggingface.co/docs/transformers/v4.25.1/en/internal/tokenization_utils#transformers.SpecialTokensMixin.add_special_tokens"><strong>add_special_tokens()</strong></a>** 添加特殊 token：**参数是包含特殊 token 的字典，键值只能从 <code><mark>bos_token</mark></code>, <code><mark>eos_token</mark></code>, <code><mark>unk_token</mark></code>, <code><mark>sep_token</mark></code>, <code><mark>pad_token</mark></code>, <code><mark>cls_token</mark></code>, <code><mark>mask_token</mark></code>, <code><mark>additional_special_tokens</mark></code> 中选择。同样地，如果 token 不在词表中，就会被添加到词表的最后。添加后，还可以通过特殊属性来访问这些 token，例如 <code><mark>tokenizer.cls_token</mark></code> 就指向 cls token。</li>
 </ol>
-<pre><code class="language-python">special_tokens_dict = {&quot;cls_token&quot;: &quot;[MY_CLS]&quot;}
-tokenizer.add_special_tokens(special_tokens_dict)
+<pre><code class="language-python hl"><span class="n">special_tokens_dict</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"cls_token"</span><span class="p">:</span> <span class="s2">"[MY_CLS]"</span><span class="p">}</span>
+<span class="n">tokenizer</span><span class="o">.</span><span class="n">add_special_tokens</span><span class="p">(</span><span class="n">special_tokens_dict</span><span class="p">)</span>
 </code></pre>
 <blockquote>
 <p><mark>向词表中添加新 token 后，必须重置模型 embedding 矩阵的大小，也就是向矩阵中添加新 token 对应的 embedding，这样模型才可以正常工作，将 token 映射到对应的 embedding。</mark></p>
 </blockquote>
 <p><strong>调整 embedding 矩阵</strong>：通过 <code><mark>resize_token_embeddings()</mark></code> 函数来实现，例如对于前面的例子：</p>
-<pre><code class="language-python">from transformers import AutoTokenizer, AutoModel
-checkpoint = &quot;bert-base-uncased&quot;
-tokenizer = AutoTokenizer.from_pretrained(checkpoint)
-model = AutoModel.from_pretrained(checkpoint)
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoTokenizer</span><span class="p">,</span> <span class="n">AutoModel</span>
+<span class="n">checkpoint</span> <span class="o">=</span> <span class="s2">"bert-base-uncased"</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">checkpoint</span><span class="p">)</span>
 
-num_added_toks = tokenizer.add_tokens(['[ENT_START]', '[ENT_END]'], special_tokens=True)
-model.resize_token_embeddings(len(tokenizer))
+<span class="n">num_added_toks</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">add_tokens</span><span class="p">([</span><span class="s1">'[ENT_START]'</span><span class="p">,</span> <span class="s1">'[ENT_END]'</span><span class="p">],</span> <span class="n">special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">model</span><span class="o">.</span><span class="n">resize_token_embeddings</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="p">))</span>
 </code></pre>
 <p>在默认情况下，新添加 token 的 embedding 是随机初始化的。</p>
 <h3 id="automodel">模型 AutoModel</h3>
@@ -298,60 +381,60 @@ model.resize_token_embeddings(len(tokenizer))
 <p><strong>在大部分情况下，我们都应该使用 <strong><code></strong><mark>AutoModel</mark></strong></code>** 来加载模型。**这样如果我们想要使用另一个模型（比如把 BERT 换成 RoBERTa），只需修改 checkpoint，其他代码可以保持不变。</p>
 <p><strong>基本使用</strong></p>
 <p>所有存储在 HuggingFace <a href="https://huggingface.co/models">Model Hub</a> 上的模型都可以通过 <code><mark>Model.from_pretrained()</mark></code> 来加载权重，参数可以像上面一样是 checkpoint 的名称，也可以是本地路径（预先下载的模型目录），例如：</p>
-<pre><code class="language-python">from transformers import AutoModel, AutoTokenizer
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModel</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
 
-def load_and_run_model():
-    # 加载模型和分词器
-    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
-    model = AutoModel.from_pretrained(
-        'bert-base-uncased'
-    )
-    # model.eval()  # 切换到推理模式
+<span class="k">def</span><span class="w"> </span><span class="nf">load_and_run_model</span><span class="p">():</span>
+    <span class="c1"># 加载模型和分词器</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+        <span class="s1">'bert-base-uncased'</span>
+    <span class="p">)</span>
+    <span class="c1"># model.eval()  # 切换到推理模式</span>
 
-    # 输入文本
-    text = &quot;这是一个测试句子&quot;
-    inputs = tokenizer(text, return_tensors=&quot;pt&quot;)
+    <span class="c1"># 输入文本</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="s2">"这是一个测试句子"</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
 
-    # 模型推理
-    outputs = model(**inputs)
-    # 输出包括：
-    # - `last_hidden_state`：模型最后一层隐藏状态
-    # - `pooler_output`：句子级别的表示
-    print(outputs.last_hidden_state.shape)  #torch.Size([2, 16, 768])
+    <span class="c1"># 模型推理</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span>
+    <span class="c1"># 输出包括：</span>
+    <span class="c1"># - `last_hidden_state`：模型最后一层隐藏状态</span>
+    <span class="c1"># - `pooler_output`：句子级别的表示</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">outputs</span><span class="o">.</span><span class="n">last_hidden_state</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>  <span class="c1">#torch.Size([2, 16, 768])</span>
 
-load_and_run_model()
+<span class="n">load_and_run_model</span><span class="p">()</span>
 </code></pre>
 <p><strong>高级使用</strong></p>
-<pre><code class="language-python">model = AutoModel.from_pretrained(
-    'bert-base-uncased', 
-    device_map=&quot;auto&quot;,         # 自动设备分配
-    torch_dtype=torch.float16, # 使用半精度浮点数减少内存占用
-    # low_cpu_mem_usage=True     # 分批加载模型参数
-).half().to('cuda')
+<pre><code class="language-python hl"><span class="n">model</span> <span class="o">=</span> <span class="n">AutoModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span>
+    <span class="s1">'bert-base-uncased'</span><span class="p">,</span> 
+    <span class="n">device_map</span><span class="o">=</span><span class="s2">"auto"</span><span class="p">,</span>         <span class="c1"># 自动设备分配</span>
+    <span class="n">torch_dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float16</span><span class="p">,</span> <span class="c1"># 使用半精度浮点数减少内存占用</span>
+    <span class="c1"># low_cpu_mem_usage=True     # 分批加载模型参数</span>
+<span class="p">)</span><span class="o">.</span><span class="n">half</span><span class="p">()</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s1">'cuda'</span><span class="p">)</span>
 </code></pre>
 <p>在训练深度学习模型时，float32 类型通常是默认的数据类型。然而，float16 类型的数据占用的内存更少，因此使用 float16 类型可以减少内存使用，可能使模型训练更快。此外，某些特殊的硬件（例如，支持 Tensor Cores 的最新 NVIDIA GPU）可以在 float16 类型上进行更快的数学运算。</p>
 <p>half() 是 PyTorch 中的一个方法，用于将模型的权重和偏置从 float32（也称为 float）类型转换为 float16 类型。这种转换通常被称为 "半精度"（Half-Precision）浮点运算。</p>
 <h3 id="automodelforcausallm">模型 AutoModelForCausalLM</h3>
 <p><code>AutoModelForCausalLM</code>专门用于特定任务（<strong>语言生成任务</strong>）的自动模型工厂类，旨在预测给定文本上下文中的下一个单词或标记。<mark>与AutoModel相比，区别在于有没有lmhead。</mark>AutoModelForCausalLM的模型被预配置为生成模式，具有特定的输出层配置，使其能够预测下一个单词或标记。而AutoModel则更加灵活，适用于从文本分类到实体识别等多种任务。</p>
 <p><strong>基本使用</strong></p>
-<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
 
-# 加载预训练的分词器和模型
-tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
-model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+<span class="c1"># 加载预训练的分词器和模型</span>
+<span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
+<span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
 
-# 编码输入文本，增加返回的张量
-input_text = &quot;The meaning of life is&quot;
-input_ids = tokenizer.encode(input_text, 
-     padding=True, truncation=True, return_tensors=&quot;pt&quot;)
+<span class="c1"># 编码输入文本，增加返回的张量</span>
+<span class="n">input_text</span> <span class="o">=</span> <span class="s2">"The meaning of life is"</span>
+<span class="n">input_ids</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">input_text</span><span class="p">,</span> 
+     <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
 
-# 生成文本
-# 可调参数 max_new_tokens、num_beams、do_sample=True、温度、top_k top_p
-output = model.generate(input_ids, max_length=50)
+<span class="c1"># 生成文本</span>
+<span class="c1"># 可调参数 max_new_tokens、num_beams、do_sample=True、温度、top_k top_p</span>
+<span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
 
-# 解码生成的文本
-decoded_output = tokenizer.decode(output[0])
-print(decoded_output)
+<span class="c1"># 解码生成的文本</span>
+<span class="n">decoded_output</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">output</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">decoded_output</span><span class="p">)</span>
 </code></pre>
 <h4 id="modelgenerate"><mark>model.generate 参数及其释义</mark></h4>
 <blockquote>
@@ -417,76 +500,75 @@ print(decoded_output)
 <h3 id="configuration">Configuration配置详解</h3>
 <p>在 HuggingFace Transformers 中，<code>Configuration</code> 是一个关键组件，用于定义模型的结构及其行为。通过 <code>Configuration</code>，我们可以了解预训练模型的默认配置，也可以根据任务需求调整模型参数。</p>
 <p><strong>基本使用</strong></p>
-<pre><code class="language-python">from transformers import AutoConfig
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoConfig</span>
 
-def load_model_config():
-    # 加载预训练模型的配置
-    config = AutoConfig.from_pretrained(&quot;bert-base-chinese&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">load_model_config</span><span class="p">():</span>
+    <span class="c1"># 加载预训练模型的配置</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">AutoConfig</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
 
-    # 查看模型参数
-    print(f&quot;隐藏层大小: {config.hidden_size}&quot;)
-    print(f&quot;注意力头数: {config.num_attention_heads}&quot;)
-    print(f&quot;隐藏层数量: {config.num_hidden_layers}&quot;)
-    print(f&quot;最大位置编码: {config.max_position_embeddings}&quot;)
+    <span class="c1"># 查看模型参数</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"隐藏层大小: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">hidden_size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"注意力头数: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">num_attention_heads</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"隐藏层数量: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">num_hidden_layers</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"最大位置编码: </span><span class="si">{</span><span class="n">config</span><span class="o">.</span><span class="n">max_position_embeddings</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-load_model_config()
+<span class="n">load_model_config</span><span class="p">()</span>
 </code></pre>
 <p>配置的保存与加载</p>
-<pre><code class="language-python"># 保存配置到本地
-config.save_pretrained(&quot;./custom_config&quot;)
+<pre><code class="language-python hl"><span class="c1"># 保存配置到本地</span>
+<span class="n">config</span><span class="o">.</span><span class="n">save_pretrained</span><span class="p">(</span><span class="s2">"./custom_config"</span><span class="p">)</span>
 
-# 从本地加载配置
-new_config = AutoConfig.from_pretrained(&quot;./custom_config&quot;)
-print(f&quot;加载的配置: {new_config}&quot;)
+<span class="c1"># 从本地加载配置</span>
+<span class="n">new_config</span> <span class="o">=</span> <span class="n">AutoConfig</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"./custom_config"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"加载的配置: </span><span class="si">{</span><span class="n">new_config</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre>
 <h3 id="dataset">Dataset 数据加载与预处理</h3>
 <p><a href="https://www.yuque.com/ningshixian/epwt8c/mcogunubd7y7ha17?singleDoc#">https://www.yuque.com/ningshixian/epwt8c/mcogunubd7y7ha17?singleDoc#</a> 《🤗HuggingFace-Dataset》</p>
 <h3 id="pipeline">Pipeline 快速入门</h3>
 <p><code>Pipeline</code> 封装了预处理、模型加载和后处理的完整流程，非常适合快速构建原型。以下是常见任务的 Pipeline 示例：<a href="https://github.com/zyds/transformers-code/tree/master/02-NLP%20Tasks">https://github.com/zyds/transformers-code/tree/master/02-NLP%20Tasks</a></p>
-<pre><code class="language-python">from transformers import pipeline
-from transformers.pipelines import SUPPORTED_TASKS
-print(SUPPORTED_TASKS.keys())
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">pipeline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers.pipelines</span><span class="w"> </span><span class="kn">import</span> <span class="n">SUPPORTED_TASKS</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">SUPPORTED_TASKS</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
-def pipeline_examples():
-    &quot;&quot;&quot;常见任务Pipeline示例&quot;&quot;&quot;
+<span class="k">def</span><span class="w"> </span><span class="nf">pipeline_examples</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""常见任务Pipeline示例"""</span>
 
-    # 1. 情感分析
-    sentiment_analyzer = pipeline(&quot;sentiment-analysis&quot;)
-    result = sentiment_analyzer(&quot;这个产品非常好用！&quot;)
-    print(f&quot;情感分析结果：{result}&quot;)
+    <span class="c1"># 1. 情感分析</span>
+    <span class="n">sentiment_analyzer</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"sentiment-analysis"</span><span class="p">)</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">sentiment_analyzer</span><span class="p">(</span><span class="s2">"这个产品非常好用！"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"情感分析结果：</span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    # 2. 文本生成
-    # 填充预设的模板 (prompt)、预测文本中被遮掩掉的词语（&quot;fill-mask&quot;）
-    generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2-chinese&quot;)
-    text = generator(&quot;人工智能正在&quot;, max_length=50)
-    print(f&quot;生成文本：{text}&quot;)
+    <span class="c1"># 2. 文本生成</span>
+    <span class="c1"># 填充预设的模板 (prompt)、预测文本中被遮掩掉的词语（"fill-mask"）</span>
+    <span class="n">generator</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"text-generation"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"gpt2-chinese"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">generator</span><span class="p">(</span><span class="s2">"人工智能正在"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"生成文本：</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    # 3. 命名实体识别
-    ner = pipeline(&quot;ner&quot;, model=&quot;bert-base-chinese&quot;)
-    entities = ner(&quot;华为总部位于深圳&quot;)
-    print(f&quot;识别实体：{entities}&quot;)
+    <span class="c1"># 3. 命名实体识别</span>
+    <span class="n">ner</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"ner"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
+    <span class="n">entities</span> <span class="o">=</span> <span class="n">ner</span><span class="p">(</span><span class="s2">"华为总部位于深圳"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"识别实体：</span><span class="si">{</span><span class="n">entities</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    # 4. 问答系统
-    qa = pipeline(&quot;question-answering&quot;, model=&quot;bert-base-chinese&quot;)
-    context = &quot;北京是中国的首都，上海是中国最大的经济中心。&quot;
-    question = &quot;中国的首都是哪里？&quot;
-    answer = qa(question=question, context=context)
-    print(f&quot;问答结果：{answer}&quot;)
+    <span class="c1"># 4. 问答系统</span>
+    <span class="n">qa</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"question-answering"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"bert-base-chinese"</span><span class="p">)</span>
+    <span class="n">context</span> <span class="o">=</span> <span class="s2">"北京是中国的首都，上海是中国最大的经济中心。"</span>
+    <span class="n">question</span> <span class="o">=</span> <span class="s2">"中国的首都是哪里？"</span>
+    <span class="n">answer</span> <span class="o">=</span> <span class="n">qa</span><span class="p">(</span><span class="n">question</span><span class="o">=</span><span class="n">question</span><span class="p">,</span> <span class="n">context</span><span class="o">=</span><span class="n">context</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"问答结果：</span><span class="si">{</span><span class="n">answer</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    # 文本分类。这种方式，必须同时指定model和tokenizer
-    model = AutoModelForSequenceClassification.from_pretrained(&quot;uer/roberta-base-finetuned-dianping-chinese&quot;)
-    tokenizer = AutoTokenizer.from_pretrained(&quot;uer/roberta-base-finetuned-dianping-chinese&quot;)
-    pipe = pipeline(&quot;text-classification&quot;, model=model, tokenizer=tokenizer, device=0)
+    <span class="c1"># 文本分类。这种方式，必须同时指定model和tokenizer</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"uer/roberta-base-finetuned-dianping-chinese"</span><span class="p">)</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"uer/roberta-base-finetuned-dianping-chinese"</span><span class="p">)</span>
+    <span class="n">pipe</span> <span class="o">=</span> <span class="n">pipeline</span><span class="p">(</span><span class="s2">"text-classification"</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span>
 
-    # 其他
-    # ● summarization （自动摘要）
-    # ● translation （机器翻译）
-    # ● zero-shot-classification （零训练样本分类）
+    <span class="c1"># 其他</span>
+    <span class="c1"># ● summarization （自动摘要）</span>
+    <span class="c1"># ● translation （机器翻译）</span>
+    <span class="c1"># ● zero-shot-classification （零训练样本分类）</span>
 
-# 使用示例
-if __name__ == &quot;__main__&quot;:
-    pipeline_examples()
-
+<span class="c1"># 使用示例</span>
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">pipeline_examples</span><span class="p">()</span>
 </code></pre>
 <p>:::warning
 <strong>这些 pipeline 背后做了什么？</strong></p>
@@ -507,59 +589,59 @@ if __name__ == &quot;__main__&quot;:
 </blockquote>
 <h3 id="gpt2">使用 GPT2 进行文本生成</h3>
 <p>以下是使用 GPT2 模型进行文本生成的基本示例：</p>
-<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AutoModelForCausalLM</span><span class="p">,</span> <span class="n">AutoTokenizer</span>
 
-def basic_text_generation():
-    # 加载 GPT2 模型和分词器
-    tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
-    model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+<span class="k">def</span><span class="w"> </span><span class="nf">basic_text_generation</span><span class="p">():</span>
+    <span class="c1"># 加载 GPT2 模型和分词器</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
 
-    # 输入提示文本
-    prompt = &quot;Once upon a time,&quot;
+    <span class="c1"># 输入提示文本</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="s2">"Once upon a time,"</span>
 
-    # 编码输入
-    inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;)
+    <span class="c1"># 编码输入</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
 
-    # 生成文本
-    outputs = model.generate(
-        inputs[&quot;input_ids&quot;], 
-        max_length=50,  # 最大生成长度
-        num_return_sequences=1,  # 返回的生成文本数量
-        no_repeat_ngram_size=2  # 避免重复 n-gram
-    )
+    <span class="c1"># 生成文本</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span>
+        <span class="n">inputs</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">],</span> 
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># 最大生成长度</span>
+        <span class="n">num_return_sequences</span><span class="o">=</span><span class="mi">1</span><span class="p">,</span>  <span class="c1"># 返回的生成文本数量</span>
+        <span class="n">no_repeat_ngram_size</span><span class="o">=</span><span class="mi">2</span>  <span class="c1"># 避免重复 n-gram</span>
+    <span class="p">)</span>
 
-    # 解码生成结果
-    generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
-    print(f&quot;生成的文本: {generated_text}&quot;)
+    <span class="c1"># 解码生成结果</span>
+    <span class="n">generated_text</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"生成的文本: </span><span class="si">{</span><span class="n">generated_text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-    basic_text_generation()
+    <span class="n">basic_text_generation</span><span class="p">()</span>
 </code></pre>
 <p><strong>运行结果如下：</strong>\
 <img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1745747993842-e746837b-1752-40ba-bd9c-a8a09e813863.webp" /></p>
 <h3 id="_11">调整生成策略</h3>
 <p>通过调整采样策略，我们可以控制生成文本的多样性和连贯性。</p>
-<pre><code class="language-python">def advanced_text_generation():
-    tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
-    model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">advanced_text_generation</span><span class="p">():</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForCausalLM</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
 
-    prompt = &quot;Artificial intelligence is&quot;
-    inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;)
+    <span class="n">prompt</span> <span class="o">=</span> <span class="s2">"Artificial intelligence is"</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">prompt</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
 
-    # 使用不同采样策略生成文本
-    outputs = model.generate(
-        inputs[&quot;input_ids&quot;],
-        max_length=50,
-        do_sample=True,  # 启用采样
-        top_k=50,  # Top-K 采样
-        top_p=0.9,  # Top-P 采样
-        temperature=0.7,  # 调整温度
-        repetition_penalty=1.2  # 重复惩罚
-    )
+    <span class="c1"># 使用不同采样策略生成文本</span>
+    <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">generate</span><span class="p">(</span>
+        <span class="n">inputs</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">],</span>
+        <span class="n">max_length</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>
+        <span class="n">do_sample</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># 启用采样</span>
+        <span class="n">top_k</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span>  <span class="c1"># Top-K 采样</span>
+        <span class="n">top_p</span><span class="o">=</span><span class="mf">0.9</span><span class="p">,</span>  <span class="c1"># Top-P 采样</span>
+        <span class="n">temperature</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span>  <span class="c1"># 调整温度</span>
+        <span class="n">repetition_penalty</span><span class="o">=</span><span class="mf">1.2</span>  <span class="c1"># 重复惩罚</span>
+    <span class="p">)</span>
 
-    generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
-    print(f&quot;生成的文本: {generated_text}&quot;)
+    <span class="n">generated_text</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="n">outputs</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">skip_special_tokens</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"生成的文本: </span><span class="si">{</span><span class="n">generated_text</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-advanced_text_generation()
+<span class="n">advanced_text_generation</span><span class="p">()</span>
 </code></pre>
 <h2 id="_12">五、训练&amp;微调🔥</h2>
 <p>微调的流程通常包括以下步骤：</p>
@@ -571,172 +653,172 @@ advanced_text_generation()
 </ol>
 <h3 id="trainer"><code>Trainer</code>模型微调</h3>
 <p>以下是一个完整的微调示例，我们将对一个中文情感分析数据集进行微调。</p>
-<pre><code class="language-python">from transformers import (
-    AutoTokenizer,
-    AutoModelForSequenceClassification,
-    Trainer,
-    TrainingArguments,
-)
-from datasets import load_dataset
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
+    <span class="n">AutoTokenizer</span><span class="p">,</span>
+    <span class="n">AutoModelForSequenceClassification</span><span class="p">,</span>
+    <span class="n">Trainer</span><span class="p">,</span>
+    <span class="n">TrainingArguments</span><span class="p">,</span>
+<span class="p">)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datasets</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_dataset</span>
 
-def fine_tune_model():
-    # 1. 加载预训练模型和分词器
-    model_name = &quot;bert-base-chinese&quot;
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+<span class="k">def</span><span class="w"> </span><span class="nf">fine_tune_model</span><span class="p">():</span>
+    <span class="c1"># 1. 加载预训练模型和分词器</span>
+    <span class="n">model_name</span> <span class="o">=</span> <span class="s2">"bert-base-chinese"</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
-    # 2. 加载数据集
-    dataset = load_dataset(&quot;seamew/ChnSentiCorp&quot;)
+    <span class="c1"># 2. 加载数据集</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"seamew/ChnSentiCorp"</span><span class="p">)</span>
 
-    # 3. 数据预处理
-    def preprocess_function(examples):
-        return tokenizer(examples[&quot;text&quot;], truncation=True, padding=&quot;max_length&quot;, max_length=128)
+    <span class="c1"># 3. 数据预处理</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">preprocess_function</span><span class="p">(</span><span class="n">examples</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">examples</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"max_length"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
 
-    encoded_dataset = dataset.map(preprocess_function, batched=True)
-    encoded_dataset.set_format(type=&quot;torch&quot;, columns=[&quot;input_ids&quot;, &quot;attention_mask&quot;, &quot;label&quot;])
+    <span class="n">encoded_dataset</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">preprocess_function</span><span class="p">,</span> <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">encoded_dataset</span><span class="o">.</span><span class="n">set_format</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">,</span> <span class="s2">"attention_mask"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span>
 
-    # 4. 定义训练参数
-    training_args = TrainingArguments(
-        output_dir=&quot;./results&quot;,             # 模型保存路径
-        evaluation_strategy=&quot;epoch&quot;,       # 每个 epoch 进行评估
-        save_strategy=&quot;epoch&quot;,             # 每个 epoch 保存模型
-        learning_rate=2e-5,                # 学习率
-        per_device_train_batch_size=16,    # 每个设备上的训练批次大小
-        per_device_eval_batch_size=64,     # 每个设备上的评估批次大小
-        num_train_epochs=3,                # 训练轮数
-        weight_decay=0.01,                 # 权重衰减
-        logging_dir=&quot;./logs&quot;,              # 日志路径
-        logging_steps=10,                  # 日志记录步数
-        load_best_model_at_end=True,       # 训练结束时加载最优模型
-        metric_for_best_model=&quot;accuracy&quot;,  # 评估指标
-    )
+    <span class="c1"># 4. 定义训练参数</span>
+    <span class="n">training_args</span> <span class="o">=</span> <span class="n">TrainingArguments</span><span class="p">(</span>
+        <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./results"</span><span class="p">,</span>             <span class="c1"># 模型保存路径</span>
+        <span class="n">evaluation_strategy</span><span class="o">=</span><span class="s2">"epoch"</span><span class="p">,</span>       <span class="c1"># 每个 epoch 进行评估</span>
+        <span class="n">save_strategy</span><span class="o">=</span><span class="s2">"epoch"</span><span class="p">,</span>             <span class="c1"># 每个 epoch 保存模型</span>
+        <span class="n">learning_rate</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">,</span>                <span class="c1"># 学习率</span>
+        <span class="n">per_device_train_batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>    <span class="c1"># 每个设备上的训练批次大小</span>
+        <span class="n">per_device_eval_batch_size</span><span class="o">=</span><span class="mi">64</span><span class="p">,</span>     <span class="c1"># 每个设备上的评估批次大小</span>
+        <span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>                <span class="c1"># 训练轮数</span>
+        <span class="n">weight_decay</span><span class="o">=</span><span class="mf">0.01</span><span class="p">,</span>                 <span class="c1"># 权重衰减</span>
+        <span class="n">logging_dir</span><span class="o">=</span><span class="s2">"./logs"</span><span class="p">,</span>              <span class="c1"># 日志路径</span>
+        <span class="n">logging_steps</span><span class="o">=</span><span class="mi">10</span><span class="p">,</span>                  <span class="c1"># 日志记录步数</span>
+        <span class="n">load_best_model_at_end</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>       <span class="c1"># 训练结束时加载最优模型</span>
+        <span class="n">metric_for_best_model</span><span class="o">=</span><span class="s2">"accuracy"</span><span class="p">,</span>  <span class="c1"># 评估指标</span>
+    <span class="p">)</span>
 
-    # 5. 定义评估指标
-    def compute_metrics(eval_pred):
-        from sklearn.metrics import accuracy_score
-        logits, labels = eval_pred
-        predictions = logits.argmax(axis=-1)
-        return {
-   &quot;accuracy&quot;: accuracy_score(labels, predictions)}
+    <span class="c1"># 5. 定义评估指标</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">compute_metrics</span><span class="p">(</span><span class="n">eval_pred</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">sklearn.metrics</span><span class="w"> </span><span class="kn">import</span> <span class="n">accuracy_score</span>
+        <span class="n">logits</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">eval_pred</span>
+        <span class="n">predictions</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">axis</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="k">return</span> <span class="p">{</span>
+   <span class="s2">"accuracy"</span><span class="p">:</span> <span class="n">accuracy_score</span><span class="p">(</span><span class="n">labels</span><span class="p">,</span> <span class="n">predictions</span><span class="p">)}</span>
 
-    # 6. 初始化 Trainer
-    trainer = Trainer(
-        model=model,
-        args=training_args,
-        train_dataset=encoded_dataset[&quot;train&quot;],
-        eval_dataset=encoded_dataset[&quot;test&quot;],
-        tokenizer=tokenizer,
-        compute_metrics=compute_metrics,
-    )
+    <span class="c1"># 6. 初始化 Trainer</span>
+    <span class="n">trainer</span> <span class="o">=</span> <span class="n">Trainer</span><span class="p">(</span>
+        <span class="n">model</span><span class="o">=</span><span class="n">model</span><span class="p">,</span>
+        <span class="n">args</span><span class="o">=</span><span class="n">training_args</span><span class="p">,</span>
+        <span class="n">train_dataset</span><span class="o">=</span><span class="n">encoded_dataset</span><span class="p">[</span><span class="s2">"train"</span><span class="p">],</span>
+        <span class="n">eval_dataset</span><span class="o">=</span><span class="n">encoded_dataset</span><span class="p">[</span><span class="s2">"test"</span><span class="p">],</span>
+        <span class="n">tokenizer</span><span class="o">=</span><span class="n">tokenizer</span><span class="p">,</span>
+        <span class="n">compute_metrics</span><span class="o">=</span><span class="n">compute_metrics</span><span class="p">,</span>
+    <span class="p">)</span>
 
-    # 7. 开始训练
-    trainer.train()
+    <span class="c1"># 7. 开始训练</span>
+    <span class="n">trainer</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
 
-    # 8. 保存模型
-    trainer.save_model(&quot;./fine_tuned_model&quot;)
+    <span class="c1"># 8. 保存模型</span>
+    <span class="n">trainer</span><span class="o">.</span><span class="n">save_model</span><span class="p">(</span><span class="s2">"./fine_tuned_model"</span><span class="p">)</span>
 
-fine_tune_model()
+<span class="n">fine_tune_model</span><span class="p">()</span>
 </code></pre>
 <h3 id="_13">自定义训练循环</h3>
 <p>除了使用 <code>Trainer</code>，我们也可以手动实现训练循环，以便对模型训练的细节进行更灵活的控制。</p>
-<pre><code class="language-python">import torch
-from torch.utils.data import DataLoader
-from transformers import AdamW
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">torch.utils.data</span><span class="w"> </span><span class="kn">import</span> <span class="n">DataLoader</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">AdamW</span>
 
-def custom_training_loop():
-    # 1. 加载模型和分词器
-    model_name = &quot;bert-base-chinese&quot;
-    tokenizer = AutoTokenizer.from_pretrained(model_name)
-    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+<span class="k">def</span><span class="w"> </span><span class="nf">custom_training_loop</span><span class="p">():</span>
+    <span class="c1"># 1. 加载模型和分词器</span>
+    <span class="n">model_name</span> <span class="o">=</span> <span class="s2">"bert-base-chinese"</span>
+    <span class="n">tokenizer</span> <span class="o">=</span> <span class="n">AutoTokenizer</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">)</span>
+    <span class="n">model</span> <span class="o">=</span> <span class="n">AutoModelForSequenceClassification</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="n">model_name</span><span class="p">,</span> <span class="n">num_labels</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
 
-    if torch.cuda.is_available():
-        model = model.cuda()
+    <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">model</span><span class="o">.</span><span class="n">cuda</span><span class="p">()</span>
 
-    # 2. 加载数据集并预处理
-    dataset = load_dataset(&quot;seamew/ChnSentiCorp&quot;)
-    def preprocess_function(examples):
-        return tokenizer(examples[&quot;text&quot;], truncation=True, padding=&quot;max_length&quot;, max_length=128)
-    encoded_dataset = dataset.map(preprocess_function, batched=True)
-    encoded_dataset.set_format(type=&quot;torch&quot;, columns=[&quot;input_ids&quot;, &quot;attention_mask&quot;, &quot;label&quot;])
+    <span class="c1"># 2. 加载数据集并预处理</span>
+    <span class="n">dataset</span> <span class="o">=</span> <span class="n">load_dataset</span><span class="p">(</span><span class="s2">"seamew/ChnSentiCorp"</span><span class="p">)</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">preprocess_function</span><span class="p">(</span><span class="n">examples</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">examples</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="s2">"max_length"</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">128</span><span class="p">)</span>
+    <span class="n">encoded_dataset</span> <span class="o">=</span> <span class="n">dataset</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">preprocess_function</span><span class="p">,</span> <span class="n">batched</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">encoded_dataset</span><span class="o">.</span><span class="n">set_format</span><span class="p">(</span><span class="nb">type</span><span class="o">=</span><span class="s2">"torch"</span><span class="p">,</span> <span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">"input_ids"</span><span class="p">,</span> <span class="s2">"attention_mask"</span><span class="p">,</span> <span class="s2">"label"</span><span class="p">])</span>
 
-    # 3. 创建 DataLoader
-    train_loader = DataLoader(encoded_dataset[&quot;train&quot;], batch_size=16, shuffle=True)
+    <span class="c1"># 3. 创建 DataLoader</span>
+    <span class="n">train_loader</span> <span class="o">=</span> <span class="n">DataLoader</span><span class="p">(</span><span class="n">encoded_dataset</span><span class="p">[</span><span class="s2">"train"</span><span class="p">],</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span> <span class="n">shuffle</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
-    # 4. 定义优化器
-    optimizer = AdamW(model.parameters(), lr=2e-5)
+    <span class="c1"># 4. 定义优化器</span>
+    <span class="n">optimizer</span> <span class="o">=</span> <span class="n">AdamW</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">parameters</span><span class="p">(),</span> <span class="n">lr</span><span class="o">=</span><span class="mf">2e-5</span><span class="p">)</span>
 
-    # 5. 开始训练
-    model.train()
-    for epoch in range(3):  # 训练 3 个 epoch
-        for batch in train_loader:
-            if torch.cuda.is_available():
-                batch = {k: v.cuda() for k, v in batch.items()}
-            optimizer.zero_grad()
-            outputs = model(**batch)
-            loss = outputs.loss
-            loss.backward()
-            optimizer.step()
-            if global_step % log_step == 0:
-                print(f&quot;ep: {ep}, global_step: {global_step}, loss: {output.loss.item()}&quot;)
-            global_step += 1
-        # clf = evaluate()
-        # print(f&quot;ep: {ep}, {clf}&quot;)
-        print(f&quot;Epoch {epoch + 1} completed. Loss: {loss.item()}&quot;)
+    <span class="c1"># 5. 开始训练</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>  <span class="c1"># 训练 3 个 epoch</span>
+        <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+                <span class="n">batch</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">cuda</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">batch</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+            <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">batch</span><span class="p">)</span>
+            <span class="n">loss</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">loss</span>
+            <span class="n">loss</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>
+            <span class="n">optimizer</span><span class="o">.</span><span class="n">step</span><span class="p">()</span>
+            <span class="k">if</span> <span class="n">global_step</span> <span class="o">%</span> <span class="n">log_step</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+                <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ep: </span><span class="si">{</span><span class="n">ep</span><span class="si">}</span><span class="s2">, global_step: </span><span class="si">{</span><span class="n">global_step</span><span class="si">}</span><span class="s2">, loss: </span><span class="si">{</span><span class="n">output</span><span class="o">.</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="n">global_step</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="c1"># clf = evaluate()</span>
+        <span class="c1"># print(f"ep: {ep}, {clf}")</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Epoch </span><span class="si">{</span><span class="n">epoch</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="s2"> completed. Loss: </span><span class="si">{</span><span class="n">loss</span><span class="o">.</span><span class="n">item</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
-custom_training_loop()
+<span class="n">custom_training_loop</span><span class="p">()</span>
 </code></pre>
 <h3 id="_14">模型评估&amp;结果可视化</h3>
-<pre><code class="language-python">import evaluate
-evaluate.list_evaluation_modules()
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">evaluate</span>
+<span class="n">evaluate</span><span class="o">.</span><span class="n">list_evaluation_modules</span><span class="p">()</span>
 
-accuracy = evaluate.load(&quot;accuracy&quot;)
-results = accuracy.compute(references=[0, 1, 2, 0, 1, 2], predictions=[0, 1, 1, 2, 1, 0])
-print(results)
+<span class="n">accuracy</span> <span class="o">=</span> <span class="n">evaluate</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"accuracy"</span><span class="p">)</span>
+<span class="n">results</span> <span class="o">=</span> <span class="n">accuracy</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="n">predictions</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
 
-# 多个评估指标计算
-clf_metrics = evaluate.combine([&quot;accuracy&quot;, &quot;f1&quot;, &quot;recall&quot;, &quot;precision&quot;])
-clf_metrics.compute(predictions=[0, 1, 0], references=[0, 1, 1])
+<span class="c1"># 多个评估指标计算</span>
+<span class="n">clf_metrics</span> <span class="o">=</span> <span class="n">evaluate</span><span class="o">.</span><span class="n">combine</span><span class="p">([</span><span class="s2">"accuracy"</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">,</span> <span class="s2">"recall"</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">])</span>
+<span class="n">clf_metrics</span><span class="o">.</span><span class="n">compute</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="n">references</span><span class="o">=</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
 
-def evaluate():
-    model.eval()
-    with torch.inference_mode():
-        for batch in validloader:
-            if torch.cuda.is_available():
-                batch = {k: v.cuda() for k, v in batch.items()}
-            output = model(**batch)
-            pred = torch.argmax(output.logits, dim=-1)
-            clf_metrics.add_batch(predictions=pred.long(), references=batch[&quot;labels&quot;].long())
-    return clf_metrics.compute()
+<span class="k">def</span><span class="w"> </span><span class="nf">evaluate</span><span class="p">():</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">validloader</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+                <span class="n">batch</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">cuda</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">batch</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+            <span class="n">output</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">batch</span><span class="p">)</span>
+            <span class="n">pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">clf_metrics</span><span class="o">.</span><span class="n">add_batch</span><span class="p">(</span><span class="n">predictions</span><span class="o">=</span><span class="n">pred</span><span class="o">.</span><span class="n">long</span><span class="p">(),</span> <span class="n">references</span><span class="o">=</span><span class="n">batch</span><span class="p">[</span><span class="s2">"labels"</span><span class="p">]</span><span class="o">.</span><span class="n">long</span><span class="p">())</span>
+    <span class="k">return</span> <span class="n">clf_metrics</span><span class="o">.</span><span class="n">compute</span><span class="p">()</span>
 
-model.train()
-for epoch in range(3):  # 训练 3 个 epoch
-    ....
-    clf = evaluate()
-    print(f&quot;ep: {ep}, {clf}&quot;)
+<span class="n">model</span><span class="o">.</span><span class="n">train</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">epoch</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>  <span class="c1"># 训练 3 个 epoch</span>
+    <span class="o">....</span>
+    <span class="n">clf</span> <span class="o">=</span> <span class="n">evaluate</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ep: </span><span class="si">{</span><span class="n">ep</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">clf</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre>
 <p>评估结果对比可视化</p>
-<pre><code class="language-python">from evaluate.visualization import radar_plot   # 目前只支持雷达图
-data = [
-   {&quot;accuracy&quot;: 0.99, &quot;precision&quot;: 0.8, &quot;f1&quot;: 0.95, &quot;latency_in_seconds&quot;: 33.6},
-   {&quot;accuracy&quot;: 0.98, &quot;precision&quot;: 0.87, &quot;f1&quot;: 0.91, &quot;latency_in_seconds&quot;: 11.2},
-   {&quot;accuracy&quot;: 0.98, &quot;precision&quot;: 0.78, &quot;f1&quot;: 0.88, &quot;latency_in_seconds&quot;: 87.6}, 
-   {&quot;accuracy&quot;: 0.88, &quot;precision&quot;: 0.78, &quot;f1&quot;: 0.81, &quot;latency_in_seconds&quot;: 101.6}
-   ]
-model_names = [&quot;Model 1&quot;, &quot;Model 2&quot;, &quot;Model 3&quot;, &quot;Model 4&quot;]
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">evaluate.visualization</span><span class="w"> </span><span class="kn">import</span> <span class="n">radar_plot</span>   <span class="c1"># 目前只支持雷达图</span>
+<span class="n">data</span> <span class="o">=</span> <span class="p">[</span>
+   <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="mf">0.99</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.8</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.95</span><span class="p">,</span> <span class="s2">"latency_in_seconds"</span><span class="p">:</span> <span class="mf">33.6</span><span class="p">},</span>
+   <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="mf">0.98</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.87</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.91</span><span class="p">,</span> <span class="s2">"latency_in_seconds"</span><span class="p">:</span> <span class="mf">11.2</span><span class="p">},</span>
+   <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="mf">0.98</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.78</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.88</span><span class="p">,</span> <span class="s2">"latency_in_seconds"</span><span class="p">:</span> <span class="mf">87.6</span><span class="p">},</span> 
+   <span class="p">{</span><span class="s2">"accuracy"</span><span class="p">:</span> <span class="mf">0.88</span><span class="p">,</span> <span class="s2">"precision"</span><span class="p">:</span> <span class="mf">0.78</span><span class="p">,</span> <span class="s2">"f1"</span><span class="p">:</span> <span class="mf">0.81</span><span class="p">,</span> <span class="s2">"latency_in_seconds"</span><span class="p">:</span> <span class="mf">101.6</span><span class="p">}</span>
+   <span class="p">]</span>
+<span class="n">model_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Model 1"</span><span class="p">,</span> <span class="s2">"Model 2"</span><span class="p">,</span> <span class="s2">"Model 3"</span><span class="p">,</span> <span class="s2">"Model 4"</span><span class="p">]</span>
 
-plot = radar_plot(data=data, model_names=model_names)
+<span class="n">plot</span> <span class="o">=</span> <span class="n">radar_plot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span> <span class="n">model_names</span><span class="o">=</span><span class="n">model_names</span><span class="p">)</span>
 </code></pre>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745805731326-d2b7434a-6159-4f88-a576-4e493995ac74.png" /></p>
 <h3 id="_15">模型预测</h3>
-<pre><code class="language-python">sen = &quot;我觉得这家酒店不错，饭很好吃！&quot;
-id2_label = {0: &quot;差评！&quot;, 1: &quot;好评！&quot;}
-model.eval()
-with torch.inference_mode():
-    inputs = tokenizer(sen, return_tensors=&quot;pt&quot;)
-    inputs = {k: v.cuda() for k, v in inputs.items()}
-    logits = model(**inputs).logits
-    pred = torch.argmax(logits, dim=-1)
-    print(f&quot;输入：{sen}\n模型预测结果:{id2_label.get(pred.item())}&quot;)
+<pre><code class="language-python hl"><span class="n">sen</span> <span class="o">=</span> <span class="s2">"我觉得这家酒店不错，饭很好吃！"</span>
+<span class="n">id2_label</span> <span class="o">=</span> <span class="p">{</span><span class="mi">0</span><span class="p">:</span> <span class="s2">"差评！"</span><span class="p">,</span> <span class="mi">1</span><span class="p">:</span> <span class="s2">"好评！"</span><span class="p">}</span>
+<span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+<span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">inference_mode</span><span class="p">():</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">sen</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">)</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="p">{</span><span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="o">.</span><span class="n">cuda</span><span class="p">()</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">inputs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+    <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">inputs</span><span class="p">)</span><span class="o">.</span><span class="n">logits</span>
+    <span class="n">pred</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"输入：</span><span class="si">{</span><span class="n">sen</span><span class="si">}</span><span class="se">\n</span><span class="s2">模型预测结果:</span><span class="si">{</span><span class="n">id2_label</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pred</span><span class="o">.</span><span class="n">item</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre>
 <h2 id="_16">六、工程实践经验 🔧</h2>
 <p>在实际项目中，NLP 模型的训练和推理往往会遇到各种挑战，例如内存不足、训练速度缓慢、模型效果不佳等。为了高效地开发和部署基于 HuggingFace 的 NLP 应用，我们需要掌握工程中的一些优化技巧和问题解决方法。</p>
@@ -744,98 +826,98 @@ with torch.inference_mode():
 <p>深度学习模型通常需要占用大量的 GPU 和 CPU 内存，特别是在使用较大的预训练模型（如 GPT-3、BERT 大型版本）时。以下是几种常见的内存优化方法：</p>
 <h4 id="_17">内存监控</h4>
 <p>在优化前，我们首先需要实时监控内存的使用情况。以下代码展示了如何监控 GPU 和 CPU 的内存使用情况：</p>
-<pre><code class="language-python">import torch
-import psutil
-import os
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">psutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 
-def monitor_memory():
-    &quot;&quot;&quot;监控 GPU 和 CPU 内存使用&quot;&quot;&quot;
-    stats = {
-    }
+<span class="k">def</span><span class="w"> </span><span class="nf">monitor_memory</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""监控 GPU 和 CPU 内存使用"""</span>
+    <span class="n">stats</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="p">}</span>
 
-    # GPU 内存使用
-    if torch.cuda.is_available():
-        stats[&quot;gpu_allocated&quot;] = torch.cuda.memory_allocated() / 1e9  # 转换为 GB
-        stats[&quot;gpu_cached&quot;] = torch.cuda.memory_reserved() / 1e9
-    else:
-        stats[&quot;gpu_allocated&quot;] = &quot;No GPU available&quot;
+    <span class="c1"># GPU 内存使用</span>
+    <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="n">stats</span><span class="p">[</span><span class="s2">"gpu_allocated"</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">memory_allocated</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e9</span>  <span class="c1"># 转换为 GB</span>
+        <span class="n">stats</span><span class="p">[</span><span class="s2">"gpu_cached"</span><span class="p">]</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">memory_reserved</span><span class="p">()</span> <span class="o">/</span> <span class="mf">1e9</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">stats</span><span class="p">[</span><span class="s2">"gpu_allocated"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"No GPU available"</span>
 
-        # CPU 内存使用
-        process = psutil.Process(os.getpid())
-    stats[&quot;cpu_used&quot;] = process.memory_info().rss / 1e9  # 转换为 GB
+        <span class="c1"># CPU 内存使用</span>
+        <span class="n">process</span> <span class="o">=</span> <span class="n">psutil</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">getpid</span><span class="p">())</span>
+    <span class="n">stats</span><span class="p">[</span><span class="s2">"cpu_used"</span><span class="p">]</span> <span class="o">=</span> <span class="n">process</span><span class="o">.</span><span class="n">memory_info</span><span class="p">()</span><span class="o">.</span><span class="n">rss</span> <span class="o">/</span> <span class="mf">1e9</span>  <span class="c1"># 转换为 GB</span>
 
-    return stats
+    <span class="k">return</span> <span class="n">stats</span>
 
-print(monitor_memory())
-# 这段代码可以嵌入到训练或推理脚本中，定期输出内存使用情况，帮助发现内存瓶颈。
+<span class="nb">print</span><span class="p">(</span><span class="n">monitor_memory</span><span class="p">())</span>
+<span class="c1"># 这段代码可以嵌入到训练或推理脚本中，定期输出内存使用情况，帮助发现内存瓶颈。</span>
 </code></pre>
 <h4 id="gpu">GPU 内存优化</h4>
 <p><strong>(1) 混合精度训练：</strong>使用 FP16（半精度）可以显著减少模型的内存占用，同时提升计算速度。HuggingFace 提供了 <code>fp16</code> 参数，支持混合精度训练。</p>
-<pre><code class="language-python">from transformers import TrainingArguments
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainingArguments</span>
 
-training_args = TrainingArguments(
-    output_dir=&quot;./results&quot;,
-    fp16=True,  # 启用混合精度训练
-    per_device_train_batch_size=16,
-    num_train_epochs=3,
-)
+<span class="n">training_args</span> <span class="o">=</span> <span class="n">TrainingArguments</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./results"</span><span class="p">,</span>
+    <span class="n">fp16</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>  <span class="c1"># 启用混合精度训练</span>
+    <span class="n">per_device_train_batch_size</span><span class="o">=</span><span class="mi">16</span><span class="p">,</span>
+    <span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
 </code></pre>
 <p>在自定义训练循环中，可以使用 PyTorch 提供的 <code>torch.cuda.amp</code> 进行混合精度训练：</p>
-<pre><code class="language-python">from torch.cuda.amp import autocast, GradScaler
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">torch.cuda.amp</span><span class="w"> </span><span class="kn">import</span> <span class="n">autocast</span><span class="p">,</span> <span class="n">GradScaler</span>
 
-scaler = GradScaler()  # 创建梯度缩放器
-for batch in train_loader:
-    optimizer.zero_grad()
-    with autocast():  # 自动混合精度
-        outputs = model(**batch)
-        loss = outputs.loss
-    scaler.scale(loss).backward()  # 缩放梯度
-    scaler.step(optimizer)  # 更新梯度
-    scaler.update()
+<span class="n">scaler</span> <span class="o">=</span> <span class="n">GradScaler</span><span class="p">()</span>  <span class="c1"># 创建梯度缩放器</span>
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">train_loader</span><span class="p">:</span>
+    <span class="n">optimizer</span><span class="o">.</span><span class="n">zero_grad</span><span class="p">()</span>
+    <span class="k">with</span> <span class="n">autocast</span><span class="p">():</span>  <span class="c1"># 自动混合精度</span>
+        <span class="n">outputs</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">batch</span><span class="p">)</span>
+        <span class="n">loss</span> <span class="o">=</span> <span class="n">outputs</span><span class="o">.</span><span class="n">loss</span>
+    <span class="n">scaler</span><span class="o">.</span><span class="n">scale</span><span class="p">(</span><span class="n">loss</span><span class="p">)</span><span class="o">.</span><span class="n">backward</span><span class="p">()</span>  <span class="c1"># 缩放梯度</span>
+    <span class="n">scaler</span><span class="o">.</span><span class="n">step</span><span class="p">(</span><span class="n">optimizer</span><span class="p">)</span>  <span class="c1"># 更新梯度</span>
+    <span class="n">scaler</span><span class="o">.</span><span class="n">update</span><span class="p">()</span>
 </code></pre>
 <hr />
 <p><strong>（2）梯度累积：</strong> 当 GPU 内存不足以容纳较大的批次时，可以通过梯度累积实现“虚拟大批量训练”。例如，设置 <code>gradient_accumulation_steps=4</code>，实际批量大小相当于 4 倍的 <code>per_device_train_batch_size</code>。</p>
-<pre><code class="language-python">from transformers import TrainingArguments
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">TrainingArguments</span>
 
-training_args = TrainingArguments(
-    output_dir=&quot;./results&quot;,
-    per_device_train_batch_size=8,
-    gradient_accumulation_steps=4,  # 累积 4 次梯度
-    num_train_epochs=3,
-)
+<span class="n">training_args</span> <span class="o">=</span> <span class="n">TrainingArguments</span><span class="p">(</span>
+    <span class="n">output_dir</span><span class="o">=</span><span class="s2">"./results"</span><span class="p">,</span>
+    <span class="n">per_device_train_batch_size</span><span class="o">=</span><span class="mi">8</span><span class="p">,</span>
+    <span class="n">gradient_accumulation_steps</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span>  <span class="c1"># 累积 4 次梯度</span>
+    <span class="n">num_train_epochs</span><span class="o">=</span><span class="mi">3</span><span class="p">,</span>
+<span class="p">)</span>
 </code></pre>
 <h4 id="_18">清理缓存</h4>
 <p>在训练或推理过程中，及时清理未使用的显存和内存非常重要：</p>
-<pre><code class="language-python">import torch
-import gc
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
 
-def clear_memory():
-    &quot;&quot;&quot;清理 GPU 和 CPU 缓存&quot;&quot;&quot;
-    if torch.cuda.is_available():
-        torch.cuda.empty_cache()  # 清理 GPU 缓存
-    gc.collect()  # 清理 Python 的垃圾回收
+<span class="k">def</span><span class="w"> </span><span class="nf">clear_memory</span><span class="p">():</span>
+<span class="w">    </span><span class="sd">"""清理 GPU 和 CPU 缓存"""</span>
+    <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">():</span>
+        <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">empty_cache</span><span class="p">()</span>  <span class="c1"># 清理 GPU 缓存</span>
+    <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>  <span class="c1"># 清理 Python 的垃圾回收</span>
 </code></pre>
 <h3 id="62">6.2  动态批处理</h3>
 <p>动态批处理根据每个样本的实际长度分组，减少填充（padding）带来的计算浪费，提高 GPU 利用率。</p>
-<pre><code class="language-python">def dynamic_batching(dataset, tokenizer, max_tokens=12000):
-    &quot;&quot;&quot;动态批处理&quot;&quot;&quot;
-    lengths = [len(tokenizer.encode(text)) for text in dataset[&quot;text&quot;]]
-    batches = []
-    current_batch = []
-    current_tokens = 0
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">dynamic_batching</span><span class="p">(</span><span class="n">dataset</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">max_tokens</span><span class="o">=</span><span class="mi">12000</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""动态批处理"""</span>
+    <span class="n">lengths</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">tokenizer</span><span class="o">.</span><span class="n">encode</span><span class="p">(</span><span class="n">text</span><span class="p">))</span> <span class="k">for</span> <span class="n">text</span> <span class="ow">in</span> <span class="n">dataset</span><span class="p">[</span><span class="s2">"text"</span><span class="p">]]</span>
+    <span class="n">batches</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_batch</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_tokens</span> <span class="o">=</span> <span class="mi">0</span>
 
-    for text, length in zip(dataset[&quot;text&quot;], lengths):
-        if current_tokens + length &gt; max_tokens:
-            batches.append(current_batch)
-            current_batch = []
-            current_tokens = 0
-        current_batch.append(text)
-        current_tokens += length
+    <span class="k">for</span> <span class="n">text</span><span class="p">,</span> <span class="n">length</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dataset</span><span class="p">[</span><span class="s2">"text"</span><span class="p">],</span> <span class="n">lengths</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">current_tokens</span> <span class="o">+</span> <span class="n">length</span> <span class="o">&gt;</span> <span class="n">max_tokens</span><span class="p">:</span>
+            <span class="n">batches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_batch</span><span class="p">)</span>
+            <span class="n">current_batch</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">current_tokens</span> <span class="o">=</span> <span class="mi">0</span>
+        <span class="n">current_batch</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+        <span class="n">current_tokens</span> <span class="o">+=</span> <span class="n">length</span>
 
-    if current_batch:
-        batches.append(current_batch)
+    <span class="k">if</span> <span class="n">current_batch</span><span class="p">:</span>
+        <span class="n">batches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_batch</span><span class="p">)</span>
 
-    return batches
+    <span class="k">return</span> <span class="n">batches</span>
 </code></pre>
 <h2 id="_19">常见问题与解决方案</h2>
 <p>在使用 HuggingFace 进行训练或推理时，可能会遇到一些常见问题。以下是常见问题及其解决方法。</p>
@@ -843,11 +925,11 @@ def clear_memory():
 <ol>
 <li>学习率过高导致梯度爆炸可以使用学习率调度器（如 <code>linear</code> 或 <code>cosine</code>）：</li>
 </ol>
-<pre><code class="language-python">from transformers import get_scheduler
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_scheduler</span>
 
-lr_scheduler = get_scheduler(
-    &quot;linear&quot;, optimizer=optimizer, num_warmup_steps=500, num_training_steps=10000
-)
+<span class="n">lr_scheduler</span> <span class="o">=</span> <span class="n">get_scheduler</span><span class="p">(</span>
+    <span class="s2">"linear"</span><span class="p">,</span> <span class="n">optimizer</span><span class="o">=</span><span class="n">optimizer</span><span class="p">,</span> <span class="n">num_warmup_steps</span><span class="o">=</span><span class="mi">500</span><span class="p">,</span> <span class="n">num_training_steps</span><span class="o">=</span><span class="mi">10000</span>
+<span class="p">)</span>
 </code></pre>
 <ol start="2">
 <li>数据质量差（如标签错误、样本分布不平衡）,则需要清洗数据，去除异常样本；</li>
@@ -866,21 +948,21 @@ lr_scheduler = get_scheduler(
 <h3 id="_22">性能调优的经验与方法</h3>
 <h4 id="_23">基准测试</h4>
 <p>在优化模型性能前，需要对训练和推理过程进行基准测试，获取关键性能指标（如延迟、吞吐量、内存占用等）。</p>
-<pre><code class="language-python">import time
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
-def benchmark_inference(model, tokenizer, texts, batch_size=32):
-    &quot;&quot;&quot;评估推理性能&quot;&quot;&quot;
-    inputs = tokenizer(texts, return_tensors=&quot;pt&quot;, padding=True, truncation=True)
-    start_time = time.time()
+<span class="k">def</span><span class="w"> </span><span class="nf">benchmark_inference</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">tokenizer</span><span class="p">,</span> <span class="n">texts</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">32</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""评估推理性能"""</span>
+    <span class="n">inputs</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="p">(</span><span class="n">texts</span><span class="p">,</span> <span class="n">return_tensors</span><span class="o">=</span><span class="s2">"pt"</span><span class="p">,</span> <span class="n">padding</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">truncation</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
 
-    with torch.no_grad():
-        for i in range(0, len(texts), batch_size):
-            batch_inputs = {
-                k: v[i:i+batch_size].to(&quot;cuda&quot;) for k, v in inputs.items()}
-            _ = model(**batch_inputs)
+    <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">texts</span><span class="p">),</span> <span class="n">batch_size</span><span class="p">):</span>
+            <span class="n">batch_inputs</span> <span class="o">=</span> <span class="p">{</span>
+                <span class="n">k</span><span class="p">:</span> <span class="n">v</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span><span class="o">+</span><span class="n">batch_size</span><span class="p">]</span><span class="o">.</span><span class="n">to</span><span class="p">(</span><span class="s2">"cuda"</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">inputs</span><span class="o">.</span><span class="n">items</span><span class="p">()}</span>
+            <span class="n">_</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="o">**</span><span class="n">batch_inputs</span><span class="p">)</span>
 
-    end_time = time.time()
-    print(f&quot;推理耗时: {end_time - start_time:.2f} 秒&quot;)
+    <span class="n">end_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"推理耗时: </span><span class="si">{</span><span class="n">end_time</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start_time</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2"> 秒"</span><span class="p">)</span>
 </code></pre>
 <h4 id="onnx">使用 ONNX 进行推理优化</h4>
 <p>ONNX 是一个跨平台的模型格式，可以显著加速推理过程：</p>
@@ -904,57 +986,57 @@ outputs = ort_session.run(None, {
 <h4 id="git-lfs">Git LFS 模型下载方案（优雅，但不够灵活）</h4>
 <p><a href="https://blog.csdn.net/flyingluohaipeng/article/details/130788293">Git LFS</a>:（Large File Storage，解决git大文件存储问题）把音乐、图片、视频等指定的任意文件存在 Git 仓库之外，而在 Git 仓库中用一个占用空间 1KB 不到的文本指针来代替文件的存在,通过把大文件存储在 Git 仓库之外，可以减小 Git 仓库本身的体积，使克隆 Git 仓库的速度加快，也使得 Git 不会因为仓库中充满大文件而损失性能。</p>
 <p>1、安装</p>
-<pre><code class="language-python"># for linux
-apt-get install git-lfs
-yum install git-lfs
-# for mac
-brew install git-lfs
-#用git-lfs install检查是否正确安装
-git lfs install
+<pre><code class="language-python hl"><span class="c1"># for linux</span>
+<span class="n">apt</span><span class="o">-</span><span class="n">get</span> <span class="n">install</span> <span class="n">git</span><span class="o">-</span><span class="n">lfs</span>
+<span class="n">yum</span> <span class="n">install</span> <span class="n">git</span><span class="o">-</span><span class="n">lfs</span>
+<span class="c1"># for mac</span>
+<span class="n">brew</span> <span class="n">install</span> <span class="n">git</span><span class="o">-</span><span class="n">lfs</span>
+<span class="c1">#用git-lfs install检查是否正确安装</span>
+<span class="n">git</span> <span class="n">lfs</span> <span class="n">install</span>
 </code></pre>
 <p>2、下载HuggingFace文件</p>
-<pre><code class="language-python">git lfs install
-GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/Qwen/Qwen-7B-Chat
+<pre><code class="language-python hl"><span class="n">git</span> <span class="n">lfs</span> <span class="n">install</span>
+<span class="n">GIT_LFS_SKIP_SMUDGE</span><span class="o">=</span><span class="mi">1</span> <span class="n">git</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">huggingface</span><span class="o">.</span><span class="n">co</span><span class="o">/</span><span class="n">Qwen</span><span class="o">/</span><span class="n">Qwen</span><span class="o">-</span><span class="mi">7</span><span class="n">B</span><span class="o">-</span><span class="n">Chat</span>
 
-cd Qwen-7B-Chat
-git lfs pull --include=&quot;*.bin&quot;
+<span class="n">cd</span> <span class="n">Qwen</span><span class="o">-</span><span class="mi">7</span><span class="n">B</span><span class="o">-</span><span class="n">Chat</span>
+<span class="n">git</span> <span class="n">lfs</span> <span class="n">pull</span> <span class="o">--</span><span class="n">include</span><span class="o">=</span><span class="s2">"*.bin"</span>
 </code></pre>
 <p>3、另外一种方式：下载HuggingFace全部文件（包括大小文件）</p>
-<pre><code class="language-python">git lfs install
-git lfs clone https://huggingface.co/Qwen/Qwen-7B-Chat
+<pre><code class="language-python hl"><span class="n">git</span> <span class="n">lfs</span> <span class="n">install</span>
+<span class="n">git</span> <span class="n">lfs</span> <span class="n">clone</span> <span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">huggingface</span><span class="o">.</span><span class="n">co</span><span class="o">/</span><span class="n">Qwen</span><span class="o">/</span><span class="n">Qwen</span><span class="o">-</span><span class="mi">7</span><span class="n">B</span><span class="o">-</span><span class="n">Chat</span>
 </code></pre>
 <p>4、git lfs 下载中断了，继续下载的命令</p>
-<pre><code class="language-python">git lfs fetch
+<pre><code class="language-python hl"><span class="n">git</span> <span class="n">lfs</span> <span class="n">fetch</span>
 </code></pre>
 <p>但是，这种方案也存在着一定的问题，即会下载仓库中的所有文件，会大大延长模型下载的时间。如果想实现模型精确下载，我们还可以借助Hugging Face Hub，下面来介绍这种方案。</p>
 <h4 id="hugging-face">Hugging Face 官网下载（优雅，但需翻墙）</h4>
 <p>1、安装</p>
-<pre><code class="language-python">pip install huggingface_hub
+<pre><code class="language-python hl"><span class="n">pip</span> <span class="n">install</span> <span class="n">huggingface_hub</span>
 </code></pre>
 <p>2、模型下载</p>
-<pre><code class="language-python">#由于snapshot_download函数中默认的下载路径为&quot;https://huggingface.co&quot;，
-#需将镜像网站地址设置为&quot;https://hf-mirror.com&quot;
-$ export HF_ENDPOINT=https://hf-mirror.com
+<pre><code class="language-python hl"><span class="c1">#由于snapshot_download函数中默认的下载路径为"https://huggingface.co"，</span>
+<span class="c1">#需将镜像网站地址设置为"https://hf-mirror.com"</span>
+<span class="err">$</span> <span class="n">export</span> <span class="n">HF_ENDPOINT</span><span class="o">=</span><span class="n">https</span><span class="p">:</span><span class="o">//</span><span class="n">hf</span><span class="o">-</span><span class="n">mirror</span><span class="o">.</span><span class="n">com</span>
 
-from huggingface_hub import snapshot_download
+<span class="kn">from</span><span class="w"> </span><span class="nn">huggingface_hub</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>
 
-snapshot_download(repo_id='THUDM/chatglm3-6b',
-                  repo_type='model',  # 可选 [dataset,model] 
-                  local_dir='./chatglm3-6b', # 下载到本地的路径
-                  resume_download=True, # 断点续传
-                  cache_dir = &quot;/chj/.cache&quot; # 修改模型缓存路径
-                )
+<span class="n">snapshot_download</span><span class="p">(</span><span class="n">repo_id</span><span class="o">=</span><span class="s1">'THUDM/chatglm3-6b'</span><span class="p">,</span>
+                  <span class="n">repo_type</span><span class="o">=</span><span class="s1">'model'</span><span class="p">,</span>  <span class="c1"># 可选 [dataset,model] </span>
+                  <span class="n">local_dir</span><span class="o">=</span><span class="s1">'./chatglm3-6b'</span><span class="p">,</span> <span class="c1"># 下载到本地的路径</span>
+                  <span class="n">resume_download</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="c1"># 断点续传</span>
+                  <span class="n">cache_dir</span> <span class="o">=</span> <span class="s2">"/chj/.cache"</span> <span class="c1"># 修改模型缓存路径</span>
+                <span class="p">)</span>
 </code></pre>
 <p>其中，repo_id为huggingface模型仓库ID，repo_type仓库类型，包含model和data两种，local_dir本地保存路径，如果没有会下载到/root/.cache/huggingface目录下，resume_download为是否断点续传。</p>
 <h4 id="_24">阿里魔搭社区下载（速度贼快）</h4>
 <p>需要按照modelscope包</p>
-<pre><code class="language-python">#pip install modelscope
-from modelscope import snapshot_download
-from modelscope.hub.snapshot_download import snapshot_download
+<pre><code class="language-python hl"><span class="c1">#pip install modelscope</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modelscope</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">modelscope.hub.snapshot_download</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot_download</span>
 
-model_dir = snapshot_download('qwen/Qwen-7B', 
-                              cache_dir='./model_dir', 
-                              revision='master')
+<span class="n">model_dir</span> <span class="o">=</span> <span class="n">snapshot_download</span><span class="p">(</span><span class="s1">'qwen/Qwen-7B'</span><span class="p">,</span> 
+                              <span class="n">cache_dir</span><span class="o">=</span><span class="s1">'./model_dir'</span><span class="p">,</span> 
+                              <span class="n">revision</span><span class="o">=</span><span class="s1">'master'</span><span class="p">)</span>
 </code></pre>
 <p>PS：其实huggingface不能访问的这一阵子，魔搭真的吃了不少流量，只希望模型可以越来越多，希望国产社区越做越好。</p>
 <h2 id="_25">小结 ✨</h2>
@@ -974,7 +1056,6 @@ model_dir = snapshot_download('qwen/Qwen-7B',
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -1033,7 +1114,6 @@ model_dir = snapshot_download('qwen/Qwen-7B',
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
