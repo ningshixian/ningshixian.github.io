@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>历史归档（2018–2023）· ning 的技术空间</title>
+    <style>
+      :root{
+        --page-bg:#33373c; --page-bg2:#26292d;
+        --ink:#2b2b2b; --ink-soft:#555; --muted:#8a8f94;
+        --navy:#12264a; --navy2:#0c1a34;
+        --orange-dark:#c24e08; --gold:#b8860b; --gold-soft:#e8c96a;
+        --green:#5f9e33; --line:#d9dde1; --soft:#f6f8fa; --paper:#ffffff;
+      }
+      *{ box-sizing:border-box; }
+      html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+      body{
+        margin:0;
+        background:linear-gradient(180deg,var(--page-bg) 0%,var(--page-bg2) 100%);
+        background-attachment:fixed;
+        color:var(--ink);
+        font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;
+        font-size:15px; line-height:1.7;
+      }
+      a{ color:#1c5fa8; text-decoration:none; }
+      a:hover{ color:var(--orange-dark); }
+      .wrap{ max-width:1024px; margin:0 auto; background:var(--paper); box-shadow:0 0 34px rgba(0,0,0,.55); min-height:100vh; display:flex; flex-direction:column; }
+      .topbar{ background:#1d2126; color:#c9ced4; font-size:12.5px; display:flex; flex-wrap:wrap; gap:6px 18px; align-items:center; justify-content:space-between; padding:7px 22px; }
+      .topbar .motto{ color:var(--gold-soft); letter-spacing:.06em; }
+      .topbar nav a{ color:#c9ced4; padding:4px 8px; display:inline-block; }
+      .topbar nav a:hover{ color:#fff; }
+      .site-head{
+        padding:26px 36px 20px;
+        background:radial-gradient(600px 190px at 85% -30%, rgba(233,201,106,.20), rgba(233,201,106,0) 70%), linear-gradient(180deg,#fffdf4 0%,#ffffff 78%);
+        border-bottom:3px double #cfd4d9;
+      }
+      .site-head h1{
+        margin:0;
+        font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
+        font-size:38px; font-weight:700; line-height:1.2; letter-spacing:.04em;
+        background:linear-gradient(175deg,#8a5f06 0%,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05 100%);
+        -webkit-background-clip:text; background-clip:text; color:transparent;
+      }
+      .site-head .sub{ margin:8px 0 0; color:var(--ink-soft); font-size:14px; }
+      .toolbar{
+        background:linear-gradient(180deg,var(--navy) 0%,var(--navy2) 100%);
+        padding:14px 36px; display:flex; flex-wrap:wrap; gap:12px 18px;
+        align-items:center; justify-content:space-between;
+        border-bottom:3px solid #081226;
+      }
+      .ypills{ display:flex; flex-wrap:wrap; gap:6px; }
+      .ypill{
+        color:#e8edf5; background:rgba(255,255,255,.08);
+        border:1px solid rgba(255,255,255,.16);
+        border-radius:999px; padding:3px 11px; font-size:12.5px;
+        transition:background .15s,border-color .15s;
+      }
+      .ypill span{ color:var(--gold-soft); margin-left:3px; font-variant-numeric:tabular-nums; }
+      .ypill:hover{ background:rgba(255,255,255,.18); border-color:var(--gold-soft); color:#fff; }
+      .searchbox{ display:flex; align-items:center; gap:8px; flex:1 1 240px; max-width:340px; }
+      .searchbox input{
+        width:100%; padding:6px 12px; border-radius:6px;
+        border:1px solid rgba(255,255,255,.25); background:#fff;
+        color:var(--ink); font-size:13.5px; outline:none;
+      }
+      .searchbox input:focus{ border-color:var(--gold-soft); box-shadow:0 0 0 2px rgba(232,201,106,.35); }
+      main{ flex:1 1 auto; padding:22px 36px 40px; }
+      .summary{ font-size:13px; color:var(--muted); margin:0 0 12px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+      .year-block{ margin-top:22px; }
+      .year-block:first-of-type{ margin-top:6px; }
+      .year-head{
+        margin:0 0 8px; padding:4px 0 6px 12px;
+        font-size:19px; color:var(--navy);
+        border-left:4px solid var(--gold);
+        border-bottom:1px solid var(--line);
+      }
+      .year-head .cnt{ font-size:13px; font-weight:400; color:var(--muted); margin-left:4px; }
+      .list{ display:flex; flex-direction:column; }
+      .row{
+        display:grid; grid-template-columns:108px 1fr 24px; gap:10px; align-items:baseline;
+        padding:8px 10px; border-bottom:1px dashed var(--line); color:var(--ink);
+        border-radius:4px; transition:background .12s;
+      }
+      .row:hover{ background:#fdf6dd; color:var(--orange-dark); }
+      .row .dt{ color:var(--muted); font-size:13px; font-variant-numeric:tabular-nums; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; }
+      .row .ti{ color:#1c5fa8; font-weight:500; }
+      .row:hover .ti{ color:var(--orange-dark); }
+      .row .go{ color:var(--muted); text-align:right; font-size:13px; }
+      .empty{ display:none; padding:34px 16px; text-align:center; color:var(--muted); border:1px dashed var(--line); border-radius:8px; margin-top:16px; }
+      .empty.show{ display:block; }
+      footer.site-foot{ background:#20262c; color:#aeb6bd; text-align:center; padding:18px; font-size:12.5px; line-height:1.8; }
+      footer.site-foot a{ color:var(--gold-soft); }
+      @media(max-width:640px){
+        .site-head{ padding:20px 18px 16px; }
+        .site-head h1{ font-size:28px; }
+        .toolbar{ padding:12px 18px; }
+        main{ padding:16px 18px 32px; }
+        .row{ grid-template-columns:1fr; gap:2px; padding:10px 8px; }
+        .row .go{ display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <span class="motto">ning 的技术空间 · 历史博客归档</span>
+        <nav>
+          <a href="/">← 返回技术空间首页</a>
+        </nav>
+      </div>
+      <header class="site-head">
+        <h1>历史归档（2018–2023）</h1>
+        <p class="sub">原 Hexo 博客留存的全部 <strong>154</strong> 篇技术笔记与学习记录，已统一归档至 <code>/posts/archive/</code>。</p>
+      </header>
+      <div class="toolbar">
+        <div class="ypills">
+          <a class="ypill" href="#y-2023">2023 年 <span>24</span></a>
+          <a class="ypill" href="#y-2022">2022 年 <span>7</span></a>
+          <a class="ypill" href="#y-2021">2021 年 <span>47</span></a>
+          <a class="ypill" href="#y-2020">2020 年 <span>45</span></a>
+          <a class="ypill" href="#y-2019">2019 年 <span>26</span></a>
+          <a class="ypill" href="#y-2018">2018 年 <span>5</span></a>
+        </div>
+        <div class="searchbox">
+          <input id="filterInput" type="search" placeholder="筛选标题或日期（如 2021 / BERT）…" aria-label="筛选归档文章" />
+        </div>
+      </div>
+      <main>
+        <div class="summary">
+          <span id="statusText">共 154 篇归档文章（按发布日期逆序）</span>
+          <a href="/">浏览最新技术空间（LLM / 对话系统 / Agent / AI Infra / 算法） →</a>
+        </div>
+        <section class="year-block" id="y-2023" data-year="2023">
+          <h2 class="year-head">2023 年 <span class="cnt">· 24 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2023/05/24/2023-05-24-LLAMA%20Fine-tune/" data-search="2023-05-24 llama fine-tune"><span class="dt">2023-05-24</span><span class="ti">LLAMA Fine-tune</span><span class="go">→</span></a>
+          <a class="row" href="2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/" data-search="2023-05-19 显存优化技术→llm 训练"><span class="dt">2023-05-19</span><span class="ti">显存优化技术→LLM 训练</span><span class="go">→</span></a>
+          <a class="row" href="2023/05/19/2023-05-19-%E5%B8%B8%E8%A7%81%E7%9A%84%E5%88%86%E5%B8%83%E5%BC%8F%E5%B9%B6%E8%A1%8C%E7%AD%96%E7%95%A5/" data-search="2023-05-19 常见的分布式并行策略"><span class="dt">2023-05-19</span><span class="ti">常见的分布式并行策略</span><span class="go">→</span></a>
+          <a class="row" href="2023/05/18/2023-05-18-PEFT%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B/" data-search="2023-05-18 peft 技术简介"><span class="dt">2023-05-18</span><span class="ti">PEFT 技术简介</span><span class="go">→</span></a>
+          <a class="row" href="2023/05/09/2023-05-09-StackLLaMA%EF%BC%9A%E7%94%A8%20RLHF%20%E8%AE%AD%E7%BB%83%20LLaMA%20%E7%9A%84%E6%89%8B%E6%8A%8A%E6%89%8B%E6%95%99%E7%A8%8B/" data-search="2023-05-09 stackllama：用 rlhf 训练 llama 的手把手教程"><span class="dt">2023-05-09</span><span class="ti">StackLLaMA：用 RLHF 训练 LLaMA 的手把手教程</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/23/%E5%BC%80%E6%BA%90ChatGPT%E5%B9%B3%E6%9B%BF%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%80%BB/" data-search="2023-04-23 开源chatgpt平替项目汇总"><span class="dt">2023-04-23</span><span class="ti">开源ChatGPT平替项目汇总</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/23/LoRa%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" data-search="2023-04-23 lora 学习笔记"><span class="dt">2023-04-23</span><span class="ti">LoRa 学习笔记</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/23/2023-04-23-GitHub%20Pages%20%2B%20Hexo%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99/" data-search="2023-04-23 github pages + hexo搭建个人博客网站"><span class="dt">2023-04-23</span><span class="ti">GitHub Pages + Hexo搭建个人博客网站</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/21/2023-04-21-%E5%A4%A7%E7%99%BD%E8%AF%9D%20ChatGPT%20%E5%8F%8A%E5%A4%A7%E6%A8%A1%E5%9E%8B/" data-search="2023-04-21 大白话 chatgpt 及大模型"><span class="dt">2023-04-21</span><span class="ti">大白话 ChatGPT 及大模型</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/" data-search="2023-04-18 langchain 实战"><span class="dt">2023-04-18</span><span class="ti">LangChain 实战</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/14/2023-04-14-LlamaIndex%20%E5%AE%9E%E6%88%98/" data-search="2023-04-14 llamaindex 实战"><span class="dt">2023-04-14</span><span class="ti">LlamaIndex 实战</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/11/2023-04-11-%F0%9F%92%A1ChatGPTprompting%E6%96%B9%E6%B3%95%E8%AE%BA/" data-search="2023-04-11 💡chatgpt prompting方法论"><span class="dt">2023-04-11</span><span class="ti">💡ChatGPT prompting方法论</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/11/2023-04-11-InstructGPT/" data-search="2023-04-11 instructgpt"><span class="dt">2023-04-11</span><span class="ti">InstructGPT</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/06/2023-04-06-%E5%9F%BA%E4%BA%8E%E7%9F%A5%E8%AF%86%E5%BA%93%2BChatGPT%E6%90%AD%E5%BB%BA%E9%97%AE%E7%AD%94%E6%9C%BA%E5%99%A8%E4%BA%BA/" data-search="2023-04-06 基于知识库+chatgpt搭建问答机器人"><span class="dt">2023-04-06</span><span class="ti">基于知识库+ChatGPT搭建问答机器人</span><span class="go">→</span></a>
+          <a class="row" href="2023/04/03/2023-04-03-%E4%B8%80%E9%94%AE%E9%83%A8%E7%BD%B2%E7%A7%81%E4%BA%BA%20ChatGPT%20%E7%BD%91%E9%A1%B5%E5%BA%94%E7%94%A8/" data-search="2023-04-03 一键部署私人 chatgpt 网页应用"><span class="dt">2023-04-03</span><span class="ti">一键部署私人 ChatGPT 网页应用</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/21/%F0%9F%87%A8%F0%9F%87%B3%E4%B8%AD%E6%96%87%E9%A2%84%E8%AE%AD%E7%BB%83%E6%A8%A1%E5%9E%8B%E7%A0%94%E7%A9%B6%E8%BF%9B%E5%B1%95%26%E6%95%B4%E7%90%86/" data-search="2023-03-21 🇨🇳中文预训练模型研究进展&amp;整理"><span class="dt">2023-03-21</span><span class="ti">🇨🇳中文预训练模型研究进展&amp;整理</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/21/%F0%9F%87%A8%F0%9F%87%B3%E4%B8%AD%E6%96%87%E5%B8%B8%E7%94%A8%E8%AF%AD%E6%96%99Corpus%E6%95%B4%E7%90%86/" data-search="2023-03-21 🇨🇳中文常用语料corpus整理"><span class="dt">2023-03-21</span><span class="ti">🇨🇳中文常用语料Corpus整理</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/21/%F0%9F%87%A8%F0%9F%87%B3%E4%B8%AD%E6%96%87NLP%E5%B8%B8%E7%94%A8%E5%BC%80%E6%BA%90%E5%BA%93%E6%95%B4%E7%90%86/" data-search="2023-03-21 🇨🇳中文nlp常用开源库整理"><span class="dt">2023-03-21</span><span class="ti">🇨🇳中文NLP常用开源库整理</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/21/2023-03-21-Prompting%2C%20Instruction%2C%20RLHF/" data-search="2023-03-21 prompting, instruction, rlhf"><span class="dt">2023-03-21</span><span class="ti">Prompting, Instruction, RLHF</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/" data-search="2023-03-14 ppo要点摘录"><span class="dt">2023-03-14</span><span class="ti">PPO要点摘录</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/14/PPO%E7%AE%97%E6%B3%95/" data-search="2023-03-14 ppo算法"><span class="dt">2023-03-14</span><span class="ti">PPO算法</span><span class="go">→</span></a>
+          <a class="row" href="2023/03/02/2023-03-02-ChatGPT%E5%A4%8D%E7%8E%B0%E6%80%BB%E7%BB%93/" data-search="2023-03-02 chatgpt复现总结"><span class="dt">2023-03-02</span><span class="ti">ChatGPT复现总结</span><span class="go">→</span></a>
+          <a class="row" href="2023/02/26/2023-02-26-%F0%9F%8D%BA%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%B0%8F%E9%85%8Cnew/" data-search="2023-02-26 🍺预训练语言模型小酌new"><span class="dt">2023-02-26</span><span class="ti">🍺预训练语言模型小酌new</span><span class="go">→</span></a>
+          <a class="row" href="2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/" data-search="2023-02-26 transformer详解"><span class="dt">2023-02-26</span><span class="ti">Transformer详解</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <section class="year-block" id="y-2022" data-year="2022">
+          <h2 class="year-head">2022 年 <span class="cnt">· 7 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2022/10/27/2022-10-27-%E3%80%8A%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F%E3%80%8B-%E6%9E%81%E5%AE%A2%E6%97%B6%E9%97%B4/" data-search="2022-10-27 《深度学习推荐系统》-极客时间"><span class="dt">2022-10-27</span><span class="ti">《深度学习推荐系统》-极客时间</span><span class="go">→</span></a>
+          <a class="row" href="2022/09/29/2022-09-29-%E3%80%8A%E6%8E%A8%E8%8D%90%E7%B3%BB%E7%BB%9F%E4%B8%89%E5%8D%81%E5%85%AD%E5%BC%8F%E3%80%8B-%E6%9E%81%E5%AE%A2%E6%97%B6%E9%97%B4/" data-search="2022-09-29 《推荐系统三十六式》-极客时间"><span class="dt">2022-09-29</span><span class="ti">《推荐系统三十六式》-极客时间</span><span class="go">→</span></a>
+          <a class="row" href="2022/09/23/2022-09-23-%E5%90%91%E9%87%8F%E6%A3%80%E7%B4%A2%E5%BA%93%E6%80%BB%E7%BB%93/" data-search="2022-09-23 向量检索库总结"><span class="dt">2022-09-23</span><span class="ti">向量检索库总结</span><span class="go">→</span></a>
+          <a class="row" href="2022/08/03/2022-08-03-%E5%B9%B6%E8%A1%8C%E8%AE%AD%E7%BB%83%E5%A4%A7%E5%9E%8B%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%EF%BC%88%E8%BD%AC%E8%BD%BD%EF%BC%89/" data-search="2022-08-03 并行训练大型神经网络（转载）"><span class="dt">2022-08-03</span><span class="ti">并行训练大型神经网络（转载）</span><span class="go">→</span></a>
+          <a class="row" href="2022/06/07/2022-06-07-%E5%9D%90%E5%B8%AD%E8%BE%85%E5%8A%A9%E8%AF%9D%E6%9C%AF%E6%8E%A8%E8%8D%902-%E8%AF%A6%E7%BB%86%E6%8A%80%E6%9C%AF%E6%96%B9%E6%A1%88/" data-search="2022-06-07 坐席辅助话术推荐2-详细技术方案"><span class="dt">2022-06-07</span><span class="ti">坐席辅助话术推荐2-详细技术方案</span><span class="go">→</span></a>
+          <a class="row" href="2022/06/07/2022-06-07-%E5%9D%90%E5%B8%AD%E8%BE%85%E5%8A%A9%E8%AF%9D%E6%9C%AF%E6%8E%A8%E8%8D%901-%E6%96%B9%E6%A1%88%E8%B0%83%E7%A0%94%26%E8%AE%BE%E8%AE%A1/" data-search="2022-06-07 坐席辅助话术推荐1-方案调研&amp;设计"><span class="dt">2022-06-07</span><span class="ti">坐席辅助话术推荐1-方案调研&amp;设计</span><span class="go">→</span></a>
+          <a class="row" href="2022/05/30/2022-05-30-%E4%B8%AD%E6%96%87%E5%88%86%E8%AF%8D%E7%AE%97%E6%B3%95%E7%BB%BC%E8%BF%B0%EF%BC%88%E8%BD%AC%E8%BD%BD%EF%BC%89/" data-search="2022-05-30 中文分词算法综述（转载）"><span class="dt">2022-05-30</span><span class="ti">中文分词算法综述（转载）</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <section class="year-block" id="y-2021" data-year="2021">
+          <h2 class="year-head">2021 年 <span class="cnt">· 47 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/" data-search="2021-11-26 度量学习简述"><span class="dt">2021-11-26</span><span class="ti">度量学习简述</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E4%B9%8B%E9%87%87%E6%A0%B7Sampling/" data-search="2021-11-26 度量学习之采样sampling"><span class="dt">2021-11-26</span><span class="ti">度量学习之采样Sampling</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/" data-search="2021-11-26 度量学习之 amsoftmax 理解"><span class="dt">2021-11-26</span><span class="ti">度量学习之 AMSoftmax 理解</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E4%B9%8B%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E2%AD%90%EF%B8%8F/" data-search="2021-11-26 2021-11-26-度量学习之损失函数⭐️"><span class="dt">2021-11-26</span><span class="ti">2021-11-26-度量学习之损失函数⭐️</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/15/2021-11-15-%E5%9B%BE%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C%E5%85%A5%E9%97%A8/" data-search="2021-11-15 图神经网络入门（转载）"><span class="dt">2021-11-15</span><span class="ti">图神经网络入门（转载）</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/15/2021-11-15-%E5%85%83%E5%AD%A6%E4%B9%A0%E5%85%A5%E9%97%A8/" data-search="2021-11-15 元学习入门（转载）"><span class="dt">2021-11-15</span><span class="ti">元学习入门（转载）</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/15/2021-11-15-Keyword-BERT/" data-search="2021-11-15 keyword-bert"><span class="dt">2021-11-15</span><span class="ti">Keyword-BERT</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/09/2021-11-09-%F0%9F%8D%8A%E5%8F%A5%E5%AD%90%E8%A1%A8%E5%BE%81%E4%BC%98%E5%8C%96%E5%B0%8F%E7%BB%93/" data-search="2021-11-09 🍊句子表征优化小结"><span class="dt">2021-11-09</span><span class="ti">🍊句子表征优化小结</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/09/2021-11-09-%F0%9F%90%98%E6%96%87%E6%9C%AC%E5%8C%B9%E9%85%8D%E6%96%B9%E6%B3%95%E7%BB%BC%E8%BF%B0/" data-search="2021-11-09 语义文本相似度方案"><span class="dt">2021-11-09</span><span class="ti">语义文本相似度方案</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/" data-search="2021-11-09 语义匹配前言：对比学习"><span class="dt">2021-11-09</span><span class="ti">语义匹配前言：对比学习</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/09/2021-11-09-%E6%B7%B1%E5%BA%A6%E8%AF%AD%E4%B9%89%E5%8C%B9%E9%85%8D/" data-search="2021-11-09 深度语义匹配"><span class="dt">2021-11-09</span><span class="ti">深度语义匹配</span><span class="go">→</span></a>
+          <a class="row" href="2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/" data-search="2021-11-09 常见距离度量方法"><span class="dt">2021-11-09</span><span class="ti">常见距离度量方法</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-%E8%B4%9D%E5%A3%B3%E6%89%BE%E6%88%BF/" data-search="2021-10-31 贝壳找房智能客服"><span class="dt">2021-10-31</span><span class="ti">贝壳找房智能客服</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-%E7%BE%8E%E5%9B%A2/" data-search="2021-10-31 美团智能客服核心技术与实践"><span class="dt">2021-10-31</span><span class="ti">美团智能客服核心技术与实践</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-%E6%9D%A5%E4%B9%9F/" data-search="2021-10-31 来也对话机器人平台智能问答技术拆解"><span class="dt">2021-10-31</span><span class="ti">来也对话机器人平台智能问答技术拆解</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-%E5%B9%B3%E5%AE%89%E4%BA%BA%E5%AF%BF/" data-search="2021-10-31 平安人寿智能问答系统"><span class="dt">2021-10-31</span><span class="ti">平安人寿智能问答系统</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/" data-search="2021-10-31 对话系统之槽位提取"><span class="dt">2021-10-31</span><span class="ti">对话系统之槽位提取</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E9%BE%99%E5%B0%8F%E6%B9%96%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D/" data-search="2021-10-31 对话系统之智能客服"><span class="dt">2021-10-31</span><span class="ti">对话系统之智能客服</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8BNLU/" data-search="2021-10-31 对话系统之nlu"><span class="dt">2021-10-31</span><span class="ti">对话系统之NLU</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-OPPO%E5%B0%8F%E5%B8%83/" data-search="2021-10-31 oppo小布深度语义问答fqa技术实践"><span class="dt">2021-10-31</span><span class="ti">OPPO小布深度语义问答FQA技术实践</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/31/2021-10-31-%E6%99%BA%E8%83%BD%E5%AE%A2%E6%9C%8D-58%E5%90%8C%E5%9F%8E/" data-search="2021-10-31 58智能客服qabot"><span class="dt">2021-10-31</span><span class="ti">58智能客服QABot</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/30/2021-10-30-Pointer%20Network%20%26%20GlobalPointer/" data-search="2021-10-30 pointer network &amp; globalpointer"><span class="dt">2021-10-30</span><span class="ti">Pointer Network &amp; GlobalPointer</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/30/2021-10-30-NER%E7%BB%BC%E8%BF%B0/" data-search="2021-10-30 ner综述"><span class="dt">2021-10-30</span><span class="ti">NER综述</span><span class="go">→</span></a>
+          <a class="row" href="2021/10/30/2021-10-30-NER%E5%B5%8C%E5%A5%97%E5%AE%9E%E4%BD%93%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86/" data-search="2021-10-30 ner嵌套实体如何处理"><span class="dt">2021-10-30</span><span class="ti">NER嵌套实体如何处理</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/29/2021-09-29-%E9%BB%91%E5%AE%A2%E9%A9%AC%E6%8B%89%E6%9D%BE/" data-search="2021-09-29 黑客马拉松"><span class="dt">2021-09-29</span><span class="ti">黑客马拉松</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/28/2021-09-28-%E6%97%A5%E5%BF%97%E7%AE%A1%E7%90%86ELK/" data-search="2021-09-28 日志管理elk"><span class="dt">2021-09-28</span><span class="ti">日志管理ELK</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/28/2021-09-28-elastic%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" data-search="2021-09-28 elastic使用指南"><span class="dt">2021-09-28</span><span class="ti">elastic使用指南</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/15/2021-09-15-SQLModel%E8%B0%83%E7%A0%94%E6%80%BB%E7%BB%93/" data-search="2021-09-15 sqlmodel"><span class="dt">2021-09-15</span><span class="ti">SQLModel</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/" data-search="2021-09-06 降维方法总结"><span class="dt">2021-09-06</span><span class="ti">降维方法总结</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/06/2021-09-06-%E9%98%BF%E9%87%8C%E4%BA%91%E6%90%9C%E7%B4%A2%E6%8A%80%E6%9C%AF%E5%88%86%E4%BA%AB/" data-search="2021-09-06 阿里云es内部技术分享摘要"><span class="dt">2021-09-06</span><span class="ti">阿里云es内部技术分享摘要</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/06/2021-09-06-%E6%96%87%E6%9C%AC%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%E6%80%BB%E7%BB%93/" data-search="2021-09-06 文本聚类算法总结"><span class="dt">2021-09-06</span><span class="ti">文本聚类算法总结</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/06/2021-09-06-faiss%E5%AE%9E%E7%8E%B0%E7%9A%84%E9%AB%98%E6%95%88%20K-means%20%E8%81%9A%E7%B1%BB/" data-search="2021-09-06 faiss实现的高效 k-means 聚类"><span class="dt">2021-09-06</span><span class="ti">faiss实现的高效 K-means 聚类</span><span class="go">→</span></a>
+          <a class="row" href="2021/09/06/2021-09-06-K-means%E8%81%9A%E7%B1%BB%E8%AF%A6%E8%A7%A3/" data-search="2021-09-06 k-means聚类详解"><span class="dt">2021-09-06</span><span class="ti">K-means聚类详解</span><span class="go">→</span></a>
+          <a class="row" href="2021/08/30/2021-08-30-Dropout%E5%8E%9F%E7%90%86%E8%A7%A3%E6%9E%90/" data-search="2021-08-30 【转载】深度学习中dropout原理解析"><span class="dt">2021-08-30</span><span class="ti">【转载】深度学习中Dropout原理解析</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/27/2021-07-27-%E4%BB%8E0%E5%BC%80%E5%A7%8B%E7%9F%A5%E8%AF%86%E8%92%B8%E9%A6%8F/" data-search="2021-07-27 从0开始知识蒸馏"><span class="dt">2021-07-27</span><span class="ti">从0开始知识蒸馏</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/22/2021-07-22-%E7%AE%97%E6%B3%95%E5%B7%A5%E7%A8%8B%E5%B8%88%E5%B7%A5%E4%BD%9C%E5%BF%83%E5%BE%97/" data-search="2021-07-22 算法工程师工作心得"><span class="dt">2021-07-22</span><span class="ti">算法工程师工作心得</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/14/2021-07-14-redis%E7%BC%93%E5%AD%98/" data-search="2021-07-14 redis缓存"><span class="dt">2021-07-14</span><span class="ti">redis缓存</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/14/2021-07-14-oss%E5%AF%B9%E8%B1%A1%E5%AD%98%E5%82%A8%E6%9C%8D%E5%8A%A1/" data-search="2021-07-14 oss对象存储服务"><span class="dt">2021-07-14</span><span class="ti">oss对象存储服务</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/14/2021-07-14-Kafka%E6%B6%88%E6%81%AF%E9%98%9F%E5%88%97/" data-search="2021-07-14 kafka消息队列"><span class="dt">2021-07-14</span><span class="ti">Kafka消息队列</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/14/2021-07-14-Docker%E5%AE%B9%E5%99%A8/" data-search="2021-07-14 docker容器"><span class="dt">2021-07-14</span><span class="ti">Docker容器</span><span class="go">→</span></a>
+          <a class="row" href="2021/07/09/2021-07-09-Normalization%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/" data-search="2021-07-09 常用 normalization 方法的总结与思考"><span class="dt">2021-07-09</span><span class="ti">常用 Normalization 方法的总结与思考</span><span class="go">→</span></a>
+          <a class="row" href="2021/06/30/2021-06-30-hook%E5%8B%BE%E5%87%BD%E6%95%B0/" data-search="2021-06-30 hook勾函数"><span class="dt">2021-06-30</span><span class="ti">hook勾函数</span><span class="go">→</span></a>
+          <a class="row" href="2021/06/23/2021-06-23-Shadowsocks%20PAC%E6%A8%A1%E5%BC%8F%E8%87%AA%E5%AE%9A%E4%B9%89%E8%A7%84%E5%88%99/" data-search="2021-06-23 shadowsocks pac模式自定义规则"><span class="dt">2021-06-23</span><span class="ti">Shadowsocks PAC模式自定义规则</span><span class="go">→</span></a>
+          <a class="row" href="2021/05/13/2021-05-13-%E5%9B%B0%E9%9A%BE%E6%A0%B7%E6%9C%AC%E9%87%87%E6%A0%B7%EF%BC%88Hard%20Mining%EF%BC%89/" data-search="2021-05-13 深度学习困难样本采样（hard mining）"><span class="dt">2021-05-13</span><span class="ti">深度学习困难样本采样（Hard Mining）</span><span class="go">→</span></a>
+          <a class="row" href="2021/04/20/2021-04-20-LambdaMART%E4%BA%8C%E6%AC%A1%E6%B7%B1%E5%85%A5%E7%90%86%E8%A7%A3/" data-search="2021-04-20 lambdamart二次深入理解"><span class="dt">2021-04-20</span><span class="ti">LambdaMART二次深入理解</span><span class="go">→</span></a>
+          <a class="row" href="2021/03/04/2021-03-04-%E5%A4%9A%E5%8F%89%E6%A0%91%26%E5%8C%BA%E9%97%B4%E6%A0%91/" data-search="2021-03-04 多叉树treelib&amp;区间树intervaltree"><span class="dt">2021-03-04</span><span class="ti">多叉树treelib&amp;区间树intervaltree</span><span class="go">→</span></a>
+          <a class="row" href="2021/02/22/2021-02-22-CRF%E5%9B%9E%E9%A1%BE/" data-search="2021-02-22 crf"><span class="dt">2021-02-22</span><span class="ti">CRF</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <section class="year-block" id="y-2020" data-year="2020">
+          <h2 class="year-head">2020 年 <span class="cnt">· 45 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2020/12/23/2020-12-23-Hashlib%E5%93%88%E5%B8%8C%E5%88%86%E6%A1%B6/" data-search="2020-12-23 hashlib哈希分桶"><span class="dt">2020-12-23</span><span class="ti">Hashlib哈希分桶</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/22/2020-12-22-Pandas%E4%BD%BF%E7%94%A8%E6%93%8D%E4%BD%9C%E6%8C%87%E5%8D%97/" data-search="2020-12-22 pandas使用操作指南"><span class="dt">2020-12-22</span><span class="ti">Pandas使用操作指南</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/15/2020-12-15-Python3%E7%BC%93%E5%AD%98%E6%9C%BA%E5%88%B6lru_cache/" data-search="2020-12-15 python3中的lru缓存机制"><span class="dt">2020-12-15</span><span class="ti">Python3中的LRU缓存机制</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/14/2020-12-14-Rasa%E5%AE%89%E8%A3%85%E4%BB%A5%E5%8F%8A%E9%A1%B9%E7%9B%AE%E5%88%9D%E5%B0%9D%E8%AF%95/" data-search="2020-12-14 rasa安装以及项目初尝试"><span class="dt">2020-12-14</span><span class="ti">Rasa安装以及项目初尝试</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/14/2020-12-14-Rasa%20NLU%20%E8%AF%A6%E8%A7%A3/" data-search="2020-12-14 rasa nlu 详解"><span class="dt">2020-12-14</span><span class="ti">Rasa NLU 详解</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/14/2020-12-14-Rasa%20Core%20%26%20Rasa%20X%20%E8%AF%A6%E8%A7%A3/" data-search="2020-12-14 rasa core &amp; rasa x 详解"><span class="dt">2020-12-14</span><span class="ti">Rasa Core &amp; Rasa X 详解</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/09/2020-12-09-AB%20%E6%B5%8B%E8%AF%95%EF%BC%88AB%20test%EF%BC%89/" data-search="2020-12-09 a/b 测试（a/b test）"><span class="dt">2020-12-09</span><span class="ti">A/B 测试（A/B test）</span><span class="go">→</span></a>
+          <a class="row" href="2020/12/01/2020-12-01-%E7%BB%8F%E5%85%B8%E7%AE%97%E6%B3%95%E9%87%8D%E6%B8%A9AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%88%E8%BD%AC%E8%BD%BD%EF%BC%89/" data-search="2020-12-01 经典算法重温 aho-corasick automaton（转载）"><span class="dt">2020-12-01</span><span class="ti">经典算法重温 Aho-Corasick automaton（转载）</span><span class="go">→</span></a>
+          <a class="row" href="2020/11/13/2020-11-13-%E8%B6%85%E5%8F%82%E6%95%B0%E4%BC%98%E5%8C%96%E6%A1%86%E6%9E%B6Optuna/" data-search="2020-11-13 超参数优化框架optuna"><span class="dt">2020-11-13</span><span class="ti">超参数优化框架Optuna</span><span class="go">→</span></a>
+          <a class="row" href="2020/11/13/2020-11-16-FAISS%E5%90%91%E9%87%8F%E5%8C%96%E6%A3%80%E7%B4%A2%E6%96%B9%E6%B3%95/" data-search="2020-11-13 faiss向量化检索方法"><span class="dt">2020-11-13</span><span class="ti">FAISS向量化检索方法</span><span class="go">→</span></a>
+          <a class="row" href="2020/10/22/2020-10-22-%E2%9C%A8%E5%B7%A5%E7%A8%8B%E5%AE%9E%E8%B7%B5%E6%8C%87%E5%AF%BC%E5%8E%9F%E5%88%99/" data-search="2020-10-22 ✨工程实践指导原则"><span class="dt">2020-10-22</span><span class="ti">✨工程实践指导原则</span><span class="go">→</span></a>
+          <a class="row" href="2020/10/13/2020-10-13-HuggingFace-Transformers%E6%89%8B%E5%86%8C/" data-search="2020-10-13 huggingface-transformers手册"><span class="dt">2020-10-13</span><span class="ti">HuggingFace-Transformers手册</span><span class="go">→</span></a>
+          <a class="row" href="2020/09/16/2020-09-16-CQA%E8%B0%83%E7%A0%94-%E5%B7%A5%E4%B8%9A%E7%95%8C/" data-search="2020-09-16 cqa调研——工业界-转载"><span class="dt">2020-09-16</span><span class="ti">CQA调研——工业界-转载</span><span class="go">→</span></a>
+          <a class="row" href="2020/09/16/2020-09-16-CQA%E8%B0%83%E7%A0%94-%E5%AD%A6%E6%9C%AF%E7%95%8C/" data-search="2020-09-16 cqa调研——学术界-转载"><span class="dt">2020-09-16</span><span class="ti">CQA调研——学术界-转载</span><span class="go">→</span></a>
+          <a class="row" href="2020/09/11/2020-09-11-%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%BD%91%E7%BB%9C%E9%80%9A%E4%BF%A1%E9%80%9A%E4%BF%97%E8%A7%A3%E9%87%8A/" data-search="2020-09-11 计算机网络通信通俗解释-转载"><span class="dt">2020-09-11</span><span class="ti">计算机网络通信通俗解释-转载</span><span class="go">→</span></a>
+          <a class="row" href="2020/09/07/2019-01-03-%E4%B8%80%E4%BD%8D%E6%B5%99%E5%A4%A7CS%E5%A4%A7%E4%BD%AC%E7%9A%84%E6%A0%A1%E6%8B%9B%E9%9D%A2%E8%AF%95%E5%BF%83%E5%BE%97/" data-search="2020-09-07 一位浙大cs大佬的校招面试心得"><span class="dt">2020-09-07</span><span class="ti">一位浙大CS大佬的校招面试心得</span><span class="go">→</span></a>
+          <a class="row" href="2020/08/24/2020-08-24-sklearn%E8%AF%84%E4%BC%B0%E6%8C%87%E6%A0%87/" data-search="2020-08-24 sklearn分类评价指标介绍"><span class="dt">2020-08-24</span><span class="ti">sklearn分类评价指标介绍</span><span class="go">→</span></a>
+          <a class="row" href="2020/08/24/2020-08-24-Lightgbm%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" data-search="2020-08-24 lightgbm使用指南"><span class="dt">2020-08-24</span><span class="ti">Lightgbm使用指南</span><span class="go">→</span></a>
+          <a class="row" href="2020/08/10/2020-08-10-Word%20embeddings%20in%202020/" data-search="2020-08-10 word embeddings in 2020"><span class="dt">2020-08-10</span><span class="ti">Word embeddings in 2020</span><span class="go">→</span></a>
+          <a class="row" href="2020/07/23/2020-07-23-%E7%94%A8%E4%BA%BA%E8%AF%9D%E8%A7%A3%E9%87%8A%E4%BA%A4%E5%8F%89%E7%86%B5/" data-search="2020-07-23 用人话解释交叉熵"><span class="dt">2020-07-23</span><span class="ti">用人话解释交叉熵</span><span class="go">→</span></a>
+          <a class="row" href="2020/07/21/2020-07-21-%E6%90%9C%E7%B4%A2%E7%B3%BB%E7%BB%9F%E8%B0%83%E7%A0%94/" data-search="2020-07-21 搜索系统调研"><span class="dt">2020-07-21</span><span class="ti">搜索系统调研</span><span class="go">→</span></a>
+          <a class="row" href="2020/07/03/2020-07-03-NLP%E6%95%B0%E6%8D%AE%E5%A2%9E%E5%BC%BA%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/" data-search="2020-07-03 nlp数据增强方法总结"><span class="dt">2020-07-03</span><span class="ti">NLP数据增强方法总结</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/19/2020-06-19-Python%E6%95%B0%E6%8D%AE%E5%BA%93%E5%A6%82%E4%BD%95%E8%BF%9E%E6%8E%A5/" data-search="2020-06-19 python操作数据库"><span class="dt">2020-06-19</span><span class="ti">Python操作数据库</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/19/2020-06-19-Python%20%E6%9C%80%E4%BD%B3%E5%AE%9E%E8%B7%B5/" data-search="2020-06-19 python 最佳实践"><span class="dt">2020-06-19</span><span class="ti">Python 最佳实践</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/16/2020-06-16-FastAPI%E5%B7%A5%E7%A8%8B%E9%83%A8%E7%BD%B2Gunicorn%2BUvicorn/" data-search="2020-06-16 fastapi工程部署gunicorn+uvicorn"><span class="dt">2020-06-16</span><span class="ti">FastAPI工程部署Gunicorn+Uvicorn</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/16/2020-06-16-FastAPI%20%E5%AD%A6%E4%B9%A0%E6%89%8B%E5%86%8C/" data-search="2020-06-16 fastapi 学习手册"><span class="dt">2020-06-16</span><span class="ti">FastAPI 学习手册</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/12/2020-06-12-%E9%87%8D%E6%B8%A9DFS%26BFS/" data-search="2020-06-12 重温dfs&amp;bfs"><span class="dt">2020-06-12</span><span class="ti">重温DFS&amp;BFS</span><span class="go">→</span></a>
+          <a class="row" href="2020/06/08/2020-06-08-%E9%80%BB%E8%BE%91%E5%9B%9E%E5%BD%92%E8%AF%A6%E8%BF%B0/" data-search="2020-06-08 逻辑回归详述"><span class="dt">2020-06-08</span><span class="ti">逻辑回归详述</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/29/2020-04-29-SQL%E8%AF%AD%E6%B3%95/" data-search="2020-04-29 sql语法"><span class="dt">2020-04-29</span><span class="ti">SQL语法</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/29/2020-04-29-MySQL%E6%80%BB%E7%BB%93/" data-search="2020-04-29 mysql总结"><span class="dt">2020-04-29</span><span class="ti">MySQL总结</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/28/2020-04-28-python%E6%95%8F%E6%84%9F%E4%BF%A1%E6%81%AF%E5%8A%A0%E5%AF%86/" data-search="2020-04-28 python敏感信息加密"><span class="dt">2020-04-28</span><span class="ti">python敏感信息加密</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/24/2020-04-24-%E8%B0%83%E5%8F%82%E7%82%BC%E4%B8%B9%E6%89%8B%E5%86%8C/" data-search="2020-04-24 nn调参炼丹上分手册"><span class="dt">2020-04-24</span><span class="ti">NN调参炼丹上分手册</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/21/2020-04-21-%E8%87%AA%E5%8A%A8%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83/" data-search="2020-04-21 自动混合精度训练"><span class="dt">2020-04-21</span><span class="ti">自动混合精度训练</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/20/2020-04-20-linux%E5%90%8E%E5%8F%B0%E8%BF%90%E8%A1%8C%EF%BC%88nohup%26screen%EF%BC%89/" data-search="2020-04-20 linux后台运行（nohup&amp;screen）"><span class="dt">2020-04-20</span><span class="ti">linux后台运行（nohup&amp;screen）</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/10/2020-04-10-%E9%A2%84%E8%AE%AD%E7%BB%83%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B%E5%B0%8F%E9%85%8C/" data-search="2020-04-10 预训练语言模型小酌"><span class="dt">2020-04-10</span><span class="ti">预训练语言模型小酌</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/02/2020-04-02-python%E5%AE%9A%E6%97%B6%E4%BB%BB%E5%8A%A1/" data-search="2020-04-02 python定时任务"><span class="dt">2020-04-02</span><span class="ti">python定时任务</span><span class="go">→</span></a>
+          <a class="row" href="2020/04/01/2020-04-01-%E9%80%9A%E8%BF%87Python%E6%9D%A5%E6%93%8D%E4%BD%9Ckylin%E6%95%B0%E6%8D%AE/" data-search="2020-04-01 通过python来操作kylin数据"><span class="dt">2020-04-01</span><span class="ti">通过Python来操作kylin数据</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/" data-search="2020-03-31 模式匹配技术总结（ac自动机）"><span class="dt">2020-03-31</span><span class="ti">模式匹配技术总结（AC自动机）</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/31/2020-03-31-%E5%AD%97%E7%AC%A6%E4%B8%B2%E6%A8%A1%E7%B3%8A%E5%8C%B9%E9%85%8D%E6%96%B9%E6%B3%95/" data-search="2020-03-31 字符串模糊匹配指南"><span class="dt">2020-03-31</span><span class="ti">字符串模糊匹配指南</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/31/2020-03-31-Dimsim%E5%9F%BA%E4%BA%8E%E6%A8%A1%E7%B3%8A%E9%9F%B3%E7%9A%84%E4%B8%AD%E6%96%87%E5%8C%B9%E9%85%8D%E7%AE%97%E6%B3%95/" data-search="2020-03-31 基于模糊音的中文匹配dimsim"><span class="dt">2020-03-31</span><span class="ti">基于模糊音的中文匹配Dimsim</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/31/2020-03-31-Trie%20%E6%A0%91%E5%AE%9E%E7%8E%B0%E6%90%9C%E7%B4%A2%E5%BC%95%E6%93%8E%E8%87%AA%E5%8A%A8%E8%81%94%E6%83%B3/" data-search="2020-03-31 trie 树"><span class="dt">2020-03-31</span><span class="ti">Trie 树</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/31/2020-03-31-FlashText%E5%85%B3%E9%94%AE%E8%AF%8D%E5%BF%AB%E9%80%9F%E5%8C%B9%E9%85%8D/" data-search="2020-03-31 flashtext高效关键词查找与替换"><span class="dt">2020-03-31</span><span class="ti">FlashText高效关键词查找与替换</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/09/2020-03-09-linux%E7%A8%8B%E5%BA%8F%E5%B4%A9%E6%BA%83%E7%94%9F%E6%88%90core%E6%96%87%E4%BB%B6/" data-search="2020-03-09 linux程序崩溃生成core文件"><span class="dt">2020-03-09</span><span class="ti">linux程序崩溃生成core文件</span><span class="go">→</span></a>
+          <a class="row" href="2020/03/09/2020-03-09-linux%E7%A8%8B%E5%BA%8F%E5%86%85%E5%AD%98%E5%8D%A0%E7%94%A8%E6%8C%81%E7%BB%AD%E5%A2%9E%E9%95%BFkilled/" data-search="2020-03-09 linux程序内存占用持续增长killed"><span class="dt">2020-03-09</span><span class="ti">linux程序内存占用持续增长killed</span><span class="go">→</span></a>
+          <a class="row" href="2020/01/20/2020-01-20-%E6%96%B0%E8%AF%8D%E5%8F%91%E7%8E%B0/" data-search="2020-01-20 新词发现"><span class="dt">2020-01-20</span><span class="ti">新词发现</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <section class="year-block" id="y-2019" data-year="2019">
+          <h2 class="year-head">2019 年 <span class="cnt">· 26 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2019/12/30/2019-12-30-NL2SQL/" data-search="2019-12-30 nl2sql"><span class="dt">2019-12-30</span><span class="ti">NL2SQL</span><span class="go">→</span></a>
+          <a class="row" href="2019/12/18/2019-12-18-Python%E6%97%B6%E9%97%B4%E5%92%8C%E6%97%A5%E6%9C%9F%E6%93%8D%E4%BD%9C/" data-search="2019-12-18 python时间和日期操作"><span class="dt">2019-12-18</span><span class="ti">Python时间和日期操作</span><span class="go">→</span></a>
+          <a class="row" href="2019/12/02/2019-12-02-keras%E5%90%8E%E7%AB%AF%E5%BC%95%E6%93%8EK%E5%8F%8A%E5%85%B6%E6%96%B9%E6%B3%95/" data-search="2019-12-02 keras后端引擎k及其方法"><span class="dt">2019-12-02</span><span class="ti">keras后端引擎K及其方法</span><span class="go">→</span></a>
+          <a class="row" href="2019/11/22/2019-11-22-%E7%AC%AC%E4%BA%8C%E5%A4%A9AICon%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E4%BC%9A%E8%AE%B0%E5%BD%95/" data-search="2019-11-22 第二天aicon人工智能大会记录"><span class="dt">2019-11-22</span><span class="ti">第二天AICon人工智能大会记录</span><span class="go">→</span></a>
+          <a class="row" href="2019/11/21/2019-11-21-%E7%AC%AC%E4%B8%80%E5%A4%A9AICon%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%A4%A7%E4%BC%9A%E8%AE%B0%E5%BD%95/" data-search="2019-11-21 第一天aicon人工智能大会记录"><span class="dt">2019-11-21</span><span class="ti">第一天AICon人工智能大会记录</span><span class="go">→</span></a>
+          <a class="row" href="2019/11/13/2019-11-13-PyHanLP%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" data-search="2019-11-13 pyhanlp工具包使用指南"><span class="dt">2019-11-13</span><span class="ti">PyHanLP工具包使用指南</span><span class="go">→</span></a>
+          <a class="row" href="2019/11/08/2019-11-08-bert_as_service%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" data-search="2019-11-08 bert-as-service使用指南"><span class="dt">2019-11-08</span><span class="ti">bert-as-service使用指南</span><span class="go">→</span></a>
+          <a class="row" href="2019/10/31/2019-10-31-Atexit%E7%A8%8B%E5%BA%8F%E9%80%80%E5%87%BA%E5%89%8D%E6%89%A7%E8%A1%8C%E6%93%8D%E4%BD%9C/" data-search="2019-10-31 atexit程序退出前执行操作"><span class="dt">2019-10-31</span><span class="ti">Atexit程序退出前执行操作</span><span class="go">→</span></a>
+          <a class="row" href="2019/10/30/2019-10-30-Python%E5%B9%B6%E5%8F%91%E7%BC%96%E7%A8%8B%EF%BC%88%E7%BA%BF%E7%A8%8B%20vs%20%E8%BF%9B%E7%A8%8B%EF%BC%89/" data-search="2019-10-30 python并发编程"><span class="dt">2019-10-30</span><span class="ti">python并发编程</span><span class="go">→</span></a>
+          <a class="row" href="2019/10/24/2019-10-24-%E2%9C%8B%F0%9F%8F%BB%E6%89%8B%E6%8A%8A%E6%89%8B%E6%90%AD%E5%BB%BA%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E7%8E%AF%E5%A2%83/" data-search="2019-10-24 ✋🏻手把手搭建深度学习环境"><span class="dt">2019-10-24</span><span class="ti">✋🏻手把手搭建深度学习环境</span><span class="go">→</span></a>
+          <a class="row" href="2019/10/22/2019-10-22-%E2%9C%8D%F0%9F%8F%BBLogging%E5%A6%82%E4%BD%95%E4%BC%98%E9%9B%85%E8%AE%B0%E6%97%A5%E5%BF%97/" data-search="2019-10-22 ✍🏻logging如何优雅记日志"><span class="dt">2019-10-22</span><span class="ti">✍🏻Logging如何优雅记日志</span><span class="go">→</span></a>
+          <a class="row" href="2019/09/26/2019-09-26-Paddlehub%E5%AE%89%E8%A3%85%E5%92%8C%E4%BD%BF%E7%94%A8/" data-search="2019-09-26 百度paddlehub-lac快速安装"><span class="dt">2019-09-26</span><span class="ti">百度Paddlehub-LAC快速安装</span><span class="go">→</span></a>
+          <a class="row" href="2019/09/25/2019-09-25-Anaconda%E5%AE%89%E8%A3%85%E4%B8%8E%E8%99%9A%E6%8B%9F%E7%8E%AF%E5%A2%83%E8%AE%BE%E7%BD%AE/" data-search="2019-09-25 anaconda安装与虚拟环境设置"><span class="dt">2019-09-25</span><span class="ti">Anaconda安装与虚拟环境设置</span><span class="go">→</span></a>
+          <a class="row" href="2019/09/10/2019-09-10-Python%E6%96%87%E6%9C%AC%E6%8C%96%E6%8E%98/" data-search="2019-09-10 python文本挖掘"><span class="dt">2019-09-10</span><span class="ti">Python文本挖掘</span><span class="go">→</span></a>
+          <a class="row" href="2019/09/04/2019-09-04-%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F/" data-search="2019-09-04 正则表达式"><span class="dt">2019-09-04</span><span class="ti">正则表达式</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/30/2019-08-30-VSCode%20IDE%E4%BD%BF%E7%94%A8%E6%8C%87%E5%8D%97/" data-search="2019-08-30 vscode ide使用指南"><span class="dt">2019-08-30</span><span class="ti">VSCode IDE使用指南</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/13/2019-08-13-python%E7%88%AC%E8%99%AB%E7%AC%94%E8%AE%B0/" data-search="2019-08-13 python爬虫笔记"><span class="dt">2019-08-13</span><span class="ti">python爬虫笔记</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/12/2019-08-12-%E5%A6%82%E4%BD%95%E4%B8%8E%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%9C%8D%E5%8A%A1%E5%99%A8%E4%BC%98%E9%9B%85%E7%9A%84%E4%BA%A4%E4%BA%92/" data-search="2019-08-12 如何与linux服务器优雅的交互"><span class="dt">2019-08-12</span><span class="ti">如何与Linux服务器优雅的交互</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/12/2019-08-12-%E4%BC%98%E9%9B%85%E9%83%A8%E7%BD%B2python%E4%BB%A3%E7%A0%81/" data-search="2019-08-12 优雅部署python代码"><span class="dt">2019-08-12</span><span class="ti">优雅部署python代码</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/12/2019-08-12-Git%E6%8C%87%E4%BB%A4%E4%BB%8B%E7%BB%8D%26%E7%89%88%E6%9C%AC%E7%AE%A1%E7%90%86/" data-search="2019-08-12 git指令整理&amp;代码版本管理"><span class="dt">2019-08-12</span><span class="ti">Git指令整理&amp;代码版本管理</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/12/2019-08-12-Git%E5%85%8D%E8%BE%93%E5%85%A5%E8%B4%A6%E5%8F%B7%E5%AF%86%E7%A0%81%E8%AE%BE%E7%BD%AE%E6%96%B9%E6%B3%95/" data-search="2019-08-12 git免输入账号密码设置方法"><span class="dt">2019-08-12</span><span class="ti">Git免输入账号密码设置方法</span><span class="go">→</span></a>
+          <a class="row" href="2019/08/11/2019-08-11-linux%E7%9A%84%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4/" data-search="2019-08-11 linux的常用命令"><span class="dt">2019-08-11</span><span class="ti">linux的常用命令</span><span class="go">→</span></a>
+          <a class="row" href="2019/02/03/2019-02-03-Nginx%20%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/" data-search="2019-02-03 超详细 nginx 极简教程，傻瓜一看也会！"><span class="dt">2019-02-03</span><span class="ti">超详细 Nginx 极简教程，傻瓜一看也会！</span><span class="go">→</span></a>
+          <a class="row" href="2019/01/08/2019-01-08-%E5%82%85%E9%87%8C%E5%8F%B6%E5%8F%98%E6%8D%A2/" data-search="2019-01-08 傅里叶变换"><span class="dt">2019-01-08</span><span class="ti">傅里叶变换</span><span class="go">→</span></a>
+          <a class="row" href="2019/01/03/2019-01-03-%E4%B8%AA%E4%BA%BA%E7%A7%8B%E6%8B%9B%E7%AC%94%E9%9D%A2%E8%AF%95%E7%BB%8F%E9%AA%8C%E6%95%B4%E7%90%86/" data-search="2019-01-03 个人秋招笔面试经验整理"><span class="dt">2019-01-03</span><span class="ti">个人秋招笔面试经验整理</span><span class="go">→</span></a>
+          <a class="row" href="2019/01/01/2019-01-01-%E2%9C%A8NLP%E5%85%A5%E9%97%A8%E6%9E%81%E7%AE%80%E6%95%99%E7%A8%8B/" data-search="2019-01-01 ✨nlp入门极简教程"><span class="dt">2019-01-01</span><span class="ti">✨NLP入门极简教程</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <section class="year-block" id="y-2018" data-year="2018">
+          <h2 class="year-head">2018 年 <span class="cnt">· 5 篇</span></h2>
+          <div class="list">
+          <a class="row" href="2018/12/04/2018-12-04-Keras%E4%BC%98%E5%8C%96%E5%99%A8%E4%BB%8B%E7%BB%8D/" data-search="2018-12-04 keras优化器介绍"><span class="dt">2018-12-04</span><span class="ti">Keras优化器介绍</span><span class="go">→</span></a>
+          <a class="row" href="2018/11/13/2018-11-13-Mac%E4%BC%98%E9%9B%85%E8%A3%85%E6%9C%BA/" data-search="2018-11-13 mac优雅装机"><span class="dt">2018-11-13</span><span class="ti">Mac优雅装机</span><span class="go">→</span></a>
+          <a class="row" href="2018/11/12/2018-11-12-%E4%BB%8E%E9%9B%B6%E5%BC%80%E5%A7%8B%E7%94%A8Python%E6%90%AD%E5%BB%BA%E7%A5%9E%E7%BB%8F%E7%BD%91%E7%BB%9C/" data-search="2018-11-12 从零开始用python搭建神经网络"><span class="dt">2018-11-12</span><span class="ti">从零开始用Python搭建神经网络</span><span class="go">→</span></a>
+          <a class="row" href="2018/11/11/2018-11-11-Python%E5%8F%AF%E8%A7%86%E5%8C%96%E4%B9%8Bmatplotlib/" data-search="2018-11-11 python可视化之matplotlib"><span class="dt">2018-11-11</span><span class="ti">Python可视化之matplotlib</span><span class="go">→</span></a>
+          <a class="row" href="2018/11/05/2018-11-05-allennlp%E5%AE%89%E8%A3%85/" data-search="2018-11-05 allennlp安装"><span class="dt">2018-11-05</span><span class="ti">AllenNLP安装</span><span class="go">→</span></a>
+          </div>
+        </section>
+        <div id="emptyTip" class="empty">未找到匹配的归档文章，请尝试更换关键词。</div>
+      </main>
+      <footer class="site-foot">
+        ning 的技术空间 · <a href="/">返回首页</a>
+      </footer>
+    </div>
+    <script>
+      (function () {
+        var input = document.getElementById('filterInput');
+        var status = document.getElementById('statusText');
+        var empty = document.getElementById('emptyTip');
+        var blocks = Array.prototype.slice.call(document.querySelectorAll('.year-block'));
+        var total = 154;
+
+        function apply() {
+          var q = (input.value || '').trim().toLowerCase();
+          var visible = 0;
+          blocks.forEach(function (blk) {
+            var rows = Array.prototype.slice.call(blk.querySelectorAll('.row'));
+            var cnt = 0;
+            rows.forEach(function (r) {
+              var match = !q || r.getAttribute('data-search').indexOf(q) !== -1;
+              r.style.display = match ? '' : 'none';
+              if (match) cnt++;
+            });
+            blk.style.display = cnt > 0 ? '' : 'none';
+            var cntEl = blk.querySelector('.year-head .cnt');
+            if (cntEl) cntEl.textContent = '· ' + cnt + ' 篇';
+            visible += cnt;
+          });
+          status.textContent = q
+            ? '筛选关键词「' + input.value.trim() + '」· 匹配 ' + visible + ' / ' + total + ' 篇'
+            : '共 ' + total + ' 篇归档文章（按发布日期逆序）';
+          empty.classList.toggle('show', visible === 0);
+        }
+
+        var t = null;
+        input.addEventListener('input', function () {
+          clearTimeout(t);
+          t = setTimeout(apply, 100);
+        });
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,818 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+  <link rel="apple-touch-icon" sizes="76x76" href="/assets/legacy/img/fluid.png">
+  <link rel="icon" href="/assets/legacy/img/fluid.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="NSX">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="K-means 算法是一种基于相似属性将一组数据点划分为不同集群或组的方法。它是一种无监督学习算法，这意味着它不需要标记数据来查找数据集中的模式。  K-Means使用步骤 初始中心点怎么确定 K值怎么确定 「K均值聚类」的Tips  什么是聚类？聚类的目标是将项目分成组，使得组中的对象比组外的对象更相似，我们可以在 k-means 中使用我们想要的任何相似度函数来比较两个点。 如何定义集群中的相">
+<meta property="og:type" content="article">
+<meta property="og:title" content="K-means聚类详解">
+<meta property="og:url" content="http://example.com/2021/09/06/2021-09-06-K-means%E8%81%9A%E7%B1%BB%E8%AF%A6%E8%A7%A3/index.html">
+<meta property="og:site_name" content="神的个人博客">
+<meta property="og:description" content="K-means 算法是一种基于相似属性将一组数据点划分为不同集群或组的方法。它是一种无监督学习算法，这意味着它不需要标记数据来查找数据集中的模式。  K-Means使用步骤 初始中心点怎么确定 K值怎么确定 「K均值聚类」的Tips  什么是聚类？聚类的目标是将项目分成组，使得组中的对象比组外的对象更相似，我们可以在 k-means 中使用我们想要的任何相似度函数来比较两个点。 如何定义集群中的相">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/euclidean-distance-between-two-points-in-x-y-coordinates.png?resize=800%2C600&amp;ssl=1#id=QEtTm&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="og:image" content="https://i2.wp.com/analyticsarora.com/wp-content/uploads/2021/07/manhattan-distance-between-two-points-in-x-y-coordinates.png?resize=800%2C600&amp;ssl=1#id=iLrws&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="og:image" content="https://i0.wp.com/analyticsarora.com/wp-content/uploads/2021/07/partitional-clustering-example-of-a-set-of-data-points.png?resize=800%2C600&amp;ssl=1#id=ne7yX&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="og:image" content="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/Hierarchical-Clustering-example-with-resulting-dendrogram.png?resize=800%2C600&amp;ssl=1#id=W7uHq&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="og:image" content="https://i2.wp.com/analyticsarora.com/wp-content/uploads/2021/07/K-Means-Pseudocode.png?resize=800%2C300&amp;ssl=1#id=jFfSp&amp;originHeight=300&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="og:image" content="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/elbow-method-example-choosing-number-of-clusters-k-means.png?resize=464%2C299&amp;ssl=1#id=JyGLl&amp;originHeight=299&amp;originWidth=464&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+<meta property="article:published_time" content="2021-09-05T16:00:00.000Z">
+<meta property="article:modified_time" content="2023-04-24T10:31:59.922Z">
+<meta property="article:author" content="Ning Shixian">
+<meta property="article:tag" content="文本聚类">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/euclidean-distance-between-two-points-in-x-y-coordinates.png?resize=800%2C600&amp;ssl=1#id=QEtTm&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
+  
+  
+  
+  <title>K-means聚类详解 - 神的个人博客</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
+
+
+<link  rel="stylesheet" href="/assets/legacy/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/assets/legacy/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/assets/legacy/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/assets/legacy/js/utils.js" ></script>
+  <script  src="/assets/legacy/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 6.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>神的个人博客</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/posts/archive/">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/posts/archive/">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/posts/archive/">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/#about">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/assets/legacy/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="K-means聚类详解"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2021-09-06 00:00" pubdate>
+          2021年9月6日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          14k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          114 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <!-- SEO header -->
+            <h1 style="display: none">K-means聚类详解</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>K-means 算法是一种基于相似属性将一组数据点划分为不同集群或组的方法。它是一种无监督学习算法，这意味着它不需要标记数据来查找数据集中的模式。</p>
+<ul>
+<li>K-Means使用步骤</li>
+<li>初始中心点怎么确定</li>
+<li>K值怎么确定</li>
+<li>「K均值聚类」的Tips</li>
+</ul>
+<h2 id="什么是聚类？"><a href="#什么是聚类？" class="headerlink" title="什么是聚类？"></a>什么是聚类？</h2><p>聚类的目标是将项目分成组，使得组中的对象比组外的对象更相似，我们可以在 k-means 中使用我们想要的任何相似度函数来比较两个点。</p>
+<h3 id="如何定义集群中的相似性？"><a href="#如何定义集群中的相似性？" class="headerlink" title="如何定义集群中的相似性？"></a>如何定义集群中的相似性？</h3><p>比较两个数据点相似性的最常见和最直接的方法是使用距离。与使用勾股定理求对角线长度的方式相同，我们可以计算两个数据点之间的距离。</p>
+<p><img src="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/euclidean-distance-between-two-points-in-x-y-coordinates.png?resize=800%2C600&amp;ssl=1#id=QEtTm&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<p>这种比较相似度的方法称为<strong>欧几里得距离</strong>。K-means 聚类中另一个常用的相似度函数称为<strong>曼哈顿距离</strong>。</p>
+<p><img src="https://i2.wp.com/analyticsarora.com/wp-content/uploads/2021/07/manhattan-distance-between-two-points-in-x-y-coordinates.png?resize=800%2C600&amp;ssl=1#id=iLrws&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<p>这两个距离公式对用于聚类任务的各种数据集都很有效。然而，给定的相似度函数可能并非对数据点的每个分布都有效。这就提出了一个问题，“一个好的相似度函数的特性是什么？”。</p>
+<h3 id="良好相似函数的特征"><a href="#良好相似函数的特征" class="headerlink" title="良好相似函数的特征"></a>良好相似函数的特征</h3><p>可以使用三个基本属性来评估相似度函数是否良好。当然，还有更多的标准可以考虑，但这些是最重要的。在符号下方d(x,y)_d_ ( _x_ ,_和_) 读作“x 和 y 之间的距离”。</p>
+<p><strong>对称性</strong>： $d(x,y) = d(y,x)$</p>
+<p>对称性很重要，否则我们可以说 A 看起来像 B，但 B 看起来一点也不像 A。</p>
+<p><strong>正可分离性</strong>：$d(x,y) = 0 \quad if \quad and \quad only \quad if \quad x=y$</p>
+<p>正可分性的属性很重要，因为否则可能会有两个不同的数据点 A 和 B，我们无法区分。</p>
+<p><strong>三角不等式</strong>：$d(x,y) \leq d(x,z) + d(z,y)$</p>
+<p>三角不等式很重要，否则我们可以说 A 看起来像 B，B 看起来像 C，但 A 看起来不像 C。</p>
+<h3 id="常用聚类方法概述"><a href="#常用聚类方法概述" class="headerlink" title="常用聚类方法概述"></a>常用聚类方法概述</h3><p>本文重点介绍 K 均值聚类，但这只是现有的众多聚类算法之一。</p>
+<h4 id="1-分区聚类"><a href="#1-分区聚类" class="headerlink" title="1.分区聚类"></a>1.分区聚类</h4><p>K-means 是<strong>分区聚类算法</strong>（也称为<strong>基于质心的聚类</strong>）的一个例子。这意味着它接受用户提供的集群数量_k_，并将数据划分为许多分区。在分区聚类中，每个数据点只能属于一个集群，任何集群都不能为空。</p>
+<p>许多分区聚类算法<strong>是非确定性的</strong>。这意味着，即使您保持输入固定，每次运行算法时也可能最终得到不同的集群。</p>
+<p><img src="https://i0.wp.com/analyticsarora.com/wp-content/uploads/2021/07/partitional-clustering-example-of-a-set-of-data-points.png?resize=800%2C600&amp;ssl=1#id=ne7yX&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<h4 id="2-层次聚类"><a href="#2-层次聚类" class="headerlink" title="2.层次聚类"></a>2.<strong>层次聚类</strong></h4><p><strong>层次聚类</strong>下的算法通过<strong>自上而下</strong>或<strong>自下而上</strong>构建<strong>层次结构来</strong>将对象分配给集群。</p>
+<ul>
+<li>自顶向下的方法称为<strong>分裂聚类</strong>。它的工作原理是从一个集群中的所有点开始，然后在每一步拆分最不相似的集群，直到每个数据点都在一个单独的集群中。 </li>
+<li>自底向上的方法称为<strong>凝聚聚类</strong>。这种方法迭代地合并集群中两个最相似的点，直到只有一个大集群。 </li>
+</ul>
+<p>与分区聚类方法不同，层次聚类是<strong>确定性的</strong>。这意味着集群分配在同一数据集上的运行之间不会有所不同。</p>
+<p>自上而下和自下而上的方法都会产生一个基于树的点层次结构，称为 <a target="_blank" rel="noopener" href="https://en.wikipedia.org/wiki/Dendrogram"><strong>dendrogram</strong></a>。事实证明，此树状图可用于选择要使用的集群数量。您可以在任何深度切割树以生成不相交树的子集，每个树代表一个集群。</p>
+<p><img src="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/Hierarchical-Clustering-example-with-resulting-dendrogram.png?resize=800%2C600&amp;ssl=1#id=W7uHq&amp;originHeight=600&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<h4 id="比较分区聚类和层次聚类"><a href="#比较分区聚类和层次聚类" class="headerlink" title="比较分区聚类和层次聚类"></a><strong>比较分区聚类和层次聚类</strong></h4><p>两种聚类方法各有优缺点。首先我们来看看使用K-means（partitional clustering）的优缺点。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>K-means 的优点</th>
+<th>K-means 的缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>易于实施</td>
+<td>难以预测聚类的数量（K-Value）</td>
+</tr>
+<tr>
+<td>k-Means 可能比具有大量变量的层次聚类更快（如果 K 很小）</td>
+<td>初始种子对最终结果有很大影响</td>
+</tr>
+<tr>
+<td>k-Means 可能产生比层次聚类更紧密的聚类</td>
+<td>数据的顺序对最终结果有影响</td>
+</tr>
+<tr>
+<td>重新计算质心时，实例可以更改集群（移动到另一个集群）</td>
+<td>对缩放敏感：重新缩放数据集（标准化或标准化）将 完全改变结果。</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>现在，让我们来看看层次聚类的优点和缺点。</p>
+<div class="table-container">
+<table>
+<thead>
+<tr>
+<th>层次聚类的优点</th>
+<th>层次聚类的缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>输出比 k-means 返回的非结构化集群集信息更多的层次结构。</td>
+<td>一旦一个点被分配给一个 集群，它就不能再四处移动了。</td>
+</tr>
+<tr>
+<td>易于实施</td>
+<td>时间复杂度：不适合大数据集</td>
+</tr>
+<tr>
+<td></td>
+<td>初始种子对最终结果有很大影响</td>
+</tr>
+<tr>
+<td></td>
+<td>数据的顺序对最终结果有影响</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>我已经概述了两个聚类算法系列。还有其他类型的聚类算法我没有介绍，例如<strong>基于密度的聚类</strong>。有关聚类算法的更完整概述，请访问<a target="_blank" rel="noopener" href="https://developers.google.com/machine-learning/clustering/clustering-algorithms">此资源</a>。</p>
+<h2 id="K-means-Clustering-如何在视觉上工作？"><a href="#K-means-Clustering-如何在视觉上工作？" class="headerlink" title="K-means Clustering 如何在视觉上工作？"></a><strong>K-means Clustering 如何在视觉上工作？</strong></h2><p>此可视化显示了使用 3 个集群运行的 k-means 算法。首先，初始化三个<strong>质心</strong>。这些是每个集群的初始中心，由蓝色、红色和绿色大点表示。</p>
+<p>接下来，计算给定数据点与三个质心中的每一个之间的距离。这是针对所有数据点完成的。每个点都分配给它最接近的质心的集群。当我在可视化中单击<strong>重新分配点</strong>时会发生这种情况。</p>
+<p>然后，通过对相应集群中每个数据点的坐标求平均值来重新计算质心。当我单击<strong>Update Centroids</strong>时会发生这种情况。</p>
+<p>这个重新分配点和更新质心的过程一直持续到质心不再移动。</p>
+<p>您可以使用此可视化自己直观地了解 k-means！<a target="_blank" rel="noopener" href="https://www.naftaliharris.com/blog/visualizing-k-means-clustering/">在这里</a>试试。</p>
+<h2 id="K-Means伪代码"><a href="#K-Means伪代码" class="headerlink" title="K-Means伪代码"></a>K-Means伪代码</h2><p>K-Means聚类步骤是一个循环迭代的算法，非常简单易懂：</p>
+<ol>
+<li>假定我们要对N个样本观测做聚类，要求聚为K类，首先选择K个点作为<code>初始中心点</code>；</li>
+<li>接下来，按照<code>距离初始中心点最小</code>的原则，把所有观测分到各中心点所在的类中；</li>
+<li>每类中有若干个观测，计算K个类中<code>所有样本点的均值</code>，作为第二次迭代的K个中心点；</li>
+<li>然后根据这个中心重复第2、3步，直到<code>收敛（中心点不再改变或达到指定的迭代次数）</code>，聚类过程结束。</li>
+</ol>
+<p><img src="https://i2.wp.com/analyticsarora.com/wp-content/uploads/2021/07/K-Means-Pseudocode.png?resize=800%2C300&amp;ssl=1#id=jFfSp&amp;originHeight=300&amp;originWidth=800&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<h2 id="⭐️使用-sklearn-中的-K-Means"><a href="#⭐️使用-sklearn-中的-K-Means" class="headerlink" title="⭐️使用 sklearn 中的 K-Means"></a>⭐️使用 sklearn 中的 K-Means</h2><blockquote>
+<p><a target="_blank" rel="noopener" href="https://github.com/ljpzzz/machinelearning/blob/master/classic-machine-learning/kmeans_cluster.ipynb">https://github.com/ljpzzz/machinelearning/blob/master/classic-machine-learning/kmeans_cluster.ipynb</a></p>
+</blockquote>
+<p>KMeans类的主要参数有：</p>
+<ol>
+<li>n_clusters: 即我们的k值，一般需要多试一些值以获得较好的聚类效果。k值好坏的评估标准在下面会讲。</li>
+<li>max_iter： 最大的迭代次数，一般如果是凸数据集的话可以不管这个值，如果数据集不是凸的，可能很难收敛，此时可以指定最大的迭代次数让算法可以及时退出循环。</li>
+<li>n_init：用不同的初始化质心运行算法的次数。由于K-Means是结果受初始值影响的局部最优的迭代算法，因此需要多跑几次以选择一个较好的聚类效果，默认是10，一般不需要改。如果你的k值较大，则可以适当增大这个值。</li>
+<li>init： 即初始值选择的方式，可以为完全随机选择’random’,优化过的’k-means++’或者自己指定初始化的k个质心。一般建议使用默认的’k-means++’。</li>
+<li>algorithm：有“auto”, “full” or “elkan”三种选择。”full”就是我们传统的K-Means算法， “elkan”是我们原理篇讲的elkan K-Means算法。默认的”auto”则会根据数据值是否是稀疏的，来决定如何选择”full”和“elkan”。一般数据是稠密的，那么就是 “elkan”，否则就是”full”。一般来说建议直接用默认的”auto”</li>
+<li>n_jobs：表示任务使用CPU数量</li>
+<li>random_state：表示随机数生成器的种子。</li>
+<li>verbose：0表示不输出日志信息；1表示每隔一段时间打印一次日志信息。如果大于1，打印次数频繁。</li>
+</ol>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np<br><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt<br><span class="hljs-keyword">from</span> sklearn.datasets.samples_generator <span class="hljs-keyword">import</span> make_blobs<br><br><span class="hljs-comment"># X为样本特征，Y为样本簇类别， 共1000个样本，每个样本2个特征，共4个簇，簇中心在[-1,-1], [0,0],[1,1], [2,2]， 簇方差分别为[0.4, 0.2, 0.2]</span><br>X, y = make_blobs(n_samples=<span class="hljs-number">1000</span>, n_features=<span class="hljs-number">2</span>, centers=[[-<span class="hljs-number">1</span>,-<span class="hljs-number">1</span>], [<span class="hljs-number">0</span>,<span class="hljs-number">0</span>], [<span class="hljs-number">1</span>,<span class="hljs-number">1</span>], [<span class="hljs-number">2</span>,<span class="hljs-number">2</span>]], cluster_std=[<span class="hljs-number">0.4</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.2</span>, <span class="hljs-number">0.2</span>], <br>                  random_state =<span class="hljs-number">9</span>)<br>plt.scatter(X[:, <span class="hljs-number">0</span>], X[:, <span class="hljs-number">1</span>], marker=<span class="hljs-string">&#x27;o&#x27;</span>)<br>plt.show()<br><br><span class="hljs-comment"># 训练 &amp; 预测</span><br><span class="hljs-keyword">from</span> sklearn.cluster <span class="hljs-keyword">import</span> KMeans<br>km = KMeans(n_clusters=<span class="hljs-number">2</span>, random_state=<span class="hljs-number">9</span>, n_init=<span class="hljs-number">10</span>, max_iter=<span class="hljs-number">300</span>, init=<span class="hljs-string">&#x27;k-means++&#x27;</span>, verbose=<span class="hljs-number">1</span>)<br>y_pred = km.fit_predict(X)<br>plt.scatter(X[:, <span class="hljs-number">0</span>], X[:, <span class="hljs-number">1</span>], c=y_pred)<br>plt.show()<br><br><span class="hljs-comment"># 观察在不同的k值下Calinski-Harabasz分数，分数值𝑠越大则聚类效果越好</span><br><span class="hljs-keyword">from</span> sklearn <span class="hljs-keyword">import</span> metrics<br>s = metrics.calinski_harabaz_score(X, y_pred)  <br></code></pre></td></tr></table></figure>
+<h2 id="如何在-Python-中从头开始编写-K-means？"><a href="#如何在-Python-中从头开始编写-K-means？" class="headerlink" title="如何在 Python 中从头开始编写 K-means？"></a>如何在 Python 中从头开始编写 K-means？</h2><p>我们的 k-means 实现将分为五个辅助方法和一个运行算法的主循环。让我们一一介绍这些功能。</p>
+<ul>
+<li>成对距离</li>
+<li>初始化中心</li>
+<li>更新分配</li>
+<li>更新中心</li>
+<li>计算损失</li>
+<li>主循环</li>
+<li>完整的实现</li>
+</ul>
+<h3 id="计算成对距离"><a href="#计算成对距离" class="headerlink" title="计算成对距离"></a><strong>计算成对距离</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">pairwise_dist</span>(<span class="hljs-params">self, x, y</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            x: N x D numpy array</span><br><span class="hljs-string">            y: M x D numpy array</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            dist: N x M array, where dist2[i, j] is the euclidean distance between </span><br><span class="hljs-string">            x[i, :] and y[j, :]</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        xSumSquare = np.<span class="hljs-built_in">sum</span>(np.square(x),axis=<span class="hljs-number">1</span>);<br>        ySumSquare = np.<span class="hljs-built_in">sum</span>(np.square(y),axis=<span class="hljs-number">1</span>);<br>        mul = np.dot(x, y.T);<br>        dists = np.sqrt(<span class="hljs-built_in">abs</span>(xSumSquare[:, np.newaxis] + ySumSquare-<span class="hljs-number">2</span>*mul))<br>        <span class="hljs-keyword">return</span> dists<br></code></pre></td></tr></table></figure>
+<p>pairwise_dist 函数与前面描述的相似性函数等效。这是我们比较两点相似性的指标。在这里，我使用的是<strong>欧几里得距离</strong>。我使用的公式可能看起来与欧几里德距离函数的常规公式不同。这是因为我们正在执行矩阵操作，而不是使用两个单个向量。在<a target="_blank" rel="noopener" href="https://www.dabblingbadger.com/blog/2020/2/27/implementing-euclidean-distance-matrix-calculations-from-scratch-in-python">这里</a>深入阅读。</p>
+<h3 id="初始化中心"><a href="#初始化中心" class="headerlink" title="初始化中心"></a><strong>初始化中心</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">_init_centers</span>(<span class="hljs-params">self, points, K, **kwargs</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            points: NxD numpy array, where N is # points and D is the dimensionality</span><br><span class="hljs-string">            K: number of clusters</span><br><span class="hljs-string">            kwargs: any additional arguments you want</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            centers: K x D numpy array, the centers. </span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        row, col = points.shape<br>        retArr = np.empty([K, col])<br>        <span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(K):<br>            randIndex = np.random.randint(row)<br>            retArr[number] = points[randIndex]<br>        <br>        <span class="hljs-keyword">return</span> retArr<br></code></pre></td></tr></table></figure>
+<p>该函数接收点数组并随机选择其中的 K 个作为初始质心。该函数仅返回 K 个选定点。</p>
+<h3 id="更新分配"><a href="#更新分配" class="headerlink" title="更新分配"></a><strong>更新分配</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">_update_assignment</span>(<span class="hljs-params">self, centers, points</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            centers: KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string"></span><br><span class="hljs-string">        Hint: You could call pairwise_dist() function.</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        row, col = points.shape<br>        cluster_idx = np.empty([row])<br>        distances = self.pairwise_dist(points, centers)<br>        cluster_idx = np.argmin(distances, axis=<span class="hljs-number">1</span>)<br><br>        <span class="hljs-keyword">return</span> cluster_idx<br></code></pre></td></tr></table></figure>
+<p>更新分配函数负责选择每个点应该属于哪个集群。首先，我使用 pairwise_dist 函数计算每个点和每个质心之间的距离。然后，我得到每一行的最小距离的索引。最小距离的索引也是给定数据点的聚类分配索引，因为我们希望将每个点分配给最近的质心。</p>
+<h3 id="更新中心"><a href="#更新中心" class="headerlink" title="更新中心"></a><strong>更新中心</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">_update_centers</span>(<span class="hljs-params">self, old_centers, cluster_idx, points</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            old_centers: old centers KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            centers: new centers, K x D numpy array, where K is the number of clusters, and D is the dimension.</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        K, D = old_centers.shape<br>        new_centers = np.empty(old_centers.shape)<br>        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(K):<br>            new_centers[i] = np.mean(points[cluster_idx == i], axis = <span class="hljs-number">0</span>)<br>        <span class="hljs-keyword">return</span> new_centers<br></code></pre></td></tr></table></figure>
+<p>更新中心功能负责对属于给定集群的所有点进行平均。该平均值是相应聚类的新质心。该函数返回新中心的数组。</p>
+<h3 id="计算损失"><a href="#计算损失" class="headerlink" title="计算损失"></a><strong>计算损失</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">_get_loss</span>(<span class="hljs-params">self, centers, cluster_idx, points</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            centers: KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            loss: a single float number, which is the objective function of KMeans. </span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        dists = self.pairwise_dist(points, centers)<br>        loss = <span class="hljs-number">0.0</span><br>        N, D = points.shape<br>        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N):<br>            loss = loss + np.square(dists[i][cluster_idx[i]])<br>        <br>        <span class="hljs-keyword">return</span> loss<br></code></pre></td></tr></table></figure>
+<p>损失函数是我们评估聚类算法性能的指标。我们的损失只是每个点与其聚类质心之间的平方距离之和。在我们的实现中，我们首先调用成对距离来获得每个点和每个中心之间的距离矩阵。我们使用 cluster_idx 为每个点选择与集群对应的适当距离2。</p>
+<h3 id="主循环"><a href="#主循环" class="headerlink" title="主循环"></a><strong>主循环</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">__call__</span>(<span class="hljs-params">self, points, K, max_iters=<span class="hljs-number">100</span>, abs_tol=<span class="hljs-number">1e-16</span>, rel_tol=<span class="hljs-number">1e-16</span>, verbose=<span class="hljs-literal">False</span>, **kwargs</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            points: NxD numpy array, where N is # points and D is the dimensionality</span><br><span class="hljs-string">            K: number of clusters</span><br><span class="hljs-string">            max_iters: maximum number of iterations (Hint: You could change it when debugging)</span><br><span class="hljs-string">            abs_tol: convergence criteria w.r.t absolute change of loss</span><br><span class="hljs-string">            rel_tol: convergence criteria w.r.t relative change of loss</span><br><span class="hljs-string">            verbose: boolean to set whether method should print loss (Hint: helpful for debugging)</span><br><span class="hljs-string">            kwargs: any additional arguments you want</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            cluster assignments: Nx1 int numpy array</span><br><span class="hljs-string">            cluster centers: K x D numpy array, the centers</span><br><span class="hljs-string">            loss: final loss value of the objective function of KMeans</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        centers = self._init_centers(points, K, **kwargs)<br>        <span class="hljs-keyword">for</span> it <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_iters):<br>            cluster_idx = self._update_assignment(centers, points)<br>            centers = self._update_centers(centers, cluster_idx, points)<br>            loss = self._get_loss(centers, cluster_idx, points)<br>            K = centers.shape[<span class="hljs-number">0</span>]<br>            <span class="hljs-keyword">if</span> it:<br>                diff = np.<span class="hljs-built_in">abs</span>(prev_loss - loss)<br>                <span class="hljs-keyword">if</span> diff &lt; abs_tol <span class="hljs-keyword">and</span> diff / prev_loss &lt; rel_tol:<br>                    <span class="hljs-keyword">break</span><br>            prev_loss = loss<br>            <span class="hljs-keyword">if</span> verbose:<br>                <span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;iter %d, loss: %.4f&#x27;</span> % (it, loss))<br>        <span class="hljs-keyword">return</span> cluster_idx, centers, loss<br></code></pre></td></tr></table></figure>
+<p>现在，在主循环中，我们可以组合所有实用函数并实现伪代码。首先，中心用<strong>_init_centers</strong>随机初始化。然后，对于指定的迭代次数，我们重复<strong>update_assignment</strong>和<strong>update_centers</strong>步骤。每次迭代后，我们计算总损失并将其与之前的损失进行比较。如果差异小于我们的阈值，则算法执行完成。</p>
+<h3 id="完整的-K-Means-类实现"><a href="#完整的-K-Means-类实现" class="headerlink" title="完整的 K-Means 类实现"></a><strong>完整的 K-Means 类实现</strong></h3><figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> __future__ <span class="hljs-keyword">import</span> absolute_import<br><span class="hljs-keyword">from</span> __future__ <span class="hljs-keyword">import</span> print_function<br><span class="hljs-keyword">from</span> __future__ <span class="hljs-keyword">import</span> division<br><br><span class="hljs-keyword">import</span> sys<br><span class="hljs-keyword">import</span> matplotlib<br><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np<br><span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt<br><span class="hljs-keyword">from</span> mpl_toolkits.mplot3d <span class="hljs-keyword">import</span> axes3d<br><span class="hljs-keyword">from</span> tqdm <span class="hljs-keyword">import</span> tqdm<br><span class="hljs-comment"># Load image</span><br><span class="hljs-keyword">import</span> imageio<br><br><br><span class="hljs-comment"># Set random seed so output is all same</span><br>np.random.seed(<span class="hljs-number">1</span>)<br><br><br><span class="hljs-keyword">class</span> <span class="hljs-title class_">KMeans</span>(<span class="hljs-title class_ inherited__">object</span>):<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__init__</span>(<span class="hljs-params">self</span>):  <span class="hljs-comment"># No need to implement</span><br>        <span class="hljs-keyword">pass</span><br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">pairwise_dist</span>(<span class="hljs-params">self, x, y</span>):  <span class="hljs-comment"># [5 pts]</span><br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            x: N x D numpy array</span><br><span class="hljs-string">            y: M x D numpy array</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">                dist: N x M array, where dist2[i, j] is the euclidean distance between </span><br><span class="hljs-string">                x[i, :] and y[j, :]</span><br><span class="hljs-string">                &quot;&quot;&quot;</span><br>        xSumSquare = np.<span class="hljs-built_in">sum</span>(np.square(x),axis=<span class="hljs-number">1</span>);<br>        ySumSquare = np.<span class="hljs-built_in">sum</span>(np.square(y),axis=<span class="hljs-number">1</span>);<br>        mul = np.dot(x, y.T);<br>        dists = np.sqrt(<span class="hljs-built_in">abs</span>(xSumSquare[:, np.newaxis] + ySumSquare-<span class="hljs-number">2</span>*mul))<br>        <span class="hljs-keyword">return</span> dists<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_init_centers</span>(<span class="hljs-params">self, points, K, **kwargs</span>):  <span class="hljs-comment"># [5 pts]</span><br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            points: NxD numpy array, where N is # points and D is the dimensionality</span><br><span class="hljs-string">            K: number of clusters</span><br><span class="hljs-string">            kwargs: any additional arguments you want</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            centers: K x D numpy array, the centers. </span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        row, col = points.shape<br>        retArr = np.empty([K, col])<br>        <span class="hljs-keyword">for</span> number <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(K):<br>            randIndex = np.random.randint(row)<br>            retArr[number] = points[randIndex]<br>        <br>        <span class="hljs-keyword">return</span> retArr<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_update_assignment</span>(<span class="hljs-params">self, centers, points</span>):  <span class="hljs-comment"># [10 pts]</span><br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            centers: KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string"></span><br><span class="hljs-string">        Hint: You could call pairwise_dist() function.</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        row, col = points.shape<br>        cluster_idx = np.empty([row])<br>        distances = self.pairwise_dist(points, centers)<br>        cluster_idx = np.argmin(distances, axis=<span class="hljs-number">1</span>)<br><br>        <span class="hljs-keyword">return</span> cluster_idx<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_update_centers</span>(<span class="hljs-params">self, old_centers, cluster_idx, points</span>):  <span class="hljs-comment"># [10 pts]</span><br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            old_centers: old centers KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            centers: new centers, K x D numpy array, where K is the number of clusters, and D is the dimension.</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        K, D = old_centers.shape<br>        new_centers = np.empty(old_centers.shape)<br>        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(K):<br>            new_centers[i] = np.mean(points[cluster_idx == i], axis = <span class="hljs-number">0</span>)<br>        <span class="hljs-keyword">return</span> new_centers<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">_get_loss</span>(<span class="hljs-params">self, centers, cluster_idx, points</span>):  <span class="hljs-comment"># [5 pts]</span><br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            centers: KxD numpy array, where K is the number of clusters, and D is the dimension</span><br><span class="hljs-string">            cluster_idx: numpy array of length N, the cluster assignment for each point</span><br><span class="hljs-string">            points: NxD numpy array, the observations</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            loss: a single float number, which is the objective function of KMeans. </span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        dists = self.pairwise_dist(points, centers)<br>        loss = <span class="hljs-number">0.0</span><br>        N, D = points.shape<br>        <span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(N):<br>            loss = loss + np.square(dists[i][cluster_idx[i]])<br>        <br>        <span class="hljs-keyword">return</span> loss<br><br>    <span class="hljs-keyword">def</span> <span class="hljs-title function_">__call__</span>(<span class="hljs-params">self, points, K, max_iters=<span class="hljs-number">100</span>, abs_tol=<span class="hljs-number">1e-16</span>, rel_tol=<span class="hljs-number">1e-16</span>, verbose=<span class="hljs-literal">False</span>, **kwargs</span>):<br>        <span class="hljs-string">&quot;&quot;&quot;</span><br><span class="hljs-string">        Args:</span><br><span class="hljs-string">            points: NxD numpy array, where N is # points and D is the dimensionality</span><br><span class="hljs-string">            K: number of clusters</span><br><span class="hljs-string">            max_iters: maximum number of iterations (Hint: You could change it when debugging)</span><br><span class="hljs-string">            abs_tol: convergence criteria w.r.t absolute change of loss</span><br><span class="hljs-string">            rel_tol: convergence criteria w.r.t relative change of loss</span><br><span class="hljs-string">            verbose: boolean to set whether method should print loss (Hint: helpful for debugging)</span><br><span class="hljs-string">            kwargs: any additional arguments you want</span><br><span class="hljs-string">        Return:</span><br><span class="hljs-string">            cluster assignments: Nx1 int numpy array</span><br><span class="hljs-string">            cluster centers: K x D numpy array, the centers</span><br><span class="hljs-string">            loss: final loss value of the objective function of KMeans</span><br><span class="hljs-string">        &quot;&quot;&quot;</span><br>        centers = self._init_centers(points, K, **kwargs)<br>        <span class="hljs-keyword">for</span> it <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(max_iters):<br>            cluster_idx = self._update_assignment(centers, points)<br>            centers = self._update_centers(centers, cluster_idx, points)<br>            loss = self._get_loss(centers, cluster_idx, points)<br>            K = centers.shape[<span class="hljs-number">0</span>]<br>            <span class="hljs-keyword">if</span> it:<br>                diff = np.<span class="hljs-built_in">abs</span>(prev_loss - loss)<br>                <span class="hljs-keyword">if</span> diff &lt; abs_tol <span class="hljs-keyword">and</span> diff / prev_loss &lt; rel_tol:<br>                    <span class="hljs-keyword">break</span><br>            prev_loss = loss<br>            <span class="hljs-keyword">if</span> verbose:<br>                <span class="hljs-built_in">print</span>(<span class="hljs-string">&#x27;iter %d, loss: %.4f&#x27;</span> % (it, loss))<br>        <span class="hljs-keyword">return</span> cluster_idx, centers, loss<br></code></pre></td></tr></table></figure>
+<p>这是我们在 Python 中完整的 K-means 类实现。我鼓励您复制此代码（或自己实现！）并在您自己的机器上运行它。这是巩固您对 K-means 算法理解的最佳方式。<a target="_blank" rel="noopener" href="https://cloud.tencent.com/developer/article/1010876">scikit-learn中的KMeans聚类实现</a></p>
+<h2 id="初始中心点怎么确定"><a href="#初始中心点怎么确定" class="headerlink" title="初始中心点怎么确定"></a>初始中心点怎么确定</h2><p>在k-means算法步骤中，有两个地方降低了SSE：</p>
+<ol>
+<li>把样本点分到最近邻的簇中，这样会降低SSE的值；</li>
+<li>重新优化聚类中心点，进一步的减小了SSE。</li>
+</ol>
+<p>这样的重复迭代、不断优化，会找到<code>局部最优解（局部最小的SSE）</code>，如果想要找到全局最优解需要找到合理的初始聚类中心。</p>
+<p><strong>那合理的初始中心怎么选？</strong></p>
+<p>方法有很多，譬如先随便选个点作为第1个初始中心C1，接下来计算所有样本点与C1的距离，距离最大的被选为下一个中心C2，直到选完K个中心。这个算法叫做<code>K-Means++</code>，可以理解为 K-Means的改进版，它可以能有效地解决初始中心的选取问题，但<code>无法解决离群点问题</code>。</p>
+<h2 id="K值怎么确定"><a href="#K值怎么确定" class="headerlink" title="K值怎么确定"></a>K值怎么确定</h2><p>使用 K 均值算法，性能可能会因您使用的集群数量而有很大差异。要知道，<strong>K设置得越大，样本划分得就越细，每个簇的聚合程度就越高，误差平方和SSE自然就越小</strong>。所以不能单纯像选择初始点那样，用不同的K来做尝试，选择SSE最小的聚类结果对应的K值，因为这样选出来的肯定是你尝试的那些K值中最大的那个。</p>
+<h3 id="“手肘法”（Elbow-Method）"><a href="#“手肘法”（Elbow-Method）" class="headerlink" title="“手肘法”（Elbow Method）"></a>“手肘法”（Elbow Method）</h3><p>为了使用肘部方法，您只需多次运行 K-means 算法，每次迭代将聚类数增加一个。记录每次迭代的损失，然后<strong>制作 num cluster vs loss 的折线图</strong>。</p>
+<p>下面是肘部方法的简单实现：</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn <span class="hljs-keyword">import</span> metrics<br>metrics.calinski_harabaz_score(X, y_pred) <br></code></pre></td></tr></table></figure>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs python"><span class="hljs-keyword">from</span> sklearn.cluster <span class="hljs-keyword">import</span> KMeans<br><br>loss = []<br><br><span class="hljs-keyword">for</span> i <span class="hljs-keyword">in</span> <span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>):<br>    kmeans = KMeans(n_clusters=i, max_iter=<span class="hljs-number">100</span>).fit(p_list)<br>    loss.append(kmeans.inertia_ / point_number / K)<br>    <br>plt.plot(<span class="hljs-built_in">range</span>(<span class="hljs-number">1</span>, <span class="hljs-number">10</span>), loss)<br>plt.show()<br></code></pre></td></tr></table></figure>
+<p>运行此方法将输出一个类似于您在下面看到的图：</p>
+<p><img src="https://i1.wp.com/analyticsarora.com/wp-content/uploads/2021/07/elbow-method-example-choosing-number-of-clusters-k-means.png?resize=464%2C299&amp;ssl=1#id=JyGLl&amp;originHeight=299&amp;originWidth=464&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=" srcset="/assets/legacy/img/loading.gif" lazyload alt=""></p>
+<p>现在，为了选择正确数量的簇，我们进行目视检查。损耗曲线开始弯曲的<strong>点</strong>称为 <strong>肘点</strong>。肘点代表误差和聚类数量之间的合理权衡。在此示例中，肘点位于<strong>x = 3 处</strong>。这意味着最佳聚类数为 3。</p>
+<h3 id="轮廓系数"><a href="#轮廓系数" class="headerlink" title="轮廓系数"></a>轮廓系数</h3><p>数据的平均轮廓是评估集群自然数的另一个有用标准。数据实例的轮廓是衡量它与集群内数据匹配程度以及与相邻集群数据匹配程度的度量。</p>
+<p>轮廓值是衡量一个对象与其自己的集群（内聚）相比其他集群（分离）的相似程度。轮廓范围从 -1 到 +1，其中高值表示对象与其自己的集群匹配良好，而与相邻集群匹配不佳。如果大多数对象具有较高的值，则集群配置是合适的。如果许多点具有低值或负值，则聚类配置可能具有过多或过少的聚类。</p>
+<p>如果您想实现用于聚类分析的轮廓系数，我建议使用 scikit-learn。访问<a target="_blank" rel="noopener" href="https://scikit-learn.org/stable/auto_examples/cluster/plot_kmeans_silhouette_analysis.html">此</a>资源以获取有关实施的完整指南。</p>
+<h2 id="正确使用「K均值聚类」的Tips"><a href="#正确使用「K均值聚类」的Tips" class="headerlink" title="正确使用「K均值聚类」的Tips"></a>正确使用「K均值聚类」的Tips</h2><ol>
+<li><strong>输入数据一般需要做缩放</strong>，如标准化。原因很简单，K均值是建立在距离度量上的，因此不同变量间如果维度差别过大，可能会造成少数变量“施加了过高的影响而造成垄断”。</li>
+<li><strong>输出结果非固定，多次运行结果可能不同。</strong>首先要意识到K-means中是有随机性的，从初始化到收敛结果往往不同。一种看法是强行固定随机性，比如设定sklearn中的random state为固定值。另一种看法是，如果你的K均值结果总在大幅度变化，比如不同簇中的数据量在多次运行中变化很大，那么K均值不适合你的数据，不要试图稳定结果 [2]。</li>
+<li><strong>运行时间往往可以得到优化，选择最优的工具库。</strong>基本上现在的K均值实现都是K-means++，速度都不错。但当数据量过大时，依然可以使用其他方法，如MiniBatchKMeans [3]。上百万个数据点往往可以在数秒钟内完成聚类，推荐Sklearn的实现。</li>
+<li><strong>高维数据上的有效性有限。</strong>建立在距离度量上的算法一般都有类似的问题，那就是在高维空间中距离的意义有了变化，且并非所有维度都有意义。这种情况下，K均值的结果往往不好，而通过划分子空间的算法（sub-spacing method）效果可能更好。</li>
+<li><strong>运行效率与性能之间的取舍。</strong></li>
+</ol>
+<h2 id="小结"><a href="#小结" class="headerlink" title="小结"></a>小结</h2><p>因此不难看出，K-Means优点在于原理简单，运行速度快且容易实现，能够处理的数据量大。</p>
+<p>当然，也有一些缺点：</p>
+<ul>
+<li>在高维上可能不是最佳选项</li>
+<li>K值、初始点的选取不好确定；</li>
+<li>得到的结果只是局部最优；</li>
+<li>受离群值影响大。</li>
+</ul>
+<p>一个比较粗浅的结论是，在数据量不大时，可以优先尝试其他算法。当数据量过大时，可以试试HDBSCAN。仅当数据量巨大，且无法降维或者降低数量时，再尝试使用K均值。</p>
+<h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/75477709">用人话讲明白快速聚类kmeans</a> </li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/35959301">从零开始教你 KMeans 算法</a> </li>
+<li><a target="_blank" rel="noopener" href="https://zhuanlan.zhihu.com/p/34330242">如何正确使用「K均值聚类」？</a> </li>
+<li><a target="_blank" rel="noopener" href="https://www.biaodianfu.com/k-means-choose-k.html">K-Means算法之K值的选择</a> </li>
+<li><a target="_blank" rel="noopener" href="http://zhouchen.tech/2017/12/22/sklearn%E5%85%A5%E9%97%A8%E6%95%99%E7%A8%8B%EF%BC%9A%E5%88%86%E7%B1%BB%E3%80%81%E8%81%9A%E7%B1%BB%E3%80%81%E5%9B%9E%E5%BD%92%E5%92%8C%E9%99%8D%E7%BB%B4/">sklearn入门教程：分类、聚类、回归和降维</a> </li>
+</ul>
+<p><a target="_blank" rel="noopener" href="https://analyticsarora.com/k-means-for-beginners-how-to-build-from-scratch-in-python">K-means for Beginners: How to Build from Scratch in Python</a></p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/posts/archive/">#文本聚类</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>K-means聚类详解</div>
+      <div>http://example.com/2021/09/06/2021-09-06-K-means聚类详解/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>NSX</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2021年9月6日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/posts/archive/2021/09/06/2021-09-06-faiss%E5%AE%9E%E7%8E%B0%E7%9A%84%E9%AB%98%E6%95%88%20K-means%20%E8%81%9A%E7%B1%BB/" title="faiss实现的高效 K-means 聚类">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">faiss实现的高效 K-means 聚类</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/posts/archive/2021/09/06/2021-09-06-%E6%96%87%E6%9C%AC%E8%81%9A%E7%B1%BB%E7%AE%97%E6%B3%95%E6%80%BB%E7%BB%93/" title="文本聚类算法总结">
+                        <span class="hidden-mobile">文本聚类算法总结</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/assets/legacy/js/events.js" ></script>
+<script  src="/assets/legacy/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/assets/legacy/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.18.2/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/4.3.1/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/assets/legacy/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/assets/legacy/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
