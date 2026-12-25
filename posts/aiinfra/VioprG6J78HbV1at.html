@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>推理优化の模型压缩与量化 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -286,54 +370,54 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>尽管GPTQ在压缩方面做得很好，但如果没有运行它的硬件，那么就需要使用其他的方法。</p>
 <p>GGUF(以前称为GGML)是一种量化方法，允许用户使用CPU来运行LLM，但也可以将其某些层加载到GPU以提高速度。虽然使用CPU进行推理通常比使用GPU慢，但对于那些在CPU或苹果设备上运行模型的人来说，这是一种非常好的格式。</p>
 <p>使用GGUF非常简单，我们需要先安装ctransformers包:</p>
-<pre><code class="language-javascript">pip install ctransformers[cuda]
+<pre><code class="language-javascript hl"><span class="nx">pip</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nx">ctransformers</span><span class="p">[</span><span class="nx">cuda</span><span class="p">]</span>
 </code></pre>
 <p><strong><mark></mark></strong>然后加载模型“TheBloke/zephyr-7B-beta-GGUF”，</p>
-<pre><code class="language-javascript">from ctransformers import AutoModelForCausalLM
- from transformers import AutoTokenizer, pipeline
+<pre><code class="language-javascript hl"><span class="kr">from</span><span class="w"> </span><span class="nx">ctransformers</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="nx">AutoModelForCausalLM</span>
+<span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="nx">transformers</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="nx">AutoTokenizer</span><span class="p">,</span><span class="w"> </span><span class="nx">pipeline</span>
 
- # Load LLM and Tokenizer
- # Use `gpu_layers` to specify how many layers will be offloaded to the GPU.
- model = AutoModelForCausalLM.from_pretrained(
-     &quot;TheBloke/zephyr-7B-beta-GGUF&quot;,
-     model_file=&quot;zephyr-7b-beta.Q4_K_M.gguf&quot;,
-     model_type=&quot;mistral&quot;, gpu_layers=50, hf=True
- )
- tokenizer = AutoTokenizer.from_pretrained(
-     &quot;HuggingFaceH4/zephyr-7b-beta&quot;, use_fast=True
- )
+<span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Load</span><span class="w"> </span><span class="nx">LLM</span><span class="w"> </span><span class="nx">and</span><span class="w"> </span><span class="nx">Tokenizer</span>
+<span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Use</span><span class="w"> </span><span class="sb">`gpu_layers`</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">specify</span><span class="w"> </span><span class="nx">how</span><span class="w"> </span><span class="nx">many</span><span class="w"> </span><span class="nx">layers</span><span class="w"> </span><span class="nx">will</span><span class="w"> </span><span class="nx">be</span><span class="w"> </span><span class="nx">offloaded</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">GPU</span><span class="p">.</span>
+<span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AutoModelForCausalLM</span><span class="p">.</span><span class="nx">from_pretrained</span><span class="p">(</span>
+<span class="w">     </span><span class="s2">"TheBloke/zephyr-7B-beta-GGUF"</span><span class="p">,</span>
+<span class="w">     </span><span class="nx">model_file</span><span class="o">=</span><span class="s2">"zephyr-7b-beta.Q4_K_M.gguf"</span><span class="p">,</span>
+<span class="w">     </span><span class="nx">model_type</span><span class="o">=</span><span class="s2">"mistral"</span><span class="p">,</span><span class="w"> </span><span class="nx">gpu_layers</span><span class="o">=</span><span class="mf">50</span><span class="p">,</span><span class="w"> </span><span class="nx">hf</span><span class="o">=</span><span class="nx">True</span>
+<span class="w"> </span><span class="p">)</span>
+<span class="w"> </span><span class="nx">tokenizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AutoTokenizer</span><span class="p">.</span><span class="nx">from_pretrained</span><span class="p">(</span>
+<span class="w">     </span><span class="s2">"HuggingFaceH4/zephyr-7b-beta"</span><span class="p">,</span><span class="w"> </span><span class="nx">use_fast</span><span class="o">=</span><span class="nx">True</span>
+<span class="w"> </span><span class="p">)</span>
 
- # Create a pipeline
- pipe = pipeline(model=model, tokenizer=tokenizer, task='text-generation')
+<span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Create</span><span class="w"> </span><span class="nx">a</span><span class="w"> </span><span class="nx">pipeline</span>
+<span class="w"> </span><span class="nx">pipe</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pipeline</span><span class="p">(</span><span class="nx">model</span><span class="o">=</span><span class="nx">model</span><span class="p">,</span><span class="w"> </span><span class="nx">tokenizer</span><span class="o">=</span><span class="nx">tokenizer</span><span class="p">,</span><span class="w"> </span><span class="nx">task</span><span class="o">=</span><span class="s1">'text-generation'</span><span class="p">)</span>
 </code></pre>
 <p><strong><mark></mark></strong>加载模型后，我们可以运行如下提示:</p>
-<pre><code class="language-javascript">outputs = pipe(prompt, max_new_tokens=256)
-print(outputs[0][&quot;generated_text&quot;])
+<pre><code class="language-javascript hl"><span class="nx">outputs</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">pipe</span><span class="p">(</span><span class="nx">prompt</span><span class="p">,</span><span class="w"> </span><span class="nx">max_new_tokens</span><span class="o">=</span><span class="mf">256</span><span class="p">)</span>
+<span class="nx">print</span><span class="p">(</span><span class="nx">outputs</span><span class="p">[</span><span class="mf">0</span><span class="p">][</span><span class="s2">"generated_text"</span><span class="p">])</span>
 </code></pre>
 <p>如果你想同时利用CPU和GPU, GGUF是一个非常好的格式。</p>
 <h3 id="bitsandbytes">Bitsandbytes 使用</h3>
 <p>我们可以直接使用<mark>Bitsandbytes</mark>库进行量化操作：（每次加载模型时进行，比较耗时）</p>
-<pre><code class="language-javascript">from transformers import BitsAndBytesConfig
- from torch import bfloat16
+<pre><code class="language-javascript hl"><span class="kr">from</span><span class="w"> </span><span class="nx">transformers</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="nx">BitsAndBytesConfig</span>
+<span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="nx">torch</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="nx">bfloat16</span>
 
- # Our 4-bit configuration to load the LLM with less GPU memory
- bnb_config = BitsAndBytesConfig(
-     load_in_4bit=True,  # 4-bit quantization
-     bnb_4bit_quant_type='nf4',  # Normalized float 4
-     bnb_4bit_use_double_quant=True,  # Second quantization after the first
-     bnb_4bit_compute_dtype=bfloat16  # Computation type
- )
+<span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Our</span><span class="w"> </span><span class="mf">4</span><span class="o">-</span><span class="nx">bit</span><span class="w"> </span><span class="nx">configuration</span><span class="w"> </span><span class="nx">to</span><span class="w"> </span><span class="nx">load</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">LLM</span><span class="w"> </span><span class="kd">with</span><span class="w"> </span><span class="nx">less</span><span class="w"> </span><span class="nx">GPU</span><span class="w"> </span><span class="nx">memory</span>
+<span class="w"> </span><span class="nx">bnb_config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">BitsAndBytesConfig</span><span class="p">(</span>
+<span class="w">     </span><span class="nx">load_in_4bit</span><span class="o">=</span><span class="nx">True</span><span class="p">,</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="mf">4</span><span class="o">-</span><span class="nx">bit</span><span class="w"> </span><span class="nx">quantization</span>
+<span class="w">     </span><span class="nx">bnb_4bit_quant_type</span><span class="o">=</span><span class="s1">'nf4'</span><span class="p">,</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">Normalized</span><span class="w"> </span><span class="kr">float</span><span class="w"> </span><span class="mf">4</span>
+<span class="w">     </span><span class="nx">bnb_4bit_use_double_quant</span><span class="o">=</span><span class="nx">True</span><span class="p">,</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">Second</span><span class="w"> </span><span class="nx">quantization</span><span class="w"> </span><span class="nx">after</span><span class="w"> </span><span class="nx">the</span><span class="w"> </span><span class="nx">first</span>
+<span class="w">     </span><span class="nx">bnb_4bit_compute_dtype</span><span class="o">=</span><span class="nx">bfloat16</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="nx">Computation</span><span class="w"> </span><span class="nx">type</span>
+<span class="w"> </span><span class="p">)</span>
 </code></pre>
 <p>上面的配置指定要使用的量化级别。比如4位量化表示权重，但用16位进行推理。</p>
-<pre><code class="language-javascript">from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline
+<pre><code class="language-javascript hl"><span class="kr">from</span><span class="w"> </span><span class="nx">transformers</span><span class="w"> </span><span class="k">import</span><span class="w"> </span><span class="nx">AutoTokenizer</span><span class="p">,</span><span class="w"> </span><span class="nx">AutoModelForCausalLM</span><span class="p">,</span><span class="w"> </span><span class="nx">pipeline</span>
 
- # Zephyr with BitsAndBytes Configuration
- tokenizer = AutoTokenizer.from_pretrained(&quot;HuggingFaceH4/zephyr-7b-alpha&quot;)
- model = AutoModelForCausalLM.from_pretrained(
-     &quot;HuggingFaceH4/zephyr-7b-alpha&quot;,
-     quantization_config=bnb_config,
-     device_map='auto',
- )
+<span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="nx">Zephyr</span><span class="w"> </span><span class="kd">with</span><span class="w"> </span><span class="nx">BitsAndBytes</span><span class="w"> </span><span class="nx">Configuration</span>
+<span class="w"> </span><span class="nx">tokenizer</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AutoTokenizer</span><span class="p">.</span><span class="nx">from_pretrained</span><span class="p">(</span><span class="s2">"HuggingFaceH4/zephyr-7b-alpha"</span><span class="p">)</span>
+<span class="w"> </span><span class="nx">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">AutoModelForCausalLM</span><span class="p">.</span><span class="nx">from_pretrained</span><span class="p">(</span>
+<span class="w">     </span><span class="s2">"HuggingFaceH4/zephyr-7b-alpha"</span><span class="p">,</span>
+<span class="w">     </span><span class="nx">quantization_config</span><span class="o">=</span><span class="nx">bnb_config</span><span class="p">,</span>
+<span class="w">     </span><span class="nx">device_map</span><span class="o">=</span><span class="s1">'auto'</span><span class="p">,</span>
+<span class="w"> </span><span class="p">)</span>
 </code></pre>
 <h2 id="_7">工程选型</h2>
 <p>在构建高性能推理架构（vLLM、TensorRT-LLM、SGLang 等）时，精度的选型路径通常遵循如下原则：</p>
@@ -353,7 +437,6 @@ print(outputs[0][&quot;generated_text&quot;])
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -412,7 +495,6 @@ print(outputs[0][&quot;generated_text&quot;])
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
