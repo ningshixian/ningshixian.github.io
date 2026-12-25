@@ -1,931 +1,297 @@
-
-
 <!DOCTYPE html>
-<html lang="zh-CN" data-default-color-scheme=auto>
-
-
-
+<html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
-  <link rel="icon" href="/img/fluid.png">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
-  <meta http-equiv="x-ua-compatible" content="ie=edge">
-  
-  <meta name="theme-color" content="#2f4154">
-  <meta name="author" content="Ning Shixian">
-  <meta name="keywords" content="">
-  
-    <meta name="description" content="神的个人博客">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>宁时贤 · 大模型后训练 / Agent / RAG 算法工程师</title>
+<meta name="description" content="宁时贤的个人主页：大模型后训练（SFT/DPO/GRPO）、Agent 与 RAG 工程实践，代表项目与 295 篇技术笔记索引。">
+<meta property="og:title" content="宁时贤 · 大模型后训练 / Agent / RAG">
+<meta property="og:description" content="后训练全链路、生产级 RAG、Agent harness——项目、指标与 295 篇技术笔记。">
 <meta property="og:type" content="website">
-<meta property="og:title" content="神的个人博客">
-<meta property="og:url" content="http://example.com/index.html">
-<meta property="og:site_name" content="神的个人博客">
-<meta property="og:description" content="神的个人博客">
-<meta property="og:locale" content="zh_CN">
-<meta property="article:author" content="Ning Shixian">
-<meta name="twitter:card" content="summary_large_image">
-  
-  
-  
-  <title>神的个人博客</title>
-
-  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
-
-
-
-
-
-<!-- 主题依赖的图标库，不要自行修改 -->
-<!-- Do not modify the link that theme dependent icons -->
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1749284_hj8rtnfg7um.css">
-
-
-
-<link rel="stylesheet" href="//at.alicdn.com/t/font_1736178_lbnruvf0jn.css">
-
-
-<link  rel="stylesheet" href="/css/main.css" />
-
-
-  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
-  
-    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
-  
-
-
-
-
-  <script id="fluid-configs">
-    var Fluid = window.Fluid || {};
-    Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":"/local-search.xml"};
-
-    if (CONFIG.web_analytics.follow_dnt) {
-      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
-      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
-    }
-  </script>
-  <script  src="/js/utils.js" ></script>
-  <script  src="/js/color-schema.js" ></script>
-  
-
-
-  
-<meta name="generator" content="Hexo 6.3.0"></head>
-
-
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%231E3A5F'/%3E%3Ctext x='50' y='68' font-size='54' text-anchor='middle' fill='%23F5C66B' font-family='serif'%3E宁%3C/text%3E%3C/svg%3E">
+<style>
+:root{--navy:#1E3A5F;--navy2:#16304d;--gold:#B45309;--gold-soft:#F5C66B;--bg:#F8FAFC;--card:#fff;--ink:#0F172A;--muted:#475569;--border:#CBD5E1;--chip:#E9EEF5;--serif:"Noto Serif SC","Songti SC","STSong",Georgia,serif;--sans:-apple-system,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1220;--card:#111C2E;--ink:#E8EEF6;--muted:#9FB0C6;--border:#263650;--chip:#1A2A44;--gold:#E8A33D}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.65}
+a{color:var(--navy);text-decoration:none}
+@media (prefers-color-scheme:dark){a{color:#8FB6E8}}
+a:hover{text-decoration:underline}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:10;background:var(--navy);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:22px;height:54px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav .brand{font-family:var(--serif);font-weight:700;font-size:18px;color:var(--gold-soft)}
+nav a{color:#DCE7F5;font-size:14.5px}
+nav a:hover{color:#fff;text-decoration:none}
+nav .sp{flex:1}
+header.hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:56px 0 44px}
+.hero h1{font-family:var(--serif);font-size:42px;letter-spacing:.04em}
+.hero h1 .en{font-size:19px;color:#B9CCE4;letter-spacing:.12em;margin-left:12px;font-family:var(--sans);font-weight:400}
+.hero .role{margin-top:10px;font-size:19px;color:var(--gold-soft);font-weight:600}
+.hero .lede{margin-top:16px;max-width:780px;color:#DCE7F5;font-size:16.5px}
+.hero .links{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+.hero .links a{border:1px solid #5B7CA6;color:#fff;padding:7px 16px;border-radius:999px;font-size:14.5px}
+.hero .links a:hover{background:#2A4E79;text-decoration:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:34px}
+.stat{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:16px}
+.stat b{display:block;font-family:var(--serif);font-size:27px;color:#fff}
+.stat span{font-size:13.5px;color:#B9CCE4}
+section{padding:46px 0 8px}
+h2{font-family:var(--serif);font-size:27px;color:var(--navy);border-bottom:2px solid var(--gold);display:inline-block;padding-bottom:5px;margin-bottom:8px}
+@media (prefers-color-scheme:dark){h2{color:#C9DCF5}}
+.sub{color:var(--muted);margin-bottom:22px;font-size:15px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr}.hero h1{font-size:33px}}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px}
+.card .tag{display:inline-block;background:var(--chip);color:var(--navy);font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:999px;margin-bottom:10px}
+@media (prefers-color-scheme:dark){.card .tag{color:#B9CCE4}}
+.card h3{font-family:var(--serif);font-size:20px;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.card .metric{margin-top:14px;font-family:var(--serif);font-size:21px;color:var(--gold);font-weight:700}
+.card .metric small{display:block;font-family:var(--sans);font-size:13px;color:var(--muted);font-weight:400;margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 18px}
+.chip{background:var(--chip);border-radius:999px;padding:4px 13px;font-size:14px}
+.skillrow{display:flex;gap:14px;margin-bottom:12px;flex-wrap:wrap}
+.skillrow b{min-width:86px;color:var(--navy);font-family:var(--serif)}
+@media (prefers-color-scheme:dark){.skillrow b{color:#C9DCF5}}
+.feat{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--gold);border-radius:10px;padding:18px 20px}
+.feat-meta{font-size:12.5px;color:var(--gold);font-weight:700;letter-spacing:.05em}
+.feat h3{font-family:var(--serif);font-size:18.5px;margin:5px 0 7px}
+.feat p{color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.feat a{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.toolbar input{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--border);border-radius:10px;background:var(--card);color:var(--ink);font-size:15px}
+.fbtn{border:1px solid var(--border);background:var(--card);color:var(--ink);padding:8px 15px;border-radius:999px;cursor:pointer;font-size:14px}
+.fbtn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.note{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:15px 18px;margin-bottom:11px}
+.note .m{font-size:12.5px;color:var(--gold);font-weight:700}
+.note h3{font-size:17px;font-family:var(--serif);margin:3px 0 5px}
+.note p{color:var(--muted);font-size:14.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.note a{font-size:13.5px;font-weight:600}
+#more{display:block;margin:18px auto 8px;padding:10px 30px;border:1px solid var(--navy);background:transparent;color:var(--navy);border-radius:999px;cursor:pointer;font-size:15px}
+@media (prefers-color-scheme:dark){#more{color:#8FB6E8;border-color:#8FB6E8}}
+.tl{border-left:2px solid var(--border);margin-left:6px;padding-left:24px}
+.tl .item{position:relative;padding-bottom:24px}
+.tl .item::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--gold)}
+.tl .when{font-size:13.5px;color:var(--gold);font-weight:700}
+.tl h3{font-family:var(--serif);font-size:18.5px}
+.tl p{color:var(--muted);font-size:15px;max-width:820px}
+footer{margin-top:52px;background:var(--navy);color:#B9CCE4;padding:30px 0;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:#fff}
+</style>
+</head>
 <body>
-  
+<nav><div class="wrap">
+  <span class="brand">宁时贤</span>
+  <a href="#projects">代表项目</a><a href="#notes">技术笔记</a><a href="#index">笔记索引</a><a href="#oss">开源</a><a href="#exp">经历</a>
+  <span class="sp"></span><a href="https://github.com/ningshixian" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+</div></nav>
 
-  <header>
-    
+<header class="hero"><div class="wrap">
+  <h1>宁时贤<span class="en">NING SHIXIAN</span></h1>
+  <div class="role">大模型后训练 · Agent · RAG 算法工程师</div>
+  <p class="lede">2019 年起做 NLP 与对话系统，近三年聚焦大模型后训练与 Agent 工程。习惯先把机制从第一性原理想清楚，再用裸机 PyTorch / NumPy 原型逐维验证；做系统时偏爱确定性护栏——schema 校验、状态机、Trie 约束解码、混合检索——用工程手段把大模型的不确定性关进笼子里。</p>
+  <div class="links">
+    <a href="#projects">看代表项目</a>
+    <a href="#index">浏览 295 篇笔记</a>
+    <a href="https://github.com/ningshixian/llm_from_scratch" target="_blank" rel="noopener noreferrer">llm_from_scratch ↗</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>61% → 86%</b><span>风格迁移后训练综合得分（自动指标 + 双盲人工评测）</span></div>
+    <div class="stat"><b>Hit@5 ≈ 91%</b><span>汽车售后 RAG 检索命中率，MRR ≈ 70%</span></div>
+    <div class="stat"><b>10万+</b><span>售后 RAG 服务用户规模，转人工率降低 30%</span></div>
+    <div class="stat"><b>295 篇</b><span>技术笔记：后训练 / 对话系统 / Agent / 手撕算法</span></div>
+  </div>
+</div></header>
 
-<div class="header-inner" style="height: 100vh;">
-  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
-  <div class="container">
-    <a class="navbar-brand" href="/">
-      <strong>神的个人博客</strong>
-    </a>
+<main class="wrap">
+<section id="projects">
+  <h2>代表项目</h2>
+  <p class="sub">四个项目，一条主线：让大模型的能力可训练、行为可约束、效果可评测。</p>
+  <div class="grid2">
+    <article class="card">
+      <span class="tag">后训练 · 独立负责 · 2024.07–2025.11</span>
+      <h3>大模型后训练 — 文本风格迁移</h3>
+      <p>针对通用 LLM 生成内容「AI 味」重、表达同质化、风格不可控，设计「语义-风格解耦 → Style Fingerprint → 受控 SFT → 偏好对齐 → 盲测评估」全链路：蒸馏 KOL 语料构建 16K 条「Style + Neutral → Original」平行语料，从句式节奏、词汇、语气、论证结构等维度提取 15+ 项风格指纹；基于 Qwen-7B 做 SFT（全参/LoRA 均验证），再以拒绝采样构造千级偏好对做二阶段 DPO 对齐。</p>
+      <div class="metric">综合得分 61% → 86%<small>语义保持度 / 风格一致性 / 用户接受度三维评测，自动指标 + 双盲人工评测</small></div>
+    </article>
+    <article class="card">
+      <span class="tag">RAG · 核心主导 · 2024.01 起</span>
+      <h3>基于 RAG 的汽车售后客服问答</h3>
+      <p>面向 10万+ 汽车售后用户的领域知识检索：领域 Query-FAQ 正负样本 + BM25 / Dense Hard Negative，以 CoSENT 微调领域 Embedding；Faiss + BM25 双路召回、RRF 融合、Metadata Filter + Reranker；多轮 Query Rewriting 生成 Standalone Query 并设触发策略抑制语义漂移；增量追加 + 逻辑软删 + 异步物理重建实现知识无感更新，低置信度拒答转人工。</p>
+      <div class="metric">Hit@5 ≈ 91% · MRR ≈ 70%<small>平均延迟 ≈600ms · 峰值 QPS ≈100 · 人工转接率降低 30%</small></div>
+    </article>
+    <article class="card">
+      <span class="tag">受限解码 · 独立负责 · 2022</span>
+      <h3>生成式坐席话术推荐</h3>
+      <p>在生成式模型还不「性感」的 2022 年，把话术推荐从检索改成受控生成：以特殊 Mask 矩阵将 BERT 改造为 UniLM 式 Seq2Seq，输入多轮对话上下文生成候选话术；推理阶段构建全量话术 Trie，约束 Beam Search 只能输出合法话术——生成模型的表达力与业务合规的确定性同时拿到。</p>
+      <div class="metric">100% 合规 · 采纳率 +12%<small>且检索耗时对对话术库规模不再敏感</small></div>
+    </article>
+    <article class="card">
+      <span class="tag">Agentic RL · 在研</span>
+      <h3>Agentic-RL Tool-Use 训练（在研）</h3>
+      <p>正在探索多轮 Tool-Use 的强化学习训练：Rollout 轨迹构建、工具执行失败与 Observation 利用不足的 failure case 归因、reward 设计与防 reward hacking、长尾 Rollout 的训练效率瓶颈。这一块我只写设计与实验过程，不预支结论——笔记索引的 Agentic RL 分组记录了逐步推进的拆解。</p>
+      <div class="metric">进行中<small>设计笔记见下方「Agent System / Agentic RL」分组</small></div>
+    </article>
+  </div>
+</section>
 
-    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
-            data-target="#navbarSupportedContent"
-            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <div class="animated-icon"><span></span><span></span><span></span></div>
-    </button>
+<section id="skills">
+  <h2>技术栈</h2>
+  <p class="sub">以项目里真正用过、能讲清机制与代价的为准。</p>
+  <div class="skillrow"><b>后训练</b><div class="chips"><span class="chip">SFT</span><span class="chip">LoRA</span><span class="chip">DPO</span><span class="chip">PPO</span><span class="chip">KTO</span><span class="chip">GRPO</span><span class="chip">Agentic RL</span><span class="chip">拒绝采样</span></div></div>
+  <div class="skillrow"><b>检索增强</b><div class="chips"><span class="chip">领域 Embedding 微调</span><span class="chip">Faiss</span><span class="chip">BM25</span><span class="chip">Hybrid Search</span><span class="chip">RRF</span><span class="chip">Reranker</span><span class="chip">Query Rewriting</span><span class="chip">Milvus</span></div></div>
+  <div class="skillrow"><b>训练框架</b><div class="chips"><span class="chip">PyTorch</span><span class="chip">Transformers / PEFT</span><span class="chip">TRL</span><span class="chip">LLaMA-Factory</span><span class="chip">DeepSpeed</span><span class="chip">VeRL</span><span class="chip">Slime</span></div></div>
+  <div class="skillrow"><b>Agent</b><div class="chips"><span class="chip">ReAct</span><span class="chip">Function Calling</span><span class="chip">Memory / 上下文工程</span><span class="chip">多 Agent 协作</span><span class="chip">Harness 设计</span></div></div>
+</section>
 
-    <!-- Collapsible content -->
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto text-center">
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/">
-                <i class="iconfont icon-home-fill"></i>
-                <span>首页</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/archives/">
-                <i class="iconfont icon-archive-fill"></i>
-                <span>归档</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/categories/">
-                <i class="iconfont icon-category-fill"></i>
-                <span>分类</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/tags/">
-                <i class="iconfont icon-tags-fill"></i>
-                <span>标签</span>
-              </a>
-            </li>
-          
-        
-          
-          
-          
-          
-            <li class="nav-item">
-              <a class="nav-link" href="/about/">
-                <i class="iconfont icon-user-fill"></i>
-                <span>关于</span>
-              </a>
-            </li>
-          
-        
-        
-          <li class="nav-item" id="search-btn">
-            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
-              <i class="iconfont icon-search"></i>
-            </a>
-          </li>
-          
-        
-        
-          <li class="nav-item" id="color-toggle-btn">
-            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
-              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
-            </a>
-          </li>
-        
-      </ul>
+<section id="notes">
+  <h2>精选笔记</h2>
+  <p class="sub">从 295 篇里挑的六篇，摘要即原文要点，全文在语雀。</p>
+  <div class="grid2">
+<article class="feat">
+      <div class="feat-meta">LLM · RL与后训练</div>
+      <h3>10.大模型后训练链路（GLM-5为例）</h3>
+      <p>前沿大模型的后训练（Post-Training）已不再是“SFT 加单一 RLHF”，而是收敛为分自动 SFT → 分领域专项 RL（Reasoning / Coding /…</p>
+      <a href="https://www.yuque.com/ningshixian1994/llm/bfgoknm6245nasxb" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+<article class="feat">
+      <div class="feat-meta">LLM · RL与后训练</div>
+      <h3>9.RL优化算法-GRPO进阶</h3>
+      <p>参考文章 PPO、DPO、GRPO及其变体（Dr.GRPO、GSPO、GMPO、LitePPO）策略优化算法综述引言大型语言模型（Large Language Models…</p>
+      <a href="https://www.yuque.com/ningshixian1994/llm/xg89lr4kzfmo67de" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+<article class="feat">
+      <div class="feat-meta">对话系统 · RAG主线</div>
+      <h3>重新理解 RAG 2026</h3>
+      <p>为什么写这篇文章？过去两年我参与和观察了不少 RAG 项目，发现一个反复出现的模式：团队花两周搭了个 Naive RAG，效果还行；花两个月调优，效果反而有变差。原因很少是“技术选错了”，更多是……</p>
+      <a href="https://www.yuque.com/ningshixian1994/dialogue/zwldfkrdl8clzesw" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+<article class="feat">
+      <div class="feat-meta">Agent System · Harness拆解</div>
+      <h3>拆解 Claude Code 的 harness 设计</h3>
+      <p>参考前沿 Harness 拆解 | Claude CodeAnthropic 在</p>
+      <a href="https://www.yuque.com/ningshixian1994/agent/dbn0kgog2ilapwke" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+<article class="feat">
+      <div class="feat-meta">Agent System · Agent基础</div>
+      <h3>Agent Skills 指南</h3>
+      <p>26 年有过最完整全面、质量最高的 Skills 构建指南，来自 Anthropic 发布的一份 32 页的官方指南—《The Complete Guide to Building…</p>
+      <a href="https://www.yuque.com/ningshixian1994/agent/rf3aztctq69ts47m" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+<article class="feat">
+      <div class="feat-meta">LLM · 手撕架构</div>
+      <h3>2.手撕Transformer❗</h3>
+      <p>本文将从底层原理及代码实现讲解该模型，并着重介绍了其核心，希望读者能从这个过程中对 Transformer 模型有更深入的了解</p>
+      <a href="https://www.yuque.com/ningshixian1994/llm/lq7ulcf" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a>
+    </article>
+
+  </div>
+</section>
+
+<section id="index">
+  <h2>笔记索引</h2>
+  <p class="sub">全部 295 篇按模块组织，可搜索标题与摘要：试试 PPO、GRPO、vLLM、Rasa、Harness、MCP、LRU。</p>
+  <div class="toolbar">
+    <input id="q" type="search" placeholder="搜索标题或摘要…" aria-label="搜索笔记">
+    <button class="fbtn on" data-c="all">全部 295</button>
+    <button class="fbtn" data-c="llm">LLM 131</button>
+    <button class="fbtn" data-c="dialogue">对话系统 56</button>
+    <button class="fbtn" data-c="agent">Agent 51</button>
+    <button class="fbtn" data-c="leetcode">LeetCode 41</button>
+    <button class="fbtn" data-c="scratch">白板手撕 16</button>
+  </div>
+  <div id="list" aria-live="polite"></div>
+  <button id="more">加载更多</button>
+</section>
+
+<section id="oss">
+  <h2>开源</h2>
+  <p class="sub">能跑的代码比 PPT 更能说明问题。</p>
+  <div class="grid2">
+    <article class="card">
+      <span class="tag">GitHub · 16 个顶层目录</span>
+      <h3>llm_from_scratch</h3>
+      <p>LLM 算法原理与裸机实现：Transformer、Attention、BERT、GPT2、Llama3、MoE，以及 SFT / RL 对齐 / OPD / 推理评估的从零复现。先纸上推导，再逐维验算，最后对照框架实现。</p>
+      <p style="margin-top:12px"><a href="https://github.com/ningshixian/llm_from_scratch" target="_blank" rel="noopener noreferrer">github.com/ningshixian/llm_from_scratch ↗</a></p>
+    </article>
+    <article class="card">
+      <span class="tag">GitHub · MIT</span>
+      <h3>yuque-to-feishu</h3>
+      <p>把语雀知识库整库迁移到飞书 Wiki 的开源工具：目录层级恢复、图片与附件处理、增量同步。源于自己几百篇笔记的真实迁移需求。</p>
+      <p style="margin-top:12px"><a href="https://github.com/ningshixian/yuque-to-feishu" target="_blank" rel="noopener noreferrer">github.com/ningshixian/yuque-to-feishu ↗</a></p>
+    </article>
+  </div>
+</section>
+
+<section id="exp">
+  <h2>经历</h2>
+  <p class="sub">&nbsp;</p>
+  <div class="tl">
+    <div class="item">
+      <div class="when">2023.11 – 2026.04</div>
+      <h3>理想汽车 · 高级算法工程师（智能商业）</h3>
+      <p>负责 IM 客服核心对话链路：垂域知识问答、多轮对话、检索排序与 Agent 应用；参与大模型后训练与应用算法迭代（SFT / LoRA / DPO / PPO，GRPO-KL 探索），支持风格迁移、意图识别与 Query 改写；AI-KOL 帖子风格化与评论生成、舆情事件挖掘；内部 HR 多智能体工具（Haystack Swarm）。</p>
+    </div>
+    <div class="item">
+      <div class="when">2019.07 – 2023.06</div>
+      <h3>龙湖集团 · NLP 算法工程师（数字科技部）</h3>
+      <p>负责 AI 员工助手 NLP 能力：槽位提取、意图理解、语义匹配 Embedding 与搜索精排；面向任务型多轮与业务知识库，优化语义匹配、候选召回与生成式话术推荐链路（Seq2Seq + 受限解码、LoRA 微调）。</p>
+    </div>
+    <div class="item">
+      <div class="when">2016 – 2019 · 2012 – 2016</div>
+      <h3>大连理工大学 计算机科学与技术 硕士 · 岭南师范学院 软件工程 本科</h3>
+      <p></p>
     </div>
   </div>
-</nav>
-
-  
-
-<div id="banner" class="banner" parallax=true
-     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
-  <div class="full-bg-img">
-    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
-      <div class="banner-text text-center fade-in-up">
-        <div class="h2">
-          
-            <span id="subtitle" data-typed-text="记录神的工作生活学习 主要以 AI 技术为主"></span>
-          
-        </div>
-
-        
-      </div>
-
-      
-        <div class="scroll-down-bar">
-          <i class="iconfont icon-arrowdown"></i>
-        </div>
-      
-    </div>
-  </div>
-</div>
-
-</div>
-
-  </header>
-
-  <main>
-    
-      <div class="container nopadding-x-md">
-        <div id="board"
-          style="margin-top: 0">
-          
-          <div class="container">
-            <div class="row">
-              <div class="col-12 col-md-10 m-auto">
-                
-
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/05/24/2023-05-24-LLAMA%20Fine-tune/" target="_self">
-          LLAMA Fine-tune
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/05/24/2023-05-24-LLAMA%20Fine-tune/" target="_self">
-        <div>
-          LLaMA 概要与实践LLaMA(Large Language Model Meta AI) 是由 Meta AI 发布了一款全新的大型语言模型，共有7B、13B、33B、65B 四种版本，其模型参数如下表所示：  LLaMA模型参数表 与原始的 transformer Decoder 相比，LLaMA主要有以下改进：  层归一化(Pre-normalization)[GPT3]  为了提高训练
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-05-24 15:24" pubdate>
-              2023-05-24
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/ChatGPT/" class="category-chain-item">ChatGPT</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/ChatGPT/LLAMA/" class="category-chain-item">LLAMA</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E5%8E%9F%E5%88%9B/">#原创</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/05/19/2023-05-19-%E5%B8%B8%E8%A7%81%E7%9A%84%E5%88%86%E5%B8%83%E5%BC%8F%E5%B9%B6%E8%A1%8C%E7%AD%96%E7%95%A5/" target="_self">
-          常见的分布式并行策略
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/05/19/2023-05-19-%E5%B8%B8%E8%A7%81%E7%9A%84%E5%88%86%E5%B8%83%E5%BC%8F%E5%B9%B6%E8%A1%8C%E7%AD%96%E7%95%A5/" target="_self">
-        <div>
-          分布式：是指利用多个计算节点（也称工作节点，Worker）进行机器学习或者深度学习的算法和系统，旨在提高性能、并可扩展至更大规模的训练数据和更大的模型。并行（parallel）：是指两个或者多个事件在同一时刻发生，并行的反义词是串行；要区分并发（concurrent），它是指两个或多个事件在同一时间间隔发生                看了很多资料，一直也没搞清楚分布式并行到底是个啥，直到读完
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-05-19 15:24" pubdate>
-              2023-05-19
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E5%88%86%E5%B8%83%E5%BC%8F%E5%B9%B6%E8%A1%8C%E8%AE%AD%E7%BB%83/" class="category-chain-item">分布式并行训练</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/" target="_self">
-          显存优化技术→LLM 训练
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/" target="_self">
-        <div>
-          文章源自@Vadim Irtlach大佬在kaggle的开源notebook   梯度累积（Gradient Accumulation） 冻结（Freezing） 自动混合精度（Automatic Mixed Precision） 8位优化器（8-bit Optimizers） 梯度检查点（Gradient Checkpointing） Parameter-Efficient Fine-Tuni
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-05-19 15:24" pubdate>
-              2023-05-19
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96/" class="category-chain-item">显存优化</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/05/18/2023-05-18-PEFT%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B/" target="_self">
-          PEFT 技术简介
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/05/18/2023-05-18-PEFT%E6%8A%80%E6%9C%AF%E7%AE%80%E4%BB%8B/" target="_self">
-        <div>
-          转载自 https://mp.weixin.qq.com/s/E_0-skD3__w5jLGEJlDpoA  本文介绍了参数高效微调 Parameter-Efficient Fine-Tuning（PEFT）技术，可以仅微调少量或者额外的模型参数，并固定住大部分预训练参数，从而大大降低 LLM 的训练成本。 下图总结了一些最广泛使用的 PEFT 技术。PEFT 技术的主要做法包括 Adapter
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-05-18 14:59" pubdate>
-              2023-05-18
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/PEFT/" class="category-chain-item">PEFT</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/05/09/2023-05-09-StackLLaMA%EF%BC%9A%E7%94%A8%20RLHF%20%E8%AE%AD%E7%BB%83%20LLaMA%20%E7%9A%84%E6%89%8B%E6%8A%8A%E6%89%8B%E6%95%99%E7%A8%8B/" target="_self">
-          StackLLaMA：用 RLHF 训练 LLaMA 的手把手教程
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/05/09/2023-05-09-StackLLaMA%EF%BC%9A%E7%94%A8%20RLHF%20%E8%AE%AD%E7%BB%83%20LLaMA%20%E7%9A%84%E6%89%8B%E6%8A%8A%E6%89%8B%E6%95%99%E7%A8%8B/" target="_self">
-        <div>
-          训练 StackLLaMA 的主要目标是提供一个教程和指南，介绍如何使用 RLHF 来训练模型，而不是主要关注模型的性能表现。  原文链接“StackLLaMA”: 用 RLHF 训练 LLaMA 的手把手教程 内容总结：本文介绍了使用人类反馈的强化学习 (RLHF) 训练 LLaMA 模型的方法，以回答 Stack Exchange 上的问题。具体包括有监督的微调、奖励 / 偏好建模和 RLH
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-05-09 15:24" pubdate>
-              2023-05-09
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/RLHF/" class="category-chain-item">RLHF</a>
-  
-  
-    <span>></span>
-    
-  <a href="/categories/RLHF/LLAMA/" class="category-chain-item">LLAMA</a>
-  
-  
-
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E8%BD%AC%E8%BD%BD/">#转载</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/04/23/LoRa%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" target="_self">
-          LoRa 学习笔记
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/04/23/LoRa%20%E5%AD%A6%E4%B9%A0%E7%AC%94%E8%AE%B0/" target="_self">
-        <div>
-          LoRa是什么？LoRA，出自论文《LoRA: Low-Rank Adaptation of Large Language Models》，是Microsoft 于 2021 年推出的一项新技术，用于微调大型语言模型 (LLM)。比如，GPT-3有1750亿参数，为了让它能干特定领域的活儿，需要做微调，但是如果直接对GPT-3做微调，成本太高太麻烦了。LoRA的做法是，冻结预训练好的模型权重参数，
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-04-23 15:24" pubdate>
-              2023-04-23
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/ChatGPT/" class="category-chain-item">ChatGPT</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LoRa/">#LoRa</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/04/23/%E5%BC%80%E6%BA%90ChatGPT%E5%B9%B3%E6%9B%BF%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%80%BB/" target="_self">
-          开源ChatGPT平替项目汇总
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/04/23/%E5%BC%80%E6%BA%90ChatGPT%E5%B9%B3%E6%9B%BF%E9%A1%B9%E7%9B%AE%E6%B1%87%E6%80%BB/" target="_self">
-        <div>
-          开源ChatGPT替代模型项目整理寻找那些ChatGPT/GPT4开源“平替”们  原版用的是GPT-3.5+OpenAI自己的数据集，目前开源社区搞得最多的还是LLaMA+Alpaca这套方案，但是其他不一样的方案也是百花齐放，这里简单列一下     名称 点赞数 支持语言 简介+基础 LLM 训练方法/数据集 备注     gpt4all 33.7k  基于GPT-J和LLaMa训练开源的大
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-04-23 15:24" pubdate>
-              2023-04-23
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/ChatGPT/" class="category-chain-item">ChatGPT</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LoRa/">#LoRa</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/04/23/2023-04-23-GitHub%20Pages%20+%20Hexo%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99/" target="_self">
-          GitHub Pages + Hexo搭建个人博客网站
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/04/23/2023-04-23-GitHub%20Pages%20+%20Hexo%E6%90%AD%E5%BB%BA%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99/" target="_self">
-        <div>
-          一、准备工作安装Git安装NodeJS 访问nodejs官网，点击稳定版，并下载node.js 双击刚下载的文件，按步骤默认安装就行 验证 npm -v、node -v二、创建仓库使用个人 GitHub 创建仓库，并配置 GitHub Pages 注意: 此仓库用于存放个人博客页面，仓库名必须使用 .github.io 格式。    三、安装HexoHexo 是一个基于NodeJS的静态博客网站生
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-04-23 14:59" pubdate>
-              2023-04-23
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA/">#个人博客搭建</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/04/21/2023-04-21-%E5%A4%A7%E7%99%BD%E8%AF%9D%20ChatGPT%20%E5%8F%8A%E5%A4%A7%E6%A8%A1%E5%9E%8B/" target="_self">
-          大白话 ChatGPT 及大模型
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/04/21/2023-04-21-%E5%A4%A7%E7%99%BD%E8%AF%9D%20ChatGPT%20%E5%8F%8A%E5%A4%A7%E6%A8%A1%E5%9E%8B/" target="_self">
-        <div>
-          基础知识介绍 指令学习（Instruct Learning）：Instruct是激发语言模型的理解能力，它通过给出更明显的指令，让模型去做出正确的行动。比如“判断这句话的情感：带女朋友去了一家餐厅，她吃的很开心。选项：A=好，B=一般，C=差”。Instruction Finetuning 经过多任务精调后，也能够在其他任务上做zero-shot！！ 提示学习（Prompt Learning）：P
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-04-21 16:50" pubdate>
-              2023-04-21
-            </time>
-          </div>
-        
-        
-          <div class="post-meta mr-3 d-flex align-items-center">
-            <i class="iconfont icon-category"></i>
-            
-
-<span class="category-chains">
-  
-  
-    
-      <span class="category-chain">
-        
-  <a href="/categories/ChatGPT/" class="category-chain-item">ChatGPT</a>
-  
-  
-
-      </span>
-    
-  
-</span>
-
-          </div>
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/%E5%8E%9F%E5%88%9B/">#原创</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-  <div class="row mx-auto index-card">
-    
-    
-    <article class="col-12 col-md-12 mx-auto index-info">
-      <h1 class="index-header">
-        
-        <a href="/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/" target="_self">
-          LangChain 实战
-        </a>
-      </h1>
-
-      
-      <a class="index-excerpt index-excerpt__noimg" href="/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/" target="_self">
-        <div>
-          参考官方文档、LangChain 的中文入门教程、LangChain CheatSheet、gkamradt/langchain-tutorials  介绍众所周知 OpenAI 的 API 无法联网的，所以如果只使用自己的功能实现联网搜索并给出回答、总结 PDF 文档、基于某个 Youtube 视频进行问答等等的功能肯定是无法实现的。所以，我们来介绍一个非常强大的第三方开源库：LangChai
-        </div>
-      </a>
-
-      <div class="index-btm post-metas">
-        
-          <div class="post-meta mr-3">
-            <i class="iconfont icon-date"></i>
-            <time datetime="2023-04-18 23:19" pubdate>
-              2023-04-18
-            </time>
-          </div>
-        
-        
-        
-          <div class="post-meta">
-            <i class="iconfont icon-tags"></i>
-            
-              <a href="/tags/LangChain/">#LangChain</a>
-            
-          </div>
-        
-      </div>
-    </article>
-  </div>
-
-
-
-  <nav aria-label="navigation">
-    <span class="pagination" id="pagination">
-      <span class="page-number current">1</span><a class="page-number" href="/page/2/#board">2</a><a class="page-number" href="/page/3/#board">3</a><span class="space">&hellip;</span><a class="page-number" href="/page/16/#board">16</a><a class="extend next" rel="next" href="/page/2/#board"><i class="iconfont icon-arrowright"></i></a>
-    </span>
-  </nav>
-
-
-
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    
-
-    
-      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
-        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
-      </a>
-    
-
-    
-      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
-     aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
-    <div class="modal-content">
-      <div class="modal-header text-center">
-        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
-        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body mx-3">
-        <div class="md-form mb-5">
-          <input type="text" id="local-search-input" class="form-control validate">
-          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
-        </div>
-        <div class="list-group" id="local-search-result"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-    
-
-    
-  </main>
-
-  <footer>
-    <div class="footer-inner">
-  
-    <div class="footer-content">
-       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
-    </div>
-  
-  
-  
-  
-</div>
-
-  </footer>
-
-  <!-- Scripts -->
-  
-  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
-  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
-
-  <script>
-    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
-    NProgress.start()
-    window.addEventListener('load', function() {
-      NProgress.done();
-    })
-  </script>
-
-
-<script  src="https://lib.baomitu.com/jquery/3.6.0/jquery.min.js" ></script>
-<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
-<script  src="/js/events.js" ></script>
-<script  src="/js/plugins.js" ></script>
-
-
-  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
-  <script>
-    (function (window, document) {
-      var typing = Fluid.plugins.typing;
-      var subtitle = document.getElementById('subtitle');
-      if (!subtitle || !typing) {
-        return;
-      }
-      var text = subtitle.getAttribute('data-typed-text');
-      
-        typing(text);
-      
-    })(window, document);
-  </script>
-
-
-
-
-  
-    <script  src="/js/img-lazyload.js" ></script>
-  
-
-
-
-
-  <script  src="/js/local-search.js" ></script>
-
-
-
-
-
-<!-- 主题的启动项，将它保持在最底部 -->
-<!-- the boot of the theme, keep it at the bottom -->
-<script  src="/js/boot.js" ></script>
-
-
-  
-
-  <noscript>
-    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
-  </noscript>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2026 宁时贤 · Notes on Post-training, Agents &amp; RAG</span>
+  <span>笔记摘要同步于 2026-11-29 · <a href="https://github.com/ningshixian" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+</div></footer>
+
+<script>
+var POSTS = [{"c": "llm", "t": "LLM结构化输出", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/tndorbwmsepgzi3i", "e": "概述结构化输出指的是LLMs生成符合特定、预定义结构的响应的能力，而非仅仅是自由形式的文本。这种格式可以是JSON、XML、表格数据、填充模板或特定答案格式（如多选题、是非题）。…"}, {"c": "llm", "t": "LLM幻觉问题", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/qfrlzgoxiilp7trl", "e": "LLM的幻觉本质不可避免，也非简单的“少与多”问题，而是其根构决定了输出的本质差异。LLM幻觉源于生成机制，无法彻底根除，且人类幻觉截然不同，后者带有主观意图和责任承担。…"}, {"c": "llm", "t": "LLM过度思考🤔如何进行高效推理", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/sw5hg8egreyfdgwu", "e": "综述译文：Stop Overthinking: A Survey on Efficient Reasoning for Large Language…"}, {"c": "llm", "t": "如何解决过度思考", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/wgczehwngz0fnisy", "e": "转载自《如何解决过度思考 - notion》大模型在复杂推理任务上取得的显著进展，CoT 过程能提升模型回答复杂问题的准确性。…"}, {"c": "llm", "t": "PENCIL: Long thoughts with short memory", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/yohe88ckbvfr67", "e": "通过消除思维，帮助（LLM）进行深入的思考 https://towardsdatascience.com/empowering-llms-to-think-deeper-by-eras…"}, {"c": "llm", "t": "LLM padding 细节", "g": "LLM疑难杂症", "u": "https://www.yuque.com/ningshixian1994/llm/psxiqgkugkxludoa", "e": "LLM 进行 batch 推理时，如果有些句子的输出不符合预期（输出和输入没有关系）但又有些句子符合预期，这个时候很可能是 padding 的设"}, {"c": "llm", "t": "LLM 训练框架调研", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/wrqwp55o2aihgtg", "e": "参考资料RL Infra架构演进 当前，RL发展正经历一场范式转移：从单轮 静态任务（如独立的数学题求解等），全面转向多轮、交互式智能体训练。…"}, {"c": "llm", "t": "已过时", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/efhgskf28eut24ak", "e": "常见 LLM 后训练/微调框架： AxolotlAxolotl 是一款旨在简化各种大语言模型微调的工具，支持多种配置和架构。…"}, {"c": "llm", "t": "LLAMA-Factory 实战", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/bwh27xpn3kvglhge", "e": "官方文档指南 LLaMA FactoryQwen 有监督微调指南LLaMA-Factory - Qwen/Qwen2.5 Collection》绍LLaMA-Factory…"}, {"c": "llm", "t": "🍇ColossalChat 训练经验", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/vikg2a9mx2sxo7v", "e": "发现ChatGPT的难点与平替和实用GPT-3+ChatGPT：我们应该注意什么？1. 3B的模型+RLHF就可以很强，在真正的落地中…"}, {"c": "llm", "t": "alpaca-lora：尝试自制的大型语言模型", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/gefq86w8nb10kal", "e": "LLaMA 概要与实现LLaMA（Large Language Model Meta AI）是由 Meta AI 发布的一款全新的大型语言模型…"}, {"c": "llm", "t": "slime ✔", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/lszhc8gzd53cqdl", "e": "更新文章: 在 RL 中实现全流程的 FP8 训练与采样，达成准推一致 - 2025-11-20 · Chayenne ZhaoSupport FSDP2 as A Training…"}, {"c": "llm", "t": "MS-SWIFT", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/yc9vhvghasfw8itc", "e": "SWIFT (ms-swift) 是由 ModelScope 社区提供的大规模多模态大模型训练部署框架。GitHub 仓库：ms-swift"}, {"c": "llm", "t": "TRL", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/tt45ze97mows02fc", "e": "待学习Post training an LLM for reasoning with GRPO in TRL - Hugging Face Open-Source AI…"}, {"c": "llm", "t": "VeRL", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/xdtyly8renai2pit", "e": "介绍代码: https://github.com/volcengine/verl文档：verl.readthedocs.io/en/latest/index.html火山引擎机器学习平…"}, {"c": "llm", "t": "ROLL❌", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/zeu86ngntf8wmpvc", "e": "待学习ROLL：生产级大规模强化学习框架（看得糊里糊涂的……）青稞 Talk (ROLL：面向 Agentic 场景的生产级大规模强化学习训练框架）"}, {"c": "llm", "t": "X-R1-zero 实践指南", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/gyup1v2gmyircvvx", "e": "dhcode-cpp/X-R1 2025.03.25受到DeepSeek R1和Open-R1的启发，我们从基础模型中生成了训练成本最低的 0.5B R1-Zero “Aha…"}, {"c": "llm", "t": "LLM Scaling Laws", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/oe7z7oyossf5mz5f", "e": "什么是缩放定律Scaling LawsScaling Law（缩放定律）是一种模型性能在不同尺度下（如模型参数量、数据量或计算量）的变化规律…"}, {"c": "llm", "t": "SFT Scaling Law验证", "g": "训练框架", "u": "https://www.yuque.com/ningshixian1994/llm/lvkl17xkporff4yl0", "e": "Post-Training Scaling Laws - 结论先行进行数据就不同任务持续改进，幅度有莫大杂烩（多任务型）在 10k 数据量时…"}, {"c": "llm", "t": "Qwen 系列", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/rv63r8alnrq3n3z7", "e": "摘要通义千问（Qwen）开源大模型系列自发布以来，经历了从传统基于 Transformer 的密集/稀疏架构、向高效率混合专家系统（MoE）…"}, {"c": "llm", "t": "GLM 系列🔥", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/tqh30qhngtx55og5", "e": "摘要GLM-4.5、GLM-5、GLM-5.2 是 Zhipu AI（智谱 AI）发布的开源大模型，逐步提升了参数规模、架构效率和任务能力。…"}, {"c": "llm", "t": "Kimi K系列", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/adqwhfddbgsw9n1f", "e": "k1.5 核心创新点k1.5 25页技术报告：https://arxiv.org/abs/2501.12599Kimi官方复盘：k1.5复现o1的思考过程 - 知乎…"}, {"c": "llm", "t": "MiniMax M系列", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/grromcmiti6dhq2g", "e": "摘编MiniMax M系列模型自M1到M2.5迭代演进，引入了混合专家(MoE)、稀疏注意力和多模态持续等技术，以提升长文本推理、编程和多模态能力。…"}, {"c": "llm", "t": "DeepSeek V系列🔥", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/hy5dldfa047ye4kv", "e": "DeepSeek 系列模型通过一系列架构与训练创新，从高效基础模型（V3）到纯RL推理模型（R1），再到集成思考能力的混合模型（V3.1/V3.2），直至百万上下文能力（V4）…"}, {"c": "llm", "t": "Deepseek R1 笔记 🔥", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/tpmh1w1lu2hrn1st", "e": "【DeepSeek-R1深度解读 bilibili】https://www.bilibili.com/video/BV1dHw4e8E3/?share_source=copy_web&…"}, {"c": "llm", "t": "OpenAI o1 / OSS", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/kyckbeavz5pspc5e", "e": "o1o1 reasoning model推理型可非常准确地解决可验证的任务（verifiable)，比如数学和编程任务。…"}, {"c": "llm", "t": "Llama 3.1", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/zz4fvs4kawcqymv3", "e": "Llama 3.1 模型的大小有405B，此外，也同时开源了8B和70B的模型；使用了15T的多语言训练数据；支持128k的上下文长度…"}, {"c": "llm", "t": "ChatHome（贝壳居住领域大模型）", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/uqubzge7ghg1grk9", "e": "前言 自ChatGPT，GPT4等通用语言模型横空出世，掀起了AI新的技术浪潮。每个行业都在拥抱AI，推动产业智能化的进程。…"}, {"c": "llm", "t": "MindGPT-3.1（理想同学）", "g": "前沿模型", "u": "https://www.yuque.com/ningshixian1994/llm/shdcwgxlq6kko9dl", "e": "MindGPT 3.1 正式发布。作为具备快速推理能力的智能体语言模型，全新升级的 MindGPT 3.1 具备如下能力："}, {"c": "llm", "t": "1.LLM概述-语言模型的前世今生", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/opzyty", "e": "语言模型是什么？在统计自然语言处理中，语言模型（language model）指的是给定一个句子的概率模型，即计算一个单序列的概率。…"}, {"c": "llm", "t": "解码策略有哪些？", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/ufzgdznwlixxsdvx", "e": "Background名词介绍Logits：模型对词汇中每个词输出的原始、未归一化分数。更高的 logits 表示模型认为有更可能出现的词。…"}, {"c": "llm", "t": "2.手撕Transformer❗", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/lq7ulcf", "e": "本文将从底层原理及代码实现讲解该模型，并着重介绍了其核心，希望读者能从这个过程中对 Transformer 模型有更深入的了解"}, {"c": "llm", "t": "分词器 Tokenizer", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/efuliv3bhor4yhbz", "e": "参考 Index · 笔记，第五章：模型与分词器 · Transformers 快速入门「NLP领域中的token和tokenization到底指的是什么？」知"}, {"c": "llm", "t": "Normalization", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/adpmsxmb5t3b72zr", "e": "归一化在深度学习中的作用 归一化在深度学习领域中，有一个重要的假设：独立同分布假设，也就是假设训练数据和测试数据是满足相同分布的，否则训练集上学习到的模型在测试集上的表现会比较差。…"}, {"c": "llm", "t": "激活函数→SwiGLU", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/wyshmtk5vpzxyy9c", "e": "激活函数总结介绍了 DL 时代常用的激活函数，激活函数是神经网络中非线性的来源，需要具备【非线性】【单调性】【单调性】等性质。…"}, {"c": "llm", "t": "3.手撕GPT2", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/guk3l4qzc7g5gbuc", "e": "GPT 家族https://www.bookstack.cn/read/huaxiaozhuan-ai/spilt.4.8c42358a19262b2f.md[观点]从 ELMo 到…"}, {"c": "llm", "t": "4.手撕LLaMA3", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/mzmbp3sfg8e70", "e": "要点从 LLaMA-3 到 DeepSeek-V3 的演进主线非常明确：在保持甚至超越稠密模型精度的前提下，将推理显存带宽瓶颈（KV…"}, {"c": "llm", "t": "5.手撕 DeepSeek-V3", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/lg3ptlyz82mldzv2", "e": "要点从 LLaMA-3 到 DeepSeek-V3 的演进主线非常明确：在保持甚至超越稠密模型精度的前提下，将推理显存带宽瓶颈（KV…"}, {"c": "llm", "t": "6.大模型架构演进", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/posgz6iwg71a6zo", "e": "1. 基础问题：自回归生成的两阶段资源失衡自回归（Autoregressive）语言模型在推理时无法一次性输出整段回答，必须根据已有的上下文逐个预测下一个 token。…"}, {"c": "llm", "t": "LLM Architecture Gallery 2026", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/opbquegdnsig76paa", "e": "原文：The Big LLM Architecture Comparison | sebastian raschka原文：A Dream of Spring for…"}, {"c": "llm", "t": "Attention in LLMs", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/qdsxtnvn3ck2l462", "e": "Raschka 在 26 年 3 月底放出了另一篇颠覆博客《A Visual Guide to Attention Variants in Modern LLMs》。…"}, {"c": "llm", "t": "MoE（Mixture of Experts）", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/vzgk27n8ze8vi7g", "e": "初步学习MOE一只小切碗好文：A Visual Guide to Mixture of Experts (MoE)1 Dense & MoEDense：每次激活全部参数。…"}, {"c": "llm", "t": "Positional Embeddings", "g": "手撕架构", "u": "https://www.yuque.com/ningshixian1994/llm/emvleo8y8zg6ocv1", "e": "Encoding）是 Transformer 架构能够理解序列顺序的关键。从最初的绝对位置编码（Sin-Cos）"}, {"c": "llm", "t": "Loss Function（损失函数）", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/se6kbca8xhhkbdug", "e": ""}, {"c": "llm", "t": "Backpropagation（反向传播）", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/kw5ggix9rfxm7a3g", "e": "计算出 Loss 后，我们需要知道每个参数 对 Loss 的影响有多大，即求导数 。反向传播的本质是微积分中的链式法则（Chain Rule）——从 Loss 开始…"}, {"c": "llm", "t": "Gradient Descent（梯度下降）", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/tweybdrflyludhs", "e": "数值优化下 梯度下降（Gradient Descent）是机器学习与深度学习中最核心的优化算法。它的核心目标只有一个：通过不断迭代调整模型的参数（权重 θ）…"}, {"c": "llm", "t": "Optimizer（Adam）", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/zb1lqpftu2t2ghm", "e": "随机梯度下降 SGDGradient Descent 每次计算梯度时利用所有的数据样本，其优点是这样计算的梯度较为准确，但缺点是计算量较大。…"}, {"c": "llm", "t": "学习率调度", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/kqz9ya4lro74xktk", "e": "先热身，再冲刺，最终稳步在整个训练周期（成千上万 Step）中，学习率不能一成不变。大型模型预训练的标准范式是 Linear Warmup + Cosine Decay（线性预热 +…"}, {"c": "llm", "t": "梯度累积 | 梯度裁剪", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/gc4tdqusi7sdmwr", "e": "在真实的大模型训练循环中，仅有上述五个模块还不够，必须加上两个关键的工程机制：1. Gradient Clipping（梯度裁剪）深层 Transformer 在反向传播时…"}, {"c": "llm", "t": "Prompt Engineering", "g": "训练基础", "u": "https://www.yuque.com/ningshixian1994/llm/uup4u674gkrdkf1w", "e": "什么是 Prompt Engineering？Prompt 简单理解就是给 ChatGPT 等 AI 模型的指令，这个指令可以是一个简单的问题、一段材料、一段代码，在不久的将来…"}, {"c": "llm", "t": "1 强化学习基础篇", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/blmwozrax9rbrvxo", "e": "一、强化学习目标：目标函数是强化学习（RL）中，我们的目标是寻找一个最佳策略，使得智能体在与环境交互的过程中获得的期望奖励最大"}, {"c": "llm", "t": "2 策略梯度 PG", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/como2gqgevcvc8ob", "e": "强化学习的目标是找到一种最优的行为策略，使智能体能获得最优的奖励。策略梯度方法直接对策略进行建模和优化。- Lilian Weng 策略梯度强化学习众多算法的理论基础。…"}, {"c": "llm", "t": "3 Actor-Critic (AC)", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/noqyy4yoaid5ebw", "e": "在强化学习（RL）的发展脉络中，基于值函数的 Value-Based 方法（如 Q-Learning、DQN）与基于策略的 Policy-Based 方法（如 REINFORCE /…"}, {"c": "llm", "t": "4 PPO🔥", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/eqbugx1n9docz8a", "e": "RL基础知识1 强化学习基础2 策略梯度（Policy Gradient）3 Actor-Critic (AC)"}, {"c": "llm", "t": "5 DPO", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/fufrcbgto7r0aeay", "e": "人人都看得懂的DPO数学原理 - 猛犸的文章RL 学习笔记 #13 直接偏好优化（DPO）理论"}, {"c": "llm", "t": "7 GRPO 🔥", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/wyanglg0heeug5o5", "e": "综述随着 DeepSeek-R1 的横空出世，其背后的强化学习算法 GRPO（Group Relative Policy Optimization）走进了大众视野。…"}, {"c": "llm", "t": "Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/fgw3cxrwcye8lt7", "e": "使用Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间https://www.tylerromero.com/posts/2025-02-…"}, {"c": "llm", "t": "KL 蒙特卡洛估计方法", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/sn9830zgo3dxioau", "e": "概述 简单理解 RL 中 KL 散度估计器 从数值估计到梯度估计在策略优化（PPO, GRPO 等）或对齐训练（RLHF/RLAIF）中…"}, {"c": "llm", "t": "GRPO-KL估计-组合实验", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/nh5pro6dipewb2xi", "e": "场景痛点 GRPO 后训练中，KL 散度约束直接影响模型策略更新幅度：约束过易导致策略漂移、格式崩坏和奖励投机，约束过则会限制模型探索，造成 Reward 提升缓慢。…"}, {"c": "llm", "t": "9.RL优化算法-GRPO进阶", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/xg89lr4kzfmo67de", "e": "参考文章 PPO、DPO、GRPO及其变体（Dr.GRPO、GSPO、GMPO、LitePPO）策略优化算法综述引言大型语言模型（Large Language Models…"}, {"c": "llm", "t": "GRPO++", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/id3o7qqauh9ct8i", "e": "一个被魔改成的稳定GRPO，可以说是集百家之长。我们把核心要点拆分下来了：Clip High（源自DAPO）：提高损失函数的上限，鼓励探索，防止模型“躺平”…"}, {"c": "llm", "t": "Dr.GRPO", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/ghoadhnrxdvvefc4", "e": "转载自《异构同工之妙DrGRPO—DAPO几乎同时出现的又一GRPO优化！》DrGRPO来自Understanding R1-Zero-Like Training: A…"}, {"c": "llm", "t": "GSPO", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/xuxftumiq7l7hfzl", "e": "Owen团队刚刚发布的除了升级版的思考模型 Qwen3-235B-A22B，还发了一篇有关其模型后训练算法的论文…"}, {"c": "llm", "t": "DAPO", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/uv215bwq3oscmvz", "e": "转自《DAPO: 为GRPO的路上加四点油》GitHub: ByteDanceSeed-SIA/DAPO: An Open-source RL System from…"}, {"c": "llm", "t": "LitePPO：大道至简", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/bxqgm7qu1sns2yx1", "e": "LitePPO: 哪些 RL 技巧对 LLM 有用？ — 知乎 tom sheep从实践出发到极简方案：ROLL团队带来RL4LM新实践论文《Part I: Tricks or…"}, {"c": "llm", "t": "英伟达最新成果GDPO，解决多奖励 RL 训练的优势崩溃", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/zqqk8wi27zxzc5fg", "e": "链接：https://huggingface.co/papers/2601.05242代码：https://github.com/NVLabs/GDPONVLabs团队在最新论文中发现…"}, {"c": "llm", "t": "10.大模型后训练链路（GLM-5为例）", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/bfgoknm6245nasxb", "e": "前沿大模型的后训练（Post-Training）已不再是“SFT 加单一 RLHF”，而是收敛为分自动 SFT → 分领域专项 RL（Reasoning / Coding /…"}, {"c": "llm", "t": "SFT--ybq", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/upopwhn4agruhhva", "e": "SFT 与 Pre-train 的核心训练目标本质一致，都是基于自回归 (Next Token Prediction) 的因果语言建模 (都需要因果掩码 Causal Mask)…"}, {"c": "llm", "t": "PEFT (LoRA)", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/pgtwlutwqle6nosc", "e": "全参数微调新模型的全部权重，能力上限高，但显存、优化器状态和训练吞吐成本都很大。参数高效微调（Parameter-Efficient Fine-Tuning…"}, {"c": "llm", "t": "RLHF 杂谈及最佳实践", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/sf90caf9g31dwezl", "e": "RL for Alignment引导模型输出符合人类的期望更好，主要有以下 3 种范式：Reinforcement Learning with Human Feedback…"}, {"c": "llm", "t": "RLVR--Reasoning RL", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/qmwxwoui0ez9u99d", "e": "推理模型综述 - ybq的文章 - 知乎 https://zhuanlan.zhihu.com/p/1943048398333780944推理课程训练推理模型的训练和普通模型的训练并无…"}, {"c": "llm", "t": "Agentic RL（待合并和引用）", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/ffgfqge0mk0khd96", "e": "从“对话助手”到“自主智能体”—Agentic RL 深度实践在前面的章节中，我们实现了多种智能体范式和通信协议。…"}, {"c": "llm", "t": "OPD（On-Policy Distillation）", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/sy58z78p0ne9kg5g", "e": "ps: KL 散度回响信息量、熵、交叉熵、相对熵（KL散度）KL estimators in RL 有这个正向 KL (Forward KL)："}, {"c": "llm", "t": "长上下文训练&优化", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/gwlxdu2oxg9y2dgw", "e": "Transformer无法处理长序列的原因？标准Transformer架构无法直接实现Long Context…"}, {"c": "llm", "t": "_DeepSpeed ZeRO 配置", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/on2myd897hgopqxr", "e": "在实际工程中，我们很少会去手写底层的 dist.all_gather，而是将 PyTorch 原生模型交给 Microsoft DeepSpeed 或是 HuggingFace…"}, {"c": "llm", "t": "数据合成-调研", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/thbomskzueg8t0pi", "e": "目标: 使用LLM进行自动化高质量数据合成，助力模型后训练能力提升；同时模型能力的提升反哺到数据合成中，提升数据合成质量。…"}, {"c": "llm", "t": "参考: Where Training Data Comes From", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/cbqoatxonfolufn8", "e": "本文以链接收藏为主，完整内容点开标题在语雀阅读。"}, {"c": "llm", "t": "参考: How Frontier Labs Train Large Language Models (MAI-Thinking-1)", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/ldgnds5fm2gnvxwq", "e": "🔥为什么要读这篇技术报告？在深度学习时代的大部分时间里，一个前沿模型究竟是怎么训练出来的—直是业界守口如瓶的秘密：系统卡片里的寥寥数语、一个参数"}, {"c": "llm", "t": "参考: frontier model training methodologies (SmolLM3)", "g": "RL与后训练", "u": "https://www.yuque.com/ningshixian1994/llm/ghmq05hnmq52dl04", "e": "原文链接：https://djdumpling.github.io/2026/01/31/frontier_training.html翻译：前沿大模型训练方法：深度解析与实践指南Hug…"}, {"c": "llm", "t": "🚧第八章 Agentic RL🔥", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/oralsouexutvx129", "e": "从“对话助手”到“自主智能体”—Agentic RL 深度实践在前面的章节中，我们实现了多种智能体范式和通信协议。…"}, {"c": "llm", "t": "关于Agentic RL训推框架的一点看法和思考（这篇文章写的非常棒！）", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/nao6acgfhi01qq", "e": "关于Agentic RL训推框架的一点看法和思考（这篇文章写的非常棒！）点：1. 训练框架的“一点看法和思考”所指。1. 训练框架尺寸和规模。…"}, {"c": "llm", "t": "Agentic RL 近期工作解读", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/tpn3vp9lm8e3yln1", "e": "如何通过强化学习 (RL) 将大语言模型 (LLM) 从单纯的文本生成器，升级为能够自主决策、长期规划、与动态环境交互的智能体 (Agent)。…"}, {"c": "llm", "t": "HelloAgents Agentic-RL 训练流程", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/kgdfkzu33liqo6s", "e": "11.2 数据集与奖励函数数据是强化学习的两大基石。数据集定义了智能体要学习的任务，奖励函数定义了什么是好的行为。在本节中，我们将学习如何准备训练数据和设计奖励函数。…"}, {"c": "llm", "t": "✖详解RL驱动的AI Agent - TsingtaoAI", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/bkiw07neksg4szor", "e": "来自《构建智能体产品：万字详解RL驱动的AI Agent 架构》Alexander Doria》Alexander 的观点：未来产品不是“把 LLM 串成工作流”…"}, {"c": "llm", "t": "🚧 train-llm-from-scratch", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/ir0ok6h22ztegxli", "e": ""}, {"c": "llm", "t": "🚧 MiniMind", "g": "Agentic RL", "u": "https://www.yuque.com/ningshixian1994/llm/bwaz6yx8v33mmvne", "e": ""}, {"c": "llm", "t": "11.llm evaluations", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/pbo8h03053sgtgms", "e": "常用指标总览。AUC (Area Under the ROC Curve) 衡量二分类模型在所有可能阈值下区分正负样本的能力。…"}, {"c": "llm", "t": "初识 AI Infra & 显存优化", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/delbizp6csgwk3fd", "e": "AI Infra 是支撑 AI 训练和推理的基础设施，包括计算设备、存储与互联，以及组织这些资源的软件。一、AI Infra…"}, {"c": "llm", "t": "🚧高性能推理引擎", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/yatwlx6pl7u9qphq", "e": "介绍当下主流的LLM推理加速框架：vLLM 是一个开源的大模型推理加速框架，实现了Continuous Batching和PagedAttention等技巧…"}, {"c": "llm", "t": "vLLM", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/gpirdzsouh4pawlv", "e": "vLLM的参数列表及其中文说明vllm 简介vLLM (Very Large Language Models) 也是一种高效的大型语言模型推理和部署框架，由加州大学伯克利分校开发。…"}, {"c": "llm", "t": "SGLang", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/sndbgvd2mvc93rq5", "e": "sglang v0.4.4安装部署实例及性能表现sglang v0.4.4 版本正式发布，通过结合 FlashInfer、MTP…"}, {"c": "llm", "t": "Xinference", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/ipt9ko63ecgx4end", "e": "文档: https://inference.readthedocs.io/zh-cn/latest/index.htmlGithub:…"}, {"c": "llm", "t": "❌DeepSpeed-Chat 训练实战", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/sktf4zk3sq4c0h5b", "e": "目录索引第1章：DeepSpeed-Chat 模型训练实战1 DeepSpeed-Chat是什么？2 开发环境安装3 ChatGPT模型训练基本流程4 代码与训练过程介绍5…"}, {"c": "llm", "t": "❌DeepSpeed-Chat 代码分析", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/ly9gh1qwqlwliec", "e": "目录索引第2章：DeepSpeed-Chat 代码分析1 概要2 代码概要3 分布式训练的基本概念3 代码数据相关4 代码：模型相关5 代码：训练相关6 代码：模型的保存…"}, {"c": "llm", "t": "❌DeepSpeed-Chat 模型与数据", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/xwe6vt5ed2i85ofp", "e": "目录索引第3章：DeepSpeed-Chat 模型与数据1 实验设置：模型与数据1.1 为什么选择此模型？1.2 预训练模型1.3 训练数据3 替换模型3 修改代码数据参数3.1…"}, {"c": "llm", "t": "🚧推理优化技术综述", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/rxv3tlxun7eh2cig", "e": "Prefill and Decode推理本身包含两个阶段—Prefill（预填充）和 Decode（解码）。一次请求先处理完整输入，再逐 token 生成输出。…"}, {"c": "llm", "t": "推理优化のFlashAttention", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/pnks695dk3kcg9e2", "e": ""}, {"c": "llm", "t": "推理优化のKV Cache轻量化", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/vgfwxihd1uvvzrg0", "e": ""}, {"c": "llm", "t": "推理优化の模型压缩与量化", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/vtqk17ygylcsep2w", "e": "量化（Quantization）定义：将模型权重从高精度（如 FP16/BF16）压缩为低精度（如 INT8、FP8、INT4），大幅减小模型体积，加快内存加载并减少计算资源消耗。…"}, {"c": "llm", "t": "推理优化の并行解码加速", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/n6xhhsb2rai9bfc", "e": "大语言模型（LLM）的文字生成往往是一个逐步进行的过程。在工业落地中，高昂的推理时延（Latency）成为制约用户体验与商业化成本的最大瓶颈。…"}, {"c": "llm", "t": "推理优化の请求调度", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/to14gh0ia0mqwqhd", "e": ""}, {"c": "llm", "t": "推理优化の分离式推理架构", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/skueo8u49zqn7m6m", "e": "当模型参数迈入 400B+ 乃至万亿级 MoE 时代，或者线上集群面临高并发与超长上下文（Long Context）冲击时，单卡乃至单机 8 卡的算力与显存早已捉襟见肘…"}, {"c": "llm", "t": "分布式计算/超节点", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/eg9qhwoczawqg2d", "e": "本组从“切分什么”和“切分后怎样通信”两个维度组织并行机制。训练状态、张量、序列、专家、请求是六种常见的切分对象…"}, {"c": "llm", "t": "🚧训练系统", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/gapda2uvov7hxgb6", "e": "前言一个模型能在单张 GPU 上生成文本，并不意味着它也能在这张卡上训练。推理时主要保存模型权重和 KV Cache…"}, {"c": "llm", "t": "🚧RL-Infra-Sys", "g": "AI Infra", "u": "https://www.yuque.com/ningshixian1994/llm/ggwblgzpy1q8i936", "e": ""}, {"c": "llm", "t": "BERT (2018) ❗", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ggf6f55e8w5w5004", "e": "论文解读：BERT模型及fine-tuning实践：从零实现BERT中的两个预训练任务（上），从零实现BERT中的这个预训练任务"}, {"c": "llm", "t": "BERT Q&A", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/osthy4n2kuermy9w", "e": "bert细节"}, {"c": "llm", "t": "BERT的优化改进方法", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ymtmf2", "e": "BERT模型优化改进方法！分支：发现预训练自然语言的特点在于有丰富的语料，预训练的文本表征形式，在这两个目标的基础上进一步完善和改进，提了模型的文本特征学习能力。…"}, {"c": "llm", "t": "Seq2Seq几种mask策略", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/yk6kqe", "e": "本文参考和总结自苏剑林. (Sep. 18, 2019). 《从语言模型到Seq2Seq: Transformer如戏…"}, {"c": "llm", "t": "MLM 详解 &进阶", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/vdwbg4", "e": "本文参考和总结自：苏剑林. (Dec. 26, 2019). 《〈非自回归〉也不差：基于MLM的阅读理解问答》[Blog post]. Retrieved from…"}, {"c": "llm", "t": "🍺预训练语言模型小酌", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/mu9a48", "e": "预训练语言模型小酌（原文档 description 为布局 front-matter，首行即标题本身）"}, {"c": "llm", "t": "SimBERT", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ck8uwnnife6opnmar", "e": "作者：苏剑林原标题：SimBERT: 你的第n个相似句生成器SimBERT 是一个用于相似句生成的模型，旨在从输入句子生成与之相似的句子，分"}, {"c": "llm", "t": "TINYBERT", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/gg28qb7cmr3mc4ue", "e": "论文：TINYBERT: DISTILLING BERT FOR NATURAL LANGUAGE UNDERSTANDINGTINYBERT也是采用了知识蒸馏的方法来压缩模型…"}, {"c": "llm", "t": "DistillBert", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/mqh8wqymy5tmalo6", "e": "论文：DistilBERT, a distilled version of BERT: smaller, faster, cheaper and…"}, {"c": "llm", "t": "Albert", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/utnz6olaps5mlcge", "e": "苏剑林（Oct. 29, 2020）.《用ALBERT和ELECTRA之前，请带你认真了解它们》[Blog post]. Retrieved from…"}, {"c": "llm", "t": "ELMo (2018)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/kq901lwtmot3ec5a", "e": "【见坑找坑【语言模型系列】原理篇2：从 ELMo 到 ALBERT首先我们讲一个预训练模型 ELMo，这个算法出自《Deep contextualized word…"}, {"c": "llm", "t": "XLNet (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ggsm2eqellsdgwac", "e": "XLNet:运行机制及和Bert的异同比较-张俊林为了利用 AR 语言模型和 BERT 的优点，XLNet 提出了排序语言模型Permuted"}, {"c": "llm", "t": "Transformer-XL (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ll9fsaida9s5ko", "e": "将 Transformer 或注意力机制应用到语言建模中的核心问题是如何让建模将长文本编码为一个固定长度的表示。…"}, {"c": "llm", "t": "MacBERT", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/nrkzl091247ui7sg", "e": "Take Away: MLM-纠错任务，解决MASK在预训练和微调的不一致性Paper: MacBert, Revisiting Pre-trained Models for…"}, {"c": "llm", "t": "SpanBERT", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/rhvq0bzgl8tia5sy", "e": "顾名思义，使用Span片段进行Mask操作，与Roberta一样，含有一NSP任务，但是增加了一个SBO任务，Mask token的占比依然为15%，并按照1的规则替换。…"}, {"c": "llm", "t": "T5 (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/lbk203cipy4mclza", "e": "在 19 年提出屠榜之作T5 (Text-to-Text Transfer Transformer)，打着“万事皆可Seq2Seq”的旗号，最大摘了110亿参数…"}, {"c": "llm", "t": "BART (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ixi2eil4u4kce32l", "e": "Denoising Sequence-to-Sequence Pre-training for Natural Language Generation, Translation,…"}, {"c": "llm", "t": "MASS (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/wp2d2lvm3ynmqv9q", "e": "Masked Sequence to Sequence Pre-training for Language GenerationMASS…"}, {"c": "llm", "t": "UniLM (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/uwhgtl6fsdqv48m8", "e": "UniLM论文见：https://arxiv.org/abs/1905.03197UniLM论文解读见：https://zhuanlan.zhihu.com/p/113380840Un…"}, {"c": "llm", "t": "RoBERTa (2019)", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/fw3tok5d2e7lbmoq", "e": "Facebook的RoBERTa: A Robustly Optimized BERT Pretraining Approach，主要工作是复现 BERT…"}, {"c": "llm", "t": "PTM思维导图总结", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ptuvin", "e": "想要对比对大家比较关心的一些模型细节进行汇总如下。- BERTGoogleBERT-wmmBERT-wwm-extRoBERTa-wwm-extRoBERTa-wwm-ext"}, {"c": "llm", "t": "TOD-BERT笔记（转载）", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/ngwz5z", "e": "论文阅读笔记：将预训练BERT用于Task-Oriented对话系统"}, {"c": "llm", "t": "TaCL&TACO 学习笔记", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/vm2nm4", "e": "TaCL: Improving BERT Pre-training with Token-aware Contrastive Learning 2022Paper: TaCL:…"}, {"c": "llm", "t": "MAE（Masked Autoencoder）解读", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/fgygoc", "e": "MAE不少读者可能已经听说过何明所提出的MAE (Masked Autoencoder) 模型，它以一种简单高效的方式将MLM补充引入到图像的预训练之中，并获得了有效的提升。…"}, {"c": "llm", "t": "UER: An Open-Source Toolkit for Pre-training Models", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/sga0yw", "e": "论文地址：https://arxiv.org/abs/1909.05658https://github.com/dbiir/UER-pyUER介绍UER-py (Universal…"}, {"c": "llm", "t": "🇨🇳中文预训练模型研究进展&整理", "g": "预训练经典", "u": "https://www.yuque.com/ningshixian1994/llm/otslk2", "e": "到了大学的关注并取得了一定的研究成果。为阐明现有的中文预训练模型，本节主要从以下6个方面对现有的预训练 模型十分分类，图3展示了模型的中文预"}, {"c": "dialogue", "t": "重新理解 RAG 2026", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/zwldfkrdl8clzesw", "e": "为什么写这篇文章？过去两年我参与和观察了不少 RAG 项目，发现一个反复出现的模式：团队花两周搭了个 Naive RAG，效果还行；花两个月调优，效果反而有变差。原因很少是“技术选错了”，更多是……"}, {"c": "dialogue", "t": "RAG 工程技术栈选型指南", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/vrqcegvogo8g8tdo", "e": "RAG 落地的常见误区在讲“怎么做的”之前，先讲“不要怎么做”。以下是企业落地 RAG 时最常见的误区，避开这些误区已经成功了一半。…"}, {"c": "dialogue", "t": "RAG技术全栈指南", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/xxw37li6tvkav33l", "e": "RAG优化进阶 - 智能体平台的知识库实现All-in-RAG ｜ 大模型应用开发实践：- RAG技术全栈指南RAG 介绍RAG (Retrieval Augmented…"}, {"c": "dialogue", "t": "第一章 文档解析&分块", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/epcu3ww3b4qwq905", "e": "#数据加载 - 多格式文档处理与切"}, {"c": "dialogue", "t": "第二章 索引构建与优化", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/ia6t0faz0upvhbs9", "e": "Embedding 技术发展文本嵌入算法概述"}, {"c": "dialogue", "t": "第三章 检索技术进阶", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/een34zgtor396n2d", "e": "pdf访问：Weaviate-Advanced-RAG-Techniques-ebook.pdf（如果失效了可以这里留信息获得：weaviate.io/ebooks/advanced-…"}, {"c": "dialogue", "t": "第四章 结构化生成", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/gdc77k3iqdua5y6", "e": "概述目前能控制大模型进行结构化输出的主要方式是后处理或约束解码，后处理只能等待大模型输出完成之后才能介入，这样可能导致token浪费且有时候可能会存在字段缺失的情况。…"}, {"c": "dialogue", "t": "第五章 RAG系统评估——RAGAS", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/pe04wlbo8iyaqdfq", "e": "RAG 评估方法论—RAGAS指标：学会用评估指标定位 RAG 系统的瓶颈，指导优化方向。一、为什么 RAG 评估至关重要RAG系统的"}, {"c": "dialogue", "t": "进阶｜GraphRAG", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/besia4q8ma2myqzlo", "e": "核心思想：引入知识图谱结构，从“文档级检索”升级为“实体与关系级检索” 传统 RAG 依赖非结构化文本向量检索的方式，往往难以捕捉实体间的深层关系…"}, {"c": "dialogue", "t": "进阶｜Agentic RAG", "g": "RAG主线", "u": "https://www.yuque.com/ningshixian1994/dialogue/cl9wzbuqwbl4arft", "e": "什么是 Agentic RAGRAG Agent 也就是 Agentic RAG，它在传统 RAG 的基础上引入了 Agent 机制，这使得大模型不只是被动地接收检索结果…"}, {"c": "dialogue", "t": "RAG 框架学习&应用", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/izxztao7ka9lvdeg", "e": "LLM 编排框架Langchain 🌟19kLangChain 是一个用于构建代理和 LLM 驱动的应用程序的框架。…"}, {"c": "dialogue", "t": "WeKnora：ima的内核", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/kq1n0lez54px4wqe", "e": "项目介绍据说开源的 WeKnora，帮助团队沉淀文档变为可查询、可推理、可持续演进的专属知识资产。它不是单纯做一个 RAG 问答 demo…"}, {"c": "dialogue", "t": "haystack 2.0", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/ez5b8dn4l6y2ic8", "e": "什么是 Haystack？Haystack 是由德国公司deepset开发的模块化 AI 编排框架，用于快速构建真实世界、复合、代理的 LLM 应用程序。它的核心架构由组件和管"}, {"c": "dialogue", "t": "LangChain", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/dvoetlqkzlbmgukh", "e": "Reference 写在前面，推荐大家感兴趣的自己去看 langchain-docs 和 langchain-github（langchain 的 docs 其实很多东西没写）…"}, {"c": "dialogue", "t": "Chatbot 开源项目汇总", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/lv1vmhfm7msu90ol", "e": ""}, {"c": "dialogue", "t": "汽车领域KBQA初步探索", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/hew9gmxmr6srv778", "e": "KBQA 介绍KBQA与基本原理KBQA知识图谱问答，旨在给定结构化的知识图谱元组，通过解析用户自然问，转换为查询语句，以完成单跳、多跳等问题类型。…"}, {"c": "dialogue", "t": "NL2SQL：BI-Copilot项目梳理", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/tevhnluqwzfgeien", "e": "BI-Copilot = Intent/DST + Slot LLM + (Time Trans) + sql-slot & 消除 + (SQL LLM / 指标…"}, {"c": "dialogue", "t": "cota 对话系统-标注式策略学习", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/ak27kbaezgbmmcd", "e": "CotaAI/cotaChain of Thought thought Agent Platform for Industrial-Grade Dialogue…"}, {"c": "dialogue", "t": "LLM-enhanced Chatbot", "g": "框架", "u": "https://www.yuque.com/ningshixian1994/dialogue/tddghbz2a06cli2w", "e": "一、技术栈的异构与新生活：传统对话系统（Chatbot）的技术壁垒被打破。通用聊天应用开发成本骤降，但企业级应用的复杂性依然存在。该议： “大模型能解决一切。…"}, {"c": "dialogue", "t": "基于RASA搭建自己的对话系统", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/kf8m1z", "e": "《Rasa实战 构建开源对话机器人》官方随书代码 | The official source code of Rasa in Action: Building Open Source…"}, {"c": "dialogue", "t": "Rasa综述", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/pbngngrx0gsyptny", "e": "本文以链接收藏为主，完整内容点开标题在语雀阅读。"}, {"c": "dialogue", "t": "Rasa NLU 详解", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/uesq9o", "e": "Rasa NLU 是一个开源、可本地部署并配有语料标注工具（rasa-nlu-trainer）的自然语言理解框架。…"}, {"c": "dialogue", "t": "Rasa Core 详解", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/fzf5hbefla6rhoey", "e": "Core框架提供的对话管理模块，即Dialog Management(DM)它控制着人机对话的过程，是人机对话系统的重要组成部分。DM会根据NLU模块输出的语义表示执行对话"}, {"c": "dialogue", "t": "Rasa X 详解", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/rick7x", "e": "Rasa X layers on top of Rasa Open Source and helps you build a better assistant is a free,…"}, {"c": "dialogue", "t": "RasaGPT（待尝试）", "g": "Rasa", "u": "https://www.yuque.com/ningshixian1994/dialogue/shi1or5bwxt5ukm2", "e": ""}, {"c": "dialogue", "t": "坐席辅助——话术推荐", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/ukvikxy8rbi26zz5", "e": "方案调研关注点：这个方案的baseline是什么，最简单和快捷的方式是哪些，都有什么优缺点。大厂常用的方案是什么，有没有什么特别地操作，为什么要做这个操作。…"}, {"c": "dialogue", "t": "坐席辅助——会话摘要", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/pegotqdf66iqz3ns", "e": "对话摘要（Dialogue Summarization）对话摘要是知识规则自学习的核心算法能力之一，被应用于新发现、相似问题挖掘、答案挖掘、意图澄清等领域。…"}, {"c": "dialogue", "t": "智能辅助——猜你想问", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/epcb0a2zpll6ecqq", "e": "“背景:猜你想问”是什么？为什么需要它？猜你想问是根据用户的访问轨迹、策略状态来 预测用户可能会问的问题，猜你想问在客服实践中是客户体验较好，并且解决问题成本较低的能力方案。…"}, {"c": "dialogue", "t": "智能客服 Agent", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/xn67wpo48cr56or", "e": "总览1. 智能客服系统概述智能客服：把 Chatbot 技术用在客户服务场景，用 NLP 和机器学习自动处理大量常见问题，减轻人工客服压力，提升效率。…"}, {"c": "dialogue", "t": "智能客服系统-产品设计", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/ru4u9z8god8gqn6", "e": "从 0 到搭建AI智能客服系统：就决策与实现方案型选指南 - 人人都是产品经理什么是设计AI客服系统？https://zhuanlan.zhihu.com/p/21136798667需…"}, {"c": "dialogue", "t": "智能客服对话助手-技术原理", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/vqfgm7iyebay62n0", "e": "沟通是人类的一项基本需求，在绝大多数场景下，我们对沟通的追求都是以低成本、高效率和高质量为目标，而对话机器人也需要同时满足这三点要求。…"}, {"c": "dialogue", "t": "问答知识自动构造", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/ec0rvypogw8y6li7", "e": "知识平台构建数据处理无意义数据过滤：空；长"}, {"c": "dialogue", "t": "🍔数据同步♺", "g": "智能辅助", "u": "https://www.yuque.com/ningshixian1994/dialogue/wyot6vl9qekdf90v", "e": "确保不同部分之间的数据一致性，实时性和可靠性是多种数据同步方案七猫的实践4 种 MySQL 同步 ES 方案，yyds！_Java Java你别哥_InfoQ写作社区基于MySQL…"}, {"c": "dialogue", "t": "瓴羊", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/vtgbmn0kai8y8wk9", "e": "从“陪聊客服”变智能客服，大模型终于落地了2024年春节期间，经过半年的探索，诸丰 Quick Service 在内部发布了一个新产品版本…"}, {"c": "dialogue", "t": "🔥美团-智能客服核心技术2021", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/dy3553fn7p7fgoxi", "e": "1. 美团智能客服在用户服务的过程中，美团平台及饿了么NLP都提供了问题推荐、问题理解、对话管理、答案生成、话术推荐和会话摘要等六大智能客服核心能力…"}, {"c": "dialogue", "t": "美团-检索式对话系统in客服2022", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/xmpq3g", "e": "检索引擎式对话系统在美团客服场景的探索与实践 20221 背景与挑战2 架构与指标3 召回模块3.1 文本召回3.2 向量召回4 排序模块4.1 对话训练4.2 负例采样"}, {"c": "dialogue", "t": "美团-NLP技术辅助人工客服高效服务的探索和实践", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/kx2c6bleg1kew5fz", "e": "NLP技术辅助人工客服 高效服务探索和实践智能客服中心心-潘海峰 2022年5月工作总结实时辅助引导实时辅助引导 - 话术推荐实时辅助引导 - 流程引导实时辅助引导 - 小"}, {"c": "dialogue", "t": "微软小冰对话机器人架构", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/co4rlwuhc8izf57", "e": "整体框架小冰的能力包括两大块：核心对话（Core Chat）和各种技能（Skills）。核心对话就是一般的闲聊（开场聊天）。…"}, {"c": "dialogue", "t": "龙湖-🐲龙小湖", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/iksobz", "e": "目前，龙湖智能客服倾向于基于检索的FAQ问答型对话系统。整个流程主要是 QQ 匹配，也即使用户的问题和问答库里的问题去匹配。…"}, {"c": "dialogue", "t": "小米-小爱同学", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/nf9ogl", "e": "转载自 https://zhuanlan.zhihu.com/p/4598764031. 基于检索匹配的问题1.1 FAQ问答框架1.2…"}, {"c": "dialogue", "t": "OPPO-小布助手", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/stdbpg", "e": "智能问答系统经过 2 年多的成长，小布"}, {"c": "dialogue", "t": "京东-言犀意图识别", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/khtagngvimk4gwn0", "e": "京东智能客服言犀意图体系搭建和意图识别技术实践https://www.bilibili.com/video/BV1xF41157F5/?vd_source=64e24aaa8fce4a…"}, {"c": "dialogue", "t": "平安人寿-ROCLING 2019", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/zbcx7u", "e": "平安在ROCLING 2019上发表了一篇有关智能问答系统的论文，比较全面的讨论了一套智能问答的方案，这篇文 章的特点在于详细地讲解了FAQ任务的常规方法和体系"}, {"c": "dialogue", "t": "来也-智能问答技术拆解", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/fk2pvb", "e": "智能问答系统在我们的生活中，智能对话被广泛应用在客服、营"}, {"c": "dialogue", "t": "贝壳找房-智能客服", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/gmb0sk", "e": "智能问答系统-、背景贝壳智能客服主要解决经纪人在业务中遇到的常见的问题"}, {"c": "dialogue", "t": "58智能客服QABot", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/fyonqs", "e": "智能问答系统本文将介绍58同城AI Lab乔乐FunTalk人"}, {"c": "dialogue", "t": "QQ浏览器搜索中的智能问答2022", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/zqfx58nbntneuh", "e": "QQ浏览器搜索中的智能问答技术 - 姚晨-PPT 讲解：https://blog.csdn.net/xiaofeng1033011/article/details/133976569系…"}, {"c": "dialogue", "t": "其他", "g": "工业界调研", "u": "https://www.yuque.com/ningshixian1994/dialogue/agzu504goqb308fc", "e": "| 「猜你所想，答你所问」 挠痒智能客服算法实践智能客服系统在零售售后场景的应用实现智能机器人在电商出行场景的技术探索李满满KDD 2019"}, {"c": "dialogue", "t": "Dialogue System 入门", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/vbw4yl043vlx5f2z", "e": "一、基础介绍1. 对话系统的组成内容对话系统包含了几大核心模块：NLU (Natural Language Understanding)DM (Dialog Manarge)…"}, {"c": "dialogue", "t": "无效query识别", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/plyw4a", "e": "转载自 https://zhuanlan.zhihu.com/p/400165177无效query介绍用户query的模型型…"}, {"c": "dialogue", "t": "多轮Query改写", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/td7z2y5ikalpma", "e": "是指使用指示代词或指代的概念，来替换历史对话中的一些实体或者对象。比如：我喜欢周杰伦 <g> B：我也喜欢他"}, {"c": "dialogue", "t": "意图识别", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/ppu82l", "e": "意图识别，即用户想要做什么。1. 单轮意图识别（分类与匹配）方案选择分类还是匹配方案，取决于具体的业务需求、数据情况、意图集合的稳定性以及对系统灵活性和扩展性的要求。两种办法对比图"}, {"c": "dialogue", "t": "OOD意图识别 & 意图发现", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/kmmc6p9xx5vual0", "e": "Unknown Intent Detection 基于上述的场景概述 OOD 的未知意图检测基于其他方法的未知意图检测（聚类、RL…"}, {"c": "dialogue", "t": "对话管理（DM）", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/mvtuywcrflimpeiw", "e": "1. 多轮语义现象在多轮交互中，当前话术的含义无法独立理解，必须引入“上下文依赖”和“状态管理”才能完整解析语言现象。…"}, {"c": "dialogue", "t": "对话系统のNLG", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/fgofcl", "e": "自然语言生成(NLG)在很多NLP领域或任务都有涉及，比如问答生成、VQA(视觉问答）、翻译、写诗词、写作文、写新闻、NBA等赛事报道、对话系统等。"}, {"c": "dialogue", "t": "类别表征：LVQ 监督聚类", "g": "对话系统基础", "u": "https://www.yuque.com/ningshixian1994/dialogue/wvvgw5", "e": "需求编码->归纳->度量 三阶段结构中，目前只有编码->度量两个模块，需要完成归纳研发。数据经过一个 Encoder 编码层得到每一个样本的向量表示"}, {"c": "agent", "t": "Agent Sandbox", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/zfiwem50rhqgvub", "e": "快速了解Why use sandboxes? 沙盒用于安全目的。它们允许代理执行任意代码、访问文件和使用网络，而不会泄露您的凭证、本地文件或主机系统。这种隔离在代理自主运行时至关重要。"}, {"c": "agent", "t": "Agent Skills 指南", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/rf3aztctq69ts47m", "e": "26 年有过最完整全面、质量最高的 Skills 构建指南，来自 Anthropic 发布的一份 32 页的官方指南—《The Complete Guide to Building…"}, {"c": "agent", "t": "Skills for Real Engineers", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/yxd6ic5htcmi2c17", "e": "资深程序员最值钱的经验，正在变成仓库里的一个文件mattpocock/skills 快 30 万星了 简介就一句话：Skills for Real Engineers…"}, {"c": "agent", "t": "个人精选 skill", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/gftk1z1na9u38ttr", "e": "个人精选 skill PleasePrompto/notebooklm-skill 学习神器 agent-browser AI 代理的浏览器自动化 CLI/humanizer-zh"}, {"c": "agent", "t": "AGENTS.md", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/ge2gklcudlooggaw", "e": "一句话总结：AGENTS.md是给 AI 看的 README，告诉它们你这儿的规范、雷区和“千真万确的标准”。是 Codex 每轮开工/每启动一个新会话 必须读的交接单"}, {"c": "agent", "t": "Multi-Agent Orchestration", "g": "Agent基础", "u": "https://www.yuque.com/ningshixian1994/agent/qxhgpial0w0wh290", "e": "1. 多智能体协同之前讨论过的单一 Agent 存在一些问题：工具太多可能导致选择困难，上下文变得过于复杂，并且某些任务可能需要专业化的处理，因此…"}, {"c": "agent", "t": "✔Pi Agent Harness", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/ev4g9twqr0eiy5tf", "e": "资源：PiAgent 中文课程: https://dg-ai-notes.pages.dev/ 用工具视角拆解 Pi 的核心思想、模型流、Agent Loop、工具调用、会话树…"}, {"c": "agent", "t": "DeepSeek Harness", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/sz57ygzlt6fnulz0", "e": "DeepSeek Harness 命名，dsh，仓库"}, {"c": "agent", "t": "拆解 Claude Code 的 harness 设计", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/dbn0kgog2ilapwke", "e": "参考前沿 Harness 拆解 | Claude CodeAnthropic 在"}, {"c": "agent", "t": "拆解 Codex 的 harness 设计", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/ty7scqie3iohg8rk", "e": "参考前沿 Harness 拆解 | Codex2026 年 8 月 19 日，OpenAI 在《Codex as a platform: build on the open…"}, {"c": "agent", "t": "🚧从零实现一个 NamiAgent", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/ve95hp2or53tbzou", "e": "Agent? 我的答案是：别上来就上项目代码很多人学 Agent 的路径是找个开源项目，从入口文件一行行下"}, {"c": "agent", "t": "🚧nanobot", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/pqw6agf6vy7brc7g", "e": "openclaw的平替nanobot的源码阅读：前沿重器[83] | nanobot：万字长文详解OpenClaw平替项目源"}, {"c": "agent", "t": "🚧手搓Agent Harness", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/ig6g5dmdaztleqno", "e": "2026.11.21 新增幅今年秋季开了一门 Engineering AI Agents 课，课号 CS329Z…"}, {"c": "agent", "t": "Agent Harness 科普", "g": "Harness拆解", "u": "https://www.yuque.com/ningshixian1994/agent/yacavu7mesvwmbu", "e": "“Agent = Model + Harness”的公式如今在中文技术社区也流传甚广—但只被问到「Harness 到底是什么」，很多人的回答依然含糊。…"}, {"c": "agent", "t": "Personal Agent 思考", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/eqatwakl8sqwzz40", "e": "年这波 Personal AI，真正发生变化的地方，是 AI 产品的基本单位开始从“一次对话 / 一个任务”，转向“一个长期被理解"}, {"c": "agent", "t": "Muse 与 Grok Bot", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/elp9e09wgwfwa9f7", "e": "Meta Muse 与 Grok Bot 都是代理在云端电脑上，两个产品的表面功能重合度很高，都能开浏览器，登入你的账号、填表、下单、定时执行。…"}, {"c": "agent", "t": "OpenClaw 个人助理", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/np0crprya2238c6", "e": "【会李宏毅OpenClaw原理课 https://youtu.be/2rcJdFuhbZQ?si=hjMW5D8xnxwKW0rU解剖小爬虫🦀 Openclaw 完整教学 | AI…"}, {"c": "agent", "t": "MacMini搭建OpenClaw教程", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/sd9nwdfylfis8y2x", "e": "🤣 本篇是如何用MacMini搭建OpenClaw的教程 主要包含以下几个章节：服务器配置：用来安装OpenClaw哪些云服务器已经提供了openclaw的开箱即用windows系统拥…"}, {"c": "agent", "t": "OpenManus 项目学习", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/gtkolnu9ytw8ffmm", "e": "1. 项目概述项目简介：OpenManus 是一个开源的智能体项目，旨在提供类似于 Manus 的功能，但无需邀请码即可使用。…"}, {"c": "agent", "t": "Coding Agent", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/rgdwq9eq4k8ht944", "e": "Coding Agent 是一种以大型语言模型 (LLM) 为核心知识引擎，专门用于自主完成软件工程任务（如写代码、Debug、重构、运行测试、部署等）的智能代理系统。…"}, {"c": "agent", "t": "多 Agent 工作台", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/cbk2058qi8l6gtr0", "e": "#并行运行 Codex、Claude Code、OpenCode 或 Pi – 每个都在自己的 worktree 中运行，并在一个地方统一跟踪。…"}, {"c": "agent", "t": "Antigravity 教程", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/ig6bxhvlwegud0rv", "e": "今天一打开 Antigravity 我的jio账号，竟然支持Gemini4 Hydrogen了 这么看估计Neon未来也会支持 本来还想开个新账号充值pro的 这么看不用需要"}, {"c": "agent", "t": "Claude Code 使用教程", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/sq1fhxi29qzwf5r", "e": "官方中文文档你不知道的 Claude Code：架构、治理与工程实践简介什么是 Claude? Claude 是由 Anthropic 开发的 AI 助手…"}, {"c": "agent", "t": "Codex 使用教程", "g": "Personal Agent", "u": "https://www.yuque.com/ningshixian1994/agent/vpmgfvyglypehcii", "e": "参考资料Codex 模板书：从安装到实战案例的全链路 Codex 使用指南（非官方开源，含可下载PDF）张哥 Codex 小白教程"}, {"c": "agent", "t": "第一章 初识Agent", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/vdzo9rgcfiv9wrr", "e": "内部分享学习：关于多智能体的一些思考与总结。飞行转载：a-visual-guide-to-llm-agents翻"}, {"c": "agent", "t": "第二章 类Agent系统设计模式", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/gyb1z6k3hzkr8df4", "e": "本书探讨生产环境中常见的类Agent系统模板。Anthropic 从基础构建模块—增强型大语言模型 (LLM) 开始，逐步增加复杂性，从简单组合工作流到自主Agent。…"}, {"c": "agent", "t": "第四章 构建你的Agent框架", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/gr7mqkszzifhyf4i", "e": "在前面的章节中，我们讲解了智能体的基础知识，并体验了主流框架带来的开发便利。从本章开始，我们将进入一个更具挑战也更有价值的阶段：从零开始…"}, {"c": "agent", "t": "第五章 记忆与检索🔍", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/xvk3seuqknzl8med", "e": "在前面的章节中，我们构建了 HelloAgents 框架，实现了多种智能体范式和工具系统。不过，我们的框架还缺少一个关键能力：记忆。…"}, {"c": "agent", "t": "8大记忆管理工程策略", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/uggil322pbc1aat", "e": "是无状态的且存在上下文长度限制，如果不对记忆进行优化，长对话很容易带来两个问题：遗忘早期信息，导致理解偏"}, {"c": "agent", "t": "构建智能文档问答助手", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/pg3rn49pvuszyd2l", "e": "8.4 构建智能文档问答助手在前面的章节中，我们介绍了HelloAgents的记忆和RAG系统的设计与实现。现在，让我们通过一个完整的实践案例，展示如何将这两个系统有机结合…"}, {"c": "agent", "t": "Clawdbot“自动化记忆”工程实践", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/qofiiuzw7tvdf4dt", "e": "OpenClaw的内存系统设计出奇地简洁而高效，它结合了用于存储会话记录的 jsonl文件和用于长期记忆的Markdown文件。…"}, {"c": "agent", "t": "第六章 上下文工程🔥", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/xndimdhwl06gyw4", "e": "Claude Anthropic的上下文工程方法论"}, {"c": "agent", "t": "第七章 agent通信协议（MCP）", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/bsveq9dc28g610ah", "e": "Datawhale 第十章 智能体通信协议10行代码讲清MCP原理"}, {"c": "agent", "t": "第九章 agent性能评估", "g": "Hello-Agents教程", "u": "https://www.yuque.com/ningshixian1994/agent/ugyru8htbrfb8nom", "e": "在前面的章节中，我们构建了 HelloAgents 框架，实现了多种智能体范式、工具系统、记忆机制和强化学习训练等。…"}, {"c": "agent", "t": "Agent框架调研", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/ag8zco5a7odksvs", "e": "一、本篇的目标，就是探讨如何利用业界先行的一些智能体框架，来高效、规范地搭建可靠的智能体应用。我们将从宏观上市面主流的智能体框架，然后并对几个具有代表性的框架，通过一个完整的实战案例…"}, {"c": "agent", "t": "✔DeepAgent 与 Claude Agent SDK", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/tczf0kf7yeyuvsqt", "e": "Agent Harness整体工作条件，智能体系当我们讨论 AI Agent 时，大多数开发者想到的是一个简单的工作循环：LLM 生成工具调用，执行工具，将结果返回给 LLM…"}, {"c": "agent", "t": "Dive into LangGraph", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/xpp7hkyh4vgma55s", "e": "待学习资料: Dive into LangGraph | LangGraph 1.0 完全指南LLM之Agent（三） | 使用 LangGraph…"}, {"c": "agent", "t": "LangChain ChatBot Agent实践经验", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/ufmmzqet76yo28sa", "e": "原文标题:《Why We Rebuilt LangChain's Chatbot and What We Learned》访问页面:…"}, {"c": "agent", "t": "smolAgents 实践", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/sydet48uhytxmblr", "e": "HuggingFace smolagentsHuggingFace在2024年12月31日发布了一款全新的AI代理框架SmolAgents…"}, {"c": "agent", "t": "Haystack Agent 实践", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/bmidloxhz3v8lx7q", "e": "haystack2.0框架 - 语者目标：探索 LLM-Based Agent Planning 在人力多论场景下的效果1. 单 Agent 模式从指定 API…"}, {"c": "agent", "t": "OpenAI AgentKit", "g": "框架调研", "u": "https://www.yuque.com/ningshixian1994/agent/zaw074lw460bxqq8", "e": "文章: OpenAI Agent Builder 完整指南：AgentKit 入门到精通 (2025) ChatKit 文档 -6gt: 如何集成使用 ChatKit代码仓库："}, {"c": "agent", "t": "Agent 实践经验&应用场景", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/adguhauvlpw2dt4", "e": "Agentic SystemAgentic System中的两大核心视角： 1 代理模式 与 2 工作流模式代理模式 (Design Patterns)…"}, {"c": "agent", "t": "GUI Agent 尝鲜", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/acmte8frqvnd09do", "e": "前言什么是GUI Agent？简单来说，就是一个能从「看懂」屏幕（mobile/pc/web）并进行自动操作的AI Agent。…"}, {"c": "agent", "t": "赛博小镇", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/rw9uzehxo8ap90oi", "e": ""}, {"c": "agent", "t": "智能旅行助手", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/wxm96gg5o7feeop4", "e": ""}, {"c": "agent", "t": "DeepResearch", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/qhmdz8qy0cgxkdgw", "e": "从 RAG 到 DeepResearch：技术演进与核心差异RAG → 快问快答（客服、搜索场景）. Agentic RAG → 复杂任务处理（多步骤执行）.…"}, {"c": "agent", "t": "Agent RL 在企业招聘信息审核场景下的训练经验", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/gtpxh36qrr2a1gp", "e": "第一篇：多阶段Agent RL训练范式第二篇：Agent建模(上下⽂压缩)与数据合成实践 Agent建模与数据工程第三篇：训练工程实践（MS-Swift框架）训练工程与平台部署背"}, {"c": "agent", "t": "Agent 在理想同事的工程化落地实践", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/mhigieydgt7vsgdc", "e": "wy0ZkJMlfcRYcInpb?from=from_copylink简介理想同事目前有 5 个入口，每个人口后面接入的能力都是理想同事。…"}, {"c": "agent", "t": "Agent 在商业分析场景下的工程化落地实践和思考", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/xrzs96039cw1x3y7", "e": "本文以链接收藏为主，完整内容点开标题在语雀阅读。"}, {"c": "agent", "t": "小米垂域问答Agent构建经验", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/ggwr4nxe3htefe05", "e": "小米商品助手、汽车问答垂直领域问答 Agent 建设具体场景：商品助手：产品参数查询、售后客服咨询汽车助手：设置项查询、车辆状态、汽车手册的挖掘技术方"}, {"c": "agent", "t": "智能客服 Agent", "g": "实践落地", "u": "https://www.yuque.com/ningshixian1994/agent/wpolfm4i28cl28go", "e": "如何打造更聪明的客服 AI Agent — FAQ 链接 + RAG大模型的AI工程实践思考：金马智能客服 Agent落地的稳定性探"}, {"c": "leetcode", "t": "🐝LeetCode Hot100 刷题记录", "g": "总览", "u": "https://www.yuque.com/ningshixian1994/leetcode/kpeiq7i8u5zem6in", "e": "分类题单明细👀 来源：labuladong Hot100 ACM 模式练习+ https://leetcode.cn/studyplan/top-100-liked/1. 数据与哈"}, {"c": "leetcode", "t": "数据结构基础", "g": "总览", "u": "https://www.yuque.com/ningshixian1994/leetcode/fgeae270b64zgx", "e": "常见的数据结构大体分为两类：线性和非线性。线性数据结构顾名思义，整体结构的图像是一条直线。包括数组、链表、栈、队列等。非线性数据结构包括：树、堆、图等。经典数据结构复习数据特点"}, {"c": "leetcode", "t": "★如何科学刷题", "g": "总览", "u": "https://www.yuque.com/ningshixian1994/leetcode/tqab58", "e": "分享 | 如何科学刷题？ 讨论 - 力扣（LeetCode）方法 A：专题训练刷题要点按照专题刷题，而不是随机刷题。同一个专题，一个套路可以解决多个题目，刷题效率高。…"}, {"c": "leetcode", "t": "day21-学习算法和刷题的框架思维", "g": "总览", "u": "https://www.yuque.com/ningshixian1994/leetcode/bmgcii", "e": "学习算法和刷题的框架思维恭喜友们完成了帅张组织 的 21 天刷题项目，我们最后一 天不做具体的题目了，来一个框架性的总结和梳理，希望帮助大家在今后的刷题过程中不要畏惧手忙…"}, {"c": "leetcode", "t": "图论-二分图（Bipartite Graph）", "g": "图论", "u": "https://www.yuque.com/ningshixian1994/leetcode/epcuk4vdtefuzt85", "e": "二分图（Bipartite Graph），也称为二部图，是种特殊的结构图。基本概念：二分图是指一个图将所有顶点分为两个不相交的顶点集合，且图中的每条边的两个端点分别属于不同的顶点集合。…"}, {"c": "leetcode", "t": "图论-最短路径（Dijkstra 和 Frolyd）", "g": "图论", "u": "https://www.yuque.com/ningshixian1994/leetcode/fwra3itbzxv30i33", "e": "最短路径问题是图论研究的一个经典问题，旨在寻找图（由点和路径组成）中两点之间的最短路径。从图中某一点（称为源点）到达另一点（称为终点）的路径可能不止一条…"}, {"c": "leetcode", "t": "图论-最小生成树（Kruskal和Prim）", "g": "图论", "u": "https://www.yuque.com/ningshixian1994/leetcode/ikzkgykkubd75xf7", "e": "什么是最小生成树？生成树的定义：一个连通图的生成树是一个极小的连通子图，它包含图中的全部 n 个顶点，但只有构成一棵树的 n-1 条边。…"}, {"c": "leetcode", "t": "图论-拓扑排序（Topological sort）", "g": "图论", "u": "https://www.yuque.com/ningshixian1994/leetcode/idgmg4bhkzl9l8t3", "e": "什么是拓扑排序 把一个 有向无环图 转成 线性序列 就叫 拓扑排序对于任何有向无环图而言，其拓扑排序为其所有结点的一个线性排序"}, {"c": "leetcode", "t": "常见排序算法", "g": "基础", "u": "https://www.yuque.com/ningshixian1994/leetcode/fkq7gn", "e": "十大经典排序算法实现（Python版 带动画）https://mp.weixin.qq.com/s/2xGjd5eOKtwBzdksQSMQ常见的内部排序算法有：插入排序、希尔排序…"}, {"c": "leetcode", "t": "字符串匹配(KMP/AC自动机)", "g": "基础", "u": "https://www.yuque.com/ningshixian1994/leetcode/ge9ryywt238botgu", "e": "KMP算法关于kmp算法，讲的最好的当属阮一峰的一路讲下来，豁然开朗。KMP 算法是根据三位作者（D.E.Knuth，J.H.Morris 和 V.R.Pratt）的名字来命名的"}, {"c": "leetcode", "t": "Python Tricks for LeetCode Questions", "g": "基础", "u": "https://www.yuque.com/ningshixian1994/leetcode/oiy518639qwqwwqd", "e": "I've been spending a lot of time practicing on LeetCode recently, so I thought I'd share…"}, {"c": "leetcode", "t": "子序列 / 子数组（高频 LeetCode）", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/vqbw2tda3oe4lhq", "e": "⚠️子数组：连续；子序列：不要求连续，这两个很多人搞混1. 最长递增子序列 LIS (300) 序列不连续；两层 for, i 遍历末尾 j 遍历 i…"}, {"c": "leetcode", "t": "背包九讲（动态规划衍生题型）", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/vvuk7r", "e": "复习动态规划（DP）本质上是对递归暴力搜索的一种优化。递归"}, {"c": "leetcode", "t": "DP-不同路径", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/ee8fl8nq9yrzdgh6", "e": "62. 不同路径一个机器人位于一个 m x n 网格的左上角（起始点在下图中标记为 “Start”）。机器人每次只能向下或者向右移动一步。…"}, {"c": "leetcode", "t": "DP-最短编辑距离问题", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/ewb9n5", "e": "参考《最短编辑距离问题 - 动态规划方法及打印》问题 将一个字符串 a 编辑为另一个字符串 b ，求需要的最少的编辑步数。…"}, {"c": "leetcode", "t": "DP-最长公共子串和最长公共子序列", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/mvmqi6", "e": "参考《最长公共子串和最长公共子序列---春水煎茶 · 王超的个人博客》最长公共子串给出两个字符串 a 和 b 的最长连续公共子串的长度。…"}, {"c": "leetcode", "t": "DP-最长回文子序列和最长回文子串", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/nmle0k", "e": "参考《最长回文子序列问题（两种方法）》最长回文子序列问题（五种方法）最长回文子序列就是最长公共子序列就是最长回文子序列 动态规划方法 假设二维数组 dp[i][j] 记录子串…"}, {"c": "leetcode", "t": "DP-最长递增子序列", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/xua310", "e": "动态规划设计：最长递增子序列也许读者会问：找到问题的「状态」，明确了 dp 数组/函数的含义，定义了 base case…"}, {"c": "leetcode", "t": "DP-最大子数组和（最大连续子序和）", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/yls4g0qxnx442lrb", "e": "q53 最大子数组和给你一个整数数组 nums ，请你找出一个具有最大和的连续子数组（子数组最少包含一个元素），返回其最大和。 子数组 是数组中的一个连续部分。…"}, {"c": "leetcode", "t": "DP-正则表达", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/dgk8l5k2gh8rs15", "e": "读完本文，你不仅学会了算法思路，还可以顺便解决如下题目：LeetCode力扣难度10. Regular Expression Matching10. 正则表达式匹配● 剑指…"}, {"c": "leetcode", "t": "动态规划之博弈问题", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/zif7uqfhc7qlyo98", "e": "读完本文，你不仅学会了算法思路，还可以顺便解决如下题目：LeetCode力扣难度486. Predict the Winner486. 预测赢家●877. Stone…"}, {"c": "leetcode", "t": "树形DP-二叉树中的最大路径和", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/tgitlc3kahw23ayb", "e": "kANDcxNO=&mid=2247484043&idx=1&sn=88660603963db78bac0675295b643457&chksm=ealf116fdd6898792cd…"}, {"c": "leetcode", "t": "day19-动态规划详解", "g": "DP 进阶", "u": "https://www.yuque.com/ningshixian1994/leetcode/ggqxpa", "e": "fucking-algorithm/动态规划系列/动态规划详解.md at master · labuladong/fucking-algorithm什么是 DP？…"}, {"c": "leetcode", "t": "day18-回溯算法の子集划分问题（pass）", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/nlea5x", "e": "之前说过回溯算法是考试中最常考的算法，只要你没什么思路，就用回溯算法暴力求解，即便不能通过所有测试用例，多多少少也能通过一、两个用例。回溯算法的技巧也不多，前文说过，回溯算法就是穷举。"}, {"c": "leetcode", "t": "day17-回溯算法详解", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/ta9hax", "e": "其实回溯算法就是我们常说的 DFS 算法，本质上就是一种暴力穷举算法。很多经典的数学问题都可以用回溯算法解决，比如 排列、组合、子集、棋盘搜索、路径搜索、数独 & 八皇后等约束搜索。…"}, {"c": "leetcode", "t": "day16-LFU 算法实现", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/kqdflb", "e": "LFU 算法实现上节课讲了 LRU 缓存淘汰算法的实现方法，本文来写另一个著名的缓存淘汰算法：LFU 算法。LRU 算法的淘汰策略是 Least Recently Used…"}, {"c": "leetcode", "t": "day15-LRU 算法实现", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/hkst23", "e": "LRU 算法实现LRU 算法就是一种缓存淘汰策略，原理不难，但是面试中写出没有 bug 的算法比较有技巧，需要对数据结构进行层层和拆解。本文教你写一手漂亮的代码。…"}, {"c": "leetcode", "t": "day14-Union-Find 算法详解", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/ahiwgl", "e": "Union-Find 算法，也就是常说的并查集算法，主要能解决图中「动态连通性」问题。名词很高端，其实特别好理解。学会解题，另外这个算法的应用都非常有意思。"}, {"c": "leetcode", "t": "day13-BFS +DFS 算法", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/mo7m4d", "e": "DFS/回溯算法实战回溯算法和我们常说的 DFS 算法本质上可以认为是同一种算法抽象地讲，解决一个回溯问题，实际上就是遍历一棵决策树的过程，树的每个叶子节点存放着一个合法答案…"}, {"c": "leetcode", "t": "day12-二叉搜索树BST", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/fvbdty", "e": "本文来发实现 BST 的基础操作：判断 BST 的合法性、增、删、查，其中「和「判断合法性」略微复杂，BST 简介所谓二叉搜索树（Binary Search Tree…"}, {"c": "leetcode", "t": "day11-二叉树训练", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/fu2n95", "e": "用递归的思想写二叉树前文「图论-最小生成树」介绍了二叉树的遍历方式，二叉树的遍历方式我们要对二叉树的概念以及树的递归有一个非常深刻的理解。…"}, {"c": "leetcode", "t": "day10-单调栈与单调队列", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/unyrnq", "e": "单调栈与单调队列单调栈技巧（stack）是很简单的一种数据结构，先进后出的逻辑顺序，符合某些场景的特点，比如说函数调用栈。…"}, {"c": "leetcode", "t": "day09-链表技巧汇总", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/snwvle", "e": "链表技巧汇总单链表有很多巧妙的操作，本文就总结几个常见的思想与技巧。单链表的倒数第 k 个节点从前往后找链表的第 k 个节点很简单，一个 for 循环遍历过去就找到了…"}, {"c": "leetcode", "t": "day08-队列实现栈|栈实现队列", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/fuxb69", "e": "队列实现栈|栈实现队列队列是一种先进先出的数据结构，栈是一种先进后出的数据结构，形象一点就是这样：这两种数据结构都与我们平时所使用的 API 息息相关…"}, {"c": "leetcode", "t": "day07-滑动窗口技巧", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/kdqtxi", "e": "滑动窗口技巧本文就解决一类最常考的双指针技巧：滑动窗口技巧，总结出一套框架，可以保你闭着眼睛能写出正确的解法。说起滑动窗口算法，很多读者都会头疼，这个算法技巧的思路非常简单…"}, {"c": "leetcode", "t": "day06-二分搜索技巧（高阶）", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/kxgpvs", "e": "前面讲的二分查找，本质上是在有序数组中寻找元素。更一般地，二分搜索解决的是：在一个单调的函数/答案空间中，寻找满足条件的最小值或最大值。…"}, {"c": "leetcode", "t": "day05-二分搜索技巧（基础）", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/nxh0xk", "e": "二分搜索技巧（基础）先给大家讲个冷笑话：有一天阿东到图书馆借 N 本书，出图书馆的时候，警报响了，于是保安把阿东拦下，要检查一下哪本书没有登记出借。…"}, {"c": "leetcode", "t": "day04-回文串判断技巧", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/gi3l3p", "e": "回文串判断技巧回文串是面试常考的问题（虽然问题本身没啥意义），本文就告诉你回文串问题的核心思想是什么。首先，明确一下什么：回文串就是正着读和反着读都一样的字符串。…"}, {"c": "leetcode", "t": "day03-差分数组技巧", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/gswi9l", "e": "差分数组技巧前文写过的前缀和技巧是非常常用的算法技巧，前缀和主要适用的场景是原始数组不会被修改的情况下，频繁查询某个区间的累加和。本文讲一个和前缀和思想非常类似的算法技巧「差分数…"}, {"c": "leetcode", "t": "day02-前缀和技巧", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/nwd6s", "e": "前缀和技巧前缀和技巧适用于快速计算一个索引区间内的元素之和。这是力扣题目 303．区域和检索 - 数组不可变（中等） 就当前缀和的基本使用场"}, {"c": "leetcode", "t": "day01-双指针技巧：原地修改数组", "g": "21 天日程", "u": "https://www.yuque.com/ningshixian1994/leetcode/be8spp", "e": "双指针技巧：原地修改数组我们知道对于数组来说，在尾部插入、删除元素是比较高效的，时间复杂度是 O(1)，但是如果在中间或者开头插入、删除元素，就会涉及数据的搬移…"}, {"c": "scratch", "t": "00_Prerequisites/Pytorch", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/00_Prerequisites/Pytorch", "e": "PyTorch 基础预备：张量、自动微分与训练循环等上手内容。"}, {"c": "scratch", "t": "01_Foundation", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/01_Foundation", "e": "基础组件：分词与模型最底层的构成要素实现。"}, {"c": "scratch", "t": "02_Transformer_xdg", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/02_Transformer_xdg", "e": "Transformer 主干的手写实现与结构拆解。"}, {"c": "scratch", "t": "03_Attention", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/03_Attention", "e": "注意力机制专题：含 Flash_Attention、Linear_Attention、SWA，以及 t1_MHA、t2_GQA、t3_MQA、t4_MLA 的实现。"}, {"c": "scratch", "t": "04_BERT", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/04_BERT", "e": "BERT 架构的从零实现。"}, {"c": "scratch", "t": "05_GPT2", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/05_GPT2", "e": "GPT-2 架构的从零实现。"}, {"c": "scratch", "t": "06_Llama3✔", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/06_Llama3%E2%9C%94", "e": "Llama 3 架构的复现实现。"}, {"c": "scratch", "t": "07_MoE", "g": "基础与架构", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/07_MoE", "e": "MoE（混合专家）结构的手写实现。"}, {"c": "scratch", "t": "A1_sft", "g": "训练与对齐", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/A1_sft", "e": "SFT 监督微调阶段的代码实现。"}, {"c": "scratch", "t": "A2_rl-xpo", "g": "训练与对齐", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/A2_rl-xpo", "e": "RL 对齐算法实现：PPO、DPO、GRPO、KTO、Reinforce++ 等 XPO 系列。"}, {"c": "scratch", "t": "A3_OPD (On-Policy Distillation)", "g": "训练与对齐", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/A3_OPD", "e": "On-Policy Distillation（在策略蒸馏）的实现。"}, {"c": "scratch", "t": "B1_inference", "g": "推理与评估", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/B1_inference", "e": "推理阶段的实现：解码生成与 KV Cache 相关代码。"}, {"c": "scratch", "t": "B2_evaluatiom", "g": "推理与评估", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/B2_evaluatiom", "e": "模型评估相关的实现（目录名原文拼写为 evaluatiom）。"}, {"c": "scratch", "t": "nano_v3_xdg", "g": "完整复现", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/nano_v3_xdg", "e": "nano 系列完整模型复现（v3）。"}, {"c": "scratch", "t": "nano_v4", "g": "完整复现", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/nano_v4", "e": "nano 系列完整模型复现（v4）。"}, {"c": "scratch", "t": "notebook", "g": "完整复现", "u": "https://github.com/ningshixian/llm_from_scratch/tree/main/notebook", "e": "Notebook 形式的实验与复现记录。"}];
+var CAT = {llm:'LLM',dialogue:'对话系统',agent:'Agent System',leetcode:'手撕 LeetCode',scratch:'白板手撕算法'};
+var state = {c:'all', q:'', shown:30};
+var list = document.getElementById('list'), more = document.getElementById('more');
+function esc(s){return s.replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+function filtered(){
+  var q = state.q.toLowerCase();
+  return POSTS.filter(function(p){
+    if(state.c!=='all' && p.c!==state.c) return false;
+    if(q && (p.t+' '+p.e+' '+p.g).toLowerCase().indexOf(q)<0) return false;
+    return true;
+  });
+}
+function render(){
+  var rows = filtered(), slice = rows.slice(0, state.shown);
+  list.innerHTML = slice.length ? slice.map(function(p){
+    return '<article class="note"><div class="m">'+CAT[p.c]+(p.g?' · '+esc(p.g):'')+'</div>'
+      +'<h3>'+esc(p.t)+'</h3>'
+      +(p.e?'<p>'+esc(p.e)+'</p>':'')
+      +'<a href="'+esc(p.u)+'" target="_blank" rel="noopener noreferrer">阅读原文 ↗</a></article>';
+  }).join('') : '<p style="color:var(--muted)">没有符合条件的篇目，换个关键词试试。</p>';
+  more.style.display = rows.length > state.shown ? 'block' : 'none';
+  more.textContent = '加载更多（还有 ' + (rows.length - state.shown) + ' 篇）';
+}
+document.querySelectorAll('.fbtn').forEach(function(b){
+  b.addEventListener('click', function(){
+    document.querySelectorAll('.fbtn').forEach(function(x){x.classList.remove('on')});
+    b.classList.add('on'); state.c = b.dataset.c; state.shown = 30; render();
+  });
+});
+var t; document.getElementById('q').addEventListener('input', function(e){
+  clearTimeout(t); t = setTimeout(function(){ state.q = e.target.value.trim(); state.shown = 30; render(); }, 160);
+});
+more.addEventListener('click', function(){ state.shown += 30; render(); });
+render();
+</script>
 </body>
 </html>
