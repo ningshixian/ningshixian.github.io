@@ -6,6 +6,16 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="data:," />
     <title>页面未找到 · ning 的技术空间</title>
+    <script>
+      (function () {
+        var p = window.location.pathname || '';
+        if (/^\/20(18|19|20|21|22|23)(\/|$)/.test(p)) {
+          window.location.replace('/posts/archive' + p + window.location.search + window.location.hash);
+        } else if (/^\/(archives|categories|tags)(\/|$)/.test(p)) {
+          window.location.replace('/posts/archive/');
+        }
+      })();
+    </script>
     <style>
       :root{
         --page-bg:#33373c; --page-bg2:#26292d;
