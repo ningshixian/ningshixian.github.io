@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>LangChain ChatBot Agent实践经验 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -122,9 +206,9 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>为此，我们开发了一个内部使用的 <a href="https://docs.langchain.com/oss/python/deepagents/overview?ref=blog.langchain.com\&amp;ajs_aid=89855e59-ff57-43bb-9118-50289eaeef26\&amp;ajs_uid=ningshixian1994%40gmail.com">Deep Agent</a>（Deep Agent 是一个用于构建可以解决复杂多步任务的智能体库），并在其中设置了三个专门的子智能体，分别负责处理文档、知识库和代码库的检索。每个子智能体在把自己的分析结果传递给主控智能体之前，都会提出后续问题，并对搜索结果进行筛选。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1763368329309-c9d45029-1d6f-4f4a-bb7b-99745b8b553c.png" /></p>
 <p>主控智能体会将所有信息综合起来，并最终给出一个综合性的答案，like this：</p>
-<pre><code class="language-markdown">Example output:
+<pre><code class="language-markdown hl">Example output:
 
-&quot;To stream from subgraphs, set subgraphs: true in your stream config according to the LangGraph streaming docs. There's a support article titled ['Why is token streaming not working after upgrade](https://support.langchain.com/articles/7150806184-Why-is-token-by-token-streaming-not-working-after-upgrading-LangGraph?)[?](https://www.notion.so/263808527b1780db9f26fa75aed5e7e3?pvs=21)' that explains this exact issue — you need to enable subgraph streaming to get token-level updates from nested agents. The implementation is in pregel/main.py lines 3373-3279, where the subgraphs flag controls whether nested graph outputs are included in the stream.&quot;
+"To stream from subgraphs, set subgraphs: true in your stream config according to the LangGraph streaming docs. There's a support article titled [<span class="nt">'Why is token streaming not working after upgrade</span>](<span class="na">https://support.langchain.com/articles/7150806184-Why-is-token-by-token-streaming-not-working-after-upgrading-LangGraph?</span>)[<span class="nt">?</span>](<span class="na">https://www.notion.so/263808527b1780db9f26fa75aed5e7e3?pvs=21</span>)' that explains this exact issue — you need to enable subgraph streaming to get token-level updates from nested agents. The implementation is in pregel/main.py lines 3373-3279, where the subgraphs flag controls whether nested graph outputs are included in the stream."
 </code></pre>
 <p>我们的工程师们非常喜欢这个工具。</p>
 <p>它帮助他们每周在处理复杂调试时节省了数小时的工作。当他们描述一个生产环境中的问题时，系统会给出详细的解答，引用相关文档，参考已有的解决方法，并精确指出涉及到的代码行。</p>
@@ -167,14 +251,14 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>我们的工具设计理念，是尽可能模拟人们在日常搜索信息时的真实方式，而不是以检索算法的逻辑为依据。</p>
 <h3 id="documentation-search-full-pages-not-fragments">Documentation Search: Full Pages, Not Fragments</h3>
 <p>文档搜索工具会直接调用 <code>Mintlify's API</code>，并完整返回<strong>一整页文档内容</strong>。如果你咨询流式传输相关问题，智能体不会只从不同部分抽取几个不连贯的段落，而是提供整份流式传输的文档页面，让你像平时阅读文档一样获取信息。</p>
-<pre><code class="language-python">@tool
-def SearchDocsByLangChain(query: str, page_size: int = 5, language: Optional[str] = None) -&gt; str:
-    &quot;&quot;&quot;Search LangChain documentation via Mintlify API&quot;&quot;&quot;
-    params = {&quot;query&quot;: query, &quot;page_size&quot;: page_size}
-    if language:
-        params[&quot;language&quot;] = language
-    response = requests.get(MINTLIFY_API_URL, params=params)
-    return _format_search_results(response.json())
+<pre><code class="language-python hl"><span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">SearchDocsByLangChain</span><span class="p">(</span><span class="n">query</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">page_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">5</span><span class="p">,</span> <span class="n">language</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Search LangChain documentation via Mintlify API"""</span>
+    <span class="n">params</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"query"</span><span class="p">:</span> <span class="n">query</span><span class="p">,</span> <span class="s2">"page_size"</span><span class="p">:</span> <span class="n">page_size</span><span class="p">}</span>
+    <span class="k">if</span> <span class="n">language</span><span class="p">:</span>
+        <span class="n">params</span><span class="p">[</span><span class="s2">"language"</span><span class="p">]</span> <span class="o">=</span> <span class="n">language</span>
+    <span class="n">response</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">MINTLIFY_API_URL</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="n">params</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_format_search_results</span><span class="p">(</span><span class="n">response</span><span class="o">.</span><span class="n">json</span><span class="p">())</span>
 </code></pre>
 <p>但我们的过程还没有结束。我们还会让智能体判断最初搜索得到的答案是否真正回应了用户的问题。比如，这部分内容是否合适？有没有和问题相关但还没有解释清楚的概念？或者，换用更具体的搜索词是否会得到更好的答案？</p>
 <p>每次，智能体最多可以<strong>调用 4-6 次工具</strong>。我们鼓励它合理规划这些调用次数，在正式回答之前，充分查找和完善自己的理解。</p>
@@ -188,24 +272,24 @@ def SearchDocsByLangChain(query: str, page_size: int = 5, language: Optional[str
 <h3 id="knowledge-base-search-scan-then-read">Knowledge Base Search: Scan, Then Read</h3>
 <p>我们之所以把知识库（Pylon 驱动）搜索设计成两步流程，是因为这与人们实际使用知识库的方法一致。</p>
 <p>首先，智能体会先检索出一批可能相关的文章标题——有时会多达几十个，然后快速浏览这些标题，以找出哪些内容值得深入。接下来，它才会选出这些真正相关的文章，进行完整的阅读。</p>
-<pre><code class="language-python">@tool
-def search_support_articles(collections: str = &quot;all&quot;, limit: int = 50) -&gt; str:
-    &quot;&quot;&quot;Step 1: Get article titles to scan&quot;&quot;&quot;
-    articles = pylon_client.list_articles(collections=collections, limit=limit)
-    return json.dumps([{
-        &quot;id&quot;: a[&quot;id&quot;],
-        &quot;title&quot;: a[&quot;title&quot;],
-        &quot;url&quot;: a[&quot;url&quot;]
-    } for a in articles])
+<pre><code class="language-python hl"><span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search_support_articles</span><span class="p">(</span><span class="n">collections</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"all"</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">50</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Step 1: Get article titles to scan"""</span>
+    <span class="n">articles</span> <span class="o">=</span> <span class="n">pylon_client</span><span class="o">.</span><span class="n">list_articles</span><span class="p">(</span><span class="n">collections</span><span class="o">=</span><span class="n">collections</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="n">limit</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">([{</span>
+        <span class="s2">"id"</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="s2">"id"</span><span class="p">],</span>
+        <span class="s2">"title"</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="s2">"title"</span><span class="p">],</span>
+        <span class="s2">"url"</span><span class="p">:</span> <span class="n">a</span><span class="p">[</span><span class="s2">"url"</span><span class="p">]</span>
+    <span class="p">}</span> <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">articles</span><span class="p">])</span>
 
-@tool
-def get_article_content(article_ids: List[str]) -&gt; str:
-    &quot;&quot;&quot;Step 2: Read the most relevant articles&quot;&quot;&quot;
-    articles = pylon_client.get_articles(article_ids)
-    return &quot;\\n\\n---\\n\\n&quot;.join([
-        f&quot;# {a['title']}\\n\\n{a['content']}\\n\\nSource: {a['url']}&quot;
-        for a in articles
-    ])
+<span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_article_content</span><span class="p">(</span><span class="n">article_ids</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Step 2: Read the most relevant articles"""</span>
+    <span class="n">articles</span> <span class="o">=</span> <span class="n">pylon_client</span><span class="o">.</span><span class="n">get_articles</span><span class="p">(</span><span class="n">article_ids</span><span class="p">)</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">n---</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">n"</span><span class="o">.</span><span class="n">join</span><span class="p">([</span>
+        <span class="sa">f</span><span class="s2">"# </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'title'</span><span class="p">]</span><span class="si">}</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">n</span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'content'</span><span class="p">]</span><span class="si">}</span><span class="se">\\</span><span class="s2">n</span><span class="se">\\</span><span class="s2">nSource: </span><span class="si">{</span><span class="n">a</span><span class="p">[</span><span class="s1">'url'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">a</span> <span class="ow">in</span> <span class="n">articles</span>
+    <span class="p">])</span>
 </code></pre>
 <p><strong>为什么这样做有效：</strong></p>
 <p>这种方法能帮助智能体避免被海量信息淹没。它不会一下子处理 30 篇完整的文章，而是主动筛选出真正相关的 2 到 3 篇，仔细阅读，最后提炼出关键的见解。</p>
@@ -213,24 +297,24 @@ def get_article_content(article_ids: List[str]) -&gt; str:
 <h3 id="codebase-search-search-navigate-verify">Codebase Search: Search, Navigate, Verify</h3>
 <p>这正是 Deep Agent 最擅长的环节。</p>
 <p>我们为智能体配备了三种工具，这些工具与前文描述的工程师在使用 Claude Code 时的操作流程保持一致：</p>
-<pre><code class="language-python">@tool
-def search_public_code(pattern: str, path: Optional[str] = None) -&gt; str:
-    &quot;&quot;&quot;Step 1: Find code matching a pattern&quot;&quot;&quot;
-    cmd = [&quot;rg&quot;, pattern, str(path or search_path)]
-    return subprocess.run(cmd, capture_output=True, text=True).stdout
+<pre><code class="language-python hl"><span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">search_public_code</span><span class="p">(</span><span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Step 1: Find code matching a pattern"""</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"rg"</span><span class="p">,</span> <span class="n">pattern</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span> <span class="ow">or</span> <span class="n">search_path</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
 
-@tool
-def list_public_directory(path: str, max_depth: int = 2) -&gt; str:
-    &quot;&quot;&quot;Step 2: Understand the file structure&quot;&quot;&quot;
-    cmd = [&quot;tree&quot;, &quot;-L&quot;, str(max_depth), str(path)]
-    return subprocess.run(cmd, capture_output=True, text=True).stdout
+<span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">list_public_directory</span><span class="p">(</span><span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_depth</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Step 2: Understand the file structure"""</span>
+    <span class="n">cmd</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"tree"</span><span class="p">,</span> <span class="s2">"-L"</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">max_depth</span><span class="p">),</span> <span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="n">subprocess</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">cmd</span><span class="p">,</span> <span class="n">capture_output</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">text</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">stdout</span>
 
-@tool
-def read_public_file(file_path: str, start_line: int = 1, num_lines: int = 100) -&gt; str:
-    &quot;&quot;&quot;Step 3: Read the actual implementation&quot;&quot;&quot;
-    with open(file_path, &quot;r&quot;) as f:
-        lines = f.readlines()
-    return &quot;\\n&quot;.join(lines[start_line-1:start_line-1+num_lines])
+<span class="nd">@tool</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_public_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">start_line</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">num_lines</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">100</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Step 3: Read the actual implementation"""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">file_path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">readlines</span><span class="p">()</span>
+    <span class="k">return</span> <span class="s2">"</span><span class="se">\\</span><span class="s2">n"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">[</span><span class="n">start_line</span><span class="o">-</span><span class="mi">1</span><span class="p">:</span><span class="n">start_line</span><span class="o">-</span><span class="mi">1</span><span class="o">+</span><span class="n">num_lines</span><span class="p">])</span>
 </code></pre>
 <p><strong>它的工作流程如下：</strong></p>
 <p>首先，它会用 <code>ripgrep</code> 在代码库里查找相关的内容模式。接着，它会整理出文件的目录结构，以了解项目是如何组织的。最后，它会打开具体的文件，定位到需要关注的片段，把相关实现和对应的行号都展示出来。</p>
@@ -251,12 +335,12 @@ def read_public_file(file_path: str, start_line: int = 1, num_lines: int = 100) 
 <p>主智能体得到的是经过精选和梳理的重要信息，从而能够生成高质量、全面且准确的最终答案。</p>
 <h2 id="making-it-production-ready"><strong>Making It Production-Ready</strong></h2>
 <p>即便拥有设计精良的智能体，要真正应用到实际环境中，仍需借助专业的生产基础设施来应对真实用户的挑战。为此，我们开发了模块化的中间件 <a href="https://docs.langchain.com/oss/javascript/langchain/middleware?ref=blog.langchain.com\&amp;ajs_aid=89855e59-ff57-43bb-9118-50289eaeef26\&amp;ajs_uid=ningshixian1994%40gmail.com#middleware">middleware</a>，专门用于管理那些如果直接写在提示词中会让系统变得复杂的实际运行问题。</p>
-<pre><code class="language-python">middleware = [
-    guardrails_middleware,      # Filter off-topic queries
-    model_retry_middleware,     # Retry on API failures
-    model_fallback_middleware,  # Switch models if needed
-    anthropic_cache_middleware  # Cache expensive calls
-]
+<pre><code class="language-python hl"><span class="n">middleware</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="n">guardrails_middleware</span><span class="p">,</span>      <span class="c1"># Filter off-topic queries</span>
+    <span class="n">model_retry_middleware</span><span class="p">,</span>     <span class="c1"># Retry on API failures</span>
+    <span class="n">model_fallback_middleware</span><span class="p">,</span>  <span class="c1"># Switch models if needed</span>
+    <span class="n">anthropic_cache_middleware</span>  <span class="c1"># Cache expensive calls</span>
+<span class="p">]</span>
 </code></pre>
 <p><strong>What each layer does:</strong></p>
 <ul>
@@ -271,26 +355,26 @@ def read_public_file(file_path: str, start_line: int = 1, num_lines: int = 100) 
 <p>我们借助 <strong>LangGraph SDK</strong>，轻松实现了复杂的流式响应和状态管理。</p>
 <h3 id="loading-user-threads"><strong>Loading User Threads:</strong></h3>
 <p>当用户打开 Chat LangChain 时，我们会用 LangGraph SDK 调取他们过往的聊天记录。</p>
-<pre><code class="language-python">const userThreads = await client.threads.search({
-    metadata: { user_id: userId },
-    limit: THREAD_FETCH_LIMIT,
-})
+<pre><code class="language-python hl"><span class="n">const</span> <span class="n">userThreads</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">threads</span><span class="o">.</span><span class="n">search</span><span class="p">({</span>
+    <span class="n">metadata</span><span class="p">:</span> <span class="p">{</span> <span class="n">user_id</span><span class="p">:</span> <span class="n">userId</span> <span class="p">},</span>
+    <span class="n">limit</span><span class="p">:</span> <span class="n">THREAD_FETCH_LIMIT</span><span class="p">,</span>
+<span class="p">})</span>
 </code></pre>
 <p>每次会话的用户 ID 都会被保存在元数据中，这样即使多个会话切换，用户的聊天内容依然私密并且持续存在。而筛选和隔离等工作也都自动完成。</p>
 <h3 id="_7">实时流式响应：</h3>
 <p>只要用户发送消息，LangGraph SDK 就会一边生成、一边实时推送智能体的回复内容。</p>
 <p>typescript</p>
-<pre><code class="language-python">const streamResponse = client.runs.stream(threadId, &quot;docs_agent&quot;, {
-    input: { messages: [{ role: &quot;user&quot;, content: userMessage }] },
-    streamMode: [&quot;values&quot;, &quot;updates&quot;, &quot;messages&quot;],
-    streamSubgraphs: true,
-})
+<pre><code class="language-python hl"><span class="n">const</span> <span class="n">streamResponse</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">runs</span><span class="o">.</span><span class="n">stream</span><span class="p">(</span><span class="n">threadId</span><span class="p">,</span> <span class="s2">"docs_agent"</span><span class="p">,</span> <span class="p">{</span>
+    <span class="nb">input</span><span class="p">:</span> <span class="p">{</span> <span class="n">messages</span><span class="p">:</span> <span class="p">[{</span> <span class="n">role</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="n">userMessage</span> <span class="p">}]</span> <span class="p">},</span>
+    <span class="n">streamMode</span><span class="p">:</span> <span class="p">[</span><span class="s2">"values"</span><span class="p">,</span> <span class="s2">"updates"</span><span class="p">,</span> <span class="s2">"messages"</span><span class="p">],</span>
+    <span class="n">streamSubgraphs</span><span class="p">:</span> <span class="n">true</span><span class="p">,</span>
+<span class="p">})</span>
 
-for await (const chunk of streamResponse) {
-    if (chunk.event === &quot;messages/partial&quot;) {
-    setMessages(prev =&gt; updateWithPartialContent(chunk.data.content))
-}
-}
+<span class="k">for</span> <span class="k">await</span> <span class="p">(</span><span class="n">const</span> <span class="n">chunk</span> <span class="n">of</span> <span class="n">streamResponse</span><span class="p">)</span> <span class="p">{</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">event</span> <span class="o">===</span> <span class="s2">"messages/partial"</span><span class="p">)</span> <span class="p">{</span>
+    <span class="n">setMessages</span><span class="p">(</span><span class="n">prev</span> <span class="o">=&gt;</span> <span class="n">updateWithPartialContent</span><span class="p">(</span><span class="n">chunk</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">content</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="p">}</span>
 </code></pre>
 <p><strong>用户体验****到的是：</strong></p>
 <p>三种流式显示方式，完整展现智能体的思考轨迹：</p>
@@ -330,7 +414,6 @@ for await (const chunk of streamResponse) {
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -389,7 +472,6 @@ for await (const chunk of streamResponse) {
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
