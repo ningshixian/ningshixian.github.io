@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>动态规划之博弈问题 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -129,13 +213,13 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>这样推广之后就变成了一道难度比较高的动态规划问题了，力扣第 486 题「预测赢家」就是一道类似的问题：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://labuladong.github.io/pictures/%E5%8D%9A%E5%BC%88%E9%97%AE%E9%A2%98/title.jpg" /></p>
 <p>函数签名如下：</p>
-<pre><code class="language-java">boolean PredictTheWinner(int[] nums);
+<pre><code class="language-java hl"><span class="kt">boolean</span><span class="w"> </span><span class="nf">PredictTheWinner</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">nums</span><span class="p">);</span>
 </code></pre>
 <p>那么如果有了一个计算先手和后手分差的 <code>stoneGame</code> 函数，这道题的解法就直接出来了：</p>
-<pre><code class="language-java">public boolean PredictTheWinner(int[] nums) {
-    // 先手的分数大于等于后手，则能赢
-    return stoneGame(nums) &gt;= 0;
-}
+<pre><code class="language-java hl"><span class="kd">public</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="nf">PredictTheWinner</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 先手的分数大于等于后手，则能赢</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">stoneGame</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
 </code></pre>
 <p>这个 <code>stoneGame</code> 函数怎么写呢？博弈问题的难点在于，两个人要轮流进行选择，而且都贼精明，应该如何编程表示这个过程呢？其实不难，还是按照 <a href="https://labuladong.github.io/article/fname.html?fname=%E5%8A%A8%E6%80%81%E8%A7%84%E5%88%92%E8%AF%A6%E8%A7%A3%E8%BF%9B%E9%98%B6">动态规划核心框架</a> 中强调多次的套路，首先明确 <code>dp</code> 数组的含义，然后只要找到「状态」和「选择」，一切就水到渠成了。</p>
 <h3 id="dp">一、定义 <code>dp</code> 数组的含义</h3>
@@ -155,102 +239,102 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h3 id="_1">二、状态转移方程</h3>
 <p>写状态转移方程很简单，首先要找到所有「状态」和每个状态可以做的「选择」，然后择优。</p>
 <p>根据前面对 <code>dp</code> 数组的定义，<strong>状态显然有三个：开始的索引 <strong><code></strong>i</strong></code><strong>，结束的索引 <strong><code></strong>j</strong></code><strong>，当前轮到的人。</strong></p>
-<pre><code class="language-python">dp[i][j][fir or sec]
-其中：
-0 &lt;= i &lt; piles.length
-i &lt;= j &lt; piles.length
+<pre><code class="language-python hl"><span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="n">fir</span> <span class="ow">or</span> <span class="n">sec</span><span class="p">]</span>
+<span class="n">其中</span><span class="err">：</span>
+<span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">piles</span><span class="o">.</span><span class="n">length</span>
+<span class="n">i</span> <span class="o">&lt;=</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">piles</span><span class="o">.</span><span class="n">length</span>
 </code></pre>
 <p>对于这个问题的每个状态，可以做的<strong>选择有两个：选择最左边的那堆石头，或者选择最右边的那堆石头。</strong> 我们可以这样穷举所有状态：</p>
-<pre><code class="language-python">n = piles.length
-for 0 &lt;= i &lt; n:
-    for j &lt;= i &lt; n:
-        for who in {fir, sec}:
-            dp[i][j][who] = max(left, right)
+<pre><code class="language-python hl"><span class="n">n</span> <span class="o">=</span> <span class="n">piles</span><span class="o">.</span><span class="n">length</span>
+<span class="k">for</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">j</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">&lt;</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">who</span> <span class="ow">in</span> <span class="p">{</span><span class="n">fir</span><span class="p">,</span> <span class="n">sec</span><span class="p">}:</span>
+            <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="n">who</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">left</span><span class="p">,</span> <span class="n">right</span><span class="p">)</span>
 </code></pre>
 <p>上面的伪码是动态规划的一个大致的框架，这道题的难点在于，两人足够聪明，而且是交替进行选择的，也就是说先手的选择会对后手有影响，这怎么表达出来呢？</p>
 <p>根据我们对 <code>dp</code> 数组的定义，很容易解决这个难点，<strong>写出状态转移方程：</strong></p>
-<pre><code class="language-python">dp[i][j].fir = max(piles[i] + dp[i+1][j].sec, piles[j] + dp[i][j-1].sec)
-dp[i][j].fir = max(     选择最左边的石头堆     ,     选择最右边的石头堆      )
-# 解释：我作为先手，面对 piles[i...j] 时，有两种选择：
-# 要么我选择最左边的那一堆石头，然后面对 piles[i+1...j]
-# 但是此时轮到对方，相当于我变成了后手；
-# 要么我选择最右边的那一堆石头，然后面对 piles[i...j-1]
-# 但是此时轮到对方，相当于我变成了后手。
+<pre><code class="language-python hl"><span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">fir</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">piles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sec</span><span class="p">,</span> <span class="n">piles</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">sec</span><span class="p">)</span>
+<span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">fir</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span>     <span class="n">选择最左边的石头堆</span>     <span class="p">,</span>     <span class="n">选择最右边的石头堆</span>      <span class="p">)</span>
+<span class="c1"># 解释：我作为先手，面对 piles[i...j] 时，有两种选择：</span>
+<span class="c1"># 要么我选择最左边的那一堆石头，然后面对 piles[i+1...j]</span>
+<span class="c1"># 但是此时轮到对方，相当于我变成了后手；</span>
+<span class="c1"># 要么我选择最右边的那一堆石头，然后面对 piles[i...j-1]</span>
+<span class="c1"># 但是此时轮到对方，相当于我变成了后手。</span>
 
-if 先手选择左边:
-    dp[i][j].sec = dp[i+1][j].fir
-if 先手选择右边:
-    dp[i][j].sec = dp[i][j-1].fir
-# 解释：我作为后手，要等先手先选择，有两种情况：
-# 如果先手选择了最左边那堆，给我剩下了 piles[i+1...j]
-# 此时轮到我，我变成了先手；
-# 如果先手选择了最右边那堆，给我剩下了 piles[i...j-1]
-# 此时轮到我，我变成了先手。
+<span class="k">if</span> <span class="n">先手选择左边</span><span class="p">:</span>
+    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sec</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">fir</span>
+<span class="k">if</span> <span class="n">先手选择右边</span><span class="p">:</span>
+    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sec</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">fir</span>
+<span class="c1"># 解释：我作为后手，要等先手先选择，有两种情况：</span>
+<span class="c1"># 如果先手选择了最左边那堆，给我剩下了 piles[i+1...j]</span>
+<span class="c1"># 此时轮到我，我变成了先手；</span>
+<span class="c1"># 如果先手选择了最右边那堆，给我剩下了 piles[i...j-1]</span>
+<span class="c1"># 此时轮到我，我变成了先手。</span>
 </code></pre>
 <p>根据 dp 数组的定义，我们也可以找出 <strong>base case</strong>，也就是最简单的情况：</p>
-<pre><code class="language-python">dp[i][j].fir = piles[i]
-dp[i][j].sec = 0
-其中 0 &lt;= i == j &lt; n
-# 解释：i 和 j 相等就是说面前只有一堆石头 piles[i]
-# 那么显然先手的得分为 piles[i]
-# 后手没有石头拿了，得分为 0
+<pre><code class="language-python hl"><span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">fir</span> <span class="o">=</span> <span class="n">piles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+<span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span><span class="o">.</span><span class="n">sec</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">其中</span> <span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">i</span> <span class="o">==</span> <span class="n">j</span> <span class="o">&lt;</span> <span class="n">n</span>
+<span class="c1"># 解释：i 和 j 相等就是说面前只有一堆石头 piles[i]</span>
+<span class="c1"># 那么显然先手的得分为 piles[i]</span>
+<span class="c1"># 后手没有石头拿了，得分为 0</span>
 </code></pre>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://labuladong.github.io/pictures/%E5%8D%9A%E5%BC%88%E9%97%AE%E9%A2%98/2.png" /></p>
 <p>这里需要注意一点，我们发现 base case 是斜着的，而且我们推算 <code>dp[i][j]</code> 时需要用到 <code>dp[i+1][j]</code> 和 <code>dp[i][j-1]</code>：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://labuladong.github.io/pictures/%E5%8D%9A%E5%BC%88%E9%97%AE%E9%A2%98/3.png" /></p>
 <p>根据前文 <a href="https://labuladong.github.io/article/fname.html?fname=%E6%9C%80%E4%BC%98%E5%AD%90%E7%BB%93%E6%9E%84">动态规划答疑篇</a> 判断 <code>dp</code> 数组遍历方向的原则，算法应该倒着遍历 <code>dp</code> 数组：</p>
-<pre><code class="language-java">for (int i = n - 2; i &gt;= 0; i--) {
-    for (int j = i + 1; j &lt; n; j++) {
-        dp[i][j] = ...
-    }
-}
+<pre><code class="language-java hl"><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">...</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://labuladong.github.io/pictures/%E5%8D%9A%E5%BC%88%E9%97%AE%E9%A2%98/4.png" /></p>
 <h3 id="_2">三、代码实现</h3>
 <p>如何实现这个 fir 和 sec 元组呢，你可以用 python，自带元组类型；或者使用 C++ 的 pair 容器；或者用一个三维数组 <code>dp[n][n][2]</code>，最后一个维度就相当于元组；或者我们自己写一个 Pair 类：</p>
-<pre><code class="language-java">class Pair {
-    int fir, sec;
-    Pair(int fir, int sec) {
-        this.fir = fir;
-        this.sec = sec;
-    }
-}
+<pre><code class="language-java hl"><span class="kd">class</span> <span class="nc">Pair</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">fir</span><span class="p">,</span><span class="w"> </span><span class="n">sec</span><span class="p">;</span>
+<span class="w">    </span><span class="n">Pair</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">fir</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">sec</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">fir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fir</span><span class="p">;</span>
+<span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sec</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
 </code></pre>
 <p>然后直接把我们的状态转移方程翻译成代码即可，注意我们要倒着遍历数组：</p>
-<pre><code class="language-java">/* 返回游戏最后先手和后手的得分之差 */
-int stoneGame(int[] piles) {
-    int n = piles.length;
-    // 初始化 dp 数组
-    Pair[][] dp = new Pair[n][n];
-    for (int i = 0; i &lt; n; i++) 
-        for (int j = i; j &lt; n; j++)
-            dp[i][j] = new Pair(0, 0);
-    // 填入 base case
-    for (int i = 0; i &lt; n; i++) {
-        dp[i][i].fir = piles[i];
-        dp[i][i].sec = 0;
-    }
+<pre><code class="language-java hl"><span class="cm">/* 返回游戏最后先手和后手的得分之差 */</span>
+<span class="kt">int</span><span class="w"> </span><span class="nf">stoneGame</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">piles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="p">.</span><span class="na">length</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 初始化 dp 数组</span>
+<span class="w">    </span><span class="n">Pair</span><span class="o">[][]</span><span class="w"> </span><span class="n">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Pair</span><span class="o">[</span><span class="n">n</span><span class="o">][</span><span class="n">n</span><span class="o">]</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span>
+<span class="w">            </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Pair</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 填入 base case</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">fir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="p">;</span>
+<span class="w">        </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">i</span><span class="o">]</span><span class="p">.</span><span class="na">sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
 
-    // 倒着遍历数组
-    for (int i = n - 2; i &gt;= 0; i--) {
-        for (int j = i + 1; j &lt; n; j++) {
-            // 先手选择最左边或最右边的分数
-            int left = piles[i] + dp[i+1][j].sec;
-            int right = piles[j] + dp[i][j-1].sec;
-            // 套用状态转移方程
-            // 先手肯定会选择更大的结果，后手的选择随之改变
-            if (left &gt; right) {
-                dp[i][j].fir = left;
-                dp[i][j].sec = dp[i+1][j].fir;
-            } else {
-                dp[i][j].fir = right;
-                dp[i][j].sec = dp[i][j-1].fir;
-            }
-        }
-    }
-    Pair res = dp[0][n-1];
-    return res.fir - res.sec;
-}
+<span class="w">    </span><span class="c1">// 倒着遍历数组</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">2</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">--</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 先手选择最左边或最右边的分数</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="o">[</span><span class="n">i</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">sec</span><span class="p">;</span>
+<span class="w">            </span><span class="kt">int</span><span class="w"> </span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="o">[</span><span class="n">j</span><span class="o">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="o">]</span><span class="p">.</span><span class="na">sec</span><span class="p">;</span>
+<span class="w">            </span><span class="c1">// 套用状态转移方程</span>
+<span class="w">            </span><span class="c1">// 先手肯定会选择更大的结果，后手的选择随之改变</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">left</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">fir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">left</span><span class="p">;</span>
+<span class="w">                </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">+</span><span class="mi">1</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">fir</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">fir</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">right</span><span class="p">;</span>
+<span class="w">                </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">]</span><span class="p">.</span><span class="na">sec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dp</span><span class="o">[</span><span class="n">i</span><span class="o">][</span><span class="n">j</span><span class="o">-</span><span class="mi">1</span><span class="o">]</span><span class="p">.</span><span class="na">fir</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">Pair</span><span class="w"> </span><span class="n">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dp</span><span class="o">[</span><span class="mi">0</span><span class="o">][</span><span class="n">n</span><span class="o">-</span><span class="mi">1</span><span class="o">]</span><span class="p">;</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">res</span><span class="p">.</span><span class="na">fir</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">res</span><span class="p">.</span><span class="na">sec</span><span class="p">;</span>
+<span class="p">}</span>
 </code></pre>
 <p>动态规划解法，如果没有状态转移方程指导，绝对是一头雾水，但是根据前面的详细解释，读者应该可以清晰理解这一大段代码的含义。</p>
 <p>而且，注意到计算 <code>dp[i][j]</code> 只依赖其左边和下边的元素，所以说肯定有优化空间，转换成一维 dp，想象一下把二维平面压扁，也就是投影到一维。但是，一维 <code>dp</code> 比较复杂，可解释性比较差，大家就不必浪费这个时间去理解了。</p>
@@ -271,185 +355,185 @@ int stoneGame(int[] piles) {
 <h3 id="python">python</h3>
 <p>由<a href="https://github.com/brucecat">SCUHZS</a>提供</p>
 <p>这里采取的是三维的做法</p>
-<pre><code class="language-python">class Solution:
-    def stoneGame(self, piles: List[int]) -&gt; bool:
-        n = len(piles)
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stoneGame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">piles</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">n</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">piles</span><span class="p">)</span>
 
-        # 初始化一个n*n的矩阵 dp数组
-        dp = [[None] * n for i in range(0, n)]
+        <span class="c1"># 初始化一个n*n的矩阵 dp数组</span>
+        <span class="n">dp</span> <span class="o">=</span> <span class="p">[[</span><span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">n</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">)]</span>
 
-        # 在三角区域填充
-        for i in range(n):
-            for j in range(i, n):
-                dp[i][j] = [0, 0]
+        <span class="c1"># 在三角区域填充</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+                <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span>
 
-        # 填入base case
-        for i in range(0, n):
-            dp[i][i][0] = piles[i]
-            dp[i][i][1] = 0
+        <span class="c1"># 填入base case</span>
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">):</span>
+            <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">i</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">piles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+            <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">i</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="mi">0</span>
 
-        # 斜着遍历数组
-        for l in range(2, n + 1):
-            for i in range(0, n-l+1):
-                j = l + i - 1
+        <span class="c1"># 斜着遍历数组</span>
+        <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">n</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="o">-</span><span class="n">l</span><span class="o">+</span><span class="mi">1</span><span class="p">):</span>
+                <span class="n">j</span> <span class="o">=</span> <span class="n">l</span> <span class="o">+</span> <span class="n">i</span> <span class="o">-</span> <span class="mi">1</span>
 
 
-                # 先手选择最左边或最右边的分数
-                left = piles[i] + dp[i + 1][j][1]
-                right = piles[j] + dp[i][j - 1][1]
+                <span class="c1"># 先手选择最左边或最右边的分数</span>
+                <span class="n">left</span> <span class="o">=</span> <span class="n">piles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
+                <span class="n">right</span> <span class="o">=</span> <span class="n">piles</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">+</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span>
 
-                # 套用状态转移方程
-                if left &gt; right:
-                    dp[i][j][0] = left
-                    dp[i][j][1] = dp[i + 1][j][0]
-                else:
-                    dp[i][j][0] = right
-                    dp[i][j][1] = dp[i][j - 1][0]
+                <span class="c1"># 套用状态转移方程</span>
+                <span class="k">if</span> <span class="n">left</span> <span class="o">&gt;</span> <span class="n">right</span><span class="p">:</span>
+                    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">left</span>
+                    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span> <span class="o">+</span> <span class="mi">1</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">right</span>
+                    <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="n">i</span><span class="p">][</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span>
 
-        res = dp[0][n - 1]
+        <span class="n">res</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">n</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span>
 
-        return res[0] - res[1] &gt; 0
+        <span class="k">return</span> <span class="n">res</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">res</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
 </code></pre>
 <p>压缩成一维数组，以减小空间复杂度，做法如下。</p>
-<pre><code class="language-python">class Solution:
-    def stoneGame(self, piles: List[int]) -&gt; bool:
-        dp = piles.copy()
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">stoneGame</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">piles</span><span class="p">:</span> <span class="n">List</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="n">dp</span> <span class="o">=</span> <span class="n">piles</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-        for i in range(len(piles) - 1, -1, -1):  # 从下往上遍历
-            for j in range(i, len(piles)):       # 从前往后遍历
-                dp[j] = max(piles[i] - dp[j], piles[j] - dp[j - 1])  # 计算之后覆盖一维数组的对应位置
+        <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">piles</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">):</span>  <span class="c1"># 从下往上遍历</span>
+            <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">i</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">piles</span><span class="p">)):</span>       <span class="c1"># 从前往后遍历</span>
+                <span class="n">dp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">piles</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">-</span> <span class="n">dp</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">piles</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">-</span> <span class="n">dp</span><span class="p">[</span><span class="n">j</span> <span class="o">-</span> <span class="mi">1</span><span class="p">])</span>  <span class="c1"># 计算之后覆盖一维数组的对应位置</span>
 
-        return dp[len(piles) - 1] &gt; 0
+        <span class="k">return</span> <span class="n">dp</span><span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">piles</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">0</span>
 </code></pre>
 <h3 id="c">C++ 版本</h3>
 <p>由 <a href="https://github.com/TCeason">TCeason</a> 提供</p>
 <p>这里采用 hash map 来解决问题</p>
-<pre><code class="language-cpp">class Solution {
-public:
-    unordered_map&lt;int, int&gt; memo;
+<pre><code class="language-cpp hl"><span class="k">class</span><span class="w"> </span><span class="nc">Solution</span><span class="w"> </span><span class="p">{</span>
+<span class="k">public</span><span class="o">:</span>
+<span class="w">    </span><span class="n">unordered_map</span><span class="o">&lt;</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">memo</span><span class="p">;</span>
 
-    int dfs(vector&lt;int&gt; &amp;piles, int index) {
-        // 从两边向中间获取
-        // index 值为 1/2 piles.size() 时可以停止算法
-        if (index == piles.size() / 2)
-            return 0;
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="nf">dfs</span><span class="p">(</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="o">&amp;</span><span class="n">piles</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">index</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 从两边向中间获取</span>
+<span class="w">        </span><span class="c1">// index 值为 1/2 piles.size() 时可以停止算法</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">index</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">piles</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">2</span><span class="p">)</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 
-        // 减少计算，快速返回已有结果
-        if (memo.count(index))
-            return memo[index];
+<span class="w">        </span><span class="c1">// 减少计算，快速返回已有结果</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">memo</span><span class="p">.</span><span class="n">count</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">memo</span><span class="p">[</span><span class="n">index</span><span class="p">];</span>
 
-        // 防止第一次取最右时越界
-        int n = piles.size() - 1;
+<span class="w">        </span><span class="c1">// 防止第一次取最右时越界</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="p">.</span><span class="n">size</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 
-        // 先手选择最左边或最右边后的分数
-        int l = piles[index] + dfs(piles, index + 1);
-        int r = piles[n - index] + dfs(piles, index + 1);
+<span class="w">        </span><span class="c1">// 先手选择最左边或最右边后的分数</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dfs</span><span class="p">(</span><span class="n">piles</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+<span class="w">        </span><span class="kt">int</span><span class="w"> </span><span class="n">r</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">piles</span><span class="p">[</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">index</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">dfs</span><span class="p">(</span><span class="n">piles</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
 
-        // 返回先手左或右边的最高分
-        return memo[index] = max(l, r);
-    }
+<span class="w">        </span><span class="c1">// 返回先手左或右边的最高分</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">memo</span><span class="p">[</span><span class="n">index</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">(</span><span class="n">l</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
 
-   bool stoneGame(vector&lt;int&gt;&amp; piles) {
-        // 最佳发挥时：
-        // 先手得分 * 2 &gt; 总大小 则先手者胜利
-        return dfs(piles, 0) * 2 &gt; accumulate(begin(piles), end(piles), 0);
-    }
-};
+<span class="w">   </span><span class="kt">bool</span><span class="w"> </span><span class="nf">stoneGame</span><span class="p">(</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">piles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// 最佳发挥时：</span>
+<span class="w">        </span><span class="c1">// 先手得分 * 2 &gt; 总大小 则先手者胜利</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">dfs</span><span class="p">(</span><span class="n">piles</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">2</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="n">accumulate</span><span class="p">(</span><span class="n">begin</span><span class="p">(</span><span class="n">piles</span><span class="p">),</span><span class="w"> </span><span class="n">end</span><span class="p">(</span><span class="n">piles</span><span class="p">),</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">};</span>
 </code></pre>
 <h3 id="javascript">javascript</h3>
 <p>由<a href="https://github.com/brucecat">SCUHZS</a>提供</p>
 <p><strong>1、暴力递归解</strong></p>
-<pre><code class="language-javascript">/**
- * 返回[i,j]上先手所能取得的最优决策的值
- * @param piles
- * @param i
- * @param j
- * @return {number|*}
- */
-var f=function(piles,i,j) {
-  if(i===j){ //如果i===j,只有一个元素，那么先手只能选它
-    return piles[i]
-  }
-  //否则 有2种情况：
-  //1  先选i，之后在[i+1,j]上后手进行最优选择
-  //2  先选j，之后在[i,j-1]上后手进行最优选择
-  return Math.max(piles[i]+s(i+1,j),piles[j]+s(i,j-1))
-}
-/**
- *返回[i,j]上后手所能取得的最优决策的值
- * @param piles
- * @param i
- * @param j
- * @return {number}
- */
-var s=function(piles,i,j) {
-  if(i===j){ //如果i===j,只有一个元素，那么后手没有选，只能为0
-    return 0
-  }
-  //对于这种双方都是绝顶聪明的人，数据一开始对于双方都是可见的，那么数据一确定，先后手一确定，那么结果就已经确定了
-  //先手选的人会把最优解选了，那么剩给后手的只有最差的情况
-  //所以后手的人虽然能从剩下的之中进行最优决策，但结果确是命中注定的了，只能是最差的
-  //所以返回[i+1,j] [i,j-1]上进行最优选择的最小值
-  //这也说明了先手的人在大概率下会赢得游戏（在某些情况下先手必赢，比如本题的情况：具体分析看官方解析）
-  return Math.min(f(i+1,j),f(i,j-1))
-}
-/**
- *
- * @param piles
- * @return {boolean}
- */
-var stoneGame = function(piles) {
-  return f(0,piles.length-1)&gt;s(0,piles.length-1) //亚历克斯先选和李后选得到的最大值做比较
-};
+<pre><code class="language-javascript hl"><span class="cm">/**</span>
+<span class="cm"> * 返回[i,j]上先手所能取得的最优决策的值</span>
+<span class="cm"> * @param piles</span>
+<span class="cm"> * @param i</span>
+<span class="cm"> * @param j</span>
+<span class="cm"> * @return {number|*}</span>
+<span class="cm"> */</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">f</span><span class="o">=</span><span class="kd">function</span><span class="p">(</span><span class="nx">piles</span><span class="p">,</span><span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="p">(</span><span class="nx">i</span><span class="o">===</span><span class="nx">j</span><span class="p">){</span><span class="w"> </span><span class="c1">//如果i===j,只有一个元素，那么先手只能选它</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">piles</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">//否则 有2种情况：</span>
+<span class="w">  </span><span class="c1">//1  先选i，之后在[i+1,j]上后手进行最优选择</span>
+<span class="w">  </span><span class="c1">//2  先选j，之后在[i,j-1]上后手进行最优选择</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">max</span><span class="p">(</span><span class="nx">piles</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="o">+</span><span class="nx">s</span><span class="p">(</span><span class="nx">i</span><span class="o">+</span><span class="mf">1</span><span class="p">,</span><span class="nx">j</span><span class="p">),</span><span class="nx">piles</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span><span class="o">+</span><span class="nx">s</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="o">-</span><span class="mf">1</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="cm">/**</span>
+<span class="cm"> *返回[i,j]上后手所能取得的最优决策的值</span>
+<span class="cm"> * @param piles</span>
+<span class="cm"> * @param i</span>
+<span class="cm"> * @param j</span>
+<span class="cm"> * @return {number}</span>
+<span class="cm"> */</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">s</span><span class="o">=</span><span class="kd">function</span><span class="p">(</span><span class="nx">piles</span><span class="p">,</span><span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">if</span><span class="p">(</span><span class="nx">i</span><span class="o">===</span><span class="nx">j</span><span class="p">){</span><span class="w"> </span><span class="c1">//如果i===j,只有一个元素，那么后手没有选，只能为0</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">0</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="c1">//对于这种双方都是绝顶聪明的人，数据一开始对于双方都是可见的，那么数据一确定，先后手一确定，那么结果就已经确定了</span>
+<span class="w">  </span><span class="c1">//先手选的人会把最优解选了，那么剩给后手的只有最差的情况</span>
+<span class="w">  </span><span class="c1">//所以后手的人虽然能从剩下的之中进行最优决策，但结果确是命中注定的了，只能是最差的</span>
+<span class="w">  </span><span class="c1">//所以返回[i+1,j] [i,j-1]上进行最优选择的最小值</span>
+<span class="w">  </span><span class="c1">//这也说明了先手的人在大概率下会赢得游戏（在某些情况下先手必赢，比如本题的情况：具体分析看官方解析）</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">min</span><span class="p">(</span><span class="nx">f</span><span class="p">(</span><span class="nx">i</span><span class="o">+</span><span class="mf">1</span><span class="p">,</span><span class="nx">j</span><span class="p">),</span><span class="nx">f</span><span class="p">(</span><span class="nx">i</span><span class="p">,</span><span class="nx">j</span><span class="o">-</span><span class="mf">1</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="cm">/**</span>
+<span class="cm"> *</span>
+<span class="cm"> * @param piles</span>
+<span class="cm"> * @return {boolean}</span>
+<span class="cm"> */</span>
+<span class="kd">var</span><span class="w"> </span><span class="nx">stoneGame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="p">(</span><span class="nx">piles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">f</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="nx">piles</span><span class="p">.</span><span class="nx">length</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="o">&gt;</span><span class="nx">s</span><span class="p">(</span><span class="mf">0</span><span class="p">,</span><span class="nx">piles</span><span class="p">.</span><span class="nx">length</span><span class="o">-</span><span class="mf">1</span><span class="p">)</span><span class="w"> </span><span class="c1">//亚历克斯先选和李后选得到的最大值做比较</span>
+<span class="p">};</span>
 </code></pre>
 <p><strong>2、动态规划dp做法</strong></p>
 <p>这里采取的是三维的做法</p>
-<pre><code class="language-javascript">var stoneGame = function (piles) {
-    let n = piles.length;
+<pre><code class="language-javascript hl"><span class="kd">var</span><span class="w"> </span><span class="nx">stoneGame</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kd">function</span><span class="w"> </span><span class="p">(</span><span class="nx">piles</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">piles</span><span class="p">.</span><span class="nx">length</span><span class="p">;</span>
 
-    // 初始化一个n*n的矩阵 dp数组
-    let dp = []
-    for (let i = 0; i &lt; n; i++) {
-        dp[i] = []
-    }
+<span class="w">    </span><span class="c1">// 初始化一个n*n的矩阵 dp数组</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">dp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span>
+<span class="w">    </span><span class="p">}</span>
 
-    // 在三角区域填充
-    for (let i = 0; i &lt; n; i++) {
-        for (let j = i; j &lt; n; j++) {
-            dp[i][j] = [0, 0]
-        }
-    }
+<span class="w">    </span><span class="c1">// 在三角区域填充</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">i</span><span class="p">;</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">j</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="mf">0</span><span class="p">,</span><span class="w"> </span><span class="mf">0</span><span class="p">]</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 
 
-    // 填入base case
-    for (let i = 0; i &lt; n; i++) {
-        dp[i][i][0] = piles[i];
-        dp[i][i][1] = 0;
-    }
+<span class="w">    </span><span class="c1">// 填入base case</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">i</span><span class="p">][</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">piles</span><span class="p">[</span><span class="nx">i</span><span class="p">];</span>
+<span class="w">        </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">i</span><span class="p">][</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span>
+<span class="w">    </span><span class="p">}</span>
 
-    // 斜着遍历数组
-    for (let l = 2; l &lt;= n; l++) {
-        for (let i = 0; i &lt;= n - 1; i++) {
-            let j = l + i - 1;
+<span class="w">    </span><span class="c1">// 斜着遍历数组</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2</span><span class="p">;</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">n</span><span class="p">;</span><span class="w"> </span><span class="nx">l</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nx">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">l</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">;</span>
 
-            // 先手选择最左边或最右边的分数
-            let left = piles[i] + dp[i + 1][j][1];
-            let right = piles[j] + dp[i][j - 1][1];
+<span class="w">            </span><span class="c1">// 先手选择最左边或最右边的分数</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">left</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">piles</span><span class="p">[</span><span class="nx">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">1</span><span class="p">];</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="nx">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">piles</span><span class="p">[</span><span class="nx">j</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">][</span><span class="mf">1</span><span class="p">];</span>
 
-            // 套用状态转移方程
-            if (left &gt; right) {
-                dp[i][j][0] = left;
-                dp[i][j][1] = dp[i + 1][j][0];
-            } else {
-                dp[i][j][0] = right;
-                dp[i][j][1] = dp[i][j - 1][0];
-            }
-        }
-    }
+<span class="w">            </span><span class="c1">// 套用状态转移方程</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="nx">left</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="nx">right</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">left</span><span class="p">;</span>
+<span class="w">                </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">1</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">right</span><span class="p">;</span>
+<span class="w">                </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="p">][</span><span class="mf">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="nx">i</span><span class="p">][</span><span class="nx">j</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">][</span><span class="mf">0</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">}</span>
 
-    let res = dp[0][n - 1];
-    return res[0] - res[1]
-};
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="nx">res</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">dp</span><span class="p">[</span><span class="mf">0</span><span class="p">][</span><span class="nx">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1</span><span class="p">];</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="nx">res</span><span class="p">[</span><span class="mf">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nx">res</span><span class="p">[</span><span class="mf">1</span><span class="p">]</span>
+<span class="p">};</span>
 </code></pre>
 <h3 id="_4"></h3></article>
 <nav class="pn" aria-label="上一篇下一篇"><a href="vmhs0mJ1n6LzbwEE.html"><span class="pn-label">← 上一篇</span><span class="pn-title">DP-正则表达</span></a><a class="next" href="yKRtqeQ7XUotmDZW.html"><span class="pn-label">下一篇 →</span><span class="pn-title">数据结构基础</span></a></nav>
@@ -463,7 +547,6 @@ var stoneGame = function(piles) {
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -522,7 +605,6 @@ var stoneGame = function(piles) {
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
