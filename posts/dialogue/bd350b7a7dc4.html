@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>Annoy 算法介绍 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -114,18 +198,18 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h2 id="1-word2vec"><strong>1. 想一劳永逸，那就把Word2Vec变成一个相似词词典</strong></h2>
 <p>一个很直接的思路就是，既然我使用Word2Vec是为了查相似词，其他的功能不需要（比如我不需要获取向量），那么我可以把一个Word2Vec词向量模型，转化成一个相似词词典，这样通过一个现成的词典查询相似词，就比使用<mark>.most_similar()</mark>快得多了！</p>
 <p>于是我开开心心得写下了如下代码（针对一个100维，40万词的中文词向量）：</p>
-<pre><code class="language-python">from gensim.models.keyedvectors import KeyedVectors
-from tqdm import tqdm
-# synonyms_words.vector为一个100维的中文词向量模型
-w2v_model = KeyedVectors.load_word2vec_format(&quot;weights/synonyms_words.vector&quot;, binary=True, unicode_errors='ignore')
-# 获取该词向量的词汇表
-vocab = w2v_model.index_to_key
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">gensim.models.keyedvectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyedVectors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="c1"># synonyms_words.vector为一个100维的中文词向量模型</span>
+<span class="n">w2v_model</span> <span class="o">=</span> <span class="n">KeyedVectors</span><span class="o">.</span><span class="n">load_word2vec_format</span><span class="p">(</span><span class="s2">"weights/synonyms_words.vector"</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">unicode_errors</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
+<span class="c1"># 获取该词向量的词汇表</span>
+<span class="n">vocab</span> <span class="o">=</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">index_to_key</span>
 
-# 把所有词遍历一遍，查询最相似的15个词，并保存到词典
-similars_dict = {}
-for w in tqdm(vocab):
-    similar_words = [pair[0] for pair in w2v_model.most_similar(w, topn=15, indexer=indexer)]
-    similars_dict[w] = similar_words
+<span class="c1"># 把所有词遍历一遍，查询最相似的15个词，并保存到词典</span>
+<span class="n">similars_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+    <span class="n">similar_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">indexer</span><span class="o">=</span><span class="n">indexer</span><span class="p">)]</span>
+    <span class="n">similars_dict</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">similar_words</span>
 </code></pre>
 <p>运行，耗时<strong>2小时20分钟</strong>。 基本上就是出去吃个晚饭，散个步，就跑完了，so easy~</p>
 <p>心想着，后面直接把项目程序中所有的<mark>.most_similar(w)</mark>，都替换成<mark>similars_dict[w]</mark>，速度直接起飞~舒服！</p>
@@ -133,18 +217,18 @@ for w in tqdm(vocab):
 <p>...</p>
 <h2 id="2"><strong>2. 问题来了...</strong></h2>
 <p>我本来确实以为就这么结束了，直到我对一个英文Word2Vec模型重复了上面的操作：</p>
-<pre><code class="language-python">from gensim.models.keyedvectors import KeyedVectors
-from tqdm import tqdm
-# GoogleNews-vectors-negative300.bin为一个300维的英文词向量模型
-w2v_model = KeyedVectors.load_word2vec_format(&quot;weights/GoogleNews-vectors-negative300.bin&quot;, binary=True, unicode_errors='ignore')
-# 获取该词向量的词汇表
-vocab = w2v_model.index_to_key
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">gensim.models.keyedvectors</span><span class="w"> </span><span class="kn">import</span> <span class="n">KeyedVectors</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
+<span class="c1"># GoogleNews-vectors-negative300.bin为一个300维的英文词向量模型</span>
+<span class="n">w2v_model</span> <span class="o">=</span> <span class="n">KeyedVectors</span><span class="o">.</span><span class="n">load_word2vec_format</span><span class="p">(</span><span class="s2">"weights/GoogleNews-vectors-negative300.bin"</span><span class="p">,</span> <span class="n">binary</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">unicode_errors</span><span class="o">=</span><span class="s1">'ignore'</span><span class="p">)</span>
+<span class="c1"># 获取该词向量的词汇表</span>
+<span class="n">vocab</span> <span class="o">=</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">index_to_key</span>
 
-# 把所有词遍历一遍，查询最相似的15个词，并保存到词典
-similars_dict = {}
-for w in tqdm(vocab):
-    similar_words = [pair[0] for pair in w2v_model.most_similar(w, topn=15, indexer=indexer)]
-    similars_dict[w] = similar_words
+<span class="c1"># 把所有词遍历一遍，查询最相似的15个词，并保存到词典</span>
+<span class="n">similars_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+    <span class="n">similar_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">indexer</span><span class="o">=</span><span class="n">indexer</span><span class="p">)]</span>
+    <span class="n">similars_dict</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">similar_words</span>
 </code></pre>
 <p>给大家看看进度条：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1657271379408-e84c076b-ee5a-46f2-b556-82a62bc1a67e.png" /></p>
@@ -204,13 +288,13 @@ for w in tqdm(vocab):
 <p>第二天早上，我要求她复述这个算法的基本原理，她说：“Oh Yeah？”</p>
 <h3 id="gensimannoy75"><strong>在Gensim中使用Annoy，加速75倍</strong></h3>
 <p>第三天，在搞懂了原理之后，终于开始动手了。幸运的是，Gensim早就为我们封装好了Annoy工具，所以我们可以直接使用：</p>
-<pre><code class="language-python">from gensim.similarities.annoy import AnnoyIndexer
-indexer = AnnoyIndexer(w2v_model, 200)
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">gensim.similarities.annoy</span><span class="w"> </span><span class="kn">import</span> <span class="n">AnnoyIndexer</span>
+<span class="n">indexer</span> <span class="o">=</span> <span class="n">AnnoyIndexer</span><span class="p">(</span><span class="n">w2v_model</span><span class="p">,</span> <span class="mi">200</span><span class="p">)</span>
 
-similars_dict = {}
-for w in tqdm(vocab):
-    similar_words = [pair[0] for pair in w2v_model.most_similar(w, topn=15, indexer=indexer)]
-    similars_dict[w] = similar_words
+<span class="n">similars_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">tqdm</span><span class="p">(</span><span class="n">vocab</span><span class="p">):</span>
+    <span class="n">similar_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">indexer</span><span class="o">=</span><span class="n">indexer</span><span class="p">)]</span>
+    <span class="n">similars_dict</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">similar_words</span>
 </code></pre>
 <p>您猜怎么着？</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1657271393834-9308d43b-bf70-47a1-81e4-39c5bdac80f8.png" /></p>
@@ -224,31 +308,31 @@ for w in tqdm(vocab):
 <p>通过上面的方法，我们已经把耗时从150小时缩短到2小时了。</p>
 <p>然而，我的CPU们跃跃欲试，说“我们还可以为你做更多”。</p>
 <p>注意到，上面的代码中，我是通过for循环来遍历这个长度为300万的vocab词典，而这正好可以通过多线程来进行并发，因此我写下了如下代码：</p>
-<pre><code class="language-python">from multiprocessing.dummy import Pool as ThreadPool
-from logger import logger
-pool = ThreadPool()
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">multiprocessing.dummy</span><span class="w"> </span><span class="kn">import</span> <span class="n">Pool</span> <span class="k">as</span> <span class="n">ThreadPool</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">logger</span><span class="w"> </span><span class="kn">import</span> <span class="n">logger</span>
+<span class="n">pool</span> <span class="o">=</span> <span class="n">ThreadPool</span><span class="p">()</span>
 
-similars_dict = {}
-def process(w):
-    similar_words = [pair[0] for pair in w2v_model.most_similar(w, topn=15, indexer=indexer)]
-    similars_dict[w] = similar_words
-    c = len(similars_dict)
-    if c % 10000 == 0:
-        logger.info('already processed '+str(c)+' items.')
+<span class="n">similars_dict</span> <span class="o">=</span> <span class="p">{}</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">process</span><span class="p">(</span><span class="n">w</span><span class="p">):</span>
+    <span class="n">similar_words</span> <span class="o">=</span> <span class="p">[</span><span class="n">pair</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="k">for</span> <span class="n">pair</span> <span class="ow">in</span> <span class="n">w2v_model</span><span class="o">.</span><span class="n">most_similar</span><span class="p">(</span><span class="n">w</span><span class="p">,</span> <span class="n">topn</span><span class="o">=</span><span class="mi">15</span><span class="p">,</span> <span class="n">indexer</span><span class="o">=</span><span class="n">indexer</span><span class="p">)]</span>
+    <span class="n">similars_dict</span><span class="p">[</span><span class="n">w</span><span class="p">]</span> <span class="o">=</span> <span class="n">similar_words</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">similars_dict</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">c</span> <span class="o">%</span> <span class="mi">10000</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'already processed '</span><span class="o">+</span><span class="nb">str</span><span class="p">(</span><span class="n">c</span><span class="p">)</span><span class="o">+</span><span class="s1">' items.'</span><span class="p">)</span>
 
-logger.info('start')
-# pool.map函数，可以把一个list中的所有item，分配到不同线程并行执行   
-pool.map(process, vocab)
-pool.close()
-pool.join()
+<span class="n">logger</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="s1">'start'</span><span class="p">)</span>
+<span class="c1"># pool.map函数，可以把一个list中的所有item，分配到不同线程并行执行   </span>
+<span class="n">pool</span><span class="o">.</span><span class="n">map</span><span class="p">(</span><span class="n">process</span><span class="p">,</span> <span class="n">vocab</span><span class="p">)</span>
+<span class="n">pool</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+<span class="n">pool</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 </code></pre>
 <p>这里主要使用到了<mark>pool.map(process_for_item, your_list)</mark>函数，这个函数可以使用你自定义的<mark>process_for_item</mark>函数，在多个线程中并行地对<mark>your_list</mark>中所有item进行处理，非常方便。</p>
 <p>查看输出：</p>
-<pre><code class="language-python">[23/Feb/2022 20:11:46] INFO - start
-[23/Feb/2022 20:11:51] INFO - already processed 10000 items.
-...
-[23/Feb/2022 20:35:29] INFO - already processed 2990000 items.
-[23/Feb/2022 20:35:46] INFO - already processed 3000000 items.
+<pre><code class="language-python hl"><span class="p">[</span><span class="mi">23</span><span class="o">/</span><span class="n">Feb</span><span class="o">/</span><span class="mi">2022</span> <span class="mi">20</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">46</span><span class="p">]</span> <span class="n">INFO</span> <span class="o">-</span> <span class="n">start</span>
+<span class="p">[</span><span class="mi">23</span><span class="o">/</span><span class="n">Feb</span><span class="o">/</span><span class="mi">2022</span> <span class="mi">20</span><span class="p">:</span><span class="mi">11</span><span class="p">:</span><span class="mi">51</span><span class="p">]</span> <span class="n">INFO</span> <span class="o">-</span> <span class="n">already</span> <span class="n">processed</span> <span class="mi">10000</span> <span class="n">items</span><span class="o">.</span>
+<span class="o">...</span>
+<span class="p">[</span><span class="mi">23</span><span class="o">/</span><span class="n">Feb</span><span class="o">/</span><span class="mi">2022</span> <span class="mi">20</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">29</span><span class="p">]</span> <span class="n">INFO</span> <span class="o">-</span> <span class="n">already</span> <span class="n">processed</span> <span class="mi">2990000</span> <span class="n">items</span><span class="o">.</span>
+<span class="p">[</span><span class="mi">23</span><span class="o">/</span><span class="n">Feb</span><span class="o">/</span><span class="mi">2022</span> <span class="mi">20</span><span class="p">:</span><span class="mi">35</span><span class="p">:</span><span class="mi">46</span><span class="p">]</span> <span class="n">INFO</span> <span class="o">-</span> <span class="n">already</span> <span class="n">processed</span> <span class="mi">3000000</span> <span class="n">items</span><span class="o">.</span>
 </code></pre>
 <p>总共耗时<strong>25分钟</strong>！！这是值得铭记的历史的一刻！</p>
 <p>至此，我们经历了将<strong>150小时</strong>，缩短到100小时（多线程），再缩短到<strong>2小时</strong>（Annoy近似搜索），最终缩短到25分钟（Annoy+多线程），将任务在我的单机上提速了<strong>360</strong>倍。</p>
@@ -279,7 +363,6 @@ pool.join()
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -338,7 +421,6 @@ pool.join()
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});

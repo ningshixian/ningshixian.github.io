@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>NL2SQL：BI-Copilot项目梳理 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -397,21 +481,21 @@ instruction2:
 <pre><code class="language-plain">question + 槽位json
 </code></pre>
 <p>输出结果最终格式：</p>
-<pre><code class="language-json">[
-    {
-        '指标':['指标信息'],  # 用户想查询的核心信息
-        '时间':'时间信息', # 时间相关的信息
-        '约束':['约束1','约束2'], #问题中有关限制条件的关键词，约束前面会根据业务关键词KV形式进行提取，比如 城市:北京；品牌:链家，如果业务关键词信息里面没有的模型可能提取不出来
-        '排序':'排序条件,desc或asc,limit数量', # 指定了按照什么排序，或类似最大GTV城市
-        '组合':'实体类别或query中提到的枚举值名称', # 按XX分组/聚合；各XX；XX和XX分别
-        '表':'用户表达的表描述或者表名称'，
-        '意图':'取数' # 这里取summary模型的结果透传,
-        '任务类型':'单任务单指标' # 后面加入单独的模型判断或者summary模型给出
-    },
-    {
-        其他指标信息
-    }
-]
+<pre><code class="language-json hl"><span class="p">[</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="err">'指标'</span><span class="p">:[</span><span class="err">'指标信息'</span><span class="p">],</span><span class="w">  </span><span class="err">#</span><span class="w"> </span><span class="err">用户想查询的核心信息</span>
+<span class="w">        </span><span class="err">'时间'</span><span class="p">:</span><span class="err">'时间信息'</span><span class="p">,</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">时间相关的信息</span>
+<span class="w">        </span><span class="err">'约束'</span><span class="p">:[</span><span class="err">'约束</span><span class="mi">1</span><span class="err">'</span><span class="p">,</span><span class="err">'约束</span><span class="mi">2</span><span class="err">'</span><span class="p">],</span><span class="w"> </span><span class="err">#问题中有关限制条件的关键词，约束前面会根据业务关键词KV形式进行提取，比如</span><span class="w"> </span><span class="err">城市</span><span class="p">:</span><span class="err">北京；品牌</span><span class="p">:</span><span class="err">链家，如果业务关键词信息里面没有的模型可能提取不出来</span>
+<span class="w">        </span><span class="err">'排序'</span><span class="p">:</span><span class="err">'排序条件</span><span class="p">,</span><span class="err">desc或asc</span><span class="p">,</span><span class="err">limi</span><span class="kc">t</span><span class="err">数量'</span><span class="p">,</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">指定了按照什么排序，或类似最大GTV城市</span>
+<span class="w">        </span><span class="err">'组合'</span><span class="p">:</span><span class="err">'实体类别或query中提到的枚举值名称'</span><span class="p">,</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">按XX分组/聚合；各XX；XX和XX分别</span>
+<span class="w">        </span><span class="err">'表'</span><span class="p">:</span><span class="err">'用户表达的表描述或者表名称'，</span>
+<span class="w">        </span><span class="err">'意图'</span><span class="p">:</span><span class="err">'取数'</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">这里取summary模型的结果透传</span><span class="p">,</span>
+<span class="w">        </span><span class="err">'任务类型'</span><span class="p">:</span><span class="err">'单任务单指标'</span><span class="w"> </span><span class="err">#</span><span class="w"> </span><span class="err">后面加入单独的模型判断或者summary模型给出</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span>
+<span class="w">        </span><span class="err">其他指标信息</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">]</span>
 </code></pre>
 <h4 id="_10">➢ <a href="https://wiki.lianjia.com/pages/viewpage.action?pageId=1193631105">时间实体映射</a></h4>
 <p>由于时间的表达方式较为自由，所以单独拎出来处理；</p>
@@ -537,23 +621,23 @@ instruction2:
 </p>
 </blockquote>
 <p>添加具体的Prompt：附件: sql生成 prompt.txt（附件未随站发布）</p>
-<pre><code class="language-json">&gt; prompt = &quot;&quot;&quot;
-&gt;         现在你是一个数据分析师,SQL大神,请根据用户提供的表的信息，以及用户的需求，写出效率最高的SQL,
-&gt;         表信息如下：
-&gt;             表名：students;
-&gt;             字段：id,name,age,location
-&gt;         用户需求:统计一下姓名年龄大于23,姓名包含andy且在beijing,的的学生个数。
-&gt;         并且要求输出的SQL以#开头,以#结尾，样例如下：
-&gt;                 #SELECT * FROM table#
-&gt;                 #SELECT COUNT(*) FROM table#
-&gt;         注意不需要分析过程，直接给出SQL语句
-&gt;        &quot;&quot;&quot;
+<pre><code class="language-json hl"><span class="err">&gt;</span><span class="w"> </span><span class="err">promp</span><span class="kc">t</span><span class="w"> </span><span class="err">=</span><span class="w"> </span><span class="s2">"""</span>
+<span class="s2">&gt;         现在你是一个数据分析师,SQL大神,请根据用户提供的表的信息，以及用户的需求，写出效率最高的SQL,</span>
+<span class="s2">&gt;         表信息如下：</span>
+<span class="s2">&gt;             表名：students;</span>
+<span class="s2">&gt;             字段：id,name,age,location</span>
+<span class="s2">&gt;         用户需求:统计一下姓名年龄大于23,姓名包含andy且在beijing,的的学生个数。</span>
+<span class="s2">&gt;         并且要求输出的SQL以#开头,以#结尾，样例如下：</span>
+<span class="s2">&gt;                 #SELECT * FROM table#</span>
+<span class="s2">&gt;                 #SELECT COUNT(*) FROM table#</span>
+<span class="s2">&gt;         注意不需要分析过程，直接给出SQL语句</span>
+<span class="s2">&gt;        """</span>
 
 
-&gt; inputttext =&quot;&quot;&quot;&lt;human&gt;:
-&gt;      {}
-&gt; &lt;aibot&gt;:
-&gt; &quot;&quot;&quot;.format(prompt)
+<span class="err">&gt;</span><span class="w"> </span><span class="err">i</span><span class="kc">n</span><span class="err">pu</span><span class="kc">ttte</span><span class="err">x</span><span class="kc">t</span><span class="w"> </span><span class="err">=</span><span class="s2">"""&lt;human&gt;:</span>
+<span class="s2">&gt;      {}</span>
+<span class="s2">&gt; &lt;aibot&gt;:</span>
+<span class="s2">&gt; """</span><span class="err">.</span><span class="kc">f</span><span class="err">orma</span><span class="kc">t</span><span class="err">(promp</span><span class="kc">t</span><span class="err">)</span>
 </code></pre>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1697701946968-2850179d-4daa-496e-bb76-069f9c834836.png" /></p>
 <h3 id="5">5、结果渲染</h3>
@@ -594,7 +678,6 @@ instruction2:
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -653,7 +736,6 @@ instruction2:
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
