@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>分词器 Tokenizer · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">分词器 Tokenizer</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-11-09<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><blockquote>
+<p>参考 <a href="https://mingchao.wang/ZfZEmye9/">Index - 笔记</a>、<a href="https://transformers.run/c2/2021-12-11-transformers-note-2/#52-%E5%88%86%E8%AF%8D%E5%99%A8">第五章：模型与分词器 · Transformers快速入门</a>、<a href="https://www.zhihu.com/question/64984731/answer/3183726323">NLP领域中的token和tokenization到底指的是什么？-知乎</a></p>
+</blockquote>
+<p>由于神经网络模型不能直接处理文本，因此我们需要先将文本转换为数字，这个过程被称为<strong>编码 (Encoding)</strong>，其包含两个步骤：</p>
+<ol>
+<li><mark>Tokenization（分词）</mark>：使用分词器 (tokenizer) 将文本按词、子词、字符切分为 tokens 序列</li>
+<li><mark>通过词表一一映射：</mark>将所有的 token 映射到对应的 token ID</li>
+</ol>
+<h2 id="_1">分词策略</h2>
+<p>根据切分粒度的不同，分词策略可以分为以下几种：</p>
+<h3 id="word-based">按词切分 (Word-based)</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745827164558-29084e4e-6ff7-4f9f-933d-a979b514d121.png" /></p>
+<p>这种策略的问题是会将文本中所有出现过的独立片段都作为不同的 token，从而产生巨大的词表，很容易出现 OOV（Out Of Vocab）问题。而实际上很多词是相关的，例如 “dog” 和 “dogs”、“run” 和 “running”，如果给它们赋予不同的编号就无法表示出这种关联性。</p>
+<p>:::color2
+词表就是一个映射字典，负责将 token 映射到对应的 ID（从 0 开始）。神经网络模型就是通过这些 token ID 来区分每一个 token。</p>
+<p>:::</p>
+<p>当遇到不在词表中的词时，分词器会使用一个专门的 [UNK] token 来表示它是 unknown 的。显然，如果分词结果中包含很多 [UNK] 就意味着丢失了很多文本信息，因此一个好的分词策略，应该尽可能不出现 unknown token。</p>
+<h3 id="character-based">按字符切分 (Character-based)</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745827220402-473dabd2-a04a-417b-af3c-3ed0f685a789.png" /></p>
+<p>这种策略把文本切分为字符而不是词语，这样就只会产生一个<strong>非常小的词表</strong>，并且很少会出现词表外的 tokens。</p>
+<p>但是从直觉上来看，字符本身并没有太大的意义，把文本中的词汇信息、语法信息等等都丢失了，因此将文本切分为字符之后就会变得不容易理解。这也与语言有关，例如中文字符会比拉丁字符包含更多的信息，相对影响较小。此外，这种方式切分出的 tokens 会很多，例如一个由 10 个字符组成的单词就会输出 10 个 tokens，而实际上它们只是一个词。</p>
+<p>因此<strong><mark>现在广泛采用的是一种同时结合了按词切分和按字符切分的方式——按子词切分</mark></strong> (Subword tokenization)。</p>
+<h3 id="subword">按子词切分 (Subword)</h3>
+<p>高频词直接保留，低频词被切分为更有意义的子词。例如 “annoyingly” 是一个低频词，可以切分为 “annoying” 和 “ly”，这两个子词不仅出现频率更高，而且词义也得以保留。下图展示了对 “Let’s do tokenization!“ 按子词切分的结果：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745827293156-8b4a26e8-0ebc-4900-b776-06bee0fb4ab1.png" /></p>
+<p>可以看到，“tokenization” 被切分为了 “token” 和 “ization”，不仅保留了语义，而且只用两个 token 就表示了一个长词。这种策略只用一个较小的词表就可以覆盖绝大部分文本，基本不会产生 unknown token。尤其对于土耳其语等黏着语，几乎所有的复杂长词都可以通过串联多个子词构成。</p>
+<h2 id="subword-tokenizer">Subword-Tokenizer 详解</h2>
+<p><strong>基于subword的切分包括：BPE（Byte Pair Encoding）、WordPiece 和 Unigram 三种分词模型。</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>分词方法</th>
+<th>典型模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BPE</td>
+<td>GPT, GPT-2, GPT-J, GPT-Neo, RoBERTa, BART, LLaMA, ChatGLM-6B, Baichuan</td>
+</tr>
+<tr>
+<td>WordPiece</td>
+<td>BERT, DistilBERT，MobileBERT</td>
+</tr>
+<tr>
+<td>Unigram</td>
+<td>AlBERT, T5, mBART, XLNet</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="bpebyte-pair-encoding">BPE（Byte Pair Encoding）🔥</h3>
+<p><strong>字节对编码（Byte Pair Encoding, BPE）是大模型主流的子词切分（Subword Tokenization）算法：它从最基础的单字符 <strong>character</strong> 集合出发，在训练语料上反复统计并找出</strong>**<mark>共现频率最高的相邻 Token 对</mark>**，将其合并为一个新的子词 Token 加入词表；这一“统计-合并”过程不断迭代，直到词表扩充至预设大小（如 32k、128k）。</p>
+<p>通过这种自底向上的贪心合并策略，BPE 将高频词凝聚为完整词（缩短序列长度、提升计算效率），将低频词或生僻词拆解为有意义的词根词缀甚至基础字节（彻底消除未登录词 OOV 问题），从而在<strong>词表体积</strong>与上下文序列长度（Token 压缩率）之间取得最优平衡。</p>
+<blockquote>
+<p>BPE 和 WordPiece 是非常相似的，都是先从单个 character 开始自底向上合并，主要的不同就是采用的合并策略不同，<mark>BPE 采用</mark><u><mark>词频</mark></u><mark>进行合并，WordPiece 采用</mark><u><mark>互信息</mark></u><mark>进行合并</mark>。</p>
+</blockquote>
+<p><strong>核心流程直观拆解（以语料中高频出现 <strong><code></strong>"hug"</strong></code><strong>、</strong><code><strong>"pug"</strong></code><strong>、</strong><code><strong>"pun"</strong></code>** 为例）：**</p>
+<ol>
+<li><strong>初始拆解：</strong> 先将所有文本打散为最小颗粒度的字符序列，基础词表仅包含单字符，如 <code>['g', 'h', 'n', 'p', 'u']</code>。</li>
+<li><strong>迭代合并：</strong> 扫描语料发现相邻对 <code>('u', 'g')</code> 出现频率最高，便将其合并为新 Token <code>'ug'</code> 并写入词表与合并规则表（Merge Rules）；下一轮继续扫描，可能将 <code>('p', 'ug')</code> 合并为 <code>'pug'</code>，或将 <code>('u', 'n')</code> 合并为 <code>'un'</code>。</li>
+<li><strong>编码推理（Tokenizer 切词）：</strong> 词表构建完成后，面对新输入（如未见过的生词 <code>"pugs"</code>），分词器按训练时记录的<strong>合并优先级顺序</strong>依次合并已知子词，最终切分为 <code>['pug', 's']</code>——既保留了核心语义单元，又不会因为词表没收录 <code>"pugs"</code> 而报错。</li>
+</ol>
+<p>BPE 算法中词元词表的计算过程：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="https://www.cnblogs.com/fasterai/p/18560189" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745829450308-c8c42be4-cbd9-4710-9807-55463b85791d.png" /></p>
+<p>**使用词表做编码：**得到合并好的词表，将词表中所有的词按照长度进行降序排列。编码时，遍历排好序的词表，查找词表中是否有是当前单词的子字符串的子词。如果有，那么这个子词就作为表示该单词的 token 之一，原单词中除去该子词之后剩余的部分继续遍历排好序的词表，查找词表中是否有匹配的子词。一直重复该操作。当所有的词表都遍历完了之后，如果依然有子字符串没有匹配上词表中的任何子词，那么就使用<UNK>表示该部分。下面举个例子说明：</p>
+<pre><code class="language-plain"># 给定输入文本
+the highest mountain
+
+# 转为单词序列
+[&quot;the&lt;/w&gt;&quot;, &quot;highest&lt;/w&gt;&quot;, &quot;mountain&lt;/w&gt;&quot;]
+
+# 假设已有排好序的subword词表
+[&quot;errrr&lt;/w&gt;&quot;, &quot;tain&lt;/w&gt;&quot;, &quot;moun&quot;, &quot;est&lt;/w&gt;&quot;, &quot;high&quot;, &quot;the&lt;/w&gt;&quot;, &quot;a&lt;/w&gt;&quot;]
+
+# 每个单词的编码结果
+&quot;the&lt;/w&gt;&quot; -&gt; [&quot;the&lt;/w&gt;&quot;]
+&quot;highest&lt;/w&gt;&quot; -&gt; [&quot;high&quot;, &quot;est&lt;/w&gt;&quot;]
+&quot;mountain&lt;/w&gt;&quot; -&gt; [&quot;moun&quot;, &quot;tain&lt;/w&gt;&quot;]
+
+# 输入文本编码后的token序列
+[&quot;the&lt;/w&gt;&quot;, &quot;high&quot;, &quot;est&lt;/w&gt;&quot;, &quot;moun&quot;, &quot;tain&lt;/w&gt;&quot;]
+</code></pre>
+<p>**使用词表做解码：**解码的过程就比较简单了，如果 token 是以 </w> 结尾的，说明这是一个单词的结尾，如果 token 不是以 </w> 结尾的，说明这个 token 需要和其后面的 token 拼接起来构成单词。整体来看，就等同于把 </w> 替换成空格之后，直接把全部 token 拼接成一个字符串。</p>
+<h3 id="wordpiece">WordPiece ❌</h3>
+<p>**WordPiece **与 BPE 有非常相似的思想，都是从一个小词汇表开始，通过迭代地合并连续的词元扩大词表，但在合并的选择标准上略有不同。</p>
+<p><strong><mark>WordPiece 不是选择最频繁的对，而是</mark>****<mark>最大化互信息（似然度增量）</mark></strong></p>
+<p>WordPiece 认为“两个 Token 频繁相邻，可能只是因为它们各自本就极度高频（如单字母 <code>'e'</code> 和 <code>'s'</code>）”。因此，WordPiece 选择能够<strong>最大化训练语料语言模型似然度</strong>的相邻对，等价于计算点互信息（PMI）变体：</p>
+<p><span class="math-inline">\(\text { score }=\frac{\text { 词元对出现的频率 }}{\text { 第一个词元出现频率 } \times \text { 第二个词元出现频率 }}\)</span></p>
+<p>这么做的好处是引入类似<u>点互信息</u>的机制，可以惩罚无太多语义信息的高频词元的权重。但是存在 OOV 风险（遇到词表外生僻字符会整体退化为 <code>[UNK]</code>）</p>
+<p><strong>推理差异：</strong> WordPiece <strong>不保存训练时的合并规则顺序（Merge Rules）</strong>，仅保存最终词表（通常用 <code>##</code> 标记非词首子词，如 <code>["play", "##ing"]</code>）。推理分词时直接采用从左到右的<strong>贪心最长匹配（Longest-Match-First）</strong>。</p>
+<blockquote>
+<p>典型代表模型：BERT、DistilBERT、Electra、ERNIE</p>
+</blockquote>
+<h3 id="32-byte-level-bpe-bbpe">3.2 Byte-level BPE (BBPE)</h3>
+<p>传统 BPE 以 Unicode 字符为基本单位，面对多语言语料时基础字符表可能高达数万个；而 <strong>Byte-level BPE</strong> 直接将文本转换为 <strong>UTF-8 字节流</strong>，初始词表固定为 <strong>256 个基础字节</strong>，理论上可以表示这个世界上的所有字符。随后在语料上不断寻找共现频次最高的相邻 Token 对 <span class="math-inline">\((A, B)\)</span> 进行合并：</p>
+<ul>
+<li><strong>优势：</strong> 100% 消除 <code>&lt;unk&gt;</code>（任何乱码、Emoji、生僻汉字都能回退为 1~4 个 UTF-8 字节表示）；训练与推理逻辑极其纯粹，工业界生态最成熟（如 OpenAI <code>tiktoken</code>、HuggingFace <code>tokenizers</code>）。</li>
+<li><strong>劣势：</strong> 纯看绝对频次容易合并出无独立语义的高频字符组合；对于非拉丁语系（如中文或小语种），若某生僻字未合并成完整 Token，拆成 3 个 Byte 会导致序列长度膨胀并截断字符语义。</li>
+</ul>
+<p>BBPE 按照UTF-8进行编码，每个字符在UTF-8的表示中占据1-4个byte。在字节序列（byte）上再使用BPE算法，进行byte level的相邻合并。编码形式如下图所示：\
+<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1699534756706-119332a4-d8f2-4b0a-8165-607ce30b35ae.png" /></p>
+<p>通过这种方式可以更好的处理跨语言和不常见字符的特殊问题(例如，颜文字)，相比传统的BPE更节省词表空间（同等词表大小效果更好），每个token也能获得更充分的训练。</p>
+<h3 id="35-unigram-language-model-ulm">3.5 ~~<strong>Unigram Language Model (ULM)</strong>~~</h3>
+<p>Unigram Language Model(ULM)同样使用语言模型来挑选子词。不同之处在于，BPE和WordPiece算法的词表大小都是从小到大变化，属于增量法。而Unigram Language Model则是减量法，即先初始化一个大词表，根据评估准则不断丢弃词表，直到满足限定条件。</p>
+<p>细节待补充...</p>
+<h2 id="llm-byte-level-bpe">为什么现代主流 LLM 几乎全面倒向 Byte-level BPE？</h2>
+<ol>
+<li><strong>零 OOV 的多模态与代码兼容性：</strong> 现代大模型需要处理海量代码（缩进、特殊转义符）、数学公式、多国语言以及乱码日志。Byte-level BPE 以 256 个字节兜底，保证<strong>任何二进制可表示的字符串都能无损还原（Lossless Reconstruction）</strong>，绝不会吐出破坏生成连贯性的 <code>&lt;unk&gt;</code>。</li>
+<li><strong>大词表时代的边际收敛：</strong> 早期词表较小（30k）时，Unigram 在形态切分和压缩率上略优于 BPE；但当 LLaMA 3（128k）、Qwen 2.5（151k）将词表扩大到十万级以上时，绝大多数常用词和词根都已直接进入词表，BPE 与 Unigram 的切分质量差距几乎抹平，而 BPE + 正则预切分（如 <code>tiktoken</code>）的工程极简性与超高吞吐量优势被无限放大。</li>
+</ol>
+<p>通常，使用现有 LLM 分词器就足够了；只有当我们想为低资源语言训练或有不同的数据混合时，才应该继续训练我们自己的分词器。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="Vso4FAdyvTD0GRaF.html">2.手撕Transformer❗</a></span><span><a href="ZLTHy5t5b1pzN6x9.html">下一篇：Normalization</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

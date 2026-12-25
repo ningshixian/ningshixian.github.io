@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>LLM trained from scratch · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">LLM trained from scratch</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><h2 id="_1">项目架构阐述</h2>
+<blockquote>
+<p>远程仓库：<a href="https://github.com/ningshixian/train_from_scratch">ningshixian/train_from_scratch</a>（<code>main</code> 分支）</p>
+</blockquote>
+<p>覆盖 Modern LLM 基座架构 + 工业界完整后训练流程（SFT Packing/PEFT、偏好对齐、RLHF/RLVR 到 Agentic RL 与科学评测）</p>
+<ul>
+<li>底层是 Pre-RMSNorm + GQA + QK-Norm + RoPE + SwiGLU（可选 Sparse MoE）架构，</li>
+<li>配合 Muon + AdamW 混合优化器、WSD (Warmup-Stable-Decay) 与 Cosine 学习率调度；</li>
+<li>中段依次串起双模（<code>/think</code> vs <code>/no_think</code>）、Prompt-Masked Packing SFT / LoRA、SimPO/DPO/IPO/ORPO/KTO 偏好对齐，以及带课程学习的经典 PPO 和推理强化学习 RLVR（GRPO / Dr. GRPO / DAPO / GSPO / CISPO）；</li>
+<li>后段补齐了 Teacher→Student 蒸馏（支持 Forward/Reverse KL 与 JSD）、带工具返回掩码的多轮 Agentic RL，以及无偏 <code>Pass@k</code> 与双模长度对比评测。</li>
+<li>最后提供了一个<code>chat_cli.py</code>: 交互式与单条推理 CLI</li>
+</ul>
+<hr />
+<h2 id="6">全链路 6 阶段设计要点与对应源码</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">阶段</th>
+<th style="text-align: left;">核心实现文件</th>
+<th style="text-align: left;">面试官必问的设计决策</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>0. 现代基座与优化</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/model.py">model.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/optim.py">optim.py</a></td>
+<td style="text-align: left;"><strong>QK-Norm</strong> 防止 RL 长训练中注意力 logits 暴涨；<strong>Tied Embeddings</strong> 节省小模型大量参数；<strong>HybridMuonAdamW</strong> 用 Newton-Schulz 正交化更新 2D 隐层权重，Embedding/<code>lm_head</code>/Norm 保留 AdamW；<strong>WSD</strong> 方便中间插断做 SFT/RL 消融</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>1. 双模 SFT 与 Packing</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/tokenizer_chat.py">tokenizer_chat.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/data.py">data.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/pipeline.py">pipeline.py</a></td>
+<td style="text-align: left;">仅对 assistant 内容与 <code>&lt;</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>2. 离线偏好对齐</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/losses.py">losses.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/pipeline.py">pipeline.py</a></td>
+<td style="text-align: left;">默认首选 <strong>SimPO</strong>（省去冻结 Reference Model 的前向与显存，靠长度归一化均值 + margin <span class="math-inline">\(\gamma\)</span> 防生成变短或变水）；同时实现 DPO（含 label smoothing）、IPO（防过拟合）、ORPO（单阶段省 SFT）、KTO 便于对比</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>3. 经典 RLHF vs RLVR</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/stage_ppo.py">stage_ppo.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/pipeline.py">pipeline.py</a></td>
+<td style="text-align: left;"></code>stage_ppo.py<code>保留完整 Bradley-Terry RM +</code>ActorCritic<code>+ GAE + Clipped Policy/Value Loss；</code>pipeline.py<code>的</code>run_grpo<code>省去 Critic，加入</code>mu_iterations=2<code>多步 mini-update（让策略比率真正偏移并触发 clip）与课程学习（Level 1 → Level 3）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>4. 蒸馏与多轮 Agentic RL</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/stage_distill.py">stage_distill.py</a>、<a href="https://github.com/ningshixian/train_from_scratch/blob/main/stage_agent_rl.py">stage_agent_rl.py</a></td>
+<td style="text-align: left;">蒸馏支持</code>--jsd_beta<code>切换 Forward KL / Reverse KL / Generalized JSD；Agentic RL 通过 AST 安全沙盒执行</code>\<tool_call><code>，关键原则是</code>\<tool_response><code>** 环境观测 token 必须设 **</code>mask=0<code>，且增量多 token prefill 必须维持偏移因果掩码</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>5. 科学评测</strong></td>
+<td style="text-align: left;"><a href="https://github.com/ningshixian/train_from_scratch/blob/main/eval_suite.py">eval_suite.py</a></td>
+<td style="text-align: left;">实现 Codex 无偏 </code>Pass@k<code>（$ 1 - \binom{n-c}{k}/\binom{n}{k} $），同时对比</code>/think<code>与</code>/no_think` 下的准确率、格式率与平均生成长度</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="troubleshooting">面试官高频追问：训练故障排查手册（Troubleshooting）</h2>
+<p>当面试官问 <strong>“你跑 RL / 后训练遇到过哪些异常，怎么排查和解决的？”</strong>，可以直接结合本项目的实现回答这 5 类典型问题：</p>
+<ol>
+<li><strong>RL 起步 Reward 全 0，梯度消失（Zero-Variance Groups）</strong>
+   * <strong>根因</strong>：SFT 模型对难题初始通过率为 0，整组 rollout 奖励全相等，组内优势 <span class="math-inline">\(A_i = r_i - \bar{r} = 0\)</span>。
+   * <strong>解决</strong>：采用课程学习（<a href="https://github.com/ningshixian/train_from_scratch/blob/main/data.py">data.py</a> Level 1→3 渐进难度）+ DAPO 动态采样过滤（丢弃零方差组并重采）。</li>
+<li><strong>Entropy Collapse（熵坍塌 / 回答趋于单一模板）</strong>
+   * <strong>根因</strong>：标准 PPO/GRPO 对称 clip 压制了原本低概率但正确的探索 token 的提升幅度。
+   * <strong>解决</strong>：切换 DAPO 的非对称裁剪 <strong>Clip-Higher</strong>（<code>clip_high=0.28 &gt; clip=0.2</code>），或改用 <strong>CISPO</strong> 仅对重要性权重截断并 <code>detach()</code> 后乘 <code>new_logp</code>，保留对高回报探索 token 的梯度。</li>
+<li><strong>错误长思维链膨胀（Length Explosion）</strong>
+   * <strong>根因</strong>：传统 GRPO 对每条序列先按自身长度求平均再求组均，导致负优势的长错误回复被长分母稀释惩罚。
+   * <strong>解决</strong>：切换 <strong>Dr. GRPO</strong>（去掉组内 <code>std</code> 归一化 + 使用固定常数 <code>max_len</code> 归一化分母），或对超长截断样本施加软惩罚。</li>
+<li><strong>Reward Hacking（只刷格式分不答对题）</strong>
+   * <strong>根因</strong>：格式奖励（如 <code>&lt;think&gt;</code>/<code>&lt;answer&gt;</code> 标签）占比过高，模型学会输出完美标签配乱猜数字。
+   * <strong>解决</strong>：严格保持<strong>正确性主导的奖励权重</strong>（<a href="https://github.com/ningshixian/train_from_scratch/blob/main/data.py#L189-L197">data.py#L189-L197</a> 正确 <code>+1.0</code>、格式最多 <code>+0.3</code> 且要求标签唯一出现），并在评测中同时监控 <code>format_rate</code> 与 <code>greedy_acc</code> 是否背离。</li>
+<li><strong>静默 Bug 排查（工程细节杀手）</strong>
+   * <strong>Packing 跨对话串话 / Pad 出 NaN</strong>：忘传 4D 块对角掩码或忘重设 <code>position_ids</code>；<code>pad</code> 行全 <code>False</code> 导致 <code>sdpa</code> 出 <code>NaN</code>。
+   * <strong>Agent 多轮 RL 退化</strong>：把 <code>&lt;tool_response&gt;</code> 环境输出算进策略梯度（必须 <code>mask=0</code>）；多轮增量 prefill 时若未维护带 <code>cache.length</code> 偏移的下三角掩码，会导致同一段环境/新生成 token 互相看到未来位置。
+   * <strong>假 Off-Policy 更新</strong>：Rollout 后只做 1 步梯度更新就丢弃，<code>old_logp == new_logp</code> 导致 <code>ratio</code> 恒为 1、Clip 逻辑形同虚设（必须配置 <code>mu_iterations &gt; 1</code> 或异步多 step 更新）。</li>
+</ol>
+<hr />
+<h2 id="toy-3">从本地 Toy 实验升级到“真实项目经历”的 3 步动作</h2>
+<ol>
+<li><strong>替换真实数据集</strong>：用 <code>pipeline.py --jsonl_path &lt;your_math_or_zh.jsonl&gt;</code> 接入 GSM8K / 真实中文推理样本，而不仅停留在合成加减法。</li>
+<li><strong>补齐分布式与异步推理认知</strong>：明确告诉面试官本地单卡用纯 PyTorch 跑通了算法逻辑，工业界千卡/百卡场景下只需将 Rollout 替换为 <strong>vLLM / SGLang</strong> 异步引擎，训练侧切入 <strong>FSDP / Megatron</strong>，并注意推理与训练引擎精度差异带来的重要性采样修正（TIS/CISPO）。</li>
+<li><strong>保留一份实测实验记录</strong>：把每次运行 <code>eval_suite.py</code> 生成的 <code>logs/eval_table.jsonl</code> 和异常曲线截成对比表格，面试时用数据说话。</li>
+</ol>
+<hr />
+<h2 id="_2">第三方开源重点项目总览</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">项目名称</th>
+<th style="text-align: left;">核心定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">train-llm-from-scratch ⭐</td>
+<td style="text-align: left;">从零构建现代 LLM 与完整后训练（SFT/RM/DPO/PPO/GRPO 系列）的纯 PyTorch 参考实现</td>
+</tr>
+<tr>
+<td style="text-align: left;">MiniMind (v3) ⭐</td>
+<td style="text-align: left;">面向中文/双语的极轻量级（64M Dense / 198M-A64M MoE）Qwen3 对齐全链路参考实现</td>
+</tr>
+<tr>
+<td style="text-align: left;">SmolLM3 / SmolModels</td>
+<td style="text-align: left;">Hugging Face 官方 3B/小模型全流程工程配方（数据合成、预训练、双模推理微调与评测）</td>
+</tr>
+<tr>
+<td style="text-align: left;">nanochat</td>
+<td style="text-align: left;">Karpathy 出品的极简全栈 ChatGPT 训练管线（含 Muon 优化器与 GPT-2 速通基准）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Diy-LLM (CS336 中文版)</td>
+<td style="text-align: left;">Stanford CS336 课程中文教材与 6 大模块化工程作业（底层算子、分布式、缩放律、数据、对齐、评测）</td>
+</tr>
+<tr>
+<td style="text-align: left;">Raschka XXX From Scratch</td>
+<td style="text-align: left;">Raschka 纯 PyTorch 实现的 <code>Qwen3</code>（Dense 0.6B–32B 与 MoE 30B-A3B）/ <code>Qwen3.5</code>-0.8B（混合注意力架构）/ Allen AI <code>Olmo 3</code>（7B/32B，含滑动窗口注意力与 KV Cache）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="train-llm-from-scratch">train-llm-from-scratch</h3>
+<blockquote>
+<p><a href="https://github.com/FareedKhan-dev/train-llm-from-scratch/tree/main/src">https://github.com/FareedKhan-dev/train-llm-from-scratch/tree/main/src</a></p>
+</blockquote>
+<p>不依赖 <code>trl</code>/<code>peft</code>/<code>transformers</code> 高层封装，纯手写 PyTorch 实现从 Pretraining 到 Post-Training 的全部现代组件与数学细节，原生支持 CUDA、Apple Silicon MPS 与 CPU。</p>
+<p>ModernTransformer（RoPE/RMSNorm/QK-Norm/GQA/MLA/MoE）这些零件怎么搭积木似的拼起来，全摊在你眼皮子底下。</p>
+<p>从 Pretraining 到 Post-Training 整条流水线照样给你端上来：</p>
+<p>1️⃣ 从数据下载、预处理，到训练、生成，一路走到黑</p>
+<p>2️⃣ The Pile 被拿来当训练数据，22 个来源，足足塞了 825GB</p>
+<p>3️⃣ tiktoken 负责分词，切完直接塞进 HDF5</p>
+<p>4️⃣ 预训练收尾不算完，SFT/RM/PPO/DPO/IPO/SimPO/ORPO/KTO/GRPO/Dr.GRPO/DAPO/GSPO 全给你</p>
+<p>配置稍微动两下，模型大小就能跟着缩放。参数才 13M 上下，它就开始琢磨语法和单词了，蹭上 Colab 或者 Kaggle 的 T4，练一天就能出活。</p>
+<h3 id="minimind">minimind</h3>
+<blockquote>
+<p><a href="https://github.com/jingyaogong/minimind">jingyaogong/minimind</a></p>
+</blockquote>
+<p>面向单卡低成本复现的轻量级中英文 LLM 仓库（v3 主线为 64M Dense 与 198M-A64M MoE，结构对齐 Qwen3/Qwen3-MoE），覆盖 Pretrain、Full SFT、LoRA、DPO、PPO、GRPO/<code>CISPO</code>、模型蒸馏与多轮 <code>Agentic RL</code>。在当前工作区中作为中文词表、双模思考（<code>open_thinking</code>）、Tool Call 与推理引擎解耦的工程参考。</p>
+<p>项目所有核心算法代码均从 0 使用 PyTorch 原生实现，不依赖第三方库提供的高层抽象接口。想弄明白大模型到底怎么练出来的，从这儿下手比刷视频课实在。\
+模型结构上，MiniMind 不一样的地方在于全用 PyTorch 原生代码写出来，不调 transformers、trl、peft 的高层接口。从头实现类 qwen3 结构的 minimind-3 (moe)，采用 Transformer Decoder-Only 结构，采用预标准化加 RMSNorm，SwiGLU 激活，RoPE 旋转位置编码并支持 YaRN 长文本外推，最大位置 32768</p>
+<ul>
+<li>q_heads=8、kv_heads=4</li>
+<li>主线默认 8 层、d_model=768</li>
+<li>词表控制在 6400</li>
+<li>MoE 版在同结构上加了 4 experts / top-1 routing</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1788775462285-51e308ac-f904-4721-b6a6-d2035b261af1.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1788775467654-c81f64f2-a7c2-47bc-82d7-0ec7a94d0682.png" /></p>
+<p>训练链路包括：</p>
+<ul>
+<li>预训练</li>
+<li>后训练
+  1. <code>SFT/LoRA</code> with 多轮对话数据 + Tool Call
+  2. <code>知识蒸馏</code>
+  3. <code>DPO</code> 做偏好对齐；
+  4. <code>PPO、GRPO、CISPO</code> 走 on-policy，用奖励信号更新策略；
+  5. <code>Agentic RL</code> 则做多轮工具调用加延迟奖励，适合学“先决定要不要调工具，再根据结果继续”的流程。</li>
+</ul>
+<p>整个链路从数据到脚本都开源，核心算法用 PyTorch 手写。好处是每一行都能看懂，坏处是工程成熟度不如成熟框架，需要自己处理分布式和断点续训等细节。</p>
+<p>训练数据与成本：</p>
+<ul>
+<li>数据方面倒是省心，主线训练集已经开源在 ModelScope 和 HuggingFace 上，按需下载即可，不必自己从零清洗。</li>
+<li>作者在单卡 3090（租卡约 1.3 元/小时）上实测，各阶段耗时和成本大致如下：</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1788775555325-eb9fca24-75b4-42eb-a84f-566f61e62614.png" /></p>
+<p>总结</p>
+<p>MiniMind 把一件事做得比较彻底，用极小的参数量，把从预训练到工具调用、强化学习的完整链路都实现并开源出来，核心代码尽量自己写，数据也整理好了。</p>
+<p>对想真正动手改模型、理解每一步在干什么的人，门槛相对低，一台 3090、几块钱、两小时，就能跑完精简版全流程。</p>
+<p>它不是要替代大模型，也不是宣称小模型能做一切，更像是一个可复现、可拆解的练习场：结构向 Qwen3 对齐，方便后续迁移；成本压到个人可承受；效果边界写得很清楚。</p>
+<p>适合当入门和实验起点，而不是当生产级助手。</p>
+<h3 id="smollm3-smolmodels">SmolLM3 / SmolModels</h3>
+<p>Hugging Face 开源的 SmolLM 系列（SmolLM1/2/3 与 SmolVLM）完整训练、数据管线与评测仓库，配套分析文档 《附件: SmolLM3：前沿大模型训练方法剖析.pdf（附件未随站发布）》。</p>
+<p><strong>工业级数据配比与双模推理规范</strong>：<code>/think</code> 与 <code>/no_think</code> 切换、SmolTalk 数据合成、128k 长上下文（NoPE + YaRN）</p>
+<h3 id="nanochat">nanochat</h3>
+<p>由 Andrej Karpathy 开发的极简全栈 LLM 训练与对话系统，以单一深度旋钮 <code>--depth</code> 自动推算模型宽度、头数与学习率调度，涵盖分词器训练、Base 预训练（Muon + AdamW 分组优化器、FP8 支持）、SFT、简化版 On-policy GRPO 及 Web UI。在工作区中作为高吞吐训练技巧、Muon 优化器与简化版 RLVR 实现参考。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="947aeda95c81.html">终端工具安装和使用</a></span><span><a href="Sj-bp5lSXbINPCkQ.html">下一篇：Agentic-RL 算法技术手册</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

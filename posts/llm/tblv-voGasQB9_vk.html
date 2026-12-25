@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>5.手撕 DeepSeek-V3 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">5.手撕 DeepSeek-V3</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-18<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><h2 id="v3">V3 要点</h2>
+<p>从 LLaMA-3 到 DeepSeek-V3 的演进主线非常明确：<strong>在保持甚至超越稠密模型精度的前提下，将推理显存带宽瓶颈（KV Cache）和训练/推理算力开销（FLOPs）压缩到极致</strong>。</p>
+<p>从 LLaMA-3 到 DeepSeek-V3 的核心组件升级：</p>
+<ol>
+<li>GQA → MLA（多头潜在注意力）：极致压缩 KV Cache</li>
+<li>Dense FFN → DeepSeekMoE：细粒度专家与共享专家隔离</li>
+<li>路由负载均衡升级：无辅助损失策略（Auxiliary-Loss-Free）</li>
+<li>单 Token 预测 → MTP（多 Token 预测模块）</li>
+<li>原生 FP8 混合精度训练</li>
+</ol>
+<hr />
+<h2 id="gqa-mla-kv-cache">GQA → MLA（多头潜在注意力）：极致压缩 KV Cache</h2>
+<p>LLaMA-3 虽然通过 GQA 将 KV 头数从 32 压缩到 8（节省了 75% 显存），但仍需缓存原始高维度的 <span class="math-inline">\(K\)</span> 和 <span class="math-inline">\(V\)</span> 张量，且压缩比例再往上调（如 MQA）会导致模型精度明显下降。</p>
+<p><strong>DeepSeek 的升级：MLA (Multi-Head Latent Attention)</strong></p>
+<p>DeepSeek 提出<strong>低秩键值联合压缩（Low-Rank Joint Compression）</strong>，不再直接缓存 <span class="math-inline">\(K\)</span> 和 <span class="math-inline">\(V\)</span>，而是将输入隐藏状态 <span class="math-inline">\(h_t\)</span> 投影压缩为一个极低维的**潜在向量（Latent Vector） **<span class="math-inline">\(c_t^{KV}\)</span>（例如从 5120 维压缩到 512 维）：</p>
+<p><span class="math-inline">\(c_t^{KV} = W^{DKV} h_t\)</span></p>
+<ul>
+<li><strong>只存潜在向量</strong>：推理时显存的 KV Cache **只需保存压缩后的 **<span class="math-inline">\(c_t^{KV}\)</span>，单 Token 显存占用直接降至传统 MHA 的 <strong>5%~13%</strong>，甚至远低于 GQA，同时精度却能匹敌全量 MHA。</li>
+<li><strong>矩阵吸收（Matrix Absorption）黑科技</strong>：在推理计算注意力分数时，无需真正把 <span class="math-inline">\(c_t^{KV}\)</span> 解压还原回庞大的 <span class="math-inline">\(K\)</span> 矩阵。利用矩阵乘法结合律，将解压缩矩阵 <span class="math-inline">\(W^{UK}\)</span> 直接“吸收”进 Query 的投影权重 <span class="math-inline">\(W^Q\)</span> 中（<span class="math-inline">\((h_t W^Q)(c_s^{KV} W^{UK})^T = h_t (W^Q (W^{UK})^T) (c_s^{KV})^T\)</span>），省去了海量显存读写与中间张量实例化。</li>
+<li><strong>解耦 RoPE（Decoupled RoPE）</strong>：由于旋转位置编码对位置敏感，无法直接放进低秩压缩矩阵里做吸收，MLA 额外开辟了极小维度的独立分支 <span class="math-inline">\(k_t^R\)</span> 和 <span class="math-inline">\(q_t^R\)</span> 专门携带 RoPE 位置信息，最后与无位置信息的主干向量拼接计算注意力。</li>
+</ul>
+<hr />
+<h2 id="dense-ffn-deepseekmoe">Dense FFN → DeepSeekMoE：细粒度专家与共享专家隔离</h2>
+<p>LLaMA 属于<strong>稠密模型（Dense）</strong>，无论输入多简单的 Token（如标点符号 <code>"的"</code>），都要激活整个庞大的 SwiGLU FFN 网络，计算开销与总参数量线性绑定，扩展到数百 B 参数后推理成本极高。</p>
+<p>DeepSeek 的升级：DeepSeekMoE 架构</p>
+<p>传统 MoE（如 Mixtral 8x7B）采用“少数大专家 + Top-2 路由”，存在<strong>知识冗余</strong>（每个专家都得重复学一遍基础语法）和<strong>专业化不足</strong>的问题。DeepSeekMoE 做了两项结构性重构：</p>
+<ol>
+<li><strong>细粒度专家切分（Fine-Grained Expert Segmentation）</strong>：
+   * 在保持总参数量和激活计算量不变的前提下，把原本的大 FFN 切分成更多、更小的专家（例如 DeepSeek-V3 拥有 <strong>256 个路由专家</strong>，每次动态激活 <strong>Top-8</strong>）。
+   * 组合灵活度呈指数级飙升（从 <span class="math-inline">\(\binom{8}{2}=28 \\)</span> 种组合跃升至 <span class="math-inline">\(\binom{256}{8} \\)</span> 种），让每个专家能高度聚焦于极细分的领域知识。</li>
+<li><strong>共享专家隔离（Shared Expert Isolation）</strong>：
+   * 专门划出固定数量的<strong>共享专家</strong>（如 1 个或 2 个），<strong>对所有 Token 强制激活</strong>。
+   * 共享专家专门负责兜底通用语言规律与基础常识，把路由专家彻底解放出来去学习高阶专精知识，消除了不同路由专家之间的参数冗余。</li>
+</ol>
+<hr />
+<h2 id="auxiliary-loss-free">路由负载均衡升级：无辅助损失策略（Auxiliary-Loss-Free）</h2>
+<p>MoE 训练最怕“路由坍缩”（Routing Collapse）——所有 Token 都涌向少数几个热门专家，导致其他专家闲置且引发多卡计算倾斜。传统做法是在总 Loss 中加入辅助负载均衡损失（Auxiliary Loss）强行惩罚不均衡，但这会引入噪声梯度，直接损害语言模型的预测精度。</p>
+<p>DeepSeek 的升级：动态偏置路由（Bias-Driven Routing）</p>
+<p>DeepSeek-V3 彻底移除了破坏主任务的辅助 Loss，改为在路由打分阶段引入一个**动态偏置项 **<span class="math-inline">\(b_i\)</span>：</p>
+<p><span class="math-inline">\(g&#x27;*i = s*{i,t} + b_i \quad (\text{仅用于 Top-K 选人，实际加权仍用原始分数 } s\_{i,t})\)</span></p>
+<ul>
+<li><strong>控制论式调节</strong>：在每个训练 Step 后统计各专家的负载。如果某个专家过载，就将它的 <span class="math-inline">\(b_i\)</span> 调低一点（如 <span class="math-inline">\(-\gamma\)</span>）；如果某个专家欠载，就将它的 <span class="math-inline">\(b_i\)</span> 调高一点（如 <span class="math-inline">\(+\gamma\)</span>）。</li>
+<li><strong>核心收益</strong>：既实现了多卡之间近乎完美的负载均衡，又完全不污染反向传播的梯度方向，让模型在 MoE 规模扩大时保持极高的训练上限。</li>
+</ul>
+<hr />
+<h2 id="token-mtp-token">单 Token 预测 → MTP（多 Token 预测模块）</h2>
+<p>LLaMA 遵循标准的自回归训练目标（Next-Token Prediction），每步只计算预测下一个词的交叉熵损失，训练信号密度较低；且推理时严格串行，一次前向传播只能吐出 1 个 Token。</p>
+<p><strong>DeepSeek 的升级：MTP (Multi-Token Prediction)</strong></p>
+<p>DeepSeek 在主干网络末端挂载了轻量级的 <strong>MTP 预测模块</strong>（仅包含 1 层 Transformer Block 与共享的 Embedding / Output Head），在训练时<strong>同时预测未来连续多个 Token</strong>（如预测 <span class="math-inline">\(t+1\)</span> 和 <span class="math-inline">\(t+2\)</span>）：</p>
+<ul>
+<li><strong>训练期提质（密集监督信号）</strong>：迫使主干网络在当前步就提前规划好后续语义脉络（远见能力），显著提升了模型在代码生成、数学推理等长链条任务上的表现。</li>
+<li><strong>推理期提速（原生投机采样 Speculative Decoding）</strong>：推理时可直接保留 MTP 模块作为“草稿模型”（Draft Model），主干网络验证一次即可并行接受多个 Token，将端到端生成速度提升 <strong>1.5x ~ 1.8x</strong>，且不损失任何生成质量。</li>
+</ul>
+<hr />
+<h2 id="deepseek-v3">DeepSeek-V3：完整模型代码</h2>
+<p>代码中完整保留了 DeepSeek 最核心的 <strong>MLA（低秩键值压缩 + 解耦 RoPE）</strong> 和 <strong>DeepSeekMoE（共享专家 + 细粒度路由专家 + 无辅助损失动态偏置）</strong>。</p>
+<pre><code class="language-python">import math
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from dataclasses import dataclass
+
+@dataclass
+class DeepSeekConfig:
+    vocab_size: int = 32000
+    dim: int = 512                  # 隐藏层维度 D
+    n_layers: int = 4               # Transformer 层数
+    n_heads: int = 8                # 注意力头数
+    # --- MLA (多头潜在注意力) 核心参数 ---
+    q_lora_rank: int = 192          # Q 低秩压缩维度
+    kv_lora_rank: int = 128         # KV 联合低秩压缩维度 (KV Cache 仅存这个！)
+    qk_nope_head_dim: int = 32      # 无位置编码的 Q/K 维度
+    qk_rope_head_dim: int = 16      # 解耦携带 RoPE 的 Q/K 维度
+    v_head_dim: int = 32            # Value 单头维度
+    # --- DeepSeekMoE 核心参数 ---
+    n_shared_experts: int = 1       # 共享专家数 (所有 Token 必走)
+    n_routed_experts: int = 16      # 细粒度路由专家总数
+    num_experts_per_tok: int = 4    # 每次激活 Top-K 个路由专家
+    moe_inter_dim: int = 256        # 单个细粒度专家的中间维度
+    max_seq_len: int = 2048
+
+# 1. RMSNorm: 砍掉均值计算与 bias
+class RMSNorm(nn.Module):
+    def __init__(self, dim: int, eps: float = 1e-6):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(dim))
+
+    def forward(self, x):
+        norm = torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
+        return x * norm * self.weight
+
+# 2. 旋转位置编码 (RoPE) 辅助函数
+def apply_rope(x, cos, sin):
+    # x: (B, n_heads, T, head_dim)
+    d = x.shape[-1] // 2
+    x1, x2 = x[..., :d], x[..., d:]
+    return torch.cat([x1 * cos - x2 * sin, x2 * cos + x1 * sin], dim=-1)
+
+# 3. MLA: 多头潜在注意力 (低秩联合压缩 + 解耦 RoPE)
+class MLA(nn.Module):
+    def __init__(self, cfg: DeepSeekConfig):
+        super().__init__()
+        self.n_heads = cfg.n_heads
+        self.qk_nope_dim = cfg.qk_nope_head_dim
+        self.qk_rope_dim = cfg.qk_rope_head_dim
+        self.qk_head_dim = cfg.qk_nope_head_dim + cfg.qk_rope_head_dim
+        self.v_head_dim = cfg.v_head_dim
+        self.kv_lora_rank = cfg.kv_lora_rank
+
+        # Q 低秩压缩与升维
+        self.wq_a = nn.Linear(cfg.dim, cfg.q_lora_rank, bias=False)
+        self.q_norm = RMSNorm(cfg.q_lora_rank)
+        self.wq_b = nn.Linear(cfg.q_lora_rank, cfg.n_heads * self.qk_head_dim, bias=False)
+
+        # KV 联合低秩压缩 (输出 c_kv 和 解耦的 k_rope)
+        self.wkv_a = nn.Linear(cfg.dim, cfg.kv_lora_rank + cfg.qk_rope_head_dim, bias=False)
+        self.kv_norm = RMSNorm(cfg.kv_lora_rank)
+        # 从潜在向量 c_kv 解压出 k_nope 和 v
+        self.wkv_b = nn.Linear(
+            cfg.kv_lora_rank, 
+            cfg.n_heads * (cfg.qk_nope_head_dim + cfg.v_head_dim), 
+            bias=False
+        )
+        self.wo = nn.Linear(cfg.n_heads * cfg.v_head_dim, cfg.dim, bias=False)
+
+    def forward(self, x, cos, sin):
+        B, T, _ = x.shape
+        # 1. 计算 Q，并拆分为不带位置信息的 q_nope 和带 RoPE 的 q_rope
+        q = self.wq_b(self.q_norm(self.wq_a(x)))
+        q = q.view(B, T, self.n_heads, self.qk_head_dim).transpose(1, 2)
+        q_nope, q_rope = torch.split(q, [self.qk_nope_dim, self.qk_rope_dim], dim=-1)
+
+        # 2. 计算压缩后的潜在向量 c_kv (推理时 KV Cache 只需存它和 k_rope！)
+        kv_compressed = self.wkv_a(x)
+        c_kv, k_rope = torch.split(kv_compressed, [self.kv_lora_rank, self.qk_rope_dim], dim=-1)
+
+        # 3. 从 c_kv 还原出 k_nope 和 v
+        kv = self.wkv_b(self.kv_norm(c_kv))
+        kv = kv.view(B, T, self.n_heads, self.qk_nope_dim + self.v_head_dim).transpose(1, 2)
+        k_nope, v = torch.split(kv, [self.qk_nope_dim, self.v_head_dim], dim=-1)
+
+        # 4. 仅对解耦出来的 q_rope 和 k_rope 施加 RoPE
+        k_rope = k_rope.view(B, T, 1, self.qk_rope_dim).transpose(1, 2)
+        q_rope = apply_rope(q_rope, cos, sin)
+        k_rope = apply_rope(k_rope, cos, sin).expand(-1, self.n_heads, -1, -1)
+
+        # 5. 拼接回完整的 Q 和 K，执行因果注意力
+        q_full = torch.cat([q_nope, q_rope], dim=-1)
+        k_full = torch.cat([k_nope, k_rope], dim=-1)
+
+        out = F.scaled_dot_product_attention(q_full, k_full, v, is_causal=True)
+        out = out.transpose(1, 2).contiguous().view(B, T, -1)
+        return self.wo(out)
+
+# 4. 基础 SwiGLU 单元 (单个专家的结构)
+class SwiGLU(nn.Module):
+    def __init__(self, dim: int, inter_dim: int):
+        super().__init__()
+        self.w_gate = nn.Linear(dim, inter_dim, bias=False)
+        self.w_up = nn.Linear(dim, inter_dim, bias=False)
+        self.w_down = nn.Linear(inter_dim, dim, bias=False)
+
+    def forward(self, x):
+        return self.w_down(F.silu(self.w_gate(x)) * self.w_up(x))
+
+# 5. DeepSeekMoE: 共享专家隔离 + 细粒度路由 + 无辅助损失动态偏置
+class DeepSeekMoE(nn.Module):
+    def __init__(self, cfg: DeepSeekConfig):
+        super().__init__()
+        self.top_k = cfg.num_experts_per_tok
+        self.n_routed = cfg.n_routed_experts
+
+        # 共享专家：所有 Token 强制激活，兜底通用知识
+        self.shared_experts = SwiGLU(cfg.dim, cfg.moe_inter_dim * cfg.n_shared_experts)
+
+        # 细粒度路由专家列表
+        self.experts = nn.ModuleList([
+            SwiGLU(cfg.dim, cfg.moe_inter_dim) for _ in range(cfg.n_routed_experts)
+        ])
+
+        # 路由门控权重 + 无辅助损失负载均衡偏置 (不参与梯度更新，训练中按负载动态微调)
+        self.gate = nn.Linear(cfg.dim, cfg.n_routed_experts, bias=False)
+        self.register_buffer(&quot;e_score_correction_bias&quot;, torch.zeros(cfg.n_routed_experts))
+
+    def forward(self, x):
+        B, T, D = x.shape
+        x_flat = x.view(-1, D)  # (N, D), N = B * T
+
+        # 1. 计算共享专家输出
+        shared_out = self.shared_experts(x_flat)
+
+        # 2. 路由器打分：使用 Sigmoid 亲和度 + 动态偏置选 Top-K
+        scores = torch.sigmoid(self.gate(x_flat))
+        scores_for_choice = scores + self.e_score_correction_bias
+        _, topk_idx = torch.topk(scores_for_choice, self.top_k, dim=-1)
+
+        # 实际加权仍使用未加偏置的原始分数，并做归一化
+        topk_weights = scores.gather(1, topk_idx)
+        topk_weights = topk_weights / (topk_weights.sum(dim=-1, keepdim=True) + 1e-6)
+
+        # 3. 分发 Token 到对应的细粒度专家并加权求和
+        routed_out = torch.zeros_like(x_flat)
+        for i, expert in enumerate(self.experts):
+            # 找到选中了第 i 个专家的 token 位置和对应的 top-k 槽位
+            token_mask, slot_idx = torch.where(topk_idx == i)
+            if token_mask.numel() &gt; 0:
+                expert_in = x_flat[token_mask]
+                weight = topk_weights[token_mask, slot_idx].unsqueeze(-1)
+                routed_out[token_mask] += expert(expert_in) * weight
+
+        return (shared_out + routed_out).view(B, T, D)
+
+# 6. Transformer Block &amp; 完整 DeepSeek 模型
+class DeepSeekBlock(nn.Module):
+    def __init__(self, cfg: DeepSeekConfig):
+        super().__init__()
+        self.attn_norm = RMSNorm(cfg.dim)
+        self.attn = MLA(cfg)
+        self.ffn_norm = RMSNorm(cfg.dim)
+        self.moe = DeepSeekMoE(cfg)
+
+    def forward(self, x, cos, sin):
+        x = x + self.attn(self.attn_norm(x), cos, sin)
+        x = x + self.moe(self.ffn_norm(x))
+        return x
+
+class MiniDeepSeek(nn.Module):
+    def __init__(self, cfg: DeepSeekConfig):
+        super().__init__()
+        self.cfg = cfg
+        self.embed_tokens = nn.Embedding(cfg.vocab_size, cfg.dim)
+        self.layers = nn.ModuleList([DeepSeekBlock(cfg) for _ in range(cfg.n_layers)])
+        self.norm = RMSNorm(cfg.dim)
+        self.lm_head = nn.Linear(cfg.dim, cfg.vocab_size, bias=False) # 与 embed_tokens 不共享权重
+
+        # 预计算 RoPE 频率表
+        half_dim = cfg.qk_rope_head_dim // 2
+        freqs = 1.0 / (500000.0 ** (torch.arange(0, half_dim).float() / half_dim))
+        t = torch.arange(cfg.max_seq_len).float()
+        emb = torch.outer(t, freqs)
+        self.register_buffer(&quot;cos_cached&quot;, emb.cos()[None, None, :, :])
+        self.register_buffer(&quot;sin_cached&quot;, emb.sin()[None, None, :, :])
+
+    def forward(self, input_ids):
+        B, T = input_ids.shape
+        x = self.embed_tokens(input_ids)
+        cos = self.cos_cached[:, :, :T, :]
+        sin = self.sin_cached[:, :, :T, :]
+
+        for layer in self.layers:
+            x = layer(x, cos, sin)
+
+        logits = self.lm_head(self.norm(x))
+        return logits
+
+# --- 快速验证运行 ---
+if __name__ == &quot;__main__&quot;:
+    cfg = DeepSeekConfig()
+    model = MiniDeepSeek(cfg)
+    dummy_tokens = torch.randint(0, cfg.vocab_size, (2, 16))  # Batch=2, SeqLen=16
+    logits = model(dummy_tokens)
+    print(f&quot;输入形状: {dummy_tokens.shape}&quot;)
+    print(f&quot;输出 Logits 形状: {logits.shape}&quot;)
+    print(f&quot;总参数量: {sum(p.numel() for p in model.parameters()) / 1e6:.2f} M&quot;)
+</code></pre>
+<p>代码中的 4 个核心看点（对照架构图）：</p>
+<ol>
+<li><strong>KV Cache 压缩秘密（</strong><code><strong>MLA.forward</strong></code><strong>）</strong>：<code>wkv_a</code> 将 <code>512</code> 维压缩成了 <code>128</code> 维的 <code>c_kv</code> 和 <code>16</code> 维的 <code>k_rope</code>。在真实推理部署时，KV Cache 只需缓存这两个极小张量，而不是 <code>8 heads * (32 + 32) = 512</code> 维的完整 K/V。</li>
+<li><strong>解耦 RoPE（</strong><code><strong>q_nope</strong></code>** vs <strong><code></strong>q_rope<strong></code></strong>）**：注意 <code>apply_rope</code> 只作用在切分出来的 <code>16</code> 维 <code>q_rope</code> 和 <code>k_rope</code> 上，主干 <code>q_nope</code> 保持位置无关性，这是工业界实现“矩阵吸收”加速的前提。</li>
+<li><strong>无辅助损失路由（</strong><code><strong>e_score_correction_bias</strong></code><strong>）</strong>：选 Top-K 时用 <code>scores + bias</code>，但真正给专家加权时用的是纯粹的 <code>scores</code>，这样梯度更新完全不受偏置干扰。</li>
+<li><strong>全网纯净计算图</strong>：全篇无 <code>bias=True</code>，无 <code>wpe</code> 位置查找表，且 <code>embed_tokens</code> 与 <code>lm_head</code> 权重完全独立。</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="esCf3DkkQJNCr_gq.html">4.手撕LLaMA3</a></span><span><a href="Yv9LtPBrj-dPDiKQ.html">下一篇：6.大模型架构演进</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

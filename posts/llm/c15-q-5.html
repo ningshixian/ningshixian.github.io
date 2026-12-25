@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>1 强化学习基础篇 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
+<h1 class="title">1 强化学习基础篇</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-05-07<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<article class="article"><h2 id="_1">一、强化学习目标</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Basic problem setup for RL" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767001034769-3097c161-2af9-437d-be55-6db55f47b500.png" /></p>
+<h3 id="_2">目标函数</h3>
+<p>在强化学习（RL）中，我们的核心目标是寻找一个最佳策略<span class="math-inline">\(\pi\)</span>，使得智能体在与环境交互的过程中获得的<strong>期望奖励</strong>**最大化。**</p>
+<p><span class="math-inline">\(\max \mathbb{E}\_{\tau \sim P(\cdot|\pi)} \[R(\tau)]\)</span></p>
+<p>这个公式可以解读为：<strong>在策略</strong><span class="math-inline">\(\pi\)</span><strong>下，所有可能产生的路径（轨迹）</strong><span class="math-inline">\(\tau\)</span><strong>的累积奖励</strong><span class="math-inline">\(R(\tau)\)</span><strong>的统计平均值（期望）。</strong></p>
+<p><u>展开这个期望值</u>可以得到一个按轨迹概率加权的轨迹总和（右）。即，在给定 $ \theta <span class="math-inline">\(的情况下采取该轨迹的概率\)</span> p_{\theta}(\tau) <span class="math-inline">\(和该轨迹的回报\)</span> R(\tau) $，计算加权和?</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767075557802-ad9cb1d4-cfad-45bc-b984-5f2602a67bac.png" /></p>
+<h3 id="_3">核心要素拆解</h3>
+<p><strong>A. 累积奖励（Return / Cumulative Reward）</strong></p>
+<p>累积奖励 <span class="math-inline">\(R(\tau)\)</span>（有时记作 <span class="math-inline">\(G\)</span>）是一个轨迹$ \tau $中所有即时奖励的加权总和：</p>
+<p><span class="math-inline">\(R(\tau) = \sum\_{t=0}^{T} \gamma^t r_t = r_0 + \gamma r_1 + \gamma^2 r_2 + \dots\)</span></p>
+<ul>
+<li><span class="math-inline">\(r_t\)</span>: 在时刻 <span class="math-inline">\(t\)</span> 获得的即时奖励。</li>
+<li><span class="math-inline">\(\gamma \in \[0, 1]\)</span>: 折扣因子 (Discount Factor)。它决定了智能体对“眼前利益”和“长远利益”的重视程度。<span class="math-inline">\(\gamma\)</span> 越接近 0 越近视，越接近 1 越远见。</li>
+</ul>
+<p><u>最大化整个轨迹上的累积折扣奖励</u>。通过引入折扣因子 <code>γ</code> ，我们奖励策略更快获得奖励而不是更晚获得奖励。In other words, <em>money now is better than money later</em>.</p>
+<p><strong>B. 轨迹的概率分布 (Trajectory Distribution)</strong></p>
+<p>智能体按照策略执行会产生一条轨迹 <span class="math-inline">\(\tau = (s_0, a_0, s_1, a_1, \dots, s_t, a_t)\)</span>。轨迹（也称 episodes或者rollouts）；</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1677047572523-b6deee9b-9392-49d9-86d6-743465cdd4fa.png" /></p>
+<p>这条轨迹出现的概率取决于：</p>
+<ol>
+<li>策略 <span class="math-inline">\(\pi(a|s)\)</span>: 智能体在状态 <span class="math-inline">\(s\)</span> 选择动作 <span class="math-inline">\(a\)</span> 的概率。</li>
+<li>环境状态转移 <span class="math-inline">\(P(s&#x27;|s, a)\)</span>: 环境在动作 <span class="math-inline">\(a\)</span> 下从 <span class="math-inline">\(s\)</span> 转移到 <span class="math-inline">\(s&#x27;\)</span> 的概率。</li>
+</ol>
+<p>下面提供了<mark>轨迹概率的完整表达式，利用</mark><strong><mark>概率链式法则</mark></strong><mark>来计算，</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="计算轨迹的概率" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767075022817-8327a026-6de0-4ff9-96c2-ecb761f0a634.png" /></p>
+<p><strong>C. 期望符号 (</strong><span class="math-inline">\(\mathbb{E}\)</span>)</p>
+<p>由于环境的转移和智能体的策略往往具有随机性，智能体即使执行相同的策略，每次获得的总奖励也可能不同。因此，我们不能只看某一次的结果，而必须最大化其平均表现。</p>
+<h3 id="_4">最终优化目标</h3>
+<p>强化学习的任务就是通过改变策略参数 <span class="math-inline">\(\theta\)</span>（在深度强化学习中通常是神经网络的权重），来找到那个能让 <span class="math-inline">\(J(\pi\_\theta)\)</span> 最大的 <span class="math-inline">\(\theta^\*\)</span>：</p>
+<p><span class="math-inline">\(\theta^\* = \arg \max\_\theta \sum\_\tau P(\tau|\pi\_\theta)R(\tau)\)</span></p>
+<p>在深度学习中，我们通常通过使用随机梯度下降来最小化损失函数来更新参数。然而，由于我们的目标在这里是最大化回报，我们使用随机梯度上升来更新策略：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="使用梯度上升解决 RL 目标" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1767093285958-3c0a0297-5dd1-451f-bcaf-108c375f61c7.jpeg" /></p>
+<p>它与梯度下降相反，因为它给出了最陡峭增加的方向$ J(θ) <span class="math-inline">\(。这里，\)</span> ∇_θJ(π_θ) $被称为策略梯度。</p>
+<h2 id="rl">二、RL 核心矛盾：不可导的奖励信号</h2>
+<blockquote>
+<p><strong>RL vs SFT</strong>：</p>
+<ul>
+<li><strong>SFT</strong>：老师手把手教（Loss最小化预测误差），直接告诉模型偏离标准答案多远，模仿标准答案。</li>
+<li><strong>RL</strong>：试错学习。老师只给分（Reward最大化），模型需自行探索哪个动作能拿高分。</li>
+</ul>
+</blockquote>
+<p>RL 的目标是“期望累计奖励”最大化，但这个奖励 R 通常是不可导的。</p>
+<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{\tau \sim \pi*\theta} \[R(\tau)]\)</span></p>
+<p>既然不可导，就无法进行反向传播（Backpropagation）。那么，RL 是如何训练模型的？</p>
+<p><strong>1. 核心矛盾：采样的“梯度阻断”</strong></p>
+<p>在深度学习的计算图（Computational Graph）中，反向传播依赖于<strong>链式法则</strong>。</p>
+<p><strong>假设我们的流程是：</strong></p>
+<p>****<span class="math-inline">\(\theta\xrightarrow{f}\mathrm{Logits}\xrightarrow{\mathrm{Softmax}}P(a)\xrightarrow{\mathrm{Sampling}}\mathrm{Action~}a\xrightarrow{\mathrm{Env}}R\)</span></p>
+<p><strong>我们要计算的是</strong><span class="math-inline">\(\frac{∂\_R}{∂\_θ}\)</span><strong>。根据链式法则：</strong></p>
+<p>****<span class="math-inline">\(\frac{\partial R}{\partial\theta}=\underbrace{\frac{\partial R}{\partial a}}*{\text{断点}1}\cdot\underbrace{\frac{\partial a}{\partial P}}*{\text{断点}2}\cdot\frac{\partial P}{\partial\mathrm{Logits}}\cdot\frac{\partial\mathrm{Logits}}{\partial\theta}\)</span></p>
+<p><strong><mark>问题：奖励不可导，无法反向传播</mark></strong></p>
+<ul>
+<li>断点 1 (<span class="math-inline">\(\frac{∂\_R}{∂\_a}\)</span>)：环境是黑盒。比如在游戏中，动作从“向左”变成“向右”，奖励可能从 0 变成 1，也可能不变。我们不知道环境函数的解析式，无法求导。</li>
+<li>断点 2 (<span class="math-inline">\(\frac{∂\_a}{∂\_P}\)</span>)：这是最致命的。奖励往往是离散的，没有平滑的梯度供我们计算导数。</li>
+<li>如果是 Argmax：这是一个阶跃函数。在大部分地方导数为 0（平的），在跳变点导数无穷大。导数为 0 意味着梯度消失，参数根本不会更新。</li>
+<li>如果是 Sampling：这是一个随机过程（如掷骰子选动作）。动作 a 是从分布 P 中“抽”出来的。你不能问：“如果概率 P 增加 0.01，抽出来的整数 a 会增加多少？”这个问题在数学上没有定义。</li>
+</ul>
+<p>**结论：**采样是一个离散的过程，切断了从 Reward 回传到神经网络参数的梯度通路。我们无法计算“如果概率微调一点点，奖励会变多少”。</p>
+<blockquote>
+<p><strong>如果把监督学习比作“射击靶心”，你可以清楚地看到偏左了还是偏右了；那么强化学习就像是“蒙眼射击”，你只能听到裁判喊“得分”或“没得分”，却不知道该往哪个方向调整枪口。</strong></p>
+</blockquote>
+<h2 id="policy-gradient">三、破局方案：策略梯度 (Policy Gradient)</h2>
+<p>策略梯度（Policy Gradient）算法巧妙地绕过了这个断点。<mark>它不再试图计算“动作对奖励的导数”，而是利用</mark><strong><mark>对数导数技巧（Log-Derivative Trick）</mark></strong><mark>改变了优化目标：“对产生动作的概率求导，并用奖励的大小来加权”。</mark></p>
+<p>:::info
+虽然奖励 <em>R</em> 对参数 <em>θ</em> 不可导，但模型生成某个动作的概率 <span class="math-inline">\(P(action∣θ)\)</span> 是可导的！</p>
+<p><strong>核心逻辑</strong>：我们不再计算$ \frac{∂_R}{∂_θ} \ $（这是做不到的），而是计算<strong>期望奖励的梯度</strong></p>
+<p>:::</p>
+<p>通用形式为：</p>
+<p><span class="math-inline">\(\nabla\_\theta J(\theta) = \mathbb{E}*{\pi*\theta} \left\[ \sum\_{t=0}^T \nabla\_\theta \log \pi\_\theta(a_t \vert{} s_t) \cdot \Psi_t \right]\)</span></p>
+<p>推导过程 如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="最终策略梯度公式（红色框）" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1767093623485-7cdadfcf-9e9c-4447-b58e-76f4b2497c71.jpeg" /></p>
+<ul>
+<li>请注意这个公式发生了什么神奇的变化：
+  1. <span class="math-inline">\(R(a)\)</span><strong>变成了系数</strong>：奖励 R 不再是被求导的对象，它变成了一个<strong>标量权重</strong>。我们不需要知道 R 对 a 的导数，只需要知道 R__ 的数值大小。
+  2. <strong>求导对象变成了 <strong><span class="math-inline">\(log⁡P(a∣θ)\)</span> 是神经网络直接输出的概率（经过 Log），这是</strong>完全连续、可导</strong>的！
+  3. <strong>采样变成了数据源</strong>：采样操作不再阻断梯度，而是变成了<strong>提供数据 (a,R) 的手段</strong>。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1793964583045-c27d31d4-2d3d-4684-9365-2b3a67bf6ebd.png" /></p>
+<p><strong>3. 训练本质：通过采样“拟合”期望</strong></p>
+<p>由此，强化学习的训练过程从“求解方程”变成了“统计拟合”：<strong>将离散、不可导的奖励信号(a,R)，转化为了连续、可导的参数更新信号，去拟合出一个能让期望奖励最大化的概率分布形状。</strong></p>
+<ul>
+<li><strong>采样</strong>：模型与环境交互（<strong>试错</strong>），产生大量 (动作,奖励) 样本（Trajectory）。</li>
+<li>样本 A：动作序列 -&gt; 奖励 +10</li>
+<li>样本 B：动作序列 -&gt; 奖励 -5</li>
+<li>样本 C：动作序列 -&gt; 奖励 +2</li>
+<li><strong>评估与加权</strong>：将这些奖励作为“权重”，赋予对应的动作序列。\
+  如果某个动作获得了高奖励（正权重），我们就沿着梯度的方向<strong>推高</strong>该动作的生成概率；反之则<strong>压低</strong>。</li>
+<li>如果 R&gt;0（正结果）：顺着梯度方向$ ∇_θ $更新 → <strong>增加</strong>该动作概率。</li>
+<li>如果 R&lt;0（负结果）：逆着梯度方向$ ∇_θ $更新 → <strong>抑制</strong>该动作概率。</li>
+<li><strong>拟合</strong>：利用可导的概率函数构建代理损失（如 PPO 中的 Clip Loss），将“奖励权重”通过概率梯度传导回模型参数。</li>
+</ul>
+<h2 id="actrpoppo">四、升级：AC→TRPO→PPO</h2>
+<p>从 <strong>AC</strong> 到 <strong>TRPO</strong> 再到 <strong>PPO</strong>，强化学习算法的演进主线始终锁定在两大核心痛点上：<strong>“如何把梯度方差降到最低（估计更准）”</strong> 与 <strong>“如何约束策略更新步长（训练更稳、支持样本多轮复用）”</strong>。</p>
+<ol>
+<li>REINFORCE → AC (Actor-Critic)
+   * <strong>核心升级点</strong>：<strong>解耦策略与评分，用优势函数替代全轨迹累积回报，****<u>降低方差</u></strong>
+   * **价值网络（Critic / Baseline）：**引入神经网络拟合状态价值 <span class="math-inline">\(V\_\phi(s)\)</span>，用于优势函数
+   * **时序差分误差（TD-Error）：**利用 Bellman 展开，用单步或多步 TD 误差 <span class="math-inline">\(\delta_t = r_t + \gamma V(s\_{t+1}) - V(s_t)\)</span> 近似优势函数 <span class="math-inline">\(A(s, a)\)</span>，实现低方差的在线/单步更新。</li>
+<li>Actor-Critic → TRPO
+   * <strong>核心升级点</strong>：引入 <strong><u>重要性采样 </u></strong><u>与 </u><strong><u>信任域（Trust Region）</u>****硬约束防止“策略崩溃”</strong>。
+   * **重要性采样（IS）：**引入概率比率 <span class="math-inline">\(r_t(\theta) = \frac{\pi\_\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \\)</span>，打破严格 On-Policy 限制，让同一批采集的数据可以多次复用更新。
+   * **KL 散度硬约束：**施加 <span class="math-inline">\(\mathbb{E}\[D\_{\text{KL}}(\pi\_{\theta\_{\text{old}}} ,\Vert{}, \pi\_\theta)] \le \delta \\)</span>，从理论上限制新旧策略分布的偏移幅度，根治了“步长稍大策略就瞬间坍缩”的顽疾。
+   * <strong>代价</strong>：依赖二阶优化（Fisher 矩阵与共轭梯度），大模型场景下显存与算力无法承受。</li>
+<li>TRPO → PPO-Clip（核心：去二阶，又稳又快）
+   * <strong>核心升级点</strong>：放弃昂贵的二阶优化与硬约束，用 <strong>一阶标量剪裁（Clip）</strong> 逼近信任域效果。
+   * <strong><u>广义优势估计（</u></strong><a href="#LLPCl"><strong><u>GAE</u></strong></a>**<u>）</u>****：**兼具 TD-Error 的低方差和 MC 的低偏差
+   * **<u>一阶标量剪裁</u>****：**直接在损失函数中施加 <span class="math-inline">\(\text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\)</span>，无需显式二阶计算即可约束重要性采样比率。动作再好也不准无限放大，动作再差也不准过度打压。
+   * <strong>悲观下界（</strong><em><strong>min</strong></em>** 机制）：**</li>
+</ol>
+<p><span class="math-inline">\(\mathcal{L}^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min \left( r_t(\theta) \hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}\_t \right) \right]\)</span></p>
+<h2 id="reward-gae">五、评价指标——从 Reward 到 GAE</h2>
+<p>在强化学习（RL）中，智能体（Agent）的学习过程本质上是一个不断“试错”并根据反馈“修正”策略的过程。这个反馈机制的核心，就是如何定义和计算“奖励”。</p>
+<p>:::warning</p>
+<ul>
+<li><strong>奖励（Reward）：</strong> 时刻 <span class="math-inline">\(t\)</span> 的即时反馈（短视）。</li>
+<li><strong>回报（Return/Gain）：</strong> 未来累计折扣奖励 <span class="math-inline">\(G_t = \sum \gamma^k r\_{t+k+1}\)</span>（长远）。</li>
+<li><strong>价值（Value）：</strong> 回报的期望值 <span class="math-inline">\(V(s)\)</span>，预判考试的“估分员”。</li>
+<li><strong>优势函数（Advantage Function）</strong>：个动作比“平均水平”好多少？<span class="math-inline">\(A(s, a) = Q(s, a) - V(s)\)</span></li>
+<li><strong>广义优势估计（GAE）</strong>：偏差与方差的终极平衡</li>
+</ul>
+<p>:::</p>
+<h3 id="reward">奖励 (Reward)</h3>
+<ul>
+<li><strong>定义</strong>：在 t_ _时刻，智能体处于状态$ s_𝑡 <span class="math-inline">\(，执行动作\)</span> a_t <span class="math-inline">\(后，环境反馈的瞬时信号\)</span> r_t $。</li>
+<li><strong>特性</strong>：它是<strong>短视</strong>的，只代表当下的好坏，不代表长远的输赢。</li>
+<li><em>例子</em>：下围棋吃掉对方一颗子（<span class="math-inline">\(r_t=+1\)</span>），但可能因此陷入包围圈导致输棋。</li>
+</ul>
+<h3 id="return">回报（Return，也叫累计奖励）</h3>
+<ul>
+<li><strong>定义</strong>：<u>从 </u><span class="math-inline">\(t\)</span><u> 时刻开始，直到轨迹结束的实际总分</u> → 即<strong><u>未来累计折扣奖励</u></strong><span class="math-inline">\(G_t\)</span></li>
+<li><strong>特性</strong>：为了体现“落袋为安”的思想以及数学上的收敛性，通常会对未来的奖励进行折扣。</li>
+<li><strong>参数</strong><span class="math-inline">\(γ∈(0,1)\)</span>：折扣因子。γ 越接近 0 越短视，越接近 1 越看重长远。</li>
+</ul>
+<p><span class="math-inline">\(G_t=r\_{t+1}+\gamma r\_{t+2}+\gamma^2r\_{t+3}+\cdots=\sum\_{k=0}^\infty\gamma^kr\_{t+k+1}\)</span></p>
+<ul>
+<li><strong>优缺点</strong>：</li>
+<li><strong>无偏差 (Unbiased)</strong>：这是真实发生的收益。</li>
+<li><strong>高方差 (High Variance)</strong>：一局游戏路径很长，中间随机因素太多，导致<span class="math-inline">\(G_t\)</span>波动极大，训练难以收敛。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E3%80%91%E5%9B%9E%E6%8A%A5%EF%BC%88%E7%B4%AF%E8%AE%A1%E5%A5%96%E5%8A%B1%EF%BC%89.png" /></p>
+<p><strong>如何计算</strong>Return <span class="math-inline">\(G_t\)</span><strong>→ 反向迭代并计算</strong></p>
+<ul>
+<li>引入折扣因子γ，根据经验数据存储，从最后一个状态位置开始计算回报，反向迭代计算</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E3%80%91%E5%8F%8D%E5%90%91%E8%BF%AD%E4%BB%A3%E5%B9%B6%E8%AE%A1%E7%AE%97%E5%9B%9E%E6%8A%A5G.png" /></p>
+<h3 id="value-function">价值函数 (Value Function)</h3>
+<p><strong>背景：</strong>策略$ π <span class="math-inline">\(负责“考试”，单纯看\)</span> r_t <span class="math-inline">\(太短视，单纯看回报\)</span> G_t <span class="math-inline">\(需要等到游戏结束（且方差大），有**滞后性**。我们需要一个“**估分**”模型来预测未来折扣累积回报（Return\)</span> G_t $）</p>
+<ul>
+<li><strong>状态价值函数</strong><span class="math-inline">\(V_π(s)\)</span><strong>：衡量当前状态的价值（当前卷面估分）</strong></li>
+<li><strong>解释</strong>：在状态 s 下，如果按照策略 π 继续玩下去，<strong>平均</strong>能拿多少分？</li>
+<li><strong>角色</strong>：通常作为 <strong>Baseline</strong>（基准线），用于判断某个动作是否超出了平均水平。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764250924723-b37f8966-e09f-4227-852e-cfe3944f663a.png" /></p>
+<ul>
+<li><strong>动作价值函数</strong><span class="math-inline">\(Q_π(s,a)\)</span>** ****：衡量动作的好坏（改某道题后的卷面估分）**</li>
+<li><strong>解释</strong>：在状态 s 下，强制采取动作 a，之后按照策略 π 继续玩下去，<strong>平均</strong>能拿多少分？</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764250800498-61585f58-26ca-46a9-93ca-eea44bf5f606.png" /></p>
+<h3 id="actor-critic">优势函数 (Actor-Critic 的核心)</h3>
+<p>为了结合 Q 和 V 两种方法的优点，我们引入了优势函数：</p>
+<p><span class="math-inline">\(A(s,a)=Q(s,a)−V(s)\)</span></p>
+<p>优势函数$ A(s, a) <span class="math-inline">\(衡量的是：**在当前状态 **\)</span> s <span class="math-inline">\(** 下，采取特定动作 **\)</span> a $** 相比于遵循当前策略的“平均表现”，到底好出多少（<strong><strong>相对收益</strong></strong>）**</p>
+<ul>
+<li>若$ A&gt;0 $：该动作优于平均，增加其概率。</li>
+<li>若$ A&lt;0 $：该动作劣于平均，降低其概率。</li>
+<li>统计性质：在当前策略下，优势函数的期望严格为零：<span class="math-inline">\(\mathbb{E}\_{a \sim \pi(s)} \[A(s, a)] = 0\)</span>。</li>
+</ul>
+<blockquote>
+<p><strong><mark>为什么需要优势函数？</mark></strong></p>
+<p>既然 <span class="math-inline">\(Q(s, a)\)</span> 已经能衡量动作的好坏，<span class="math-inline">\(V(s)\)</span> 也能衡量状态的价值，为什么策略优化（Actor-Critic / PPO）不直接拿$ Q(s, a) <span class="math-inline">\(或回报\)</span> G_t <span class="math-inline">\(来更新策略，都高度依赖优势函数\)</span> A $来指导策略更新？</p>
+<p>引入优势函数的好处：</p>
+<ol>
+<li>减小方差（Baseline 作用）：传统 PG 更新策略时使用的是整条轨道的累积回报$ G_{t}  <span class="math-inline">\(。由于环境具有随机性，\)</span> G_{t}  <span class="math-inline">\(的波动（方差）往往非常大，导致训练不稳定、收敛缓慢。 减去\)</span> V(s) $后，不改变梯度更新的期望方向，但把原本随意的奖励减去了平均水准，<strong>显著降低了策略梯度估计的方差</strong>，让学习过程更平稳。</li>
+<li>区分动作的相对好坏（聚焦“相对优势”），有正有负，奖罚分明；</li>
+</ol>
+</blockquote>
+<p>在实际计算中，由于<span class="math-inline">\(Q(s,a)\)</span>未知，通常有两种估计方法：**第一种是用单步或多步的“时序差分（TD）目标值”来近似代替 **<span class="math-inline">\(Q(s, a)\)</span>；**第二种是直接用蒙特卡洛（MC）采样的真实累积回报 **<span class="math-inline">\(G\_{t}\)</span><strong>来作为</strong><span class="math-inline">\(Q(s, a)\)</span><strong>的无偏估计</strong>。</p>
+<h4 id="td">单步 TD 误差（最省参数，偏差较大）</h4>
+<p>利用<u>贝尔曼方程</u>，我们可以用“<mark>当前奖励 + 下一状态的 V 值</mark>”来近似代替 <span class="math-inline">\(Q(s, a)\)</span>：</p>
+<p><span class="math-inline">\(Q(s_t, a_t) \approx r_t + \gamma V(s\_{t+1})\)</span></p>
+<p>代入优势函数 <span class="math-inline">\(A(s_t, a_t) = Q(s_t, a_t) - V(s_t)\)</span> 后，得到：</p>
+<p><span class="math-inline">\(A(s,a) = r_t + \gamma V(s\_{t+1}) - V(s_t) = \delta_t\)</span></p>
+<ul>
+<li><strong>做法</strong>：**只训练一个神经网络（Critic）来预测 **<span class="math-inline">\(V(s)\)</span>。在计算优势时，直接用实测的$ r_{t} <span class="math-inline">\(、\)</span> s_{t+1} <span class="math-inline">\(和网络输出的\)</span> V(s) <span class="math-inline">\(、\)</span> V(s+1) <span class="math-inline">\(拼出\)</span> \delta _{t} $。</li>
+<li><strong>优缺点</strong>：方差极低（因为只看了一步），但由于 <span class="math-inline">\(V(s\_{t+1})\)</span> 是网络预测的“近似值”，所以偏差（Bias）较大。特别是在训练的早期阶段，Critic 网络的参数尚未收敛，导致估计不准确。</li>
+</ul>
+<h4 id="87">蒙特卡洛采样 <span class="math-inline">\(G\_{t}\)</span>（无偏，但方差极大）</h4>
+<p>在策略梯度（如 REINFORCE）中，我们等到整条轨迹（Episode）结束，直接计算出从 t 时刻到结束的真实累积回报：</p>
+<p><span class="math-inline">\(Q(s_t, a_t) ≈ G_t =  \sum\_{l=0}^{T-t-1} \gamma^l r\_{t+l}\)</span></p>
+<p>代入优势函数后得到：</p>
+<p><span class="math-inline">\(A(s\_{t},a\_{t})\approx G\_{t}-V(s\_{t})\)</span></p>
+<ul>
+<li><strong>做法</strong>：依然只需要训练一个预测** **$ V(s) <span class="math-inline">\(的网络，但优势函数中的\)</span> Q <span class="math-inline">\(直接用回放缓存（Replay Buffer）里实际拿到的总分\)</span> G_t $代替。</li>
+<li><strong>优缺点</strong>：它是$ Q <span class="math-inline">\(的**无偏估计**（绝对真实），但由于环境和策略的随机性随着时间步累积，\)</span> G_t $的<strong>方差极大</strong>，会导致神经网络极难收敛。</li>
+</ul>
+<h4 id="gae">广义优势估计（GAE）（终极解决方案）</h4>
+<p>为了融合前两者的优点（既不想像单步 TD 偏差那么大，也不想像 MC 方差那么大），现代算法（如 PPO）几乎<strong>100% 采用 <strong><code></strong>GAE</strong></code>****。</p>
+<p>GAE 的核心思想是将<strong>多步 TD 误差进行指数加权平均</strong>。它引入了一个衰减超参数 <span class="math-inline">\(λ∈\[0,1]\)</span>：</p>
+<ol>
+<li>首先计算每一单步的 TD 误差：<span class="math-inline">\(\delta_t = r_t + \gamma V(s\_{t+1}) - V(s_t)\)</span></li>
+<li>然后利用$ λ <span class="math-inline">\(对未来所有步的\)</span> \delta <span class="math-inline">\(进行衰减求和，得到 t 时刻的优势函数估计值\)</span> {A}_t^{\mathrm{GAE}} $：</li>
+</ol>
+<p>$ \begin{aligned}
+\hat{A}<em>t^{\mathrm{GAE}(\gamma, \lambda)} &amp;= \sum</em>{l=0}^\infty (\gamma\lambda)^l\delta_{t+l} \
+&amp;=\delta_{t}+(\gamma \lambda)\delta_{t+1}+(\gamma \lambda)^2\delta_{t+2}+...
+\end{aligned} $</p>
+<ul>
+<li><strong>为什么厉害</strong>**：**</li>
+<li>当$ \lambda=0 $时，<code>GAE</code>退化成<strong>方案一（单步 TD）</strong>，低方差高偏差。</li>
+<li>当$ \lambda=1 $时，<code>GAE</code>退化成<strong>方案二（蒙特卡洛）</strong>，高方差低偏差。</li>
+<li>
+<p>通过调节$ λ $⁠（通常取 0.95），可以在方差和偏差之间找到完美的平衡点。</p>
+</li>
+<li>
+<p>**实现技巧：<strong>在代码中，GAE 的计算通常采用</strong>从后往前（倒序）**的动态规划方式循环计算，效率极高：</p>
+</li>
+</ul>
+<p><span class="math-inline">\(^{A}\_{t}^{GAE}=\delta *{t}+(\gamma \lambda )^{A}*{t+1}^{GAE}\)</span></p>
+<p>这使得我们可以在$ O(N) $的时间内计算出一条轨迹上所有时刻的优势值。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1793710901777-8ddce133-cc0d-481b-98b5-8215588fbe88.png" /></p>
+<h3 id="_5">奖励、回报、价值的关系❓</h3>
+<p>奖励（Reward）、回报（Return）和价值（Value）<strong>三者</strong>的关系如图所示。需要注意的是，此处假设折扣因子<code>γ=1</code>。</p>
+<ol>
+<li><strong>奖励</strong>（Reward）：即时奖励，是在某一状态下获得的局部收益或<strong>短期</strong>收益。</li>
+<li><strong>回报</strong>（Return）：未来回报，是从当前状态st开始计算，之后所有奖励的累积和，即未来的<strong>总收益</strong>。</li>
+<li><strong>价值</strong>（Value）：价值是回报的<strong>期望</strong>值，即在所有可能的轨迹中，回报乘以其发生概率后的加权平均值，表示在平均情况下的未来总收益。它衡量当前动作（Token或词）的选择质量及其后续可能动作的潜在影响，通常由单独的价值网络进行估计。 </li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E3%80%91%E5%A5%96%E5%8A%B1%E3%80%81%E5%9B%9E%E6%8A%A5%E3%80%81%E4%BB%B7%E5%80%BC%E7%9A%84%E5%85%B3%E7%B3%BB.png" /></p>
+<h2 id="_6">六、强化学习算法分类与范式</h2>
+<h3 id="on-policy-vs-off-policy">On-policy vs Off-policy</h3>
+<p>同策略（On-policy）、异策略（Off-policy）最关键的在于 responses 采集的模型不同（<mark>采样策略与更新策略是否一致</mark>）</p>
+<p>具体来说，</p>
+<ul>
+<li><strong>同策略（On-policy）</strong>：<u>当行为策略与目标策略</u><strong><u>相同</u></strong><u>时</u>，称为同策略学习。也就是说，智能体根据当前策略选择动作，并利用这些经验来更新当前策略，两者是<strong>同一个版本</strong>的策略。策略更新后数据立即废弃，需要重新采样。\
+  如图所示，在同策略下，行为策略和目标策略都是<span class="math-inline">\(\pi\_{\theta}\)</span>。本质上是同一个策略（模型），为了便于理解和对比，图中绘制了两个策略的示意图。例如，策略梯度方法和REINFORCE算法都是典型的同策略算法。</li>
+<li><strong>异策略（Off-policy）</strong>：<u>当行为策略与目标策略</u><strong><u>不同</u></strong><u>时</u>，称为异策略学习。智能体可以使用某种策略进行探索，但学习（训练）和优化的是<strong>另一种</strong>策略，两者属于不同版本（或不同类型）的策略。<u>支持数据复用。</u>\
+  例如，Q-learning、DQN等算法是典型的异策略算法，尽管可能使用Ɛ-贪婪策略进行探索，但最终学习的是最优策略。</li>
+</ul>
+<h3 id="online-rl-vs-offline-rl">Online RL vs Offline RL</h3>
+<p>在线强化学习（Online RL）和离线强化学习（Offline RL），最关键的在于 preference signal 采集的模式不同（<mark>是否与环境有交互</mark>）</p>
+<p>具体来说，</p>
+<ul>
+<li><strong>在线强化学习（Online RL）</strong>：在训练过程中，<u>策略持续与环境</u><strong><u>交互</u></strong><u>并收集经验</u>，训练数据源源不断地动态生成，目标策略也在通过训练不断进化。</li>
+<li><strong>离线强化学习（Offline RL）</strong>：又称批量强化学习（Batch RL），有时也称为完全异策略强化学习（Fully Off-policy RL）。在训练过程中，智能体完全<strong>不与环境交互</strong>，而是在一个<u>与线上环境隔离</u>的环境中进行训练，仅依赖预先收集的数据。这些数据可能来源于历史记录、其他策略的积累，或是模拟环境生成的样本。 </li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E3%80%91%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E8%AE%AD%E7%BB%83%E8%8C%83%E5%BC%8F%E7%9A%84%E5%AF%B9%E6%AF%94.png" /></p>
+<h3 id="_7">基于价值 🆚 基于策略</h3>
+<p>根据<strong>学习对象</strong>的不同：分为基于价值（Value-Based）、基于策略（Policy-Based）以及演员-评委（Actor-Critic）方法。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>方法</strong></th>
+<th style="text-align: left;"><strong>基于价值 (Value-Based)</strong></th>
+<th style="text-align: left;"><strong>基于策略 (Policy-Based)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>核心函数</strong></td>
+<td style="text-align: left;"><mark>价值函数</mark> <span class="math-inline">\(Q(s,a)\)</span>→ <mark>联合概率</mark></td>
+<td style="text-align: left;"><mark>策略函数</mark> <span class="math-inline">\(π(a∥s)\)</span>→ <mark>条件概率</mark></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>动作选择</strong></td>
+<td style="text-align: left;">确定性 (<mark>argmax</mark>) + 人为探索 (<em>ϵ</em>-greedy)</td>
+<td style="text-align: left;">随机性 (根据概率<mark>抽样</mark>)，自带探索</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>输出内容</strong></td>
+<td style="text-align: left;"><u>动作的价值数值</u></td>
+<td style="text-align: left;"><u>动作的概率分布</u></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>适用场景</strong></td>
+<td style="text-align: left;">离散动作空间 (如上下左右)</td>
+<td style="text-align: left;">连续动作空间 (如机械臂力矩) 或 随机策略</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>代表算法</strong></td>
+<td style="text-align: left;">Q-Learning, DQN</td>
+<td style="text-align: left;">REINFORCE, PPO</td>
+</tr>
+</tbody>
+</table></div>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0%E5%9F%BA%E7%A1%80%E3%80%91%E5%9F%BA%E4%BA%8E%E4%BB%B7%E5%80%BCvs%E5%9F%BA%E4%BA%8E%E7%AD%96%E7%95%A5.png" /></p>
+<hr />
+<p><strong>训练目标与 Loss</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>特性</strong></th>
+<th style="text-align: left;"><strong>基于价值 (Value-Based)</strong></th>
+<th style="text-align: left;"><strong>基于策略 (Policy-Based)</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>训练目标</strong></td>
+<td style="text-align: left;"><strong>逼近真实价值</strong>（回归）</td>
+<td style="text-align: left;"><strong>最大化期望回报</strong>（期望累计折扣奖励）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>优化方式</strong></td>
+<td style="text-align: left;"><strong>最小化误差 (Regression)</strong>   通过梯度下降最小化预测值与目标值之间的差距。</td>
+<td style="text-align: left;">**梯度上升 (Gradient Ascent)   **通常取负做梯度下降，增加高回报动作的概率</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Loss 函数</strong></td>
+<td style="text-align: left;">**时序差分误差 (TD Error) 的均方差   **<span class="math-inline">\(L = \mathbb{E}\[(y_t - Q(s, a))^2]\)</span></td>
+<td style="text-align: left;"><strong>策略梯度损失 (Policy Gradient Loss)</strong>   <span class="math-inline">\(L = - \mathbb{E}\[\log \pi(a|s)·R(\tau)]\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>直观理解</strong></td>
+<td style="text-align: left;">我看现在的 Q 值准不准，不准就修一下，让它更接近现实。</td>
+<td style="text-align: left;">如果这局赢了（$ G_t $大），就拼命增加刚才做过动作的概率；输了就减少。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注：</strong> 现在的很多前沿算法（如 <strong>Actor-Critic</strong>）是两者的结合体：既有一个网络输出策略（Actor），又有一个网络给动作打分（Critic）来辅助训练。</p>
+<h2 id="rl-for-llms">七、RL for LLMs</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767076444308-88784982-0bdf-48ae-b3ad-86eb92c65271.png" /></p>
+<p>**如何将大模型的生成过程建模为一个强化学习问题？ **</p>
+<p><strong><mark>A：马尔可夫决策过程（MDP）框架</mark></strong></p>
+<ul>
+<li>状态（State）： 当前已生成的 Token 序列（Prompt + Context）。</li>
+<li>动作（Action）： 词表（Vocab）中下一个 Token 的采样。</li>
+<li>状态转移（Transition）： 拼接新 Token 形成新序列。</li>
+<li>奖励（Reward）： 判别模型（RM）给出的标量评分。</li>
+</ul>
+<p>具体来说，</p>
+<p>MDP 是一个用于建模决策的概率框架，在该框架下，LLM 的生成过程被拆解为以下 5 个要素 <span class="math-inline">\((S,A,P,R,γ)\)</span>：</p>
+<ol>
+<li><strong>观察状态 (</strong><span class="math-inline">\(S_t\)</span><strong>)</strong>：模型读取当前的 Prompt 和已生成的文本。</li>
+<li><strong>执行动作 (</strong><span class="math-inline">\(A_t\)</span><strong>)</strong>：模型根据策略<span class="math-inline">\(a_t \sim \pi\_{\theta}(·|s_t)\)</span>（即模型的参数权重）从词表中采样下一个 token。这里动作是有限集合，大小为词表大小（Vocab Size）</li>
+<li><strong>状态转移 (</strong><span class="math-inline">\(S_t→S\_{t+1}\)</span><strong>)</strong>：将选中的 token 拼接到原文末尾，形成新的状态。</li>
+<li><strong>获得奖励 (</strong><span class="math-inline">\(R\)</span><strong>)</strong>：(在 RL 训练时) 根据生成的质量获得正向或负向反馈（Scalar Reward），利用 PPO 等算法更新模型参数 π，以便在未来遇到类似状态时选择能获得更高奖励的动作（token）。</li>
+<li>折扣因子 (<span class="math-inline">\(γ)\)</span>：衡量未来奖励对当前决策的重要性。在文本生成中通常设为 1，意味着生成的每一个词对最终句子的质量都很重要。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="The MDP formulation used for RL" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767078915491-70bbb0a7-3587-4133-b4b3-385bdc10d697.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="qoE4-m3SYZ7DAArZ.html">Prompt Engineering</a></span><span><a href="QqlmVjQLjW4Gc.html">下一篇：2 策略梯度 PG</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

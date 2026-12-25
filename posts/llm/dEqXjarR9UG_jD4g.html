@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>OpenAI o1 / OSS · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 前沿模型</p>
+<h1 class="title">OpenAI o1 / OSS</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-23<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>前沿模型</p>
+<article class="article"><h1 id="o1">o1</h1>
+<p>:::info
+o1 reasoning model</p>
+<ul>
+<li>推理模型可以非常准确地解决可验证的任务（verifiable），比如数学和编程任务。</li>
+<li>推理模型解决这些问题的方法与传统 LLM 的方法截然不同，long-cot thinking</li>
+</ul>
+<p>:::</p>
+<p>:::info
+关键组件：</p>
+<ul>
+<li>可验证奖励的强化学习（RLVR）：将验证结果用作使用强化学习进行训练的奖励信号。有很多不同的方法可以实现这个思路 https://youtu.be/6PEJ96k1kiw</li>
+<li>更多推理时间计算（即推理时间扩展）：思维链和解码。推理模型使用的长思维链是一种宽泛的推理轨迹，以详细的方式解决问题，并包含各种复杂的推理行为（例如，回溯和自我优化）；结合并行解码，通过 voting、Best-of-N 或拒绝采样 提供奖励/反馈，从而进行自我优化。</li>
+</ul>
+<p>:::</p>
+<p>北京时间 9 月 13 日午夜，OpenAI 正式公开一系列 o1 大模型，在数理类benchmark上表现突出。包括o1-preview和o1-mini系列模型r</p>
+<ul>
+<li><code><mark>o1-mini</mark></code>, 擅长编程的更快、更便宜的推理模型。<code><mark>o1-mini</mark></code> 成本比 <code><mark>o1-preview</mark></code> 低 80%。</li>
+</ul>
+<p><strong>性能表现</strong></p>
+<ul>
+<li>GPT-3.5 早期用代码数据+RLHF 实现了性能突破，GPT 4o 则在多模态的输入处理上表现出色，而 o1 用思维链+树搜索打开新局面，在复杂推理任务上的能力有了显著提升。</li>
+<li>o1擅长解决复杂问题，尤其是编码、数学、科学<strong>远超GPT-4o</strong>。<strong>复杂逻辑推理能力获得极大提升</strong>，o1会花更长时间思考，给大模型带来了<strong>自我反思与错误修正能力</strong>。</li>
+<li>相比于之前的 ChatGPT 4o，o1 在数学和编程任务上的表现要强 5 倍。它在竞争性编程中排名第 89 位，在美国著名的数学奥林匹克资格赛中名列前 500 名，并在物理、生物和化学基准测试中超越了人类博士级的准确度。</li>
+<li>数学性能提升，带动代码、推理、规划能力提升，未来可能会在 agent 场景突破上限。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377598718-b872914d-38ef-43a2-ab6c-328867a92f8c.png" /></p>
+<ul>
+<li>在数据分析、编码和数学等需要大量推理的类别中，O1-preview比gpt- 40要好得多。然而，对于一些自然语言任务来说，写作和文本编辑，o1并不是首选，这表明它并不适合所有用例。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377598812-52355e0d-ce1c-41a8-9181-7da38f88978d.png" /></p>
+<h2 id="o1_1">o1 意义</h2>
+<p>OpenAI o1 是大模型技术领域的一个<strong>巨大突破</strong>，除了<strong>复杂逻辑推理能力</strong>获得极大提升外，还有：</p>
+<ol>
+<li>o1 给大模型带来了<strong>自我反思与错误修正</strong>能力</li>
+<li>GPT-4 逐字输出token, 句子较长时, 难免出现幻觉, 中间 token 有误,但模型<strong>无法纠正前面的错误</strong>, 还是将错就错</li>
+<li>o1 的思考体现在 生成 <strong>hidden COT</strong> 过程中, 能<strong>发现并纠正</strong>之前的错误, 这对<strong>长链思考</strong>及<strong>复杂任务</strong>非常重要</li>
+<li>inference-time Scaling Law：这标志着一种范式转变：从快速、直接的反应（**系统 1 **）转向缓慢、深思熟虑、多步骤的推理时计算（<strong>系统 2</strong>）。</li>
+<li>o1可能会引发“安全对齐”新的范式: 安全能力比GPT 4o强很多</li>
+<li>大概用了类似 Anthropic 的“AI宪法”的思路，给定一些安全守则，指明哪些行为能做，哪些不能做</li>
+<li>可能引发安全对齐新模式：先把模型的逻辑推理能力加强，然后采取类似“AI宪法”思路</li>
+<li>“强化学习+LLM”的领域泛化能力，可能不局限于理科领域</li>
+<li>强化学习适合解决 <strong>Reward比较明确</strong>的复杂问题，典型: 数理化、Coding等有标准答案的学科，所以很多人会质疑o1是否能泛化到更宽的领域</li>
+<li>OpenAI可能已经找到了一些非数理学科的Reward定义方法，并将这个方法通过RL拓展到更多领域。</li>
+</ol>
+<h2 id="o1_2">o1 技术原理</h2>
+<p>OpenAI o1 将推理建模为树搜索，使用奖励模型引导搜索过程，并在发现错误路径时进行回溯。允许模型选择其当前的动作（继续、回溯、反思、终止），并通过奖励模型的反馈来指导模型的学习，大大提升了在解决复杂任务中的表现。不过实现起来较为困难！</p>
+<p>o1 的特点是在回答之前会思考 —— 它可以在响应用户之前产生一个很长的内部思维链（Hidden COT）。不过这个长思维链是隐藏的，如果你试图套话 o1，复述出完整的内部思维过程，即全部原始reasoning tokens，那有可能收到警告甚至被撤销 o1 的使用资格。o1思维过程就是其他模型最好的训练数据，所以OpenAI不想这些宝贵数据被别的公司扒走。</p>
+<ul>
+<li>思维链逻辑能力内化：「通过<code><mark>强化学习</mark></code>，o1 学会了磨练其<code><mark>思维链</mark></code>并改进策略」-- <a href="https://www.youtube.com/watch?v=3k89FMJhZ00">YouTube</a></li>
+<li>两个关键词是：强化学习（RL）和思维链（CoT）。</li>
+<li>RLHF+CoT中，CoT token 也会被输入到<code><mark>奖励模型</mark></code>中来获得分数，更新LLM，从而实现更好的对齐；而在传统的RLHF中，输入只包含提示词和模型响应。</li>
+<li>相对复杂的、类似AlphaGo的MCTS树搜索</li>
+<li>self-play：<a href="https://mp.weixin.qq.com/s/zyAHcigtI2fEFN3TKQBb6A">OpenAI o1 强化学习背后的自博弈（Self-play）方法介绍</a></li>
+<li>COT是线性的不假，但这是产出结果，不代表内部思考过程就一定是线性的，靠线性思维推导过程很难解决复杂问题，树形结构几乎是不可避免的。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377598807-7e20be28-e60a-4009-b1bb-bdc2b5abc6e4.png" /></p>
+<h2 id="o1-vs-gpt4o-vs-cot">o1 vs. GPT4o vs. cot</h2>
+<ul>
+<li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1fxof45/its_not_o1_its_just_cot/?rdt=38456">It's not o1, it's just CoT</a></li>
+</ul>
+<p>o1 不仅仅是嵌入Long CoT 的 LLM，通过强化学习，o1 学会磨练其思路链并改进其使用的策略。它学会识别和纠正错误。它学会将棘手的步骤分解为更简单的步骤。它学会在当前方法不起作用时尝试不同的方法。这个过程极大地提高了模型的推理能力。</p>
+<p>下面展示了 OpenAI 博客上o1-preview的隐藏推理链，体现 o1 的思维链与经典 GPT4o 的不同之处</p>
+<p><a href="https://openai.com/index/learning-to-reason-with-llms/#chain-of-thought"><u>https://openai.com/index/learning-to-reason-with-llms/#chain-of-thought</u></a></p>
+<p><u></u></p>
+<ul>
+<li>o1 比 4o 方向重要:</li>
+<li>4o 本质是不同模态的大一统, 对于模型智力水平帮助不大; 4o 做不了复杂任务, 指望图片、视频数据大幅提升智力水平不太可能, 4o 弥补的是大模型对多模态世界的感知能力, 而不是认知能力, 后者还是需要LLM文本模型</li>
+<li>o1 本质是探索AGI还能走多远; 认知提升的核心在于复杂逻辑推理, 能力越强, 解锁复杂应用场景越多, 大模型天花板越高, 提升文本模型的逻辑推理能力是最重要的事情, 没有之一</li>
+<li>o1 的本质是 <strong>CoT等复杂Prompt的 自动化</strong>:</li>
+<li>CoT 背后的树形搜索空间，组合爆炸, 人工编写CoT不可行, 需要仿照AlphaGo的MCTS（蒙特卡洛树搜索）+强化学习, 让LLM快速找到CoT路径</li>
+<li>复杂问题上, 推理时间成本不是问题, 总会解决, 真正的问题是效果</li>
+</ul>
+<h2 id="_1">重点关注问题</h2>
+<ol>
+<li><strong>推理范式的演进</strong>：大模型如何从简单的模式匹配走向深度推理？System 1（快思考）和System 2（慢思考）的整合机制是什么？</li>
+<li>o1模型通过思维链技术(Chain of Thought, CoT)，在回答复杂问题时能够逐步解释每一步的推理过程，这种逐步推理的方式使得o1在处理逻辑推断、数学问题解决或编程等结构化任务时，能够展现出更接近人类的推理能力。</li>
+<li><strong>基于搜索与蒙特卡洛树的推理优化</strong>：蒙特卡洛树搜索(MCTS)等方法如何提升模型的推理能力？推理过程的可靠性如何保证？</li>
+<li><strong>基于强化学习的大模型优化</strong>：强化学习如何培养模型的推理能力？自我对弈(self-play)等机制的作用是什么？</li>
+<li>o1采用了自我对弈强化学习技术，通过不断自我对弈来优化模型的策略和决策，结合了Generator（生成器）和Verifier（验证器）系统，通过Actor-Critic形式进行强化学习，并利用TD-error（时间差分误差）进行参数更新。- 自博弈（Self-play）强化学习-调研</li>
+<li><strong>思维链方法与内化机制</strong>：如何将外部提示的思维链转化为模型的内在能力？这一过程与人类认知学习有何异同？</li>
+<li><strong>自我改进与推理验证</strong>：模型如何通过自我验证和迭代优化提升推理能力？这种能力的边界在哪里？</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377598731-dd5266aa-6591-4ab6-98ff-bbffdd42757a.png" /></p>
+<h2 id="_2">创新点</h2>
+<p>OpenAI o1 运用的技术关键还是在于强化学习的**搜索<strong>与</strong>学习**机制，基于 <strong>LLM 已有的推理能力，迭代式的 Bootstrap 模型产生合理推理过程（Rationales) 的能力，并将 Rationales 融入到训练过程内，让模型学会进行推理，而后再运用足够强大的计算量实现 Post-Training 阶段的 Scaling</strong>。</p>
+<p><strong>仅靠 MCTS 无法让模型学会思考问题的关联，隐式自动化 CoT 的背后，是模型真正学会了合理的中间推理过程 Rationales</strong>。</p>
+<p>MCTS与STaR的结合: 传统的蒙特卡洛树搜索(MCTS)和强化学习(RL)方法被用于诱导模型生成合理推理过程，而非直接搜索答案。类似于STaR的扩展，o1使用RL和自我引导(Bootstrap)生成合理推理，将这些推理融入训练过程，从而使模型学会如何思考问题。</p>
+<ol>
+<li>模型学习的是产生合理推理的过程，MCTS 在其中的作用是**诱导合理推理过程的产生<strong>或</strong>构建相应的偏序对形成细粒度奖励信号，而非直接搜索过程和最终答案**。</li>
+<li>模型的 BootStrap 有助于构建新的高质量数据，并且新的 Rationales 数据促进了模型进一步提升能力。</li>
+</ol>
+<p>引入Critic Model: 面对复杂推理任务，模型引入了更强的Critic Model来提供准确的反馈，优化推理过程。这使得模型能够在更复杂的问题上实现更细粒度的监督和奖励。</p>
+<ul>
+<li><strong>基于强化学习的内化思维链学习</strong>：o1模型通过思维链式的问题拆解，能够不断验证和纠错，从而提高推理质量。</li>
+<li><strong>自我对弈强化学习</strong>：通过自我对弈的方式，模型在没有外部指导的情况下，通过不断尝试和错误来学习策略和优化决策，适用于需要策略和决策的任务。</li>
+</ul>
+<p>o1能够在回答之前深入思考问题。o1不再需要由用户输入复杂的COT提示词，而是通过强化学习的方式，将思维链内化之后进行持续训练。</p>
+<p>通过思维链式的问题拆解，模型可以不断验证、纠错，尝试新的方法，这一过程显著提升了模型的推理能力。</p>
+<p>o1的性能随着更多的强化学习（训练时间计算）和更多的思考时间（测试时间计算）而持续提高。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377598756-457d29c4-45c9-461f-9dea-862455a0fa0e.png" /></p>
+<h2 id="inference-scaling-law">Inference Scaling Law</h2>
+<p>OpenAI 最早提出了训练时的规模定律（train-time scaling laws），而这次洞察到推理时规模定律。</p>
+<p>预训练的scaling laws已受限，因为目前大多数 Web 文本的爬虫数据已经达到天花板，即便继续挖掘也不会再有数量级的增加。所以 GPT 4o 从多模态开始切入，试图通过视频、音频等数据量级的增长，提升 GPT 的能力进到下一 level。然而，坏消息是，<strong>视频数据似乎无法提高模型的推理能力</strong>——回想一下，推理是强大模型的首要关键能力。</p>
+<p>因此，OpenAI 对Scaling Law的重新定义：在 o1 模型引入了“推理时间计算”这一新的维度，这可能会改变我们对AI规模和性能关系的理解。<strong>OpenAI 发现，随着强化学习的增加（训练时间计算）和思考时间的增加（测试时间计算），o1 的性能会持续提高。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377599249-3d26d515-41b7-4b4a-8009-b513e854ae6e.jpeg" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377599352-6bf8890a-b201-4370-9f4c-6a4aabbeb61e.jpeg" /></p>
+<h2 id="_3">训练方式猜想</h2>
+<ul>
+<li><mark>自回归LLM面临的挑战</mark></li>
+<li>挑战一：预测下一 token 的目标是否足够？仅仅专注于预测下一个词会限制智能的潜力。为了得到更深层次的智能，可能需要不同的优化目标和学习范式。向系统 2 型推理的过渡（o1 可能就是一个例证）依赖于建立某种类型的世界模型并利用强化学习（奖励最大化），而不仅仅是最小化预测误差。</li>
+<li>第二个挑战则来自计算复杂性角度：LLM 运行时受到二次计算复杂性的约束。当 LLM 遇到多步数学难题时，这种约束会变得尤为明显。思维链却有望减轻这一限制。</li>
+<li>马尔可夫决策过程和过程奖励模型（PRM）是提升 LLM 推理能力的关键技术，通过策略优化和自我增强式训练实现推理过程的自我改进和优化。</li>
+<li><strong><mark>将 LLM 推理看作是马尔可夫决策过程（MDP） Q → {R} → A，策略控制动作选择，PRM 提供质量反馈</mark></strong><mark>。</mark>它允许模型自回归地生成迈向最终答案的顺序推理步骤，同时还通过在每个步骤采样多条路径来实现树结构以获得备选推理轨迹。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377599473-94c4b3be-60d4-4ec4-8b1d-bb88553cf460.png" /></p>
+<ul>
+<li>收集中间推理数据：为了模拟出高级推理能力，就需要**<mark>推理轨迹数据</mark><strong>，引出Self-Taught Reasoner（STaR）一种无需人类监督，有效的收集数据和提升 LLM 推理的方法。这个过程可能会用到</strong>蒙特卡洛树搜索（MCTS）**。<em>论文《</em><a href="https://arxiv.org/abs/2309.17179"><em>Alphazero-like tree-search can guide large language model decoding and training</em></a><em>》提出了一种将蒙特卡洛树搜索（MCTS）与 LLM 解码整合起来的方法，研究证明这种组合能够有效地引导推理，尤其是复杂的多步骤任务。</em></li>
+<li><strong>自我增强式训练</strong>：LLM基于policy进行生成；PRM进行评价。二者可以相互增强以实现自我提升</li>
+<li>**<mark>Stage1: PRM价值迭代</mark>****：**过程奖励模型在强化学习中通过对中间过程而非仅最终结果给予奖励，帮助代理（agent）优化行为策略，提高学习效率。这种模型通过即时反馈指导代理逐步学习最佳策略，适用于复杂任务的分阶段优化。</li>
+</ul>
+<blockquote>
+<p><em>论文《Let’s verify step by step》 研究了过程奖励模型，<strong><strong>训练方式一</strong></strong>：使用有标注的</em>_<strong>推理步骤数据集</strong><strong>进行训练。其训练通常涉及根据推理步骤的正确性优化一个</strong><strong>分类损失函数；</strong>_<em>训练方式二：将PRM视为一个可迭代价值函数（贝尔安方程-递归关系）——预测累积奖励，通过选择最佳动作指导推理过程</em></p>
+</blockquote>
+<pre><code>- **&lt;font style=&quot;background-color:#FBF5CB;&quot;&gt;Stage 2: LLM的策略迭代 → GRPO 策略&lt;/font&gt;****。**1、GRPO 通过将 KL 散度添加到损失函数中，确保策略更新不会过度偏离参考策略，从而提高训练稳定性和效率；2、GRPO 策略通过规范策略更新，确保训练过程的稳定性和效率，提升 LLM 的推理能力；3、归一化的优势函数（advantage function）是根据相对性能计算的，鼓励策略偏向在一组采样输出中表现更好的输出。此外，KL 正则化可确保更新后的策略与参考策略保持接近，从而提高训练稳定性和效率。
+- **&lt;font style=&quot;background-color:#FBF5CB;&quot;&gt;Stage 3: 推理优化&lt;/font&gt;****。**LLM 常用的方法是自回归，即根据之前的 token 逐一生成新 token。但是，对于推理任务，还必需更复杂的解码技术------&gt;解决方案1：**MCTS**。MCTS 可模拟多条推理路径/轨迹，形成树状结构，并根据奖励系统对其进行评估，选择预期奖励最高的路径。这允许模型在推理过程中探索更大范围的可能性，从而增加其获得最优解的机会。解决方案2：**原生思维链（NCoT）**，使LLM在无需外部提示词的情况下自动执行逐步式的结构化推理，既可以通过展开 MDP 来遵循顺序推理路径，也可以通过在每个状态下采样不同的推理步骤来探索多个轨迹（树状推理）
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377599542-ce5cb796-2fe4-4ed6-a836-67c6430620c5.png" /></p>
+<h2 id="_4">推理优化猜想</h2>
+<blockquote>
+<p><a href="https://mp.weixin.qq.com/s/SeKgWVt3e5Wa0J0dfl2o4g?poc_token=HE3p5GajsR06C-sYVa7M1VUdVIVmShuA1zwT6jW7">https://mp.weixin.qq.com/s/SeKgWVt3e5Wa0J0dfl2o4g?poc_token=HE3p5GajsR06C-sYVa7M1VUdVIVmShuA1zwT6jW7</a></p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377599788-e8302616-10e0-4131-80b1-8c3c51635976.png" /></p>
+<p>**o1模型的特点是在回答前进行思考，并不直接给出推理结果，响应用户之前会产生长串的内部思维链，生成不同的方法，进行验证尝试，有成功的，也有失败的，但不会展示给用户，就像是打草稿一样，直到得出答案，最后再丢弃草稿，以保持回答简洁，上下文干净。**这样的好处是既能进行复杂推理，又能保持对话的连贯和效率。也正是如此，为了区分内部推理使用的token与输入输出token，引入了推理token的概念，也就是“草稿”token，值得注意的是，这一token量可能会大大高于输入输出token数，进而带来很高的使用成本。</p>
+<p>**o1模型引入了推理标记（Reasoning Tokens）。**这些推理标记被用于进行“思考”，分解对提示的词理解，并考虑多种生成响应的方法。推理标记生成后，模型会将答案生成为可见的完成标记（Completion Tokens），并从其上下文中丢弃推理标记。</p>
+<h2 id="_5">参考资料</h2>
+<p>[1] <a href="https://openai.com/index/introducing-openai-o1-preview/">https://openai.com/index/introducing-openai-o1-preview/</a>\
+[2] <a href="https://openai.com/index/openai-o1-system-card/">https://openai.com/index/openai-o1-system-card/</a>\
+[3] <a href="https://platform.openai.com/docs/guides/reasoning">https://platform.openai.com/docs/guides/reasoning</a>\
+[4] <a href="https://zhuanlan.zhihu.com/p/719975188">https://zhuanlan.zhihu.com/p/719975188</a>\
+[5] <a href="https://mp.weixin.qq.com/s/JPfgF6UtgIYwWXwNQHOoqQ">https://mp.weixin.qq.com/s/JPfgF6UtgIYwWXwNQHOoqQ</a></p>
+<ul>
+<li>OpenAI o1大模型背后，更深层次的意义是什么</li>
+<li>Zhangchenyu OpenAI o1 技术研讨\
+  <a href="https://mp.weixin.qq.com/s/WHdMyGn5ipQ0RWqEi6_J_Q">https://mp.weixin.qq.com/s/WHdMyGn5ipQ0RWqEi6_J_Q</a></li>
+</ul>
+<p>第一个方案是张俊林写的，<a href="https://zhuanlan.zhihu.com/p/721952915">https://zhuanlan.zhihu.com/p/721952915</a>，系统的分析了O1可能的架构以及复现的方案。有一些有意思的观点，如<strong>O1应由多个模型构成</strong>、<strong>O1中RL的可能行为空间：“思考因子（Thought-Factor）”离散行为空间</strong>，虽然不一定正确，但是具备了探索的价值。</p>
+<p>第二个方案是上交大刘鹏飞老师团队复现的，这边做了一个翻译O1 复现之旅：战略进展报告 – 第一部分 （GPT4翻译[笑哭]有不清晰的地方可以参考原文<a href="https://github.com/GAIR-NLP/O1-Journey/blob/main/resource/report.pdf">https://github.com/GAIR-NLP/O1-Journey/blob/main/resource/report.pdf</a>），他们在开源模型和数据集上已经复现出了基本的效果提升。虽然没有提供完整的数据但是方案比较详尽，可复现性高。他们只是分享了初步的探索，后续会继续深入，相关进展会分享在github（<a href="https://github.com/GAIR-NLP/O1-Journey/">GitHub - GAIR-NLP/O1-Journey: O1 Replication Journey: A Strategic Progress Report – Part I</a>）中，感兴趣可以follow一下。</p>
+<p>生成式AI 新一幕：推理模型登场 [译]</p>
+<p>https://baoyu.io/translations/ai/generative-ais-act-o1</p>
+<p>本文深入探讨了生成式 AI 的发展趋势，特别是从“快速思维”向“慢速思维”的转变，即从预训练的快速反应向深度推理的发展。文章介绍了 OpenAI 的 Strawberry 模型，该模型通过推理时的计算展示了在逻辑性较强领域的强大能力。生成式 AI 在模型竞争、应用层现状以及 AI 服务即软件的转型中具有重要性，正在改变传统云计算和 SaaS 领域的商业模式，推动新一代智能应用的涌现。AI 公司通过销售工作成果而非软件使用权，采用高接触、高信任的交付模式，开辟了自动化工作的新领域。文章展望了生成式 AI 的未来，特别是多智能体系统的普及和 AI 在复杂任务中的应用，预示着通用人工智能（AGI）的开始。</p>
+<p><a href="https://45nj0vl3.r.us-east-1.awstrack.me/L0/https:%2F%2Fbestblogs.dev%2Farticle%2Fcd6ac7/1/0100019280f8687c-81cd77c9-fead-490e-a8e6-dc7d5260b6c3-000000/flB5IJV67uG1vM26a5kQ-48ZPfE=395"><strong>一文看懂 LLM 推理，UCL 汪军教授解读 OpenAI ο1 的相关方法</strong></a>** / **<a href="https://blog.csdn.net/weixin_43860783/article/details/143001061"><strong>CSDN 总结</strong></a></p>
+<p>UCL 汪军教授将在 RLChina 2024 大会上绍了 OpenAI 的 o1 模型如何通过强化学习和思维链技术显著提升大语言模型（LLM）的推理能力。同时发布一个开源框架，以支持这些技术的进一步发展。<a href="https://github.com/openreasoner/openr/blob/main/reports/Tutorial-LLM-Reasoning-Wang.pdf">文章</a>进一步探讨了 LLM 推理过程中的关键技术，如马尔可夫决策过程、过程奖励模型（PRM）、自我增强式训练和策略迭代等。此外，还介绍了 GRPO 策略和 MCTS 技术在推理中的应用。<a href="https://github.com/openreasoner/openr/blob/main/reports/Tutorial-LLM-Reasoning-Wang.pdf">文章</a>最后总结了多篇关于 LLM 推理的研究论文，涵盖了自学习范式、数据采集、以及对 LLM 推理机制的理解和系统级提升。</p>
+<p><a href="https://45nj0vl3.r.us-east-1.awstrack.me/L0/https:%2F%2Fbestblogs.dev%2Farticle%2F9d9386/1/0100019280f8687c-81cd77c9-fead-490e-a8e6-dc7d5260b6c3-000000/XjQcOd6tlK3CY3jOnkIvyRVErFg=395">独家信息：关于 o1 的 20 个真相</a></p>
+<p>本文详细介绍了 o1 模型的训练方法、推理过程及其在多个领域的应用表现。o1 模型采用了大规模强化学习算法，通过思维链训练，使其在推理和解决问题时表现出更高的效率和质量。与之前的模型相比，o1 不仅能够处理更复杂的问题，还能在回应用户之前产生一个很长的内部思维链，从而进行更深入、更全面的分析。此外，o1 在安全性处理上也更加灵活和智能，能够理解安全政策的细微差别，并在复杂情况下做出更细致的判断。o1 Mini 作为一个更小、更快、更便宜的模型，在 STEM 领域的任务上表现接近完整版 o1，展示了其在特定任务上的高性能。文章还探讨了 o1 在创造性领域的表现，虽然目前不如 STEM 领域突出，但研究人员正在探索如何将 o1 的强大推理能力应用于更具创造性的任务，而 o1 的改进主要来自新的算法和训练方法。</p>
+<p>A collection of LLM papers, blogs, and projects, with a focus on OpenAI o1 and reasoning techniques. <a href="https://github.com/hijkzzz/Awesome-LLM-Strawberry">https://github.com/hijkzzz/Awesome-LLM-Strawberry</a></p>
+<ul>
+<li><mark>技术报告：</mark><a href="https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf"><mark>oai_gpt-oss_model_card.pdf</mark></a><sup><mark>[3]</mark></sup></li>
+<li><mark>HuggingFace：</mark><a href="https://huggingface.co/collections/openai/gpt-oss-68911959590a1634ba11c7a4"><mark>gpt-oss - a openai Collection</mark></a><sup><mark>[4]</mark></sup></li>
+<li><mark>Demo：</mark><a href="https://gpt-oss.com/"><mark>gpt-oss</mark></a><sup><mark>[5]</mark></sup></li>
+</ul>
+<p>Qwen3-30B-A3B 和 OpenAI新发的GPT-OSS 20B 架构对比。\
+制图：Sebastian Raschka\
+重点不同之处都被圈出来了。\
+GPT-OSS是个更“宽”，但不“深”的模型</p>
+<p>宽是指注意力头的数量更多，且前馈层中的隐藏维度更高\
+深是指更多的 Transformer 模块</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754617583851-564dda91-c7b6-4468-8c00-b8ae57c9bd09.png" /></p>
+<p>二者的 config 对比</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754625194837-c62baae4-a324-4a5f-9763-6b1377d2c34b.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754625199235-2f5ad3b9-8485-4a2c-8bee-413c44ced47c.png" /></p>
+<h1 id="gpt-oss">gpt-oss</h1>
+<h2 id="_6">模型架构</h2>
+<p>和主流的模型架构相比，gpt-oss-120b 有很多值得注意的设计点：<a href="https://zhida.zhihu.com/search?content_id=261132386\&amp;content_type=Article\&amp;match_order=1\&amp;q=SWA\&amp;zhida_source=entity"><strong>SWA</strong></a><strong>（Sliding Window Attention）与外加可学习 attention sink 的组合拳、拆解成 fp4 矩阵与 8bit scale 的 MLP 权重（怎么训出来的？）、限制 SwiGLU 的输出范围、保留bias项。</strong>（当然这些在飞来阁[1]以及kexue.fm中早有记载 [滑稽]）</p>
+<p>:::warning
+1️⃣ MoE：每层 128 个专家（num_local_experts: 128），每 token 走 4 个（experts_per_token/num_experts_per_tok: 4）→ 典型稀疏激活，强表达、控算力。</p>
+<p>2️⃣ 交替注意力：layer_types 明写 sliding_attention / full_attention 交替，sliding_window: 128 → 交替分布，长上下文更省。</p>
+<p>3️⃣ GQA：num_attention_heads: 64，num_key_value_heads: 8 → 组大小 8。KV Cache 仅按 8 个 KV 头算，显存约为常规 MHA 的 1/8 量级。</p>
+<p>4️⃣ 128k 上下文：max_position_embeddings: 131072；rope_scaling 用 YaRN，factor: 32 把原始 4096（original_max_position_embeddings）外推到 4096×32=131072。</p>
+<p>5️⃣ RoPE 细化：rope_theta: 150000 + YaRN 的 beta_fast/beta_slow 调参，长程外推更稳。</p>
+<p>6️⃣ 量化策略：原生 MXFP4（quant_method: "mxfp4"），但路由器、注意力、embedding、lm_head 不量化（modules_to_not_convert）→ 兼顾稳定与吞吐。</p>
+<p>7️⃣ 词表与对话格式：vocab_size: 201088（对齐 o200k_harmony），pad_token_id / eos_token_id 特殊位点都在。</p>
+<p>:::</p>
+<h3 id="_7">交替注意力</h3>
+<p>attention大家都用,传统full attention,linear attnetion挺多,但是这种sliding_attention和</p>
+<p>full_attention交替排列的还是在开源大模型里面第一次见。</p>
+<p>sliding_attention / full_attention 交替，用了window_size=128的swa, 乘上层数num_layers=36，感受野4608还是大于初始4096 seq len。至于后面用ntk搞到更长的部分，肯定得搞一个桶把窗口外的东西都全局扫一遍，这里就看到了concat了一个额外的kv(sink token=4), 还是比较make sense的</p>
+<p>这里理解比较粗浅...128window确实有点小的...</p>
+<p>可以参考这个？<a href="http://link.zhihu.com/?target=https%3A//github.com/XinDongol/SWA-SinkMeta">github.com/XinDongol/SW</a></p>
+<h3 id="moe"><strong>很稀疏的MoE + 路由器的强行均衡</strong></h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754625043038-6e8bf656-02fb-42aa-ac55-6da8b6118501.png" /></p>
+<h3 id="context128k"><strong>Context：128K</strong></h3>
+<p>就是RoPE + YaRN，核心代码就是这里，本来的4096个，翻了32倍，直接干到128K。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754625063595-bf70a574-ff86-4641-aebc-6f0ea84c61d6.png" /></p>
+<p>max_position_embeddings: 131072；rope_scaling 用 YaRN，factor: 32 把原始 4096（original_max_position_embeddings）外推到 4096×32=131072。</p>
+<h3 id="_8"><strong>选择性的量化</strong></h3>
+<p><mark>主要是对MoE权重使用 MXFP4 格式进行量化，每个参数被量化为 4.25 比特。MoE 权重占据了模型总参数量的 90% 以上，量化后，120b模型能够在单块 80GB 的 GPU 上运行，而20b模型则可以在仅有 16GB 内存的系统上运行。</mark></p>
+<p>FP4是推理量化的精度，不是训练精度。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754625099741-4544d31f-a793-4092-9f23-7fee209f057b.png" /></p>
+<h3 id="head_dimhidden_size"><mark>head_dim和hidden_size</mark></h3>
+<p><mark>关于head_dim=64和hidden_size=intermediate_size的说法可以参考</mark><a href="https://zhuanlan.zhihu.com/p/1934722616544954132"><mark>这篇知乎文章</mark></a><sup><mark>[9]</mark></sup><mark>，基本上说的比较清楚，这里再补充一点点。</mark></p>
+<p><mark>一个是关于Sparse Attention（来自OpenAI，</mark><a href="https://arxiv.org/abs/1904.10509"><mark>Generating Long Sequences with Sparse Transformers</mark></a><sup><mark>[10]</mark></sup><mark>，GPT-3用了类似结构），模型中每一层的 attention pattern 在“局部窗口注意力”和“全连接注意力”之间交替进行，gpt-sso里这个窗口大小为128。代码如下：</mark></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><code>plain 1</code></th>
+<th><code>plain self.sliding_window = config.sliding_window if layer_idx % 2 == 0 else 0 </code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><mark>sliding_window=0时就是没有局部（滑动）窗口。</mark></p>
+<p><mark>注意，这里指的不是SWA（Sliding Window Attention，来自</mark><a href="https://arxiv.org/abs/2310.06825"><mark>Mistral</mark></a><sup><mark>[11]</mark></sup><mark>）。SWA的主要原理是逐层扩展Attention，突破单层注意力窗口大小W的限制，从而获得更远距离的信息。具体来说，第k层的第i个位置上的隐藏状态，只会关注上一层中从i-W到i的那些位置的隐藏状态，通过递归堆叠多层（每一层都看 W 个前面的 token），第k层的某个位置最多可以访问输入序列中距离当前位置最多 W×k 个token之前的信息。也就是说，没往上多一层，注意力跨度就多了W个token。</mark></p>
+<p><mark>其实，关于Attention还有很多有意思的设计，比如DeepSeek的NSA、月之暗面的MoBA、YoloV12的Area Attention（A2），后面专门来一篇吧。</mark></p>
+<p><mark>另一个是FFN先扩大维度再压缩回来。这里先不谈扩大的比例（比如GPT的4、LLaMA的8/3），简单谈一下为啥要先扩大再缩小。一般的说法是增加模型容量和非线性表示能力，因为激活函数是非线性的，而且很多是稀疏的，如果不升维，很多中间表示在非线性后变成了0，导致信息损失。升维等于为网络提供更多“通道”去编码和处理不同的语义/模式。而且FFN不像Attention那样token之间有信息交互，它必须尽可能在 token 内部增加维度来增加表达能力。升维后，线性层能创建更丰富的 feature 组合。其实，从数学拟合角度看也类似，模型变宽意味着更多的变量（只增加层数对FFN没太多意义），从而可以逼近更复杂的函数。感兴趣的读者可以阅读《</mark><a href="https://yam.gift/2020/07/05/AI/2020-07-05-BK-Activation/"><mark>AI 小课堂：Activation Function | Yam</mark></a><sup><mark>[12]</mark></sup><mark>》。这个的思想和机器学习算法里的核方法类似。</mark></p>
+<p><mark>这个点感觉也有很多有意思的话题，以后看情况聊吧。</mark></p>
+<h3 id="mlp-bias">MLP bias</h3>
+<p>游少(<a href="https://link.zhihu.com/?target=https%3A//x.com/YouJiacheng">(21) You Jiacheng (@YouJiacheng) / X</a>指出, openai mlp还是用了bias的，如今确实少见...</p>
+<p><mark>记得貌似Attention和FFN去掉bias好像已经有一段时间了，没想到在gpt-oss里居然又看到了。关于bias的作用，一般的说法是打破对称性、提升表达能力，更加灵活、容易学习之类。之前看过苏神</mark><a href="https://spaces.ac.cn/archives/9577"><mark>Bias项的神奇作用：RoPE + Bias = 更好的长度外推性 - 科学空间|Scientific Spaces</mark></a><sup><mark>[6]</mark></sup><mark>的介绍，又有了新的认识，其主要观点是：“Bias项确实不怎么影响训练效果（512长度），但却在长度外推性上面明显拉开了差距。”当然，更多的研究还没看过，纵观各开源模型，bias神出鬼没，有时有，有时又没。大概都是实际实验结果相差不大，可有可无，所以就导致了这种情况。尤其是模型越来越大，都是在学分布，wx也不是不能替代wx+b。不过我记得在经济学中bias还是很重要的。有机会可以深挖一下这个点。</mark></p>
+<p><mark>除了这两个地方，每个注意力头在 softmax 的分母中也有一个可学习的bias，类似于 off-by-one attention 和 attention sinks 的机制。这种设计使得注意力机制可以实现“对所有 token 都不关注”的效果。关于这个有两篇参考文献：</mark></p>
+<ul>
+<li><a href="https://www.evanmiller.org/attention-is-off-by-one.html"><mark>Attention Is Off By One – Evan Miller</mark></a><sup><mark>[7]</mark></sup></li>
+<li><a href="https://arxiv.org/abs/2309.17453"><mark>Efficient Streaming Language Models with Attention Sinks</mark></a><sup><mark>[8]</mark></sup></li>
+</ul>
+<p><mark>这是个很有意思的现象。第一个文献主要是说原始 softmax 函数强制每个注意力头参与加权，即使该头没有实际有用信息要贡献。也就是说，softmax让Attention必须做出选择，即使有时候其实不需要选择或者说没有选择，这导致许多无意义的噪声出现。修复方案是在softmax的分母上加1，这样当所有的x都非常小时，整个输出可以趋向于0，从而允许注意力“保持沉默”，不贡献任何无意义的信息。当然，正常情况下和原始的softmax差不多。</mark></p>
+<p><mark>第二个文献说的是Attention Sink现象：模型将极大比例的注意力权重集中在序列的第一个 token（通常是</mark><mark> </mark><code><mark><bos></mark></code><mark> </mark><mark>开始 token），即使它对下文语义并不重要。其原因当然也和softmax有关，即使当前 token 与前面的其他 token 并无关联，模型仍需要分配“冗余”的注意力分数。此时，最容易被“牺牲”的位置就是第一个 token，因为它对所有后续 token 都可见，容易被训练为 attention sink。关于这点，相信只要大家做过Attention分析就应该深有体会，无论哪一层，attention分数最大的几乎都是首Token（正好前几天刚分析过一个Case）。</mark></p>
+<p><mark>现在说回gpt-oss里的这个bias了，它就是在每个attention head上学习一个标量偏置项b，和前面的加1是类似的，只不过是可学习的，而不是固定不变。从Attention Sink的角度看，这个bias为 head 提供了另一种“逃逸”路径，即如果不想关注这些 sink token，也可以将注意力分散成零，而不是被迫向 sink token 投注注意力。</mark></p>
+<p><mark>目测这个可能应该会成为标配。</mark></p>
+<h2 id="references"><mark>References</mark></h2>
+<p>小冬瓜<a href="https://zhuanlan.zhihu.com/p/1936366552124482737">https://zhuanlan.zhihu.com/p/1936366552124482737</a></p>
+<p><a href="https://yam.gift/2025/08/06/NLP/2025-08-06-gpt-oss/"><mark>关于gpt-oss那些值得关注的点</mark></a></p>
+<p><a href="https://www.zhihu.com/question/1936231771294376320">https://www.zhihu.com/question/1936231771294376320</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/1934722616544954132">https://zhuanlan.zhihu.com/p/1934722616544954132</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/1934745342089335268">https://zhuanlan.zhihu.com/p/1934745342089335268</a></p>
+<p><code><mark>[1]</mark></code><mark> Introducing gpt-oss | OpenAI: </mark><a href="https://openai.com/index/introducing-gpt-oss/"><em><mark>https://openai.com/index/introducing-gpt-oss/</mark></em></a><mark>\
+</mark><code><mark>[2]</mark></code><mark> openai/gpt-oss: gpt-oss-120b and gpt-oss-20b are two open-weight language models by OpenAI: </mark><a href="https://github.com/openai/gpt-oss/tree/main"><em><mark>https://github.com/openai/gpt-oss/tree/main</mark></em></a><mark>\
+</mark><code><mark>[3]</mark></code><mark> oai_gpt-oss_model_card.pdf: </mark><a href="https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf"><em><mark>https://cdn.openai.com/pdf/419b6906-9da6-406c-a19d-1bb078ac7637/oai_gpt-oss_model_card.pdf</mark></em></a><mark>\
+</mark><code><mark>[4]</mark></code><mark> gpt-oss - a openai Collection: </mark><a href="https://huggingface.co/collections/openai/gpt-oss-68911959590a1634ba11c7a4"><em><mark>https://huggingface.co/collections/openai/gpt-oss-68911959590a1634ba11c7a4</mark></em></a><mark>\
+</mark><code><mark>[5]</mark></code><mark> gpt-oss: </mark><a href="https://gpt-oss.com/"><em><mark>https://gpt-oss.com/</mark></em></a><mark>\
+</mark><code><mark>[6]</mark></code><mark> Bias项的神奇作用：RoPE + Bias = 更好的长度外推性 - 科学空间|Scientific Spaces: </mark><a href="https://spaces.ac.cn/archives/9577"><em><mark>https://spaces.ac.cn/archives/9577</mark></em></a><mark>\
+</mark><code><mark>[7]</mark></code><mark> Attention Is Off By One – Evan Miller: </mark><a href="https://www.evanmiller.org/attention-is-off-by-one.html"><em><mark>https://www.evanmiller.org/attention-is-off-by-one.html</mark></em></a><mark>\
+</mark><code><mark>[8]</mark></code><mark> Efficient Streaming Language Models with Attention Sinks: </mark><a href="https://arxiv.org/abs/2309.17453"><em><mark>https://arxiv.org/abs/2309.17453</mark></em></a><mark>\
+</mark><code><mark>[9]</mark></code><mark> 这篇知乎文章: </mark><a href="https://zhuanlan.zhihu.com/p/1934722616544954132"><em><mark>https://zhuanlan.zhihu.com/p/1934722616544954132</mark></em></a><mark>\
+</mark><code><mark>[10]</mark></code><mark> Generating Long Sequences with Sparse Transformers: </mark><a href="https://arxiv.org/abs/1904.10509"><em><mark>https://arxiv.org/abs/1904.10509</mark></em></a><mark>\
+</mark><code><mark>[11]</mark></code><mark> Mistral: </mark><a href="https://arxiv.org/abs/2310.06825"><em><mark>https://arxiv.org/abs/2310.06825</mark></em></a><mark>\
+</mark><code><mark>[12]</mark></code><mark> AI 小课堂：Activation Function | Yam: </mark><a href="https://yam.gift/2020/07/05/AI/2020-07-05-BK-Activation/"><em><mark>https://yam.gift/2020/07/05/AI/2020-07-05-BK-Activation/</mark></em></a><mark>\
+</mark><code><mark>[13]</mark></code><mark> 重识LLM法则：上下文工程与数据进化 | Yam: </mark><a href="https://yam.gift/2025/07/27/NLP/LLM-Context/2025-07-27-Context-Engineering-and-Data/"><em><mark>https://yam.gift/2025/07/27/NLP/LLM-Context/2025-07-27-Context-Engineering-and-Data/</mark></em></a><mark>\
+</mark><code><mark>[14]</mark></code><mark> OpenAI Harmony Response Format: </mark><a href="https://cookbook.openai.com/articles/openai-harmony"><em><mark>https://cookbook.openai.com/articles/openai-harmony</mark></em></a><mark>\
+</mark><code><mark>[15]</mark></code><mark> openai/harmony: Renderer for the harmony response format to be used with gpt-oss: </mark><a href="https://github.com/openai/harmony"><em><mark>https://github.com/openai/harmony</mark></em></a><mark>\
+</mark><code><mark>[16]</mark></code><mark> Preparedness Framework: </mark><a href="https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf"><em><mark>https://cdn.openai.com/pdf/18a02b5d-6b67-4cec-ab64-68cdfbddebcd/preparedness-framework-v2.pdf</mark></em></a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="8IXsZf5HWh8oQRGl.html">Deepseek R1 笔记 🔥</a></span><span><a href="xPEXUs35MBNubB.html">下一篇：Llama 3.1</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

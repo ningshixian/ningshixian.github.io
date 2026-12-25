@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>4.手撕LLaMA3 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">4.手撕LLaMA3</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2024-08-27<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><h2 id="llama3">LLaMA3 要点</h2>
+<p>从宏观骨架来看，LLaMA-3 和 GPT-2 属于同一物种（都是 Pre-LN 的 Decoder-Only Transformer）。</p>
+<p>从 GPT-2 到 LLaMA-3 的核心组件升级：</p>
+<ol>
+<li>LayerNorm → RMSNorm：简化归一化，提升硬件算子吞吐</li>
+<li>FFN → SwiGLU：升级前馈网络，引入门控过滤机制</li>
+<li><code>wpe</code> → RoPE：旋转位置编码</li>
+<li>MHA → GQA：分组查询注意力，降低 KV Cache 显存</li>
+</ol>
+<p><strong>还有三处小改动</strong>：</p>
+<ul>
+<li>去掉 bias、去掉位置向量表、embedding 和 lm_head 不共享权重。</li>
+</ul>
+<blockquote>
+<p>以 <strong>LLaMA-3 8B</strong> 为基准（隐藏层维度 <span class="math-inline">\(D = 4096\)</span>，注意力头数 <span class="math-inline">\(H_q = 32\)</span>，KV 头数 <span class="math-inline">\(H\_{kv} = 8\)</span>，单头维度 <span class="math-inline">\(d_k = 128\)</span>，FFN 中间维度 <span class="math-inline">\(D\_{ffn} = 14336\)</span>，词表大小 <span class="math-inline">\(V = 128256\)</span>），逐一拆解</p>
+</blockquote>
+<hr />
+<h2 id="1-layernorm-rmsnorm">1. LayerNorm → RMSNorm：简化归一化，提升硬件算子吞吐</h2>
+<p>GPT-2 使用标准 <code>LayerNorm</code>，需要对每个 Token 的隐藏向量 <span class="math-inline">\(x \in \mathbb{R}^D\)</span> 计算**均值 <strong><span class="math-inline">\(\mu\)</span> 和</strong>方差 **<span class="math-inline">\(\sigma^2\)</span>（即同时具备平移不变性和缩放不变性）：</p>
+<p><span class="math-inline">\(\text{LayerNorm}(x) = \gamma \odot \frac{x - \mu}{\sqrt{\sigma^2 + \epsilon}} + \beta\)</span></p>
+<p>在 GPU 执行时，这要求对输入张量进行两次归约（Reduction）统计（先求均值，再求方差），带来较高的访存延迟与同步开销。</p>
+<p>LLaMA-3 的升级（RMSNorm）</p>
+<p>研究者发现重新中心化（减去均值 <span class="math-inline">\(\mu\)</span>）对深层 Transformer 的收敛几乎没有贡献，真正起作用的是<strong>缩放不变性，平移不是必须的</strong>。因此 <code>RMSNorm</code> 彻底砍掉了均值计算与偏置参数 <span class="math-inline">\(\beta\)</span>，直接利用均方根（Root Mean Square）进行缩放：</p>
+<p><span class="math-inline">\(\text{RMSNorm}(x) = \gamma \odot \frac{x}{\sqrt{\frac{1}{D}\sum\_{i=1}^{D} x_i^2 + \epsilon}}\)</span></p>
+<p>其中 <span class="math-inline">\(\gamma \in \mathbb{R}^{4096}\)</span> 为唯一的可学习缩放向量（<span class="math-inline">\(\epsilon = 10^{-5}\)</span>）。</p>
+<ul>
+<li><strong>硬件收益</strong>：减少了一次全局归约求均值的操作，降低了 GPU 显存读写带宽压力（Memory-bound 算子），实测在端到端训练和推理中可带来 <strong>10%~15% 的归一化算子加速</strong>，且数值稳定性与 LayerNorm 持平。</li>
+</ul>
+<blockquote>
+<p>需要说明的是，这是一个<strong>经验性的发现</strong>，论文是通过实验验证"去掉平移后效果相近、计算更省"，并不是严格的数学证明。它之所以被广泛采用，是因为后来很多大模型实际用起来效果没有变差。</p>
+</blockquote>
+<hr />
+<h2 id="2-ffn-swiglu">2. FFN → SwiGLU：升级前馈网络，引入门控过滤机制</h2>
+<p>GPT-2 的 FFN 是简单的“两层线性映射 + 逐元素激活”结构：</p>
+<p><span class="math-inline">\(\text{FFN}\_{\text{GPT2}}(x) = \text{GELU}(x W_1) W_2\)</span></p>
+<p>所有特征无差别地通过激活函数，缺乏动态筛选特征通道的机制。</p>
+<p>LLaMA-3 的升级（SwiGLU）</p>
+<p>LLaMA-3 将 FFN 升级为带有双分支门控（Gated Linear Unit）的 <strong>SwiGLU</strong> 结构，使用三个无偏置线性层（<code>gate_proj</code> <span class="math-inline">\(W_g\)</span>、<code>up_proj</code> <span class="math-inline">\(W_u\)</span>、<code>down_proj</code> <span class="math-inline">\(W_d\)</span>）：</p>
+<p><span class="math-inline">\(\text{SwiGLU}(x) = \Big(\text{Swish}(x W_g) \odot (x W_u)\Big) W_d\)</span></p>
+<p>其中激活函数 <span class="math-inline">\(\text{Swish}(z) = z \cdot \sigma(z)\)</span>（即 <code>SiLU</code>），<span class="math-inline">\(\odot\)</span> 表示逐元素相乘。</p>
+<ul>
+<li><strong>工作机制</strong>：<code>up_proj</code> 负责提取候选特征，<code>gate_proj</code> 经过 Swish 后输出 <span class="math-inline">\(0\)</span> 到 <span class="math-inline">\(1\)</span> 附近的门控权重，像“阀门”一样动态过滤掉无关噪声通道，只放行关键特征进入 <code>down_proj</code>。</li>
+<li><strong>参数量平衡技巧</strong>：为了抵消多出第三个矩阵带来的参数膨胀，LLaMA-3 将传统的 <span class="math-inline">\(4D\)</span> 扩展维度缩放为 <span class="math-inline">\(\frac{2}{3} \times 4D = \frac{8}{3}D\)</span>（在 LLaMA-3 8B 中进一步向上对齐为 256 的倍数，即 <span class="math-inline">\(D\_{ffn} = 14336\)</span>），在保持总参数量与计算量几乎不变的前提下，显著提升了模型的特征表达与推理能力。</li>
+</ul>
+<hr />
+<h2 id="3-wpe-rope">3. <code>wpe</code> → RoPE：旋转位置编码</h2>
+<p>GPT-2 使用绝对位置编码矩阵 <code>wpe</code>（形状 <code>(1024, 768)</code>），在输入层直接与词嵌入相加（<span class="math-inline">\(X_0 = W\_{wte} + W\_{wpe}\)</span>）。这种做法有两个致命缺陷：</p>
+<ol>
+<li><strong>长度锁死</strong>：超过 1024 个 Token 就无法索引，外推性极差。</li>
+<li><strong>相对距离丢失</strong>：随着网络层数加深，初始相加的位置信号容易被注意力与残差连接稀释，且点积 <span class="math-inline">\(q_m^T k_n\)</span> 无法直接体现相对距离 <span class="math-inline">\((m - n)\)</span>。</li>
+</ol>
+<p>LLaMA-3 的升级（RoPE，旋转位置编码）</p>
+<p>LLaMA-3 彻底移除了输入层的 <code>wpe</code> 矩阵，改为在<strong>每一层的注意力计算内部</strong>，对 <span class="math-inline">\(Q\)</span> 和 <span class="math-inline">\(K\)</span> 向量直接施加<strong>复数空间旋转变换</strong>（保持 <span class="math-inline">\(V\)</span> 不变）。</p>
+<ul>
+<li><strong>核心数学直觉</strong>：将 <span class="math-inline">\(d_k = 128\)</span> 维的向量两两分组为 64 个二维平面坐标。对于位置 <span class="math-inline">\(m\)</span> 的向量，将其第 <span class="math-inline">\(i\)</span> 组二维分量旋转角度 <span class="math-inline">\(m \theta_i\)</span>（其中频率基数 <span class="math-inline">\(\theta_i = \text{base}^{-2i/d_k}\)</span>）：</li>
+</ul>
+<p><span class="math-inline">\(\begin{pmatrix} q&#x27;*{2i} \ q&#x27;*{2i+1} \end{pmatrix} = \begin{pmatrix} \cos(m\theta_i) &amp; -\sin(m\theta_i) \ \sin(m\theta_i) &amp; \cos(m\theta_i) \end{pmatrix} \begin{pmatrix} q\_{2i} \ q\_{2i+1} \end{pmatrix}\)</span></p>
+<ul>
+<li><strong>绝对形式实现相对效果</strong>：当旋转后的 <span class="math-inline">\(q&#x27;\_m\)</span> 与 <span class="math-inline">\(k&#x27;\_n\)</span> 做点积时，根据三角函数恒等式，内积结果**仅取决于相对位置差 **<span class="math-inline">\((m - n)\)</span>：</li>
+</ul>
+<p><span class="math-inline">\(\langle R_m q, R_n k \rangle = = \text{Re}\left\[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left\[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
+<p>可以看到，旋转因子$ e^{im\theta} <span class="math-inline">\(和\)</span> e^{in\theta} <span class="math-inline">\(相乘后，指数部分的绝对位置\)</span> m <span class="math-inline">\(和\)</span> n <span class="math-inline">\(相减，变成了**相对位置**\)</span> (m-n) $。这就是为什么 RoPE 能够通过乘性的旋转，实现比加性位置编码更好的<strong>相对位置感知</strong>。</p>
+<ul>
+<li><strong>LLaMA-3 的超长上下文优化</strong>：LLaMA-3 将 RoPE 的旋转基频 <code>rope_theta</code> 从初代 LLaMA 的 <code>10,000</code> 大幅提升至 <code>500,000</code>。更高的基频减缓了长距离下的相位衰减，配合高频/低频分段缩放策略，原生支持 <strong>8K</strong> 上下文并可平滑扩展至 <strong>128K</strong>。</li>
+</ul>
+<hr />
+<h2 id="4-mha-gqa-kv-cache">4. MHA → GQA：降低 KV Cache 显存</h2>
+<p>GPT-2 采用标准多头注意力（MHA），Query、Key、Value 拥有完全相同的头数（<span class="math-inline">\(H_q = H\_{kv}\)</span>）。在长文本自回归推理时，每个头都必须独立缓存完整的 <span class="math-inline">\(K\)</span> 和 <span class="math-inline">\(V\)</span> 矩阵。随着上下文窗口扩大到数万 Token，<strong>KV Cache 占用的显存甚至超过模型权重本身</strong>，导致推理严重受限于显存带宽（Memory Bandwidth Bottleneck）。</p>
+<p>LLaMA-3 的升级（GQA，分组查询注意力）</p>
+<p>LLaMA-3 / Mistral / Qwen2 这些模型，换成了 GQA（Grouped-Query Attention）：将 <span class="math-inline">\(H_q\)</span> 个 Query 头划分为 <span class="math-inline">\(G\)</span> 个组，同组内的多个 Query 头共享同一组 Key 和 Value 头。</p>
+<ul>
+<li><strong>LLaMA-3 8B 维度拆解</strong>：</li>
+<li>Query 头数：<span class="math-inline">\(H_q = 32\)</span>（投影维度 <span class="math-inline">\(32 \times 128 = 4096\)</span>）</li>
+<li>KV 头数：<span class="math-inline">\(H\_{kv} = 8\)</span>（投影维度 <span class="math-inline">\(8 \times 128 = 1024\)</span>）</li>
+<li>分组比例：<span class="math-inline">\(32 / 8 = 4\)</span>（每 4 个 Q 头共享 1 组 K/V 头）。在计算注意力分数前，通过 <code>repeat_interleave</code>（广播复制视图，零物理内存拷贝）将 K/V 头扩展为 32 个以对齐矩阵乘法。</li>
+<li><strong>显存与吞吐收益</strong>：</li>
+<li><strong>KV Cache 显存直接压缩为原来的 <strong><span class="math-inline">\(1/4\)</span></strong>（节省 75%）</strong>。</li>
+<li>在大模型推理的 Decode（逐词生成）阶段，每生成一个 Token 都需要从高带宽显存（HBM）读取整个历史 KV Cache 到片上 SRAM。数据搬运量减少 75%，大幅提升了单卡并发 Batch Size 与生成吞吐量，同时模型精度几乎与全量 MHA 持平。</li>
+</ul>
+<hr />
+<h2 id="5">5. <strong>还有三处小改动</strong>：</h2>
+<blockquote>
+<p>去掉 bias、去掉位置向量表、embedding 和 lm_head 不共享权重。</p>
+</blockquote>
+<h3 id="1-bias">1. 去掉 <code>bias</code>（全网络无偏置）</h3>
+<ul>
+<li><strong>改动</strong>：所有线性层（<span class="math-inline">\(Q/K/V/O\)</span> 投影、FFN 门控与投影）及归一化层全部设置 <code>bias=False</code>。</li>
+<li><strong>目的</strong>：在 GPU 矩阵乘法（GEMM）后省去额外的逐元素加法访存，简化分布式张量并行（TP）时的权重切分与通信；同时避免常数偏移量在深层网络与混合精度（BF16）下引发数值漂移，使训练更稳定。</li>
+</ul>
+<h3 id="2-wpe">2. 去掉位置向量表（移除 <code>wpe</code>）</h3>
+<ul>
+<li><strong>改动</strong>：直接删除输入层的可学习绝对位置矩阵 <code>wpe</code>（GPT-2 中的 <code>(1024, 768)</code> 查找表），输入端仅保留词嵌入 <code>embed_tokens</code>。</li>
+<li><strong>目的</strong>：彻底解除最大上下文长度的硬性限制（不会因为超出 <code>wpe</code> 行数而报错），位置信息完全交由每层注意力内部的 <strong>RoPE</strong> 动态注入，使模型具备良好的长度外推能力。</li>
+</ul>
+<h3 id="3-embedding-lm_head">3. <code>embedding</code> 和 <code>lm_head</code> 不共享权重</h3>
+<ul>
+<li><strong>改动</strong>：GPT-2 为节省小模型参数量，让输入词嵌入矩阵 <code>wte</code> 与输出分类头 <code>lm_head</code> 共享同一份内存指针；而 LLaMA-3（尤其是 8B 及以上规模）将二者解耦为两个独立的 <code>(128256, 4096)</code> 矩阵。</li>
+<li><strong>目的</strong>：
+  1. <strong>任务解耦</strong>：输入嵌入侧重捕捉<strong>语义相似性</strong>（近义词向量靠近），而输出头侧重<strong>上下文预测分布</strong>（语法接续与概率竞争，近义词在特定语境下未必可互换）。解耦后两者各司其职，显著提升大词表下的建模上限。
+  2. <strong>并行友好</strong>：在流水线并行（Pipeline Parallelism）中，首层和末层通常位于不同 GPU 节点上，不共享权重避免了跨节点的梯度同步与显存通信开销。</li>
+</ul>
+<hr />
+<h2 id="6-llama">6. LLaMA：完整模型代码</h2>
+<p>除了替换核心组件，注意一个点，输入 embedding 和输出层不再共享权重</p>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+import torch.nn.functional as F
+from dataclasses import dataclass
+
+
+@dataclass
+class LlamaConfig:
+    vocab_size: int = 3
+    d_model: int = 4
+    n_layers: int = 2
+    n_heads: int = 2
+    n_kv_heads: int = 1
+    ffn_hidden: int = 3
+    max_len: int = 16
+    rope_theta: float = 10000.0
+    eps: float = 1e-5
+
+
+# ---------- EP1: RMSNorm ----------
+class RMSNorm(nn.Module):
+    def __init__(self, d, eps=1e-5):
+        super().__init__()
+        self.eps = eps
+        self.weight = nn.Parameter(torch.ones(d))          # 只有缩放，没有偏移
+
+    def forward(self, x):
+        # x: (batch, seq_len, d_model)
+        mean_sq = x.pow(2).mean(dim=-1, keepdim=True)    # (batch, seq_len, 1)
+        rms = torch.sqrt(mean_sq + self.eps)             # (batch, seq_len, 1)
+        return x / rms * self.weight                     # (batch, seq_len, d_model)
+
+
+# ---------- EP2: SwiGLU ----------
+class SwiGLU(nn.Module):
+    def __init__(self, d, hidden):
+        super().__init__()
+        self.gate_proj = nn.Linear(d, hidden, bias=False)
+        self.up_proj = nn.Linear(d, hidden, bias=False)
+        self.down_proj = nn.Linear(hidden, d, bias=False)
+
+    def forward(self, x):
+        # x: (batch, seq, d_model)
+        gate = F.silu(self.w_gate(x))   # (batch, seq, hidden_dim)
+        up   = self.w_up(x)             # (batch, seq, hidden_dim)
+        return self.w_down(gate * up)   # (batch, seq, d_model)
+
+
+# ---------- EP3: RoPE（前后半配对，HF 风格） ----------
+def precompute_freqs_cis(dim: int, max_seq_len: int, theta: float = 10000.0):
+    # 1. 计算各维度的基础频率 theta_j = base^(-2j/d)
+    freqs = 1.0 / (theta ** (torch.arange(0, dim, 2)[: (dim // 2)].float() / dim))
+    # 2. 生成位置索引 m = [0, 1, ..., max_seq_len - 1]
+    t = torch.arange(max_seq_len.float()
+    # 3. 外积得到每个位置、每个维度的旋转角度 m * theta_j -&gt; shape: (seq_len, dim // 2)
+    freqs = torch.outer(t, freqs).float()
+    # 4. 拼接为 (seq_len, dim)，以适配 rotate_half 的前后半段配对
+    emb = torch.cat((freqs, freqs), dim=-1)
+    return emb.cos(), emb.sin()
+
+def rotate_half(x: torch.Tensor) -&gt; torch.Tensor:
+    # 将最后一维切分为前半部分 x1 和后半部分 x2，返回 [-x2, x1]
+    d = x.shape[-1] // 2
+    x1, x2 = x[..., :d], x[..., d:]
+    return torch.cat((-x2, x1), dim=-1)
+
+def apply_rope(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor):
+    # q, k shape: (batch_size, num_heads, seq_len, head_dim)
+    # cos, sin 广播对齐至 (1, 1, seq_len, head_dim)
+    cos = cos.unsqueeze(0).unsqueeze(0)
+    sin = sin.unsqueeze(0).unsqueeze(0)
+
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+    return q_embed, k_embed
+
+# ---------- EP4: GQA ----------
+def repeat_kv(x, n_rep):
+    if n_rep == 1:
+        return x
+    B, H_kv, T, D = x.shape
+    x = x[:, :, None, :, :].expand(B, H_kv, n_rep, T, D)
+    return x.reshape(B, H_kv * n_rep, T, D)
+
+
+class Attention(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.n_heads = cfg.n_heads
+        self.n_kv_heads = cfg.n_kv_heads
+        self.head_dim = cfg.d_model // cfg.n_heads
+        self.n_rep = cfg.n_heads // cfg.n_kv_heads
+        self.q_proj = nn.Linear(cfg.d_model, cfg.n_heads * self.head_dim, bias=False)
+        self.k_proj = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
+        self.v_proj = nn.Linear(cfg.d_model, cfg.n_kv_heads * self.head_dim, bias=False)
+        self.o_proj = nn.Linear(cfg.n_heads * self.head_dim, cfg.d_model, bias=False)
+
+    def forward(self, x, cos, sin):
+        B, T, _ = x.shape
+        q = self.q_proj(x).view(B, T, self.n_heads, self.head_dim).transpose(1, 2)
+        k = self.k_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+        v = self.v_proj(x).view(B, T, self.n_kv_heads, self.head_dim).transpose(1, 2)
+
+        q = apply_rope(q, cos, sin)        # EP3：只转 q、k
+        k = apply_rope(k, cos, sin)        # v 不转
+        # KV Cache 应该存在这里：旋转之后、repeat 之前
+
+        k = repeat_kv(k, self.n_rep)       # EP4
+        v = repeat_kv(v, self.n_rep)
+
+        scores = q @ k.transpose(-2, -1) / (self.head_dim ** 0.5)
+        mask = torch.triu(torch.ones(T, T, dtype=torch.bool, device=x.device), diagonal=1)
+        scores = scores.masked_fill(mask, float(&quot;-inf&quot;))
+        out = F.softmax(scores, dim=-1) @ v                   # [B, n_heads, T, head_dim]
+        out = out.transpose(1, 2).contiguous().view(B, T, -1)  # [B, T, d_model]
+        return self.o_proj(out)
+
+
+# ---------- 装配：LLaMA Block ----------
+class LlamaBlock(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.input_layernorm = RMSNorm(cfg.d_model, cfg.eps)
+        self.self_attn = Attention(cfg)
+        self.post_attention_layernorm = RMSNorm(cfg.d_model, cfg.eps)
+        self.mlp = SwiGLU(cfg.d_model, cfg.ffn_hidden)
+
+    def forward(self, x, cos, sin):
+        x = x + self.self_attn(self.input_layernorm(x), cos, sin)   # 和 GPT-2 同一个骨架
+        x = x + self.mlp(self.post_attention_layernorm(x))
+        return x
+
+
+# ---------- 装配：完整模型 ----------
+class Llama(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.embed_tokens = nn.Embedding(cfg.vocab_size, cfg.d_model)
+        # 注意：没有位置向量表
+        self.layers = nn.ModuleList([LlamaBlock(cfg) for _ in range(cfg.n_layers)])
+        self.norm = RMSNorm(cfg.d_model, cfg.eps)
+        self.lm_head = nn.Linear(cfg.d_model, cfg.vocab_size, bias=False)  # 不和 embed 共享
+
+        cos, sin = precompute_rope(cfg.d_model // cfg.n_heads, cfg.max_len, cfg.rope_theta)
+        self.register_buffer(&quot;cos&quot;, cos, persistent=False)   # buffer：跟着 .to(device) 走，但不算参数
+        self.register_buffer(&quot;sin&quot;, sin, persistent=False)
+
+    def forward(self, idx):
+        x = self.embed_tokens(idx)                  # [B, T, d_model]
+        for layer in self.layers:
+            x = layer(x, self.cos, self.sin)        # 形状不变
+        x = self.norm(x)
+        return self.lm_head(x)                      # [B, T, vocab_size]
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="nWPcXvcRP8mZCt_K.html">3.手撕GPT2</a></span><span><a href="tblv-voGasQB9_vk.html">下一篇：5.手撕 DeepSeek-V3</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

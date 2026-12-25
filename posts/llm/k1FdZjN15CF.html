@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>SFT Scaling Law验证 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 训练框架</p>
+<h1 class="title">SFT Scaling Law验证</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-23<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>训练框架</p>
+<article class="article"><p>:::info
+Post-Training Scaling Laws - 结论先行</p>
+<ul>
+<li>提升数据量对不同任务带来持续改进，幅度有差异</li>
+<li>大杂烩（多任务类型）在 10k 数据量时，趋于缓和</li>
+<li>专精（单任务）Classification/Translation 在 50k、Summary在 20k、QA 在 5k~10k 左右</li>
+<li>数据充足的情况下，更大参数量的模型往往有更强大的性能</li>
+<li>数据不充足的情况下，</li>
+<li>合成数据比例的增加，并未带来性能的提升（Translation实验结论，不具备普适性）</li>
+<li>数据质量的提高可以显著影响模型效果（待验证）<ul>
+<li>\~~数据质量越高越好~~</li>
+<li>\~~数据规模越大且质量越高，效果越好~~</li>
+</ul>
+</li>
+</ul>
+<p>:::</p>
+<h2 id="_1">预备知识</h2>
+<ul>
+<li>Scaling Laws 科普</li>
+</ul>
+<p>Scaling Laws特指模型性能（L）与模型尺度之间的渐近关系。具体来说，模型性能可以理解为模型的损失函数或任务评估效果，模型尺度一般包括：<u>模型参数量（N）、数据集大小（D）以及训练计算量（C）。</u></p>
+<p>进一步地，可以扩展到性能（L）与不同任务类型、数据配比之间的经验性规律。</p>
+<ul>
+<li>LLM 预训练阶段的缩放定律</li>
+</ul>
+<p>我们已经熟知，预训练大语言模型(LLM)遵循特定的扩展定律：预训练中投入的计算资源和数据越多，模型的表现就越出色。<a href="https://papers.cool/arxiv/2001.08361">《Scaling Laws for Neural Language Models》</a>、<a href="https://papers.cool/arxiv/2203.15556">《Training Compute-Optimal Large Language Models》</a>等工作的实验结果表明，尺度定律多数呈现“幂律（Power law）”的形式$ y=kx^{-\alpha} $</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377207046-415aba41-2a30-4c09-962b-641915f5de5b.png" /></p>
+<ul>
+<li>LLM 推理阶段的缩放定律</li>
+</ul>
+<p>o1论文则引入了一个全新的扩展法则：推理过程中分配的计算资源越多，模型的推理能力就越强。</p>
+<ul>
+<li>微调&amp;对齐阶段的缩放定律</li>
+</ul>
+<p>百花齐放，主要跟具体的任务和数据关联较大。</p>
+<hr />
+<h2 id="_2">参考论文</h2>
+<h3 id="exploring-the-impact-of-instruction-data-scaling-on-large-language-models-an-empirical-study-on-real-world-use-cases"><a href="https://arxiv.org/abs/2303.14742">Exploring the Impact of Instruction Data Scaling on Large Language Models: An Empirical Study on Real-World Use Cases</a></h3>
+<p><u>BELLE团队探究了指令数据 data scaling 对模型效果的影响。</u></p>
+<ol>
+<li>以Bloomz-7b1-mt为基础，分别在20万，60万，100万，200万数据上进行指令微调</li>
+<li>Evaluation is achieved by invoking gpt-3.5-turbo API（2023.3.25）, score 0 is the worst and score 1 is the best. For each type of instruction, we calculate the model's average score on the test examples. 考虑到 ChatGPT 生成结果的波动性，每个生成结果都会评估三次，并将分数取平均值。</li>
+<li>总的来说，1）提升指令数据量对开放式生成任务带来持续改进；2）但是在不同类型的任务上表现有所不同。</li>
+<li>在Extract, <strong>Classification, <strong><strong>QA</strong></strong>, 和Summarization</strong>任务上，增加数据能持续带来效果的提升，还未达到瓶颈。</li>
+<li>在<strong>Translation</strong>, Rewrite, 和 Brainstorming/generation 任务上，几十万的数据量就能获得较好的效果，之后性能趋于平稳。所以可以将重点放到其他任务上</li>
+<li>在Math, Code 和COT任务上，模型效果较差，而且增加数据量已经无法带来效果的提升。模型在20万个训练样本上的表现很差。 在将训练样本数量增加到100万个后，模型的表现有所提高，但之后就很难再进一步提高，并且离令人满意的水平还很远。 这可能有两个原因：1）这三种类型的训练数据的质量很差，因此随着数据量的增加，错误的训练数据会抑制性能的提升。 2）模型规模不够大，无法实现能力的涌现，因此无法在这三种需要推理能力的指令上进一步改进。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377260701-ea91faa2-1669-4b57-9438-db26145e7781.png" /></p>
+<h3 id="towards-better-instruction-following-language-models-for-chinese-investigating-the-impact-of-training-data-and-evaluation"><a href="https://arxiv.org/abs/2304.07854">Towards Better Instruction Following Language Models for Chinese: Investigating the Impact of Training Data and Evaluation</a></h3>
+<p>BELLE团队探究如何提升面向中文的指令跟随型语言模型的性能，尤其是通过<u>调查训练数据和评估方法对模型性能的影响</u>。</p>
+<ol>
+<li>针对中文扩充了LLaMA模型的词汇表，并进行二次预训练 LLaMA-7B-EXT。</li>
+<li>评估数据集包含了1000个中文指令样本，涵盖了9个真实场景。</li>
+<li>
+<p>消融实验结论：</p>
+</li>
+<li>
+<p>对比LLaMA和扩展词汇后的LLaMA-EXT，LLaMA-7B-EXT 效果更好，可以在不牺牲性能的情况下减少60%的训练和推理时间。</p>
+</li>
+<li>数据质量越高越好，而且数据集质量提升可以改善模型效果。</li>
+<li>优化数据集语言分布可提升模型性能，加了中文的效果比不加的好。</li>
+<li>数据规模越大且质量越高，效果越好，大量高质量的微调数据集对模型效果提升最明显。</li>
+</ol>
+<p>补充解释：1、数据量的增加已被证明可以显著提高性能。2、如此巨大的改进（0.762）可能部分来自belle-3.5和我们的评估数据之间的相似分布。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261092-5eb234b1-9535-4ee1-a0b1-f63cf76b54ed.png" /></p>
+<h3 id="how-abilities-in-large-language-models-are-affected-by-supervised-fine-tuning-data-composition"><a href="https://arxiv.org/abs/2310.05492">How Abilities in Large Language Models are Affected by Supervised Fine-tuning Data Composition</a></h3>
+<p>中文解读：https://hub.baai.ac.cn/view/31819</p>
+<p>这篇论文聚焦于SFT阶段的<strong>数学推理能力</strong>，<strong>代码生成能力</strong>，以及<strong>通用指令遵循能力。</strong><u>从Data Scaling的视角，全面性地研究模型性能与不同因素之间的关系，包括</u><strong><u>数据量</u></strong><u>，</u><strong><u>数据配比</u></strong><u>，</u><strong><u>模型参数量</u></strong><u>和</u><strong><u>SFT训练策略</u></strong><u>。</u></p>
+<ol>
+<li><strong>数据量影响</strong></li>
+<li>**不同能力项有不同的Data Scaling曲线：**数学推理能力，通用能力与数据量呈正相关模型的性能缩放曲线。值得注意的是通用能力只需要大约 1k数据样本便会产生性能激增（数据量从1/256 到 1/64），并在达到一定阈值提高缓慢（1/64），这契合于LIMA[5]文中所提到的“Less is more”。然而代码能力在7B，13B则呈现不规则的性能曲线，33B呈现log-linear的趋势。</li>
+<li>数据充足的情况下，更大参数量的模型往往有更强大的性能</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261250-6aad8244-8e09-4e6e-96fc-8c8e934135b3.png" /></p>
+<ol>
+<li>混合数据的影响</li>
+<li><strong>与单数据源相比，混合数据源设置呈现低资源性能增益，而高资源性能冲突</strong>**:** 三种能力的性能放缩曲线一致呈现高资源下（1/1）混合数据源设置弱于单数据源，然而随着数据量下降二者产生性能转折，最终低资源（1/256）下混合数据源产生明显性能增益。</li>
+<li><strong>随着模型参数量的提高，数学推理与通用能力在低资源下的性能增益更加显著</strong></li>
+<li>\~~一句话概括：训通用大模型就少混点，训特定能力就着重多混合点！~~</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261135-26b7535d-6ccc-451b-8eaf-9389e6f7c3d7.png" /></p>
+<ol>
+<li>通用能力和特定能力数据配比影响</li>
+</ol>
+<p><strong>将代码生成与数学推理数据视为特定能力数据源，而ShareGPT则为通用能力数据源</strong></p>
+<ul>
+<li><strong>当不同的SFT能力之间存在显著的任务格式和数据分布差异时</strong>（数学和通用数据之间）<strong>，数据比例的影响较小。然而，当存在一定程度的相似性时</strong>（代码和通用数据之间），<strong>数据比例可能会导致明显的性能波动。</strong>（数据分布的讨论见D1）</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261303-a6872cde-0570-4568-b3b8-d2f019a2227f.png" /></p>
+<ol>
+<li>不同的SFT策略的影响</li>
+<li>多任务学习在尽可能保留了特有能力，但是通用能力性能下降显著。</li>
+<li>两种顺序训练保留了通用能力能力，但是由于多阶段的微调产生灾难性遗忘，使得他失去了太多的特定能力（尤其是数学）。</li>
+<li>在不同的模型参数量下（7B，13B，33B），DMT (k = 1/256)策略在特定能力方面（数学，代码）均有显著改善，甚至对于通用能力也有一定程度的优化。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261486-aeb15082-c790-4a5a-a5b4-a409c84acc21.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261780-b028ad6b-246c-42b0-af12-2a4f01b4778b.png" /></p>
+<ol>
+<li>大模型微调破坏世界知识</li>
+</ol>
+<p>但当下游任务增多或者需要强化特定任务的性能时，增加SFT训练数据是有必要的。当SFT数据从100K提升到3M时，大部分任务的性能 显著增强</p>
+<h3 id="chathome-development-and-evaluation-of-a-domain-specific-language-model-for-home-renovation"><a href="https://arxiv.org/pdf/2307.15290.pdf">ChatHome: Development and Evaluation of a Domain-Specific Language Model for Home Renovation</a></h3>
+<p>依然是BELLE团队的一篇文章，ChatHome是家具和装修领域模型。二次训练/微调垂类模型过后，往往通用能力就会有所下降，<u>本文探究了如何减轻灾难遗忘问题带来的负面影响</u>，在训练模型时候需要一定的数据配置来解决这个问题：</p>
+<ol>
+<li>根据BloombergGPT(从头预训练)预训练金融和通用数据基本为50%</li>
+<li>ChatHome 也探究了垂类数据和通用数据的<strong>数据配比</strong>问题。结论：</li>
+<li>以baichuan-13b-base为基座模型，二次预训练和SFT阶段，垂域数据：通用数据 = 1 : 5 效果最好</li>
+<li>以baichuan-13b-chat为基座模型，只进行SFT，垂域数据：通用数据 = 1 : 5 效果最好，1:1 次之；因此领域数据的训练配置大约在20-50%之间</li>
+<li>以baichuan-13b-base为基座模型，采用MIP (Multi-Task Instruction Pre Training)的预训练方式，整合下游指令数据，垂域数据：通用数据 = 1 : 0，效果超过以上两种方案</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261820-05f19906-5e5c-4de9-8a8c-ac5640251058.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377261830-9e55095a-22be-434d-8972-604fc3e03c6b.png" /></p>
+<p>补充：</p>
+<ul>
+<li>对continue pretraining来说，如果要让模型不丢失通用能力，比如summarization，qa等，<strong>「领域数据的比例要在15%以下」</strong>，一旦超过这个阈值，模型的通用能力会下降很明显。所以，在做领域数据continue pretraining的时候，一定更要混大量的通用数据。而且，这个阈值和不同的预训练模型是相关的，有些模型比如llama需要控制的阈值更低。这个阈值其实是个经验主义的结论，感觉大家的范围都在10%-15%左右。而且，该阈值和预训练模型的大小，预训练时原始数据的比例等条件都息息相关，需要在实践中反复修正。</li>
+<li>对sft来说，这个比例就可以提高不少，大概**「领域数据和通用数据比例在1:1」**的时候还是有不错的效果的。当然，如果sft的数据量少，混不混数据的差别就不太大了。</li>
+<li>仅用SFT做领域模型时，资源有限就用Chat模型来训练，资源充足就用Base来完成。</li>
+<li>领域评测集时必要内容，建议准备两份，一份选择题形式自动评测，另外一份形式为人工评测。</li>
+</ul>
+<h3 id="dial-insight-fine-tuning-large-language-models-with-high-quality-domain-specific-data-preventing-capability-collapse-paper">Dial-insight: Fine-tuning Large Language Models with High-Quality Domain-Specific Data Preventing Capability Collapse（贝壳 <a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2403.09167">paper</a>）</h3>
+<p>贝壳研究院提出的<u>一种基于llm自动构建领域数据的方法</u>。经测试，专业领域效果显著提升，通用能力轻微下降。数据构造过程分三个阶段：</p>
+<p>Stage 1. Task Instruction Evolution：</p>
+<pre><code class="language-plain">1）根据领域特征，先基于self-instruct模式构造一组种子数据，完毕后，人工筛选其中的优质数据作为seed instructions。但这一步生成的指令缺乏复杂性和丰富度。
+2）利用LLM和进化算法，自动重写种子指令，增加种子指令的复杂性和丰富性。然后人工筛选，筛选标准是：易于理解和明确，不需要手动修改；与原始的种子指令相比，可以提供更详细和改进的任务描述。
+3）人工指令精选：纠正指令进化阶段引入的任何语义扭曲或表达问题，从而优化指令的规范度、清晰度和连贯性。
+</code></pre>
+<p>Stage 2. Prompt Evolution：</p>
+<pre><code class="language-plain">1）多模板设计。制作不同的模板，包括各种场景描述符和任务指令叙述。尽可能扩展广泛的潜在场景。
+2）基于组件的提示生成。采用内容填充策略来随机合并来自初始模板的子组件。该技术的主要优点是直接、易于使用、可扩展。但内容组成上仍然不够灵活，比较僵硬。
+3）增强prompt结构。从人类书写的例子中汲取灵感， 作者首先集成了输出格式、总体指导方针和任务指令来重新制定指令叙述。然后，应用之前的模板拼接方法无缝拼接背景上下文、人物阐述、对话元素和修改后的指导，组成一个连贯的prompt。
+</code></pre>
+<p>stage 3. Data Label Generation：</p>
+<pre><code class="language-plain">1）基于场景重要度权重，随机选择相应的指令数据。
+2）基于两阶段prompt evolution方法，生成完整的任务描述。
+3）使用通用模型，自动生成相应的数据标签。
+</code></pre>
+<h3 id="flan-t5-scaling-instruction-finetuned-language-models-2022">Flan-T5: Scaling Instruction-Finetuned Language Models 2022</h3>
+<p>论文地址：<a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2210.11416">https://arxiv.org/abs/2210.11416</a> 公开模型：<a href="https://link.zhihu.com/?target=https%3A//huggingface.co/google/flan-t5-xxl">google/flan-t5-xxl · Hugging Face</a> 博客解读：https://zhuanlan.zhihu.com/p/580468546</p>
+<p><strong>非常棒的文章，做了大量细节和问题的分析与讨论， 主要针对 T5 模型。</strong></p>
+<p>提出Flan-T5，在 T5 的基础上，通过指令调优（instruction tuning）和其他改进，增强了模型在各种任务上的性能和泛化能力。</p>
+<p>核心有四点：统一的输入输出格式（4种类型），引入chain-of-thought，大幅提高任务数量，大幅提高模型体积；实现了用一个模型来解决超过1800种几乎全部的NLP任务，通过较低的成本，极大发掘了现有语言模型的泛化性能，让大家看到了通用模型的希望，即<strong>One Model for ALL Tasks</strong>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377262165-ca50d4c8-fb55-442d-9b1a-1aba3b5d9dd5.png" /></p>
+<p><strong>一些结论</strong></p>
+<ol>
+<li>微调很重要</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377262090-a01ff3cf-78e4-4875-b8f7-7b106e16757b.png" /></p>
+<p>与不微调相比，通过基于指令的微调（flan）可以大幅度提高语言模型的效果</p>
+<ol>
+<li>模型越大效果越好</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377262292-e773977b-8d50-42ea-ba07-e64b81194194.jpeg" /></p>
+<p>伴随模型体积的增加(上图左)， 尤其是指数级的增加，比如从8B-&gt;62B，再从62B-&gt;540B，不论是否微调，效果都有非常显著的提升，而且还没有看到收敛的信号，可能如果有了 “万亿”参数的模型，效果还能继续提升。</p>
+<ol>
+<li>任务越多效果越好</li>
+</ol>
+<p>伴随任务数量的增加(上图右)，模型的性能也会跟着增加，但是当任务数量超过282个之后，提升就不是很明显了。因为继续增加新的任务，尤其任务形式跟之前一样，不会给模型带来新的知识；多任务微调的本质是模型能够更好的把从预训练学到的知识进行表达，超过一定任务之后，继续新增相似的任务，知识的表达能力不会继续有很大的收益。进一步统计全部微调数据集的token数，发现只占到了预训练数据token数的0.2%，这表明还是有很多的知识没有在微调阶段重新被激发。</p>
+<ol>
+<li>混杂CoT相关的任务很重要</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377262474-72f16827-0fba-48bb-b3d1-c8dece0badeb.jpeg" /></p>
+<p>尽管在1800多个任务中只有9个需要推理再给出回答的任务（CoT任务），但是混杂了这9个任务之后对整个模型的提升很大。在针对CoT相关任务的预测上，如果在微调中混淆CoT任务能带来明显的提升（左图中蓝色和绿色线）；在针对非CoT相关任务的预测上，如果在微调中混淆了CoT任务也不会对模型带来伤害（右图中蓝色和绿色线）。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377262671-24cb1a27-0bda-4383-b141-0366641525aa.jpeg" /></p>
+<p>另外对于Zero-Shot的任务，微调中混淆CoT任务也能有明显的提升。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745377262744-8de7720b-a937-4a82-91fd-37e28701d2d8.jpeg" /></p>
+<h2 id="2024">2024 相关论文</h2>
+<h3 id="when-scaling-meets-llm-finetuning-the-effect-of-data-model-and-finetuning-method"><a href="https://yiyibooks.cn/arxiv/2402.17193v1/index.html"><strong>When Scaling Meets LLM Finetuning: The Effect of Data, Model and Finetuning Method</strong></a></h3>
+<p>这篇文章来自Google，发表在ICLR2024，探索 SFT 阶段的 scaling law。作者主要在文本翻译任务上，研究了指令数据数量、模型尺寸、预训练数据数量、PET参数量（prompt tuning、lora）对效果的影响。</p>
+<p><strong>主要发现</strong>：</p>
+<ol>
+<li>SFT 存在的 data scaling law，虽然现在大家都认同小数量高质数据能取得很好的效果，但当下游任务确定时怼量也是一种选择</li>
+<li>对比全参数精调FMT和PET精调的结果可以发现，<strong>FMT需要更多的数据，也能取得更好的效果。而数据量少时更适合用PET</strong>，prompt tuning在数据量少的时候更好，lora在数据量多的时候更好更稳定。另外PET的精调方式很依赖模型尺寸和预训练数据，当基座很强时，PET和FMT的差距会缩小</li>
+<li>同时作者也分析了一下精调模型在其他任务上的泛化效果，发现精调后模型可以泛化到相似的任务（zero-shot），由于PET对参数的改动较小，因此<strong>PET的方式泛化会更好</strong></li>
+</ol>
+<p>因此，对于有明确下游任务的场景，用强基座+小数量+PET精调是一个很明智的选择。但对于任务不明确的通用场景，正如作者所言：<strong>the optimal finetuning method is highly task- and finetuning data-dependent</strong>，要得到明确的规律还有一定难度。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377262831-c67ff270-3e38-4ad3-8689-630135883d62.png" /></p>
+<h3 id="llm-generated-natural-language-meets-scaling-laws-new-explorations-and-data-augmentation-methods"><a href="https://papers.cool/arxiv/2407.00322">LLM-Generated Natural Language Meets Scaling Laws: New Explorations and Data Augmentation Methods</a></h3>
+<p>这篇论文探讨了两个主要问题：</p>
+<ol>
+<li><strong>大型语言模型（LLM）生成的自然语言（LLMNL）与人类自然语言（HNL）是否真正一致性</strong>：这是一个关键的基础性问题，之前的研究大多假设LLM生成的文本与人类语言是一致的，但这一假设的经验真实性尚未得到充分探索。</li>
+<li><strong>数据增强的效率问题</strong>：在现实世界中，由于标签数据稀缺，训练准确的文本分类模型面临挑战。LLM数据增强被视为一种有效的解决方案，但现有研究忽视了LLM生成的文本是随机的，可能包含价值不足的内容，这可能限制了分类模型的性能。</li>
+</ol>
+<h3 id="scaling-laws-for-reward-model-overoptimization-2022">Scaling Laws for Reward Model Overoptimization 2022</h3>
+<p>https://arxiv.org/abs/2210.10760</p>
+<p>这篇论文是OpenAI的三位大佬在 2022 年发表在 arxiv 上的，研究了RLHF阶段奖励模型对效果的影响。没看懂....</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745377262823-349f308d-67b3-437b-8357-8888888cadb7.png" /></p>
+<h3 id="scaling-laws-for-dense-retrieval2024-sigir-best-paper">《<a href="https://arxiv.org/abs/2403.18684">Scaling Laws For Dense Retrieval</a>》，2024 SIGIR, Best Paper</h3>
+<p>scaling law的简单含义是，bigger more！，个人理解这篇工作是把scaling law在dense retrieval的任务上重新做了一遍，结论是：hi，你看，也符合的哦。</p>
+<p>强调了对于optimize training processes是重要的（training dynamic）。</p>
+<h2 id="_3">实验验证</h2>
+<p>训练框架基于 LLama-Factory</p>
+<p>设计了 2 条实验路线，以及暂定 4 个 task_type 进行验证：</p>
+<ul>
+<li>大杂烩路线（<strong>chat模型+多任务SFT</strong>）</li>
+<li>数据集：<a href="https://huggingface.co/datasets/BAAI/COIG">COIG</a>高质量中文指令微调数据集（178k）</li>
+<li>专精路线（<strong>chat模型+单任务****SFT</strong>）</li>
+<li>Classification 任务，数据集：<a href="https://github.com/ydli-ai/csl">CSL</a> 中文科学文献（396k）</li>
+<li>QA 限定领域知识问答，数据集：Huatuo26M-Lite 高质量医疗问答对（180k）</li>
+<li>Summarization 不做限制，数据集：<a href="https://www.heywhale.com/mw/dataset/5f18051194d484002d2b8441">汽车大师问答摘要与推理数据集</a>（82,943）</li>
+<li>Translation 冷门小众语言，数据集：<a href="https://huggingface.co/datasets/indiejoseph/yue-zh-translation">yue-zh-translation</a> 粤语中文翻译语料（170k）</li>
+</ul>
+<p>评测指标：<strong>先暂定以传统生成 (翻译和摘要) 的 BLEU/ROUGE 指标为主，后面补充困惑度 (PPL) 和人工评测。</strong></p>
+<pre><code class="language-python"># 可以通过以下命令，使用数据集进行批量推理验证
+llamafactory-cli train examples/train_full/qwen_full_predict.yaml
+</code></pre>
+<p><strong>Experiment Settings</strong></p>
+<ul>
+<li>模型scale：实验模型采用 <a href="https://huggingface.co/collections/Qwen/qwen15-65c0a2f577b1ecb76d786524">qwen1.5（chat）</a>，探查了 3 种级别的模型</li>
+<li>1.8B、7B、14B</li>
+<li>垂域SFT，资源有限就用Chat模型来训练，资源充足就用Base来完成（来自<a href="https://arxiv.org/pdf/2307.15290.pdf">ChatHome</a>论文的建议）</li>
+<li>微调数据scale：</li>
+<li>1k、5k、10k、20k、50k、100k</li>
+<li>探查1️⃣数据量大小的影响（10w 级别基本够了），探查2️⃣不同任务需要数据量的上界</li>
+<li>不同质量数据的配比</li>
+<li>假设：如果当前标注数据量达不到最佳值（比如 100k 条），那么扩充多少的数据比较合适？</li>
+<li>目的：探究不同质量的数据配比的影响（而非「领域 vs.通用」数据之间的配比）</li>
+<li>配比策略：<ul>
+<li>原始标注数据作为高质量来源，base 暂定为最佳数据量的 20%（比如 20k 条）</li>
+<li>模型合成的数据作为低质量来源，实验探究多种配比比例的影响</li>
+<li>1:1 （比如合成 20k 条）</li>
+<li>1:2 （比如合成 40k 条）</li>
+<li>1:5 （比如合成 100k 条）</li>
+</ul>
+</li>
+</ul>
+<p><strong>Finetuning Settings</strong></p>
+<pre><code class="language-yaml">### model
+model_name_or_path: /lpai/inputs/models/qwen-family-24-10-12-1/Qwen1.5-1.8B-Chat
+
+### method
+stage: sft
+do_train: true
+finetuning_type: full
+deepspeed: examples/deepspeed/ds_z3_config.json
+# flash_attn: fa2
+
+### dataset
+dataset: xxxx
+template: qwen
+cutoff_len: 1024
+max_samples: 1000       # 调整这个参数验证数量 scale 的影响
+# max_samples: 100000
+overwrite_cache: true
+preprocessing_num_workers: 16
+
+### output
+output_dir: /lpai/output/models/qwen1.5-cantonese-1.8b-chat
+logging_steps: 10
+save_steps: 500
+save_total_limit: 3
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 8
+gradient_accumulation_steps: 1
+learning_rate: 5.0e-6
+num_train_epochs: 3         # 根据max_samples数据量调整 epoch
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+save_only_model: true  # 不让deepspeed保存中间参数
+
+### eval
+val_size: 0.05
+per_device_eval_batch_size: 1
+eval_strategy: steps
+eval_steps: 500
+</code></pre>
+<ol>
+<li>根据loss收敛情况，经验性判断step数量至少满足：</li>
+<li>10k 数据量以下(含)的 steps=500</li>
+<li>10k 数据量以上的 steps=1000</li>
+<li>根据上面的经验，及公式 <mark>max_samples / (8*8) * epochs = steps</mark>，可以设定 epochs</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>max_samples</strong></th>
+<th>1k</th>
+<th>5k</th>
+<th>10k</th>
+<th>20k</th>
+<th>50k</th>
+<th>100k</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>epochs</strong></td>
+<td>32</td>
+<td>6</td>
+<td>3</td>
+<td>3</td>
+<td>2</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="-todo">下一步延伸实验 - 专项 todo</h2>
+<p>注意：需要使用pre-train中没见过的语料</p>
+<ol>
+<li>\~~<mark>探究超参对模型的影响（epoch、批量大小、步数、warmup_ratio 等）</mark>~~</li>
+<li><a href="https://hub.baai.ac.cn/view/37662">DeepSeek的scaling law工作</a> 对batch size、learning rate这两个重要超参数进行了分析，不同的学习率可以让loss有一定的波动，影响模型收敛.</li>
+<li>腾讯混元在 NeurIPS-2024《<a href="https://blog.csdn.net/qq_20144897/article/details/140046910">Surge Phenomenon in Optimal Learning Rate and Batch Size Scaling</a>》中深入探索了大模型<code>Adam</code>类优化器的批大小和最佳学习率之间的 scaling law，挖掘出的规律也成为 Hunyuan 大模型系列高效训练的理论指导。从理论上证明，最佳学习率最初会随着批量大小的增加而增加，然后减小，而激增的峰值代表了训练速度和数据效率之间的权衡点。</li>
+<li>区别于之前深度学习调参炼丹，大模型 SFT 更多关注的是 data、训练策略</li>
+<li>\~~<mark>领域</mark>~~~~<mark>专项</mark>~~~~<mark>提升带来</mark>~~~~<mark>的灾难性遗忘问题探究。如果只关注专项领域的性能，通用能力下降不需要过度关注；如果想要不失去通用的生成能力，可以考虑以下几点：</mark>~~</li>
+<li><strong>多任务微调</strong>：如果希望模型保持多任务泛化能力，可以一次性对多个任务执行微调。<a href="https://arxiv.org/abs/2310.05492">多任务 SFT 不同策略参考</a></li>
+<li>考虑<strong>PEFT</strong>的方法：也就是保留了原始LLM的权重，不采用全参数微调的方法。通过训练少量特定于任务的适配器层和参数。PEFT对灾难性遗忘表现出更大的鲁棒性，因为大多数预训练的权重保持不变。</li>
+<li>数据配比：在SFT数据中，增加一些通用生成的数据，避免SFT过度学习单一训练集内容。（此数据配比是**「领域 vs.通用」数据之间的配比**，而非前面实验的不同质量数据的配比！）<u>ChatHome 探究结论是垂域数据：通用数据 = 1 : 5 效果最好</u></li>
+</ol>
+<blockquote>
+<p><strong>如何验证和评测通识遗忘情况：</strong></p>
+<ul>
+<li>Benchmark评估：以各大权威评测benchmark上的结果作为参考，比如<a href="https://qwenlm.github.io/zh/blog/qwen1.5/">qwen1.5</a>在C-Eval、MMLU、CMMLU，GSM8K、MATH、HumanEval等基准数据集上评估了基础能力；</li>
+<li>人类偏好对齐评估：<a href="https://qwenlm.github.io/zh/blog/qwen1.5/">qwen1.5</a>在两个广泛使用的基准上进行了初步评估： MT-Bench 和 Alpaca-Eval。</li>
+<li>LLaMA-Factory提供了mmlu，cmmlu, ceval三个常见数据集的自动评测脚本 https://github.com/hiyouga/LLaMA-Factory/tree/main/evaluation</li>
+</ul>
+</blockquote>
+<ol start="3">
+<li>prompt 表达方式多样性的影响</li>
+<li>设计不同类型的<strong>提示</strong>，分别应用于不同类型的任务，观察其效果 （<mark>zero-简略版、zero-详细版、few-shot、思维链cot-不输出思考过程</mark>） （后续对比最佳 model vs. 小 model ，判断结果是否都适用 &amp;&amp; 尝试英文 prompt）<ol>
+<li><mark>zero-简略版</mark>：简单地将任务文本输入模型并要求其返回结果。</li>
+<li><mark>zero-详细版</mark>：基于zero-简略版，丰富任务描述和要求（详细版可能会限制模型发挥，使得效果下降.....）</li>
+<li><mark>few-shot</mark>：提供了一组关于目标任务的高质量示例，每个示例都包含任务的输入和期望的输出，这种形式有助于模型通过模式识别和上下文理解来学习（相比 zero-shot，few-shot 通常有更好的性能）</li>
+<li>思维链cot(Wei et al.2022)：生成一系列短句来逐步描述中间推理逻辑，最终得出最终答案。也可以简单理解为工作流，一个任务下来了，我们正常工作中第一步做什么，第二步做什么。<ol>
+<li>few-shot CoT：通过一些演示来给模型prompt，每个演示都包含人类编写(或模型生成)的高质量推理链。比如 <a href="https://huggingface.co/datasets/openai/gsm8k">GSM8k 数据集</a></li>
+<li><mark>Zero-shot CoT</mark>：使用类似“让我们一步步来分析”这样的自然语句来引导模型首先构建推理链条，比如【prompt + Let's think step by step. + output】（参见 <a href="https://arxiv.org/abs/2205.11916"><u>Kojima et al. 2022</u></a>）</li>
+</ol>
+</li>
+</ol>
+</li>
+<li>对于多任务 sft，尝试在 prompt 中添加 task_type 类型用于区分不同的任务@曹诗文</li>
+<li>对于专精 SFT，尝试在微调数据中 w/ 和 w/o CoT任务数据，观察效果变化@宁时贤 @黄鑫龙 @张海潇 @陈亚杰</li>
+</ol>
+<blockquote>
+<p>参考 <a href="https://help.aliyun.com/zh/model-studio/use-cases/prompt-engineering-guide">阿里云 Prompt 最佳实践</a> 和百炼提供了 <a href="https://bailian.console.aliyun.com/#/prompt-manage">Prompt 一键优化工具</a></p>
+<p><a href="https://agijuejin.feishu.cn/wiki/Z3yqwSy75ij89vkWQu0ckj5BnLh">解读提示工程（Prompt Engineering）</a>、https://learnprompting.org/</p>
+<p><a href="https://mp.weixin.qq.com/s/SQLdxJVoI_LjO3uf-0dlgA"><strong>Does Prompt Formatting Have Any Impact on LLM Performance?</strong></a></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>任务</strong></th>
+<th><strong>zero-shot1</strong></th>
+<th><strong>zero-shot2</strong></th>
+<th><strong>few-shot</strong></th>
+<th><strong>cot</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>大杂烩</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>分类</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>总结</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>可以提示语言模型先输出段落的主题句,然后输出段落的要点,最后生成完整的总结。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>翻译</strong></td>
+<td>请将以下粤语内容翻译成简体中文。确保翻译准确传达原文的意思，同时保持语言的自然流畅。</td>
+<td>任务指令：将给定的粤语内容翻译成简体中文。 翻译要求： 1. 请严格按照提供的粤语原文进行翻译。2. 确保翻译准确传达原文的意思，如果遇到难以直接翻译的方言或俚语，请尽量找到最接近的简体中文表达方式。 3. 保持语言自然流畅，符合简体中文的表达习惯。</td>
+<td>任务指令：将给定的粤语内容翻译成简体中文。 翻译要求： 1. 请严格按照提供的粤语原文进行翻译。2. 确保翻译准确传达原文的意思，如果遇到难以直接翻译的方言或俚语，请尽量找到最接近的简体中文表达方式。 3. 保持语言自然流畅，符合简体中文的表达习惯。 few shot 示例: - 示例1 - 粤语原文: <span class="math-inline">\({example_cantonese_1} - 简体中文翻译: \[示例1的翻译] - 示例2 - 粤语原文:\)</span>{example_cantonese_2} - 简体中文翻译: [示例2的翻译]</td>
+<td>任务指令：将给定的粤语内容翻译成简体中文。 <br/>#要求：不要有任何额外的解释说明。<br/>#示例：pass<br/>#workflows<br/>Let's think step by step: <br/>1. 首先理解粤语原文的内容和背景。 <br/>2. 根据上下文确定每个词或短语的确切含义。 <br/>3. 将粤语转换为简体中文，注意保留原意。 <br/>4. 最后调整句子结构和用词，使其更加符合简体中文的习惯表达方式。 <br/>1. 输出最终翻译结果。<br/>请根据我给定的思考过程，将下面的粤语翻译成简体中文。<br/>粤语：xxx<br/>输出：yyy</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>问答</strong></td>
+<td></td>
+<td></td>
+<td></td>
+<td>可以提示思路链让语言模型解释其推理过程,而不仅仅给出结果,提高问答的透明度。</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pn"><span>← 上一篇：<a href="-WB7BNQzwe1q6ul6.html">LLM Scaling Laws</a></span><span><a href="1Liso17rYMlVVGtF.html">下一篇：Qwen 系列</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>长上下文训练 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
+<h1 class="title">长上下文训练</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-09-15<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<article class="article"><h2 id="transformer">Transformer无法处理超长序列的原因？</h2>
+<p>标准Transformer架构无法直接实现Long Context，主要受限于：</p>
+<ol>
+<li>注意力机制计算复杂度：标准自注意力的计算复杂度是<div class="math-display">\[O(n^2)\]</div>，对于长文本训练成本极高。随着上下文长度的增加，训练时间和算力消耗会指数级增加，内存带宽和计算吞吐成为主要瓶颈。</li>
+<li>位置编码失效：传统的位置编码（如绝对位置编码或RoPE）在长文本情况下表现不佳。因为它们的<strong>长度外推性（Length Extrapolation）</strong>并不好，具体表现为当输入序列明显超过训练长度时，模型的效果通常会严重下降。</li>
+<li>训练数据质量：长文本数据（如书籍、代码库）需要平衡高质量短数据的加入，否则可能导致模型过拟合长文本任务，牺牲泛化能力。</li>
+</ol>
+<p>因此后续优化方法主要为<strong>提高长度外推能力+优化长文本时的推理速度+降低长文本内存消耗</strong></p>
+<h2 id="loooooong-llm">构建 Loooooong LLM 的一些思路</h2>
+<h3 id="1-rope-scaling">1、长度外推和插值 / RoPE Scaling</h3>
+<p><a href="https://kexue.fm/archives/9948">Transformer升级之路：16、“复盘”长度外推技术</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/15311461897">从ROPE到Yarn, 一条通用公式速通长文本大模型中的位置编码</a></p>
+<p>长度外推，也称为长度泛化（Length Generalization）。在如今LLM时代，长度外推能力显得尤为重要，因为我们总希望模型能够处理任意长的文本，但又不可能把训练样本的长度拉到任意长。</p>
+<p>大体上，我们可以将目前基于RoPE的Transformer的长度外推技术分为两类：一类自然是事前修改，如<a href="https://kexue.fm/archives/9431#ALIBI">ALIBI</a>等，它们可以不加改动地实现一定的长度外推，但相应的改动需要在训练之前就引入，因此无法不微调地用于现成模型；另一类是事后修改，比如<a href="https://kexue.fm/archives/9675">NTK-RoPE</a>、<a href="https://papers.cool/arxiv/2309.00071">YaRN</a>、<a href="https://kexue.fm/archives/9708">ReRoPE</a>等，这类方法的特点是直接修改推理模型，无需微调就能达到一定的长度外推效果。其中<a href="https://papers.cool/arxiv/2309.00071">YaRN</a>几乎已经是各家LLM做长文本外推的标配组件 （相比Pretrain微乎其微的资源消耗获得至少16倍的长度外推），比如<a href="https://zhida.zhihu.com/search?content_id=252085039&amp;content_type=Article&amp;match_order=1&amp;q=Qwen2.5&amp;zhida_source=entity">Qwen2.5</a>、<a href="https://zhida.zhihu.com/search?content_id=252085039&amp;content_type=Article&amp;match_order=1&amp;q=Deepseek+V3&amp;zhida_source=entity">Deepseek V3</a></p>
+<ul>
+<li><a href="https://spaces.ac.cn/archives/9431"><strong>窗口截断</strong></a></li>
+</ul>
+<p><strong>长度外推是一个预测阶段的OOD（Out Of Distribution）的问题，就是推理阶段出现了没见过的相对距离。为此，一个看上去可行的方案是引入Sliding Window的Attention Mask，强行截断了窗口外的注意力。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113201-781d5f87-f6b1-4c7d-8d50-cd55a6d6e1a6.png" /><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113508-411b8982-81cc-4c08-8530-0c63a79f3da0.png" /></p>
+<p><strong>很遗憾的是，即便做出了如此牺牲，这个方案却是不Work的——连最基本的PPL不爆炸都做不到！对这个现象的深入分析，答案可能让人意外：<strong><strong>开头的几个Token很重要，不能扔掉</strong></strong>。所以最后可用的Window Mask应该如上图右（LM-Infinite这篇论文管它叫“Λ-Mask”）。</strong></p>
+<ul>
+<li><a href="https://kexue.fm/archives/8265">RoPE</a>：一切的起点</li>
+</ul>
+<p>Rotary Position Embedding (RoPE) 的核心思想是通过旋转矩阵将绝对位置编码转化为相对位置编码，同时在自注意力机制中引入显式的相对位置依赖关系。相比直接嵌入，旋转矩阵的计算效率更高，可扩展性更强。</p>
+<p>从预训练模型RoFormer的结果来看，RoPE具有良好的外推性，应用到Transformer中体现出较好的处理长文本的能力。但是，当L明显超出了训练长度时，多出来的位置由于没有被训练过，所以无法保证效果，这就是直接外推（Length Extrapolation）表现通常比较差的原因。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113519-5911c7b6-6b94-415a-8ae3-e8e86e5579e4.png" /></p>
+<p>为了进一步提升 RoPE 的长文本处理能力，一系列的 RoPE 变种被提出...</p>
+<ul>
+<li>RoPE 变种：位置内插（Position Interpolation）</li>
+</ul>
+<p>它的做法是将预测的长文本的位置编码乘上一个因子<div class="math-display">\[k=\frac{L_{train}}{L_{test}}\]</div>，缩放到训练长度范围内。这样一来，只要调整k，就可以保证最大的相对位置也不超过训练长度，因此避免了外推。然而，它使得位置信息更加“拥挤”了，所以还需要进行一定步数的微调才能让模型重新工作。</p>
+<ul>
+<li>RoPE 变种：NTK-Aware Interpolation</li>
+</ul>
+<p>非均匀频率缩放，介于直接外推和线性内插之间的平滑方法</p>
+<p>NTK-RoPE 针对频率插值时高频信息丢失的问题进行了优化......</p>
+<ul>
+<li><a href="https://spaces.ac.cn/archives/9708">RoPE 变种：无限外推的ReRoPE</a></li>
+</ul>
+<p>ReRoPE (Rectified RoPE) 是一种RoPE的后处理方案，<strong>结合长度外推和位置内插</strong>的方法，设定一个窗口大小<div class="math-display">\[w\]</div>，在窗口内我们使用大小为 1 的位置间隔（直接外推），在窗口外我们使用大小为<div class="math-display">\[1/k\]</div>的位置间隔（位置内插）。实验结果表明，它们能够在几乎不损失训练效果的情况下免微调地扩展LLM的Context长度，并且实现了“longer context, lower loss”的理想特性。此外，不同于NTK-RoPE在超过某个长度后能力会大幅下降，ReRoPE似乎在任意长度下都表现良好。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113598-75d33298-f74d-4751-b732-4e581aa13ba2.png" /></p>
+<ul>
+<li><a href="https://papers.cool/arxiv/2309.00071">RoPE 变种：Yarn (NTK-aware + NTK-by-parts + Dynamic NTK)</a></li>
+</ul>
+<p>YaRN是基于NTK-aware方法的进一步拓展，通过结合温度缩放和NTK-by-parts插值技术，全面提升长文本外推能力。它核心解决的问题是线性内插导致的self-attention 点积的值增大。由于线性内插会改变旋转向量转动的幅度，原来距离较远的q,k点积由于旋转幅度变小，他们的点积结果会增大，进而导致Softmax操作过于“锐化”，使得注意力分布集中于少数位置，削弱模型对全局上下文的关注能力。 Yarn在 NTK-by-parts 基础上，引入注意力温度因子 t 来调整注意力分布：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113750-1ac745b5-34f1-497d-817c-c42c206a2658.png" /></p>
+<p><u>“YaRN”是免训练长度外推方案</u>，在LLAMA和LLAMA2的测试中，它的外推效果非常好，只是略逊于Leaky ReRoPE和ReRoPE。但 <strong>YaRN 不改变Attention和RoPE的形式，因此不会有额外的实现成本和推理成本</strong>，在满足这个条件之下（即可以完全代入已有的实现），YaRN是笔者测试过的效果最佳的长度外推方法。</p>
+<h3 id="2context">2、Context处理（筛选/压缩）</h3>
+<p>将长文本通过某种方式变为短文本，也能更好的进行处理。</p>
+<ul>
+<li>Context Selection：将冗长的文本划分为多个片段，然后根据预定义的策略选择特定的片段。确保所选择的片段可以舒适地适合LLM的上下文窗口，同时最大限度地减少与所提出的查询相关的原始冗长文本中的相关信息的丢失。</li>
+</ul>
+<h3 id="3sparse-local-attention">3、Sparse / Local Attention</h3>
+<p>长上下文最大的计算瓶颈，来自 Transformer 的 Self-Attention：</p>
+<p><span class="math-inline">\(Attention(Q,K,V)=Softmax(\frac{QK^T}{\sqrt d})V\)</span></p>
+<p>对于长度为 (L) 的序列，标准 Full Attention 需要计算一个 (L\times L) 的 Attention Matrix，因此：</p>
+<p><span class="math-inline">\(\text{Compute}=O(L^2)\)</span></p>
+<p>当上下文从 32K 增长到 1M 时，Attention 计算量会急剧增长。因此，一个非常自然的思路就是：</p>
+<p><strong>并不是历史 Context 中的每个 Token 都同样重要，能不能只对一小部分 Token 做 Attention？</strong></p>
+<p>这就是 <strong>Sparse Attention / Local Attention</strong> 的核心思想。</p>
+<ul>
+<li>Sliding Window Attention：最简单的 Sparse Attention 就是（SWA）。</li>
+<li>高效 Attention 架构：“算得更少”</li>
+<li>DSA：从“看所有 Token”变成“只找最相关 Token”</li>
+<li>CSA：Compressed Sparse Attention</li>
+<li>HCA：Heavily Compressed Attention</li>
+<li>Hybrid Attention：<strong>CSA + HCA + SWA</strong></li>
+<li><strong>Linear Attention / Lightening Attention</strong></li>
+<li><strong>DeltaNet</strong></li>
+<li><strong>KDA：Kimi Delta Attention</strong></li>
+<li><strong>Kimi Linear：KDA + MLA Hybrid</strong></li>
+</ul>
+<h3 id="4">4、算子融合—提高计算速度</h3>
+<p>考虑到attention计算中有多个操作，涉及多个数据存取的过程，数据的排布和传输都会影响计算耗时。</p>
+<ul>
+<li>Flash Attention</li>
+<li>Page Attention</li>
+</ul>
+<h2 id="long-context">Long Context 技术的完整图景</h2>
+<p>因此所谓“支持 128K / 1M Context”，实际上至少涉及四个不同层次的问题：</p>
+<pre><code class="language-plain">                        Long Context
+                              │
+      ┌───────────────────────┼───────────────────────┐
+      │                       │                       │
+ Position                  Attention               Memory
+ Generalization            Compute                 Usage
+      │                       │                       │
+RoPE Scaling           Sparse / Linear          KV Cache
+      │                       │                       │
+PI / NTK / YaRN       SWA / DSA / KDA       MLA / CSA / HCA
+      │                       │                       │
+      └───────────────────────┼───────────────────────┘
+                              │
+                           Kernel
+                              │
+                FlashAttention / PagedAttention
+</code></pre>
+<p>可以用一句话区分这些技术：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>技术</th>
+<th>主要解决什么？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RoPE Scaling</td>
+<td><strong>位置能不能外推到更长 Context</strong></td>
+</tr>
+<tr>
+<td>Sliding Window</td>
+<td><strong>不要计算所有 Token</strong></td>
+</tr>
+<tr>
+<td>DSA</td>
+<td><strong>只选择远程 Context 中重要的 Token</strong></td>
+</tr>
+<tr>
+<td>CSA</td>
+<td><strong>先压缩 Context，再做 Sparse Attention</strong></td>
+</tr>
+<tr>
+<td>HCA</td>
+<td><strong>把超长历史压成粗粒度 Global Memory</strong></td>
+</tr>
+<tr>
+<td>KDA</td>
+<td><strong>把历史压缩到固定大小 Recurrent State</strong></td>
+</tr>
+<tr>
+<td>FlashAttention</td>
+<td><strong>Attention 不变，但把 Kernel 算得更快</strong></td>
+</tr>
+<tr>
+<td>PagedAttention</td>
+<td><strong>更高效管理 KV Cache 显存</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_1">其中目前最值得关注的两个演进方向</h3>
+<p>DeepSeek 路线</p>
+<p>核心思想是：<strong>历史仍然存在，但只保留/读取最重要的部分。</strong></p>
+<pre><code class="language-plain">Full Attention
+    ↓
+MLA
+    ↓
+DSA
+    ↓
+CSA + HCA + SWA
+</code></pre>
+<hr />
+<p><strong>Kimi 路线</strong></p>
+<p>核心思想是：<strong>不再保存无限增长的历史，而是不断更新一个有限容量的 Memory State。</strong></p>
+<pre><code class="language-plain">Full Attention
+    ↓
+Linear Attention
+    ↓
+DeltaNet
+    ↓
+KDA
+    ↓
+KDA + Softmax Hybrid
+</code></pre>
+<p>这两条路线，本质上都是在解决同一个问题：</p>
+<p>$ 
+\boxed{
+如何让 Attention 的成本不再随着 Context Length 二次甚至线性无限增长？
+} $</p>
+<h2 id="loooooong-llm_1">如何评测Loooooong LLM？</h2>
+<ul>
+<li>Deepseek分别在DROP、FRAMES 和 LongBench v2上衡量。</li>
+<li>Qwen基于RULER, LongBench-Chat等数据集评测。</li>
+<li>OpenCompass大海捞针评测 ：<a href="https://github.com/open-compass/opencompass">https://github.com/open-compass/opencompass</a></li>
+</ul>
+<p>“ 大海捞针试验 ”：通过将关键信息随机插入一段长文本的不同位置构造问题，测试模型是否能从长文本中提取出关键信息。比如，把“小明最喜欢的地点”这一根“针”放到由多篇文档拼接成的超长文本中。每次测试投放一根针、投放位置会均匀覆盖整个文档。在输入末尾，提出问题Q，如果模型正确回答A，则认为成功从“大海”里捞起了“针”。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113829-3d356ded-876f-44a1-afe6-a999f3552326.png" /></p>
+<h2 id="_2">参考</h2>
+<ul>
+<li>从0开始实现LLM：4、长上下文优化（理论篇） - akaihaoshuai的文章 - 知乎 https://zhuanlan.zhihu.com/p/683731440</li>
+<li><a href="https://github.com/Xnhyacinth/Awesome-LLM-Long-Context-Modeling">GitHub - Xnhyacinth/Awesome-LLM-Long-Context-Modeling: 📰 Must-read papers and blogs on LLM based Lon</a></li>
+</ul>
+<p><a href="https://zhuanlan.zhihu.com/p/11467583463">LLM系列-如何做好长文本大模型训练？ - Whisper的文章 - 知乎</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="qK9vw4VYzP08Af1Q.html">OPD（On-Policy Distillation）</a></span><span><a href="xhi7-8KOrNTLMXQL.html">下一篇：DeepSpeed ZeRO 配置</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

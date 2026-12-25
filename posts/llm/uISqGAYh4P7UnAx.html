@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>LLM padding 细节 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / LLM疑难杂症</p>
+<h1 class="title">LLM padding 细节</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2024-03-18<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>LLM疑难杂症</p>
+<article class="article"><p><a href="https://zhuanlan.zhihu.com/p/675273498?utm_psn=1751559938508574720">LLM padding 细节</a></p>
+<h2 id="_1">背景</h2>
+<p>当我们使用 LLM 进行 batch 推理时，如果有些句子的输出不符合预期（输出和输入没有关系）但又有些句子符合预期，这个时候很可能是 padding 的设置不正确。如果你使用的是 transformers 库，可以检查 tokenizer 的 padding_side 参数是否被正确设置。</p>
+<h2 id="padding_side">padding_side 是什么</h2>
+<p>当我们需要进行 batch 推理时，我们会涉及 padding 操作，这是因为 batch 中的句子长度不一，我们需要将句子 padding 到同样的长度以保证 LLM 可以并行处理。padding 操作涉及两个问题，一个是 padding 的策略，另一个是 padding 的位置（也就是 padding_side）。\
+假设有两个句子，"hello llama" 和 "who are you"。\
+padding 通常有两个策略：</p>
+<ul>
+<li>padding 到和句子中最长的句子一样长</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745808729762-c2e0f840-4eaa-4f26-bc5c-67c8cbcb9ca6.png" /></p>
+<p>图 1</p>
+<p>句子 1 原本有 3 个 token，句子 2 有 5 个 token，经 padding 后，句子 1 也有 5 个 token，其中最后两个是 pad token，它的值在这里是 2。</p>
+<ul>
+<li>padding 到指定的长度</li>
+</ul>
+<p>假设 padding 到长度 6，则 padding 后的结果如图 2</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745808729523-4ac3fe2e-ef86-4883-87ee-85fe09e9e629.png" /></p>
+<p>图 2</p>
+<p>通常是使用第一种策略，初始化 tokenizer 时设置 padding=True 或者 padding='longest' 即可。\
+关于 padding 策略的更多细节可以阅读 <a href="https://link.zhihu.com/?target=https%3A//huggingface.co/docs/transformers/v4.36.1/en/pad_truncation%23padding-and-truncation">https://huggingface.co/docs/transformers/v4.36.1/en/pad_truncation#padding-and-truncation</a>。\
+那么 padding_side 是什么，它用于指定 padding 左边还是右边。transformers 的 <a href="https://link.zhihu.com/?target=https%3A//github.com/huggingface/transformers/blob/a7cab3c283312b8d4de5df3bbe719971e24f4281/src/transformers/tokenization_utils_base.py%23L1559">Tokenizer 默认是 padding 右边</a>，LlamaTokenizer 没有对此进行修改，所以它同样默认是 padding 右边，效果如图 1 所示。而 padding 左边则图 3 所示：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745808729749-1daf6483-82bc-4206-8884-c8086c899c4b.png" /></p>
+<p>图 3</p>
+<p>那么，为什么 transformers 中的 LLama 或者大多数的 LLM 中，padding_side='right' 会导致结果不符合期望呢，接下来会具体介绍。</p>
+<p>注意，LLama 官方仓库（<a href="https://link.zhihu.com/?target=https%3A//github.com/facebookresearch/llama">https://github.com/facebookresearch/llama</a>）采用的方式是 padding 右边，这种方式是可以正确推理的，文章的最后我们会简单介绍。本文主要探讨的是 transformers 中的 LlamaForCausalLM。</p>
+<h2 id="padding_side_1">padding_side 的影响</h2>
+<p>谈到 padding，我们自然要考虑 attention_mask，借助 attention_mask 可以在计算 attention weight 时将 padding 带来的影响屏蔽掉。下面是设置不同的 padding_side，tokenizer 的输出：</p>
+<p>没有设置 padding_side 或者 padding_side='right'：</p>
+<pre><code class="language-plain">&gt;&gt;&gt; from transformers import LlamaForCausalLM, LlamaTokenizer
+&gt;&gt;&gt; tokenizer = LlamaTokenizer.from_pretrained(&quot;meta-llama/Llama-2-7b-hf&quot;)
+&gt;&gt;&gt; tokenizer.pad_token = tokenizer.eos_token
+&gt;&gt;&gt; prompts = [&quot;hello llama&quot;, &quot;who are you?&quot;]
+&gt;&gt;&gt; tokenizer(prompts, return_tensors=&quot;pt&quot;, padding=True)
+{
+    'input_ids': tensor([[    1, 22172, 11148,  3304,     2],                                                                                                                                                                                                                         │············
+                         [    1,  1058,   526,   366, 29973]]),
+    'attention_mask': tensor([[1, 1, 1, 1, 0],  [1, 1, 1, 1, 1]])
+}
+</code></pre>
+<p>tokenization 后：</p>
+<ul>
+<li>"hello llama" 的 input_ids 为 [1, 22172, 11148, 3304, 2]，attention_mask 为 [1, 1, 1, 1, 0]，attention_mask 中的 0 表示 padding</li>
+<li>"who are you" 的 input_ids 为 [1, 1058, 526, 366, 29973]，attention_mask 为 [1, 1, 1, 1, 1]</li>
+</ul>
+<p>设置 padding_side='left'：</p>
+<pre><code class="language-plain">&gt;&gt;&gt; from transformers import LlamaForCausalLM, LlamaTokenizer
+&gt;&gt;&gt; tokenizer = LlamaTokenizer.from_pretrained(&quot;meta-llama/Llama-2-7b-hf&quot;, padding_side=&quot;left&quot;)
+&gt;&gt;&gt; tokenizer.pad_token = tokenizer.eos_token
+&gt;&gt;&gt; prompts = [&quot;hello llama&quot;, &quot;who are you?&quot;]
+&gt;&gt;&gt; tokenizer(prompts, return_tensors=&quot;pt&quot;, padding=True)
+{
+    'input_ids': tensor([[    2,     1, 22172, 11148,  3304],                                                                                                                                                                                                                         │············
+                         [    1,  1058,   526,   366, 29973]]),
+    'attention_mask': tensor([[0, 1, 1, 1, 1],  [1, 1, 1, 1, 1]])
+}
+</code></pre>
+<p>tokenization 后：</p>
+<ul>
+<li>"hello llama" 的 input_ids 为 [2, 1, 22172, 11148, 3304]，attention_mask 为 [0, 1, 1, 1, 1]，attention_mask 中的 0 表示 padding</li>
+<li>"who are you" 的 input_ids 为 [1, 1058, 526, 366, 29973]，attention_mask 为 [1, 1, 1, 1, 1]</li>
+</ul>
+<p>要理解 padding_side='right' 为什么会导致结果不正确，关键的点是 <strong>next token 的预测</strong>是使用句子的最后一个 token 经过 transformer 层之后输出的 logit 来得到 next token 的。下面是 <code><mark>model.generate</mark></code>通过多次跳转后来到 next token 的处理逻辑：</p>
+<pre><code class="language-plain"># https://github.com/huggingface/transformers/blob/a7cab3c283312b8d4de5df3bbe719971e24f4281/src/transformers/generation/utils.py#L2411
+
+model_inputs = self.prepare_inputs_for_generation(input_ids, **model_kwargs)
+
+# forward pass to get next token
+outputs = self(
+    **model_inputs,
+    return_dict=True,
+    output_attentions=output_attentions,
+    output_hidden_states=output_hidden_states,
+)
+
+next_token_logits = outputs.logits[:, -1, :]
+# argmax
+next_tokens = torch.argmax(next_tokens_scores, dim=-1)
+</code></pre>
+<p>从上面的代码可以看到，句子最后一个 token 所对应的 logit 会被用来计算 next token，因此，最后一个 token logit 的计算是否正确决定了推理的结果是否正确。\
+接下来，我们来看一下 padding_side='left' 和 padding_side='right'，最后一个 token 所对应的 logit 是否是正确计算的。</p>
+<p>我们先来看 padding_side='left' 的最后一个 logit 的计算过程，省略中间的具体细节，只给出关键的过程），这里只关注句子 "hello llama"：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745809033964-94ecd2b5-6349-45de-8d6c-09fc43b2add5.png" /></p>
+<p>图 4</p>
+<p>从图 4 的计算过程可以看到，使用 padding_side='left' 的方式，attention score after masked 矩阵的最后一行和 V 的第一列进行内积后得到的值为正确且符合期望的值，即最后一个 token 所对应的 logit 的计算没有受 padding 的影响，该 logit 的计算过程正确。</p>
+<p>我们接下来看一下 padding_side='right' 的最后一个 logit 的计算过程：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745809033233-11c409d0-74ab-4b18-beef-63628831c63f.png" /></p>
+<p>图 5</p>
+<p>从图 5 的计算过程可以看到，attention score after masked 矩阵的最后一行和 V 的第一列进行内积后得到的值是不符合期望的，即最后一个 token（pad token）所对应的 logit 的计算不正确，因为 pad token 也参与了计算，而正确预测 next token 的时候 pad token 是不应该参与计算的。</p>
+<p>至此，我们弄清楚了为什么 padding_side='right' 会产生不正确的结果。</p>
+<h2 id="_2">参考</h2>
+<ul>
+<li>大部分的大模型(LLM)采用左填充(left-padding)的原因</li>
+<li><a href="https://link.zhihu.com/?target=https%3A//huggingface.co/docs/transformers/llm_tutorial%23wrong-padding-side">https://huggingface.co/docs/tra</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="wxjOA4mlSeImlEi5.html">PENCIL: Long thoughts with short memory</a></span><span><a href="cMSd9d-NgtBXVZhd.html">下一篇：LLM 训练框架调研</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

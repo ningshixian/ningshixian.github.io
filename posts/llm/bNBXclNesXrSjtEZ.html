@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>MLM 详解 &amp;进阶 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 预训练经典</p>
+<h1 class="title">MLM 详解 &amp;进阶</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-04-25<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>预训练经典</p>
+<article class="article"><p>本文参考和总结自：</p>
+<blockquote>
+<p>苏剑林. (Dec. 26, 2019). 《“非自回归”也不差：基于MLM的阅读理解问答 》[Blog post]. Retrieved from <a href="https://kexue.fm/archives/7148">https://kexue.fm/archives/7148</a></p>
+<p>代码链接：<a href="https://github.com/bojone/bert4keras/blob/master/examples/task_reading_comprehension_by_mlm.py">task_reading_comprehension_by_mlm.py</a>
+</p>
+</blockquote>
+<h2 id="mlm">MLM 介绍</h2>
+<p>MLM，全称“Masked Language Model”，可以翻译为“掩码语言模型”，实际上就是一个完形填空任务，随机Mask掉文本中的某些字词，然后要模型利用上下文信息去预测被Mask的字词，示意图如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650874325082-17b1ad2e-728d-424e-a520-9059b40c1a7a.png" /></p>
+<p>BERT的MLM模型简单示意图</p>
+<p>其中被Mask掉的部分，可以是直接随机选择的Token，也可以是随机选择连续的能组成一整个词的Token，后者称为WWM（Whole Word Masking）。<u>和我们了解的 CBOW 的核心原理的区别就是，这里只预测 MASK 位置，而不是每个位置都预测</u></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>说明</strong></th>
+<th style="text-align: left;"><strong>样例</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">原始文本</td>
+<td style="text-align: left;">使用语言模型来预测下一个词的probability。</td>
+</tr>
+<tr>
+<td style="text-align: left;">分词文本</td>
+<td style="text-align: left;">使用 语言 模型 来 预测 下 一个 词 的 probability 。</td>
+</tr>
+<tr>
+<td style="text-align: left;">原始Mask输入</td>
+<td style="text-align: left;">使 用 语 言 [MASK] 型 来 [MASK] 测 下 一 个 词 的 pro [MASK] ##lity</td>
+</tr>
+<tr>
+<td style="text-align: left;">全词Mask输入</td>
+<td style="text-align: left;">使 用 语 言 [MASK] [MASK] 来 [MASK] [MASK] 下 一 个 词 的 [MASK] [MASK] [MASK] 。</td>
+</tr>
+</tbody>
+</table></div>
+<p>但是，直接这么做的话会有一些问题，训练预料中出现了大量的[MASK]标记，会让模型忽视上下文的影响，只关注当前的[MASK]。举个栗子，当输入一句 my dog is hairy ，其中 hairy 被选中，那么输入变为 my dog is [MASK]，训练目的就是将[MASK]这个 token 预测称 hairy，模型会过多的关注[MASK]这个标记，也就是模型认为[MASK]==hairy，这显然是有问题的。而且在预测的过程中，也不会再出现[MASK]这种标记。那么为了避免这种问题，BERT 的实际操作步骤是：</p>
+<ul>
+<li>随机选择 15% 的词</li>
+<li>将选中词的 80% 替换成** [MASK]**，比如 my dog is <strong>hairy</strong> → my dog is <strong>[MASK]</strong></li>
+<li>将选中词的 10% 随机替换，比如 my dog is <strong>hairy</strong> → my dog is <strong>apple</strong></li>
+<li>将选中词的 10% 不变，比如 my dog is <strong>hairy</strong> → my dog is <strong>hairy</strong></li>
+</ul>
+<p>这样做之后，训练过程中预测当前词时，该位置对应的 token 可以是任何词，那么这样就会强迫模型去学习更多的上下文信息，不会过多的关注于当前 token。</p>
+<p>另外，由于在训练过程中只有15%的token被预测，正常的语言模型实际上是预测每个token的，因此Masked LM相比正常LM会<strong>收敛地慢</strong>一些，ACL 2020的论文<a href="https://arxiv.org/abs/2004.08097">《Fast and Accurate Deep Bidirectional Language Representations for Unsupervised Learning》</a>也思考了这个问题，并且提出了一种新的MLM模型设计，能够有更高的训练效率和更好的效果。</p>
+<blockquote>
+<p><strong>Q：为什么token被mask的概率是15%？为什么被mask后，还要分3种情况？</strong>
+</p>
+</blockquote>
+<p>A：15%的概率是通过实验得到的最好的概率，xlnet也是在这个概率附近，说明在这个概率下，既能有充分的mask样本可以学习，又不至于让segment的信息损失太多，以至于影响mask样本上下文信息的表达。然而因为在下游任务中不会出现token“[MASK]”，所以预训练和fine-tune出现了不一致，为了减弱不一致性给模型带来的影响，被mask的token有80%的概率用“ [MASK]”表示，有10%的概率随机替换成某一个token，有10%的概率保留原来的token，这3个百分比也是多次实验得到的最佳组合，在这3个百分比的情况下，下游任务的fine-tune可以达到最佳的实验结果。 </p>
+<hr />
+<h2 id="mlm_1">MLM 进阶</h2>
+<p>开始，MLM仅被视为BERT的一个预训练任务，训练完了就可以扔掉的那种，因此有一些开源的模型干脆没保留MLM部分的权重，比如<a href="https://github.com/brightmart/roberta_zh">brightmart版</a>和<a href="https://github.com/CLUEbenchmark/CLUEPretrainedModels">clue版</a>的RoBERTa，而哈工大开源的<a href="https://github.com/ymcui/Chinese-BERT-wwm">RoBERTa-wwm-ext-large</a>则不知道出于什么原因随机初始化了MLM部分的权重，因此如果要复现本文后面的结果，这些版本是不可取的。</p>
+<p>然而，随着研究的深入，研究人员发现不止BERT的Encoder很有用，预训练用的MLM本身也很有用。比如论文<a href="https://arxiv.org/abs/1902.04094">《BERT has a Mouth, and It Must Speak: BERT as a Markov Random Field Language Model》</a>指出MLM可以作为一般的生成模型用，论文<a href="https://kexue.fm/archives/7661">《Spelling Error Correction with Soft-Masked BERT》</a>则将MLM用于文本纠错，笔者之前在<a href="https://kexue.fm/archives/6933">《从语言模型到Seq2Seq：Transformer如戏，全靠Mask》</a>的实验也表明MLM的预训练权重也可以当作UniLM来用做Seq2Seq任务，还有<a href="https://kexue.fm/archives/7476">《无监督分词和句法分析！原来BERT还可以这样用》</a>一文将MLM的思想用于无监督分词和句法分析了。可以说MLM已经是大放异彩了。</p>
+<p>下面介绍如何将 MLM用于小样本学习或半监督学习，某些场景下甚至能做到零样本学习。</p>
+<h3 id="mlm_2">MLM 应用小样本学习</h3>
+<blockquote>
+<p>1、苏剑林. (Sep. 27, 2020). 《必须要GPT3吗？不，BERT的MLM模型也能小样本学习 》[Blog post]. Retrieved from <a href="https://kexue.fm/archives/7764">https://kexue.fm/archives/7764</a></p>
+<p>2、苏剑林. (Apr. 03, 2021). 《P-tuning：自动构建模版，释放语言模型潜能 》[Blog post]. Retrieved from <a href="https://kexue.fm/archives/8295">https://kexue.fm/archives/8295</a>
+</p>
+</blockquote>
+<p>怎么将 few-show learning 任务跟MLM结合起来呢？很简单，给任务一个文本描述，然后转换为完形填空问题即可。举个例子，假如给定句子“这趟北京之旅我感觉很不错。”，那么我们补充个描述，构建如下的完形填空：</p>
+<pre><code class="language-python">______满意。这趟北京之旅我感觉很不错。
+</code></pre>
+<p>进一步地，我们限制空位处只能填一个“很”或“不”，问题就很清晰了，就是要我们根据上下文一致性判断是否满意，如果“很”的概率大于“不”的概率，说明是正面情感倾向，否则就是负面的，这样我们就将情感分类问题转换为一个完形填空问题了，它可以用MLM模型给出预测结果，而MLM模型的训练可以不需要监督数据，因此理论上这能够实现零样本学习了。</p>
+<p><strong>Pattern-Exploiting</strong><a href="https://kexue.fm/archives/7764#Pattern-Exploiting"><strong>#</strong></a></p>
+<p>读到这里，读者应该不难发现其中的规律了，<strong><u>借助由自然语言构成的描述模版（英文常称</u><strong><strong><u>Pattern</u></strong></strong><u>或</u><strong><strong><u>Prompt</u></strong></strong><u>），并且Mask掉某些Token，将下游任务也转化为一个完形填空任务，这样就可以用BERT的MLM模型来进行预测了</u></strong>。比如下图中通过条件前缀来实现情感分类和主题分类的例子：  </p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="通过特定模版将情感分类转换为MLM任务" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650881421480-1f5eba87-b362-41d7-a1f8-63d8c9e03fc6.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="通过特定模版将新闻分类转换为MLM任务" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650881421501-2e63b279-d7ab-4131-bb10-a7a7ea3be19b.png" /></p>
+<p>然后，我们需要构建预测Token的候选空间，并且建立Token到实际类别的映射，这在原论文中称为<strong>Verbalizer</strong>，比如情感分类的例子，我们的候选空间是{很,不}，映射关系是很→正面,不→负面，候选空间与实际类别之间不一定是一一映射，比如我们还可以加入“挺”、“太”、“难”字，并且认为{很,挺,太}→正面以及{不,难}→负面，等等。不难理解，不少NLP任务都有可能进行这种转换，但显然这种转换一般只适用于<u>候选空间有限</u>的任务，说白了就是只用来做<u>选择题</u>，常见任务的就是<u>文本分类</u>。</p>
+<p>这种训练模式被称为<strong>Pattern-Exploiting Training（PET）</strong>，它首先出现在论文<a href="https://arxiv.org/abs/2001.07676">《Exploiting Cloze Questions for Few Shot Text Classification and Natural Language Inference》</a>，而<a href="https://arxiv.org/abs/2009.07118">《It's Not Just Size That Matters: Small Language Models Are Also Few-Shot Learners》</a>进一步肯定和完善了Pattern-Exploiting Training的价值和结果。它通过人工构建的模版与BERT的MLM模型结合，并整合&amp;统一了预训练任务和下游任务，能够起到非常好的零样本、小样本乃至半监督学习效果，在SuperGLUE榜单上的小样本学习效果超过了GPT3。两篇论文的作者是相同的，是一脉相承的作品。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650881770679-4ebc44fa-597b-4685-b2ad-b6c57bf570c4.png" /></p>
+<p>PET在SuperGLUE上的小样本学习的结果</p>
+<p>小结：某种意义上来说，模版属于语言模型的“探针”，我们可以通过模版来抽取语言模型的特定知识，从而做到不错的零样本效果，而配合少量标注样本，可以进一步提升效果。</p>
+<h2 id="_1">两种生成方式介绍<a href="https://kexue.fm/archives/7148#%E4%B8%A4%E7%A7%8D%E7%94%9F%E6%88%90">#</a></h2>
+<p>广义来讲，MLM的生成方式也算是seq2seq模型，只不过它属于“非自回归”生成，而我们通常说的（狭义的）seq2seq，则是指自回归生成。本节对这两个概念做简单的介绍。</p>
+<h3 id="_2">自回归生成<a href="https://kexue.fm/archives/7148#%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90">#</a></h3>
+<p>顾名思义，自回归 (AutoRegressive) 生成指的是解码阶段是逐字逐字地递归生成的，它建模的是如下的概率分布</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650877076663-c544b0b5-1a8c-45dc-b169-c66efe1b2cbd.png" /></p>
+<p>我们通常说的<strong>seq2seq（通过<strong><strong>encoder编码 sequence，再通过 decoder 解码生成另一个 sequence</strong></strong>）</strong>，都是指自回归生成。更详细的介绍可以参考<a href="https://kexue.fm/archives/5861">《玩转Keras之seq2seq自动生成标题》</a>和<a href="https://kexue.fm/archives/6933">《从语言模型到Seq2Seq：Transformer如戏，全靠Mask》</a>，在此不对自回归生成做过多介绍。</p>
+<h3 id="_3">非自回归生成<a href="https://kexue.fm/archives/7148#%E9%9D%9E%E8%87%AA%E5%9B%9E%E5%BD%92%E7%94%9F%E6%88%90">#</a></h3>
+<p>由于自回归生成需要递归地进行解码，无法并行，所以解码速度比较慢，因此近年来有不少工作在研究非自回归生成，也取得不少成果。简单来说，非自回归生成就是想办法使得每个字的解码可并行化，最简单的非自回归模型就是直接假设每个字是独立的：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650877086782-23079f74-cbaa-4cb5-a7f8-f110fec6408e.png" /></p>
+<p>这是一个很强的假设，只有在一些比较特殊的情况下才适用，直接用它来做普通的文本生成如自动摘要的话，效果会很差的。更复杂的非自回归生成的相关工作，大家在Arxiv或Google上搜索non-autoregressive text generation就可以找到很多。</p>
+<p>对Bert模型有所了解的读者应该知道，<strong>MLM（Masked Language Model）本质上是一个降噪自编码器 (给 input<strong><strong>引入噪声[MASK]， 通过双向上下文信息表征恢复原始的字词，完成</strong></strong>重构 input****)</strong>，所以基于MLM所做的生成模型，属于“非自回归”生成的范畴。</p>
+<h3 id="seq2seq-vs-mlm">自回归seq2seq vs. 非自回归 MLM</h3>
+<p>二者都可以做生成任务，那什么时候该用MLM，什么时候该用seq2seq？</p>
+<ul>
+<li>seq2seq最大的问题就是慢，如果长文本生成就更慢了；seq2seq的训练是通过teacher forcing的方式来做的，所以存在“exposure bias”的问题。</li>
+<li>基于MLM的方案在训练和预测时的行为是一致的，因为<strong>不需要真实标签作为输入</strong>（预测时答案部分的位置也输入[MASK]），因此不存在误差累积情况。而且也正好因为这个特点，因此解码时不再需要递归，而是可并行化，提高解码速度。此外，MLM等非自回归生成，相对来说更加①<strong>适用于短文本生成</strong>，②<strong>适用于“正确的答案只有一个”的场景</strong></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="X5DhzLGhqRgnkywH.html">Seq2Seq几种mask策略</a></span><span><a href="zmXkpw7vd4jEtXuM.html">下一篇：🍺预训练语言模型小酌</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

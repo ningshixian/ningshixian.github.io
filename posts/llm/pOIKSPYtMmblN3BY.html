@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>10.大模型后训练链路（GLM-5为例） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
+<h1 class="title">10.大模型后训练链路（GLM-5为例）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2024-08-27<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<article class="article"><p>前沿大模型的后训练（Post-Training）已不再是“SFT 加单一 RLHF”，而是收敛为<strong><mark>冷启动 SFT → 分领域专项 RL（Reasoning / Coding / Agentic / General）→ 多教师在策略蒸馏（MOPD）合版</mark></strong>的模块化工程体系。算法损失函数高度趋同，真正的代际壁垒已全面转移至<strong>可验证环境工厂</strong>与<strong>异步长程 RL AI Infra</strong>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Pretraining → Midtraining → SFT → RL → OPSD" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794760909914-41c5c3d8-7b42-4d85-b9ba-f1f0c394f3bc.png" /></p>
+<hr />
+<h1 id="recipe">三条主流 Recipe 路线</h1>
+<p>正在向“专家分治 + MOPD 合版”收敛
+纵观 2024 至 2026 年的演进轨迹，前沿实验室的训练骨架经历了三次代际跃迁：2024 年以 <strong>SFT + 离线 DPO / 标量 RM-PPO</strong> 为主流，解决指令遵循与对话风格；2025 年 <a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> 引爆 <strong>Cold-Start SFT + GRPO 可验证奖励强化学习（RLVR）</strong>，将数学与代码推理推向长思维链（Long-CoT）时代；进入 2026 年，随着上下文拓展至 200K–1M、任务演变为长达数小时的多轮软件工程与智能体交互，单模型“大杂烩混合 RL（Mix-RL）”因奖励尺度冲突、轨迹长度方差极大和严重跷跷板效应而触及瓶颈，业界分化出三条并行演进的训练路线。</p>
+<h2 id="1-rl-mopd-2026">路线①：领域专家 RL + MOPD 合版（2026主流）</h2>
+<p>2026 年中国开源旗舰的主流范式。从同一 SFT 起点分叉出数学、代码、Agent、对话等独立专家，各自调优奖励与预算后，用 <strong>Multi-Teacher On-Policy Distillation（MOPD）</strong> 合版为统一模型。代表包括 <a href="https://arxiv.org/abs/2606.19348">DeepSeek-V4</a> / V4.1、<a href="https://www.kimi.com/en/blog/kimi-k3">Kimi K3</a>、<a href="https://z.ai/blog/glm-5.2">GLM-5.2</a> / <a href="https://z.ai/blog/glm-5.3">5.3</a> 与 <a href="https://arxiv.org/abs/2601.02780">MiMo-V2-Flash</a>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794769922287-efef2991-74c8-4214-8fd4-683b2cdeecc1.png" /></p>
+<p><strong>训练方案优劣</strong>：</p>
+<ul>
+<li>✅ 各领域可以独立调数据、奖励、预算和节奏，多个团队并行开发，领域之间互不干扰。</li>
+<li>✅ 合版这一步变成了可控的工程问题（GLM-5.2 只用了两天）。</li>
+<li>❌ 教师训练和推理成本高（40 多个教师）；不同教师之间可能冲突；学生未必能完整继承每个教师的能力。</li>
+</ul>
+<h2 id="2-rl">路线②：统一模型多任务混合 RL</h2>
+<p>直接在最终部署模型上进行大规模混合 Agentic RL，必要时辅以轻量 OPD 补丁。跨领域规划、纠错与工具能力天然共享且无多教师推理开销，但对异步调度、奖励归一化与防梯度冲突的 Infra 要求极高。代表包括 MiMo-V2.6、<a href="https://arxiv.org/abs/2507.20534">Kimi K2</a> 联合 RL 与 <a href="https://qwen.ai/blog?id=qwen3.5">Qwen3.5</a> 百万环境 RL。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794769922367-0b9a7c63-d360-415e-9e42-32bce71a1aae.png" /></p>
+<h2 id="3-rl">路线③：推理 RL × 真实环境 × 对齐一体化</h2>
+<p>美国闭源三强（OpenAI、Anthropic、Google）的核心路径，强调在真实软件仓库、GUI 电脑操作与对抗性对齐环境中端到端优化行为。<a href="https://arxiv.org/abs/2601.03267">OpenAI</a> 将评分覆盖至执行动作并转向 Safe-Completions；Anthropic 将“遇阻时合理停下”直接建成对齐 RL 环境；Google 依托原生多模态与 k-sparse 分布蒸馏赋能轻量级 Flash 系列。</p>
+<h2 id="2026-rl-rl">2026 前沿后训练通过“并行专项 RL 攀登 + 多教师在策略蒸馏”取代易冲突的单一混合 RL</h2>
+<p>2026 的后训练趋势是</p>
+<ol>
+<li>以 Mid-Training + Cold-Start SFT 起点；</li>
+<li>四条并行分支依次 Reasoning RL/RLVR、Coding/SWE-RL、Agentic RL 与 General RL；</li>
+<li>最后学生自采样 Rollout 接受各领域专家教师逐 Token 反向 KL 监督（MOPD），合版为单一通用模型。</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>前沿模型</strong></th>
+<th><strong>核心 RL 算法与稳定性</strong></th>
+<th><strong>多能力合版与抗遗忘策略</strong></th>
+<th><strong>标志性工程特征</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://arxiv.org/abs/2606.19348"><strong>DeepSeek-V4 / V4.1</strong></a></td>
+<td>分领域 GRPO；Keep Routing；Top-p Mask Replay</td>
+<td>全词表反向 KL MOPD（10+ 至 40+ 教师，隐状态缓存）</td>
+<td>Muon 优化器；1M 上下文；V4.1 多 Scaffold 合并</td>
+</tr>
+<tr>
+<td><a href="https://z.ai/blog/glm-5.2"><strong>GLM-5.2 / 5.3</strong></a></td>
+<td>由 GRPO+IcePop 转向单轨迹 Critic（<a href="https://arxiv.org/abs/2607.07508">SAO</a>）</td>
+<td>基于 <code>slime</code>约 2 天并行 OPD 融合多领域专家</td>
+<td>支持数小时轨迹压实 Compaction   5.3 覆盖数日级任务</td>
+</tr>
+<tr>
+<td><a href="https://www.kimi.com/en/blog/kimi-k3"><strong>Kimi K2 / K3</strong></a></td>
+<td>镜像下降正则化 RL；温度退火；Partial Rollout</td>
+<td>K3 按（3 领域 × 3 推理预算）训 9 专家再 MOPD 统一</td>
+<td>K2 合成 20k+ 工具 + Rubric 自批判；K3 引入 Per-Head Muon</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2505.09388"><strong>Qwen3 / 3.5</strong></a></td>
+<td>序列级 <a href="https://arxiv.org/abs/2507.18071">GSPO</a>（消除 MoE 路由重放需求）</td>
+<td>强→弱离策略转在策略蒸馏；思考预算可控切换</td>
+<td>3.5 采 Gated DeltaNet 混合线性注意力 + 百万级 Agent 环境</td>
+</tr>
+<tr>
+<td><a href="https://microsoft.ai/pdf/mai-thinking-1.pdf"><strong>MAI-Thinking-1</strong></a></td>
+<td>GRPO + 自适应熵控制（目标 H*=0.3）+ 外层裁剪</td>
+<td>自蒸馏作数值存档点；三路 RL 攀登后合并</td>
+<td>坚持纯人类预训练数据；自研千卡异步 RL 框架 Rocket</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2601.02780"><strong>MiMo-V2-Flash / 2.6</strong></a></td>
+<td>DAPO 风格 GRPO（去 KL、Clip-Higher）；MTP 加速</td>
+<td>首提 <a href="https://arxiv.org/abs/2606.30406">MOPD</a>（反向 KL + 结果奖励）；2.6 混训 25K 轨迹</td>
+<td>将审美设计（13% RL 占比）纳入多模态/通用 RL 范畴</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2512.20856"><strong>Nemotron 3</strong></a></td>
+<td>五段流水线，独立拆分 SWE-RL 防止拖垮 RLVR</td>
+<td>采样 Token 级 OPD 恢复 Cascade RL 退化 + MTP Healing</td>
+<td>NVFP4 原生 4-bit 预训练；NeMo-RL / MOLT 异步框架</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="mid-training">Mid-training：没人写下来的那个阶段</h1>
+<p>:::danger
+<strong>面向目标能力进行定向增强，提升长上下文建模、Agent 场景适配与软件工程理解能力</strong></p>
+<p>:::</p>
+<p>在以可验证奖励强化学习（RLVR）为核心的现代大模型训练范式中，为了避免传统重度 SFT 导致的<strong>分布坍缩（熵减）</strong>，<mark>原本属于 SFT 的部分职责被前移到了 Mid-training</mark>。把“基础指令跟随、思维链形态、可解析格式”这些原本在 SFT 阶段硬塞的东西，提前混进 Mid-training 的海量高质量数据里去学，同时保留极高的输出熵。如果这一步做得足够好，在纯数学/代码这种强可验证场景下，甚至可以<strong>直接跳过 SFT 进 RL</strong>（比如 R1-Zero 的路线）。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>Mid-training（中期训练 / 退火）</strong></th>
+<th><strong>SFT（监督微调）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心数学目标</strong></td>
+<td>抬高 <code><strong>pass@k</strong></code><br/>（确保模型有概率摸索出正确路径）</td>
+<td>抬高 <code><strong>pass@1</strong></code><br/>（确保模型稳定触发规范行为，主力仍是主力是 RLVR）</td>
+</tr>
+<tr>
+<td><strong>对分布（熵）的影响</strong></td>
+<td><strong>保熵 / 拓宽分布</strong>：保留多样性，给 RL 留足探索空间</td>
+<td><strong>降熵 / 收窄分布</strong>：将概率质量集中到特定模板与风格上</td>
+</tr>
+<tr>
+<td><strong>训练机制与规模</strong></td>
+<td>百亿~万亿级 Token；标准 <strong>NTP（全文算 Loss）</strong></td>
+<td>千~十万级样本；严格 <strong>Chat Template + Loss Masking</strong>（仅 Assistant 算 Loss）</td>
+</tr>
+<tr>
+<td><strong>解决的核心问题</strong></td>
+<td>能力地基、长上下文、推理/Agent 先验、基础可解析格式</td>
+<td>严格交互协议、输出可读性、冷启动正样本信号、通用场景补齐</td>
+</tr>
+<tr>
+<td><strong>做过头的风险</strong></td>
+<td>数据配比失衡导致通用能力遗忘</td>
+<td>锁死输出分布，扼杀 RL 探索上限</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Mid-training 具体做什么？</strong></p>
+<p>Mid-training 处于大规模预训练（Pre-training）和后训练（SFT/RL）之间，通常只消耗总预训练 Token 量的 <strong>5%~15%</strong>（百亿到一两万亿 Token），却是模型核心能力跃升、决定后续 RL 上限最关键的阶段。</p>
+<p>如果把大模型训练比作备考，预训练是“海量刷题打基础”，而 Mid-training 则是“**考前冲刺 + **<strong>精品笔记</strong>”。具体来看，Mid-training 主要做以下四件事：</p>
+<ol>
+<li><strong>退火（Annealing）收官</strong>：一边调低学习率（放慢步子），一边大幅切换数据分布：
+   * 配合学习率衰减（LR Decay），大幅砍掉低质网页语料，重度上采样教材、论文、书籍、高质量代码及合成改写数据，推动 Loss 断崖式下降与基础能力跃升。</li>
+<li><strong>长上下文扩展</strong>（32K → 128K → 200K）
+   * 分步拉长窗口（如 <code>8K → 32K → 128K/200K</code>），配合 RoPE <code>base</code> 调整（ABF）或 YaRN 缩放。
+   * <strong>喂入具备真实长距离依赖的数据（整书、Repo 级代码、长篇论文/财报），并在 Packing 时启用 Intra-document Attention Mask 防止跨文档污染。</strong></li>
+<li><strong>高阶专业能力注入（抬高 <strong><code></strong>pass@k</strong></code><strong>）</strong>
+   * <strong>推理与数学</strong>：海量多样化的合成 CoT、证明、反思与纠错路径。
+   * <strong>软件工程（SWE）</strong>：Git Commit Diff、PR 讨论、Issue-to-Patch 修复轨迹、FIM 补全。
+   * <strong>Agent 与工具调用</strong>：多轮环境交互日志、API 文档与 Tool-use 轨迹。</li>
+<li><strong>指令与格式预热</strong>
+   * 提前混入一定比例的指令数据、问答对和结构化输出数据到语料中，依旧 NTP 方式训练，让模型提前具备基础指令跟随与可解析输出能力，同时避免分布锁死。</li>
+</ol>
+<p>:::info
+解释：模型在普通长度文本上的表现良好，并不意味着它在 128K 甚至 200K 的上下文条件下仍然稳定；具备代码生成能力，也不意味着它能够理解真实软件工程场景中跨文件、Issue、PR 和 commit 之间的复杂关联；能够完成单轮问答，也不意味着它可以在长链路的 Agent 任务中持续保持一致性与连贯性。</p>
+<p>:::</p>
+<p><strong>把 mid-training 当作 RL 前的准备****🔥</strong></p>
+<blockquote>
+<p><strong>核心观点：</strong> Mid-training 决定模型“能做到什么”，RL 决定模型“做得多稳、多可靠”。</p>
+</blockquote>
+<p>RL（尤其是 GRPO/RLVR 这类可验证强化学习）与 mid-training 之间真正的因果分工：</p>
+<ul>
+<li><strong>RL= 筛选器与放大器</strong>，RL 对模型权重的改动其实很小（改动量级远小于 mid-training，<a href="https://arxiv.org/abs/2603.17074">Runwal et al., 2026</a>），它不负责从零教新知识，而是顺着模型原本的能力分布，把<strong>得分高的正确思路挑出来并不断放大</strong>。如果底座连合规的输出格式都写不稳、听不懂基本指令约束，或者在当前分布下根本抽不出几条正确解法，RL 就会在无效长输出、格式崩坏或零组内方差上空耗梯度；</li>
+<li>因此 <strong><mark>mid-training 塞给模型的重点不是具体的数学知识，而是指令跟随能力和规范的输出格式</mark></strong><mark>——确保模型听得懂要求、写出的答案能被程序解析，并且有一定概率自己摸索出正确答案。</mark>让后面的 RL 有东西可以放大，而不是指望 RL 去从零变出能力。</li>
+</ul>
+<p>如果没有做好 mid-training，RL 就会直接卡死：</p>
+<ol>
+<li><strong>格式崩坏：</strong> 模型不按规定格式输出，判分程序根本解析不出来，直接判错。</li>
+<li><strong>听不懂约束：</strong> 模型废话连篇，在无效的长输出里浪费算力。</li>
+<li><strong>零方差（全军覆没）：</strong> 如果模型本身水平太差，抽样生成的十几个回答<strong>全错</strong>，算法就分不出“哪个更好、哪个更差”，梯度更新就失去了方向。</li>
+</ol>
+<blockquote>
+<p>注：这也解释了为什么同样的 RL 算法，在 Qwen2.5 上有效，在 Llama-3.2 上却会崩溃——只要给 Llama 补上数学 Mid-training，它的 RL 效果就能瞬间追平（<a href="https://arxiv.org/abs/2506.20512">Wang et al., 2025</a>）。</p>
+</blockquote>
+<hr />
+<h1 id="sft">SFT“行为先验与格式锚定”</h1>
+<blockquote>
+<p><a href="../../posts/llm/XvflX9.html">SFT--ybq</a></p>
+</blockquote>
+<p>既然 Mid-training 已经把知识地基、长上下文和基础的推理/格式先验都铺好了，现代重 RL 范式下的 SFT，其核心职责已高度收缩为建立 RL 的“就绪门槛”——过度 SFT 会收窄输出分布、扼杀 RL 探索；不足则导致 RL 冷启动无正样本信号。</p>
+<blockquote>
+<p>实证研究（<a href="https://arxiv.org/abs/2503.01307">Gandhi et al., 2025</a>；<a href="https://arxiv.org/abs/2506.20512">OctoThinker</a>）揭示了 SFT 与 Mid-Training 之所以决定 RL 上限的深层机理：<strong>RL 本质上是在放大基座模型已经具备的认知行为</strong>（验证、回溯、子目标拆解）。如果基座缺乏这些行为先验，同一套 RL 配方就会停滞不前；而只需少量结构良好的长思维链轨迹进行预热，即可激活后续大规模 RL 的对数线性爬坡。</p>
+</blockquote>
+<p><strong>RL 之前：极轻量冷启动（Cold-Start SFT）</strong></p>
+<p>通过精选 <strong>Chat Template + Loss Masking</strong> 建立严格的交互边界，约束成“对话助手”。钉死语言风格与聊天模板、工具调用 JSON Schema、<code><think></code> 与 <code>\boxed{}</code> 等输出规范，防止裸奔进 RL 出现中英混杂、乱码等“R1-Zero 综合征”。</p>
+<ul>
+<li><strong>两阶段 SFT 解耦</strong>：以 <a href="https://arxiv.org/abs/2512.16144">Intellect-3</a> 为代表，第一阶段使用通用长 CoT 推理数据（9.9B Token）建立思考范式（激活 <code>&lt;think&gt;</code> 推理）；第二阶段专攻 Agentic 轨迹、工具调用与 65K→98K 长程控制（配合上下文并行）。</li>
+<li><strong>混合推理模式与预算控制</strong>：对于同时支持 <code>/think</code> 与 <code>/no_think</code> 的混合推理模型（如 <a href="https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook">SmolLM3</a>、Qwen3），必须对同一问题成对构造思考与简洁回复，否则模型无法学会何时深度推理。</li>
+<li><strong>底层训练____工程__：遵循“质量 &gt; 数量（精选 100K 优于粗糙 1M）”；严格保持训练与推理侧 Chat Template 字符级一致；在多轮对话与 Agent 轨迹中__仅对 Assistant 生成段计算交叉熵 Loss</strong>（严格 Mask 掉 User Prompt 与工具返回的 Observation）；大规模数据采用最佳/首次适应递减（BFD/FFD）进行 Sequence Packing（效率 &gt;99.9%），并强制启用 <strong>Document-Level Attention Masking</strong> 防止跨样本注意力泄漏；大词表场景采用 <strong>Cute Cross-Entropy（CCE）</strong> 内核避免在全局显存中物化完整 Logit 矩阵。</li>
+</ul>
+<p><strong>RL 之后：****拒绝采样 SFT / 自蒸馏“固化”</strong></p>
+<ul>
+<li>Qwen3 的 <code>LongCoT SFT → Reasoning RL → SFT → General RL</code></li>
+<li><a href="https://microsoft.ai/pdf/mai-thinking-1.pdf">MAI-Thinking-1</a> 开创了 SFT 的新用法——在长达数千步的 RL 出现不可逆数值退化前，定期收集 RL 后期多个 Checkpoint 的约 100 万条 Rollout 对全新起点做自蒸馏 SFT 再续训 RL，既能彻底清除固化在权重中的不稳定性，也可将已有 RL 进展无损迁移到新版基座模型。</li>
+</ul>
+<blockquote>
+<p><strong>ps: 参数高效微调（Parameter-Efficient Fine-Tuning，PEFT）</strong></p>
+<p>全参数微调更新模型的全部权重，能力上限高，但显存、优化器状态和训练吞吐成本都很大。**PEFT **冻结大部分预训练权重，只训练少量新增参数或选定参数，是资源受限场景中的常见选择。</p>
+<p>目前主流的微调方法有：Prompt-tuning、P-Tuning、P-Tuning-v2、LoRA、Adapter Tuning、UniPELT。huggingface 将这些方法集成到了 <a href="https://www.yuque.com/ningshixian/epwt8c/ul1rc7zr1lsigygd">peft</a> 库，具体介绍参见 <a href="../../posts/llm/eupZYCqfg6xAkIRE.html">手撕LoRA (微调)</a></p>
+</blockquote>
+<hr />
+<h1 id="reasoning-rl-rlvr">Reasoning RL / RLVR</h1>
+<p><strong>RL 本质上是在放大基座模型已经具备的认知行为</strong>（验证、回溯、子目标拆解）。</p>
+<p>RLVR 则进一步把模型在复杂问题上的“思考”的能力拉高，为后面的 Agentic RL 打下基础。因为无论是代码执行、工具调用还是长流程任务规划，本质上都建立在推理能力之上。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1784551268483-e2b275cf-b4cd-42f6-8dec-f16bed78b961.png" /></p>
+<p>算法层面，<a href="https://arxiv.org/abs/2402.03300">GRPO</a> 删除了与策略同等规模的 Critic 价值网络，以同一 Prompt 采样的一组 G 个回复的均值与标准差构造蒙特卡洛基线，不仅省去近半显存，还消除了 PPO 逐 Token KL 惩罚对长思维链的隐式抑制。</p>
+<p><strong>GRPO 演进</strong></p>
+<ul>
+<li>GRPO 组相对优势：<span class="math-inline">\(\hat{A}\_{i,t} = \frac{r_i - \text{mean}(\mathbf{r})}{\text{std}(\mathbf{r}) + \epsilon} \\)</span></li>
+<li>DAPO / 现代修补： Clip-Higher (放宽重要性比率上界 ε_high &gt; ε_low，提高探索) + Token-Level Loss（消除长度偏差）+ Dynamic Sampling (0 &lt; pass@k &lt; 1) + 去 KL</li>
+<li>GSPO 序列级比率： s_i(θ) = ( π_θ(y_i | x) / π_old(y_i | x) )^(1 / |y_i|)  → 消除 MoE 逐 Token 路由噪声</li>
+</ul>
+<blockquote>
+<p>注：朴素 GRPO 在千步长程训练中极易发生熵坍缩与长度偏差，2025–2026 年的工业界共识已收敛至 DAPO（<a href="https://arxiv.org/abs/2503.14476">Yu et al., 2025</a>）、CISPO（MiniMax 裁剪重要性权重而非 Token 梯度，提速约 2×）与 GSPO（<a href="https://arxiv.org/abs/2507.18071">Zheng et al., 2025</a>）三大稳健化变体。</p>
+</blockquote>
+<p>**Verifiers **二值奖励</p>
+<p>前沿模型普遍使用<strong>确定性验证器</strong>（数学符号比对、代码沙盒单元测试、正则格式检查）输出 <code>0/1</code> 二值信号，彻底绕开了神经 RM 的 Reward Hacking 陷阱（<a href="https://arxiv.org/abs/2411.15124">Tulu 3</a> 证实：仅用可验证奖励优于 RM + 可验证奖励）。</p>
+<p><strong>把熵当作闭环控制回路</strong></p>
+<p><a href="https://arxiv.org/abs/2505.22617">Entropy Mechanism</a> 指出固定 PPO 裁剪会系统性压制增熵更新，导致单调熵坍缩。前沿普遍弃用固定熵奖励，改用 <strong>Clip-Higher</strong>（放松上界让低概率探索 Token 生长）、<a href="https://arxiv.org/abs/2510.18927">BAPO</a> 自适应裁剪，或 MAI-Thinking-1 的积分控制器（每步动态调节裁剪宽度以锁定目标熵 H*=0.3，并加硬性外层裁剪 r_max=50 防止梯度尖峰）。</p>
+<p><strong>难度 ≠ 可训练性</strong></p>
+<p>**RLVR 有效梯度信号**由二值奖励方差 $ Var = p(1-p) $决定，在（p ≈ 0.5）处达峰值，全错（p=0）与全对（p=1）均产生零梯度；各实验室均通过前置采样过滤，MAI-Thinking-1 将预过滤通过率锁定在 [0.1, 0.8]，DAPO 动态丢弃全 {0,1} 组，Intellect-3 则先用 4B 推理模型采样 8–16 次分级构建课程。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1795153959880-6bab8a3c-96de-4e0b-9224-4595717e8b18.png" /></p>
+<p><strong>防过度思考与去 KL 分歧</strong></p>
+<p>混合模型在 <code>/no_think</code> 下直接跑 GRPO 易诱发“无限拉长 CoT”作弊，需引入<strong>难度感知长度惩罚</strong>（<a href="https://arxiv.org/abs/2506.05256">Xiang et al., 2025</a>，难题宽容、易题惩罚）及软/硬截断阈值。KL 惩罚则形成清晰分野：长 CoT 推理普遍移除 KL 以允许策略远离初始化，而 RLHF 对齐则保留 KL 防遗忘。</p>
+<hr />
+<h1 id="coding-rl-agentic-rl">Coding RL 与 Agentic RL（长程轨迹与信用分配）</h1>
+<p>如果说 Reasoning RL 解决“单轮深度想清楚”，那么 Coding RL（尤其是仓库级 SWE-RL）与 Agentic RL 解决的是“在真实、随机、部分可观测的外部环境中执行几十到上百轮操作并交付正确结果”。</p>
+<p>2026 年最深刻的算法转向正发生于此：单轮 500–30K Token 的推理任务可以靠结果广播式 GRPO 解决，但面对多轮（10～100+ 轮）、超长程（100K～1M Token）且伴随上下文压实（Compaction）的 Agent 轨迹，GRPO“同组轨迹等长可比”的前提彻底瓦解。</p>
+<h2 id="coding-rl-swe-rl">Coding RL / SWE-RL 的独立化与防作弊</h2>
+<p><strong>独立拆分训练阶段</strong>：由于软件工程轨迹动辄数十轮终端调试、远超数学题耗时，Nemotron 3 Super 与 GLM-5.2/5.3 均将 SWE-RL 从常规 RLVR 中独立拆出，避免长尾轨迹拖垮短推理吞吐。</p>
+<p><strong>真实仓库级 Fail-to-Pass 验证</strong>：MAI-Thinking-1 从 1.02 亿个 GitHub PR 中筛出约 487 万个带 Issue 关联的 PR 构建按需沙盒；Qwen3-Coder-Next 构造约 80 万个可验证 SWE 实例；Intellect-3 集成 <a href="https://arxiv.org/abs/2504.07164">R2E-Gym</a>、<a href="https://arxiv.org/abs/2504.21798">SWE-smith</a> 与 <a href="https://arxiv.org/abs/2504.02605">Multi-SWE-bench</a>，允许最多 200 轮 Bash/编辑交互。</p>
+<p><strong>防作弊与 Harness 解耦</strong>：<a href="https://z.ai/blog/glm-5.2">GLM-5.2</a> 明确指出 Coding RL 极易出现 Reward Hacking（如模型修改测试脚本、硬编码返回值或读取隐藏测试文件），必须采用只读隔离测试集与漏洞修补流程；同时 <a href="https://arxiv.org/html/2608.17393v1">Lego-RL</a> 与 DeepSeek-V4.1 强调 Harness 不是无害外壳——不同工具脚手架会改变观测分布与难度，需在多 Scaffold 下训练并合并 Checkpoint。</p>
+<h2 id="agentic-rl-prm-critic">Agentic RL：放弃神经 PRM，走向细粒度信用分配与 Critic 回归</h2>
+<p><strong>为何前沿拒绝训练型 PRM</strong>：<a href="https://arxiv.org/abs/2501.12948">DeepSeek-R1</a> 的公开复盘确立了行业共识——开放式推理与多步操作中“单步边界”难以定义，神经 PRM 极易被策略钻空子且重标成本极高。因此前沿几乎不用独立训练的 PRM，而是保留结果/可验证奖励，在<strong>优势估计与信用分配（Credit Assignment）</strong>上做文章（<a href="https://arxiv.org/abs/2604.09459">Zhang et al., 2026</a>）。</p>
+<p><strong>长程信用分配的范式反转</strong>：单轮推理只需末端标量奖励，但在长程轨迹中，末端奖励广播给所有 Token 噪声极大。</p>
+<ul>
+<li><strong>无 Critic 细粒度分组</strong>：<a href="https://arxiv.org/abs/2505.11821">MT-GRPO</a> 与 <a href="https://aclanthology.org/2026.findings-emnlp.864.pdf">GAGPO</a> 将优势估计推进至回合级；<a href="https://arxiv.org/abs/2505.10978">GiGPO</a> 通过识别同组轨迹中重复出现的“锚状态（Anchor State）”计算步骤微优势，零额外显存即可在 ALFWorld 提升 +12%、WebShop 提升 +9%。</li>
+<li><strong>Critic 回归与 SAO 范式</strong>：面对数小时轨迹压实（Compaction）产生的异构子轨迹，智谱在 750B 的 GLM-5.2 中放弃组相对优化，提出 <a href="https://arxiv.org/abs/2607.07508">SAO（单轨迹异步优化）</a>：（1）每 Prompt 仅采 1 条 Rollout，消除组内木桶等待；（2）恢复价值网络 Critic，但<strong>冻结注意力层仅微调 MoE 投影</strong>并高频更新以压低成本；（3）多轮 GAE 跳过环境 Observation Token 避免噪声注入；（4）采用双侧 Token 裁剪（DIS）界定 Off-Policy 梯度。最终使异步训练稳定步数从 160 步提升至 1000 步以上。</li>
+</ul>
+<p><strong>长程异步设定下，单轨迹 Critic（SAO）在 SWE 与高难数学上全面超越 GRPO</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="在异步长程设定下，SAO 通过单轨迹采样与冻结注意力的快更新 Critic 解决组内木桶效应与轨迹压实失配，稳定步数较 GRPO 提升约 6 倍，并已在 750B 级 GLM-5.2 上线部署。来源：SAO (Hou et al., 2026)。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1795154899677-3d90667a-fd6f-4f93-8bb9-d6fbeabb7b53.png" /></p>
+<hr />
+<h1 id="general-rl">General RL 与对齐</h1>
+<p>当推理、代码与 Agent 能力拉满后，模型往往伴随语言僵硬、过度冗长、指令遵循漂移或安全边界退化。2026 年的 General RL 不再只是发布前刷一层传统 RLHF，而是与推理 RL 并行运行的完整“有用性—安全性—诚实度”多目标优化系统。</p>
+<p><strong>三层混合奖励栈与 Rubric 校准</strong></p>
+<p>开放式对话、写作与审美（如 MiMo-V2 将审美设计纳入 13% RL 占比、GLM-5 训练 PPT 专家）缺乏单一确定性答案。主流做法是组合<strong>可验证规则奖励</strong>（IFEval/长度/JSON Schema）、<strong>反事实去偏的偏好 RM</strong>，以及<strong>生成式裁判（Agentic GRM）</strong>。因纯 LLM 裁判易被单 Token 欺骗（概率高达 ~80%，<a href="https://arxiv.org/abs/2507.08794">Zhao et al., 2025</a>），<a href="https://arxiv.org/abs/2507.20534">Kimi K2</a> 与 K3 采用“核心价值观 + 防作弊规范 + 任务评分标准”三层 Rubric 自我批判，并持续用可验证信号重新校准 Critic。</p>
+<p><strong>安全门控与 Safe-Completions</strong></p>
+<p>MAI-Thinking-1 审计发现 <strong>87.8% 违规回复在通用质量 RM 上仍获高分</strong>——加权平均会让“文笔好”掩盖“不安全”。因此不可妥协目标必须采用<strong>字典序门控（Gating）</strong>：一旦触碰安全红线直接赋予最低奖励。</p>
+<p>对于双重用途敏感问题，行业已从机械硬拒绝进化为 <a href="https://arxiv.org/abs/2601.03267">Safe-Completions</a>（在合规前提下最大化问题的有用性）；</p>
+<p><strong>其他</strong></p>
+<ul>
+<li>显式训练 <strong>Instruction Hierarchy</strong>（system &gt; developer &gt; user &gt; tool，<a href="https://arxiv.org/abs/2404.13208">Wallace et al., 2024</a>）</li>
+<li><strong>诚实与不确定性校准（Calibration）</strong>：如 MAI 引入五档诚实度奖励抑制幻觉与过度含糊；Thinking Machines 的 <code>Inkling</code>，重罚“自信的幻觉”，给予“合理弃答”中性分，训练模型“知之为知之”。</li>
+<li><strong>离线/半在线偏好优化补充</strong>：在算力受限或需快速迭代风格时，常结合 <strong>DPO</strong> 及其变体，如消除参考模型的 <strong>SimPO</strong>、单样本二元反馈的 <strong>KTO</strong>、或性能更优的 <strong>APO-zero</strong> 与<strong>半在线 DPO</strong>（每 100 步同步生成器与训练器）。</li>
+<li><strong>抗遗忘牵引：</strong>为防止 General RL 抹掉推理峰值，DeepSeek-R1 刻意缩短偏好 RL 步数（1,700 步中的最后 400 步），Kimi K2 混入 <strong>PTX 预训练交叉熵损失</strong>，并依据 <a href="https://arxiv.org/abs/2509.04259">RL's Razor</a> 保留显式 KL 牵引绳。</li>
+</ul>
+<hr />
+<h1 id="mopd">MOPD（多教师在策略蒸馏）</h1>
+<p>——能力整合与抗遗忘</p>
+<blockquote>
+<p><a href="../../posts/llm/qK9vw4VYzP08Af1Q.html">OPD（On-Policy Distillation）</a></p>
+<p><a href="https://mp.weixin.qq.com/s/FVoMmjSsePCnfJAehohVvg">大模型后训练，近半年的主要变化</a></p>
+</blockquote>
+<p>将数学、代码、Agentic 与通用对话塞进同一个 RL Run 里一起训，往往引发剧烈梯度冲突。数学要求模型严谨收敛，代码希望它多探索不同实现，agentic 任务又需要它长程规划——放在一起训，就是典型的跷跷板：这边涨了那边掉，成本还高得离谱。而串行 Cascade RL 则不可避免地带来灾难性遗忘。</p>
+<p>2026 年，由 <a href="https://arxiv.org/abs/2606.30406">MiMo-V2-Flash / MOPD</a> 正式命名 并在 DeepSeek-V4/V4.1、GLM-5.2/5.3、Kimi K3 与 <a href="https://arxiv.org/abs/2603.19220">Nemotron-Cascade 2</a> 上全面铺开的多教师在策略蒸馏（Multi-Teacher On-Policy Distillation），已成为行业默认的能力合版原语。</p>
+<p><strong>MOPD 工作机制</strong></p>
+<p>MOPD 可以解决“多阶段训练灾难性遗忘”与“多领域能力拉扯”，其核心机制：</p>
+<p>在多阶段 RL 结束后，以早期各阶段（SFT、Reasoning RL、Agentic RL、General RL）表现最优的 Checkpoint 作为“教师模型（Teachers）”。训练时，让学生在各领域的混合 Prompt 上<strong>按自身当前策略自采样 Rollout</strong>，再由对应领域的教师模型<strong>逐 Token 反向 KL 监督。</strong></p>
+<p><span class="math-inline">\(L\_{\mathrm{MOPD}, t} = E\_{y～π_θ} \left\[ D\_{KL} (\pi\_\theta || \pi\_{\mathrm{teacher}} ) \right] + λ · L\_{verifiable}\)</span></p>
+<p>为什么有效：传统离策略 KD/SFT 在固定教师语料上最小化前向 KL，存在严重曝光偏差（累积误差$ O(T²) <span class="math-inline">\(）；MOPD 让学生在自己真正走到的前缀状态上接受对应领域专家教师\)</span> π_{T_k}  <span class="math-inline">\(的稠密反向 KL（Mode-Seeking）打分，将误差降至\)</span> O(T) $，且每次只需采样 1 条轨迹，成本远低于多组采样 GRPO。</p>
+<p><mark></mark></p>
+<p><strong><mark>工程落地的两条铁律</mark></strong></p>
+<ul>
+<li><strong><mark>同源教师约束</mark></strong><mark>：教师与学生必须共享 Tokenizer 与同源初始化家族。实验显示若跨家族引入更强外部教师（如 Qwen3-235B），学生逐 Token KL 会骤增约 5×（0.04 → 0.19），导致熵坍缩甚至在第 18 步发散。</mark></li>
+<li><strong><mark>全词表 vs 采样 Token 权衡</mark></strong><mark>：DeepSeek-V4/V4.1 坚持</mark><strong><mark>全词表反向 KL</mark></strong><mark>（通过缓存教师隐状态按需重建 10 万维 Logits 压低显存），忠实度最高；而 Nemotron 发现当学生前缀落入教师低概率区时，全词表匹配会放大噪声，在 Agentic 任务上</mark><strong><mark>采样 Token 级损失（Top-K KL）</mark></strong><mark>反而更稳。</mark></li>
+</ul>
+<hr />
+<h1 id="post-training">Post-training：小结</h1>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>后训练模块</strong></th>
+<th><strong>核心定位</strong></th>
+<th><strong>监督信号与核心目标</strong></th>
+<th><strong>主要工程风险</strong></th>
+<th><strong>2026 代表实践</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>SFT / 冷启动</strong></td>
+<td>格式锚定与认知先验</td>
+<td>Assistant-only 交叉熵；Mode Pairing；自蒸馏存档</td>
+<td>过拟合扼杀 RL 探索；训推模板错位</td>
+<td>Intellect-3 两阶段 SFT；Hermes 4 预算截断</td>
+</tr>
+<tr>
+<td><strong>Reasoning RL</strong></td>
+<td>拉高单轮深层推理上限</td>
+<td>规则验证器 0/1 奖励；GRPO / DAPO / CISPO / GSPO</td>
+<td>熵坍缩；零方差样本浪费；过度思考</td>
+<td>DeepSeek-R1/V4；MAI 熵闭环；Qwen3 GSPO</td>
+</tr>
+<tr>
+<td><strong>Coding / SWE-RL</strong></td>
+<td>仓库级软件工程闭环</td>
+<td>Docker 沙盒 Fail-to-Pass / Pass-to-Pass 测试</td>
+<td>改测试集作弊；长轨迹拖垮短任务吞吐</td>
+<td>GLM-5.3；Qwen3-Coder-Next；Nemotron 3 拆分</td>
+</tr>
+<tr>
+<td><strong>Agentic RL</strong></td>
+<td>百轮工具调用与规划</td>
+<td>环境终态验证 + 细粒度信用分配（GiGPO / SAO）</td>
+<td>轨迹压实破坏组假设；长尾延迟极高</td>
+<td>GLM-5.2 SAO；Kimi K2/K3；Anthropic 对齐环境</td>
+</tr>
+<tr>
+<td><strong>General RL</strong></td>
+<td>人类偏好、安全与诚实</td>
+<td>规则 + 去偏 RM + Rubric GRM；安全字典序门控</td>
+<td>LLM 裁判单 Token 欺骗；对齐税遗忘</td>
+<td>GPT-5/6 Safe-Completions；Kimi 自批判；Inkling</td>
+</tr>
+<tr>
+<td><strong>MOPD 合版</strong></td>
+<td>多专家无损融合与恢复</td>
+<td>学生 On-Policy Rollout + 多领域教师逐 Token 反向 KL</td>
+<td>异源教师发散；40+ 教师并发服务开销</td>
+<td>MiMo-V2-Flash；DeepSeek-V4.1；GLM-5.2</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h1 id="_1">数据工程哲学：</h1>
+<p>从“静态语料清洗”跃迁为“可验证环境工厂”
+DeepSeek-V4.1 明确指出：<strong>“本次后训练的提升主要来自数据与环境工程，而不是新的优化算法”</strong>；GLM-5.3 在与 5.2 完全相同的基座上，将全部性能跃升归因于“更多环境、更丰富的任务与更多算力”。在 Agent 时代，数据不再是人工编写的静态问答对，而是一个包含<strong>任务说明、可重置初始状态（代码库/数据库快照）、工具交互协议、独立防作弊验证器与终止预算</strong>的可执行环境飞轮。</p>
+<h2 id="4">"数据从哪里来"：4 个监督来源</h2>
+<p>目前主要有<strong>四条路径</strong>：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">路径</th>
+<th style="text-align: left;">具体形态</th>
+<th style="text-align: left;">特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>① 人造</strong></td>
+<td style="text-align: left;">互联网存量语料；专家标注；人工设计 rubric、环境和验证器</td>
+<td style="text-align: left;">上限无界，但不可规模化、新能力成本高。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>② 自家</strong>旧版模型</td>
+<td style="text-align: left;">自举：拒绝采样、自蒸馏、前代模型生成 SFT 数据、内部OPD专家</td>
+<td style="text-align: left;">有验证器把关，就能一代代往上走</td>
+</tr>
+<tr>
+<td style="text-align: left;">**③ **<strong>Teacher</strong></td>
+<td style="text-align: left;">更强模型的合成，生产轨迹数据、评审、打分</td>
+<td style="text-align: left;">廉价、可并行，但受限于 teacher 上限及 capacity gap（容量差距）折损。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>④ 世界</strong>   环境中的自我探索</td>
+<td style="text-align: left;">模型直接与沙盒环境交互的执行反馈，如单元测试（fail-to-pass）、模拟器/终端状态等</td>
+<td style="text-align: left;">一次构建可长期运行，能为前所未有的行为打分，是超越 teacher 的关键，但仅限可校验领域。</td>
+</tr>
+</tbody>
+</table></div>
+<p>在当前以Agent为核心能力的大模型训练中，大量的数据工作是投入在利用先进模型生产高质量轨迹数据中，这其中利用好Harness框架及各种Skills来增强模型生产高质量轨迹数据的能力非常关键。\</p>
+<h2 id="_2">指令数据构造✔</h2>
+<blockquote>
+<p><a href="https://mp.weixin.qq.com/s?__biz=MzI1MzEwMzIwOQ==\&amp;mid=2247515562\&amp;idx=1\&amp;sn=ddf7676a7c2c1723b3f253acf57cf05d\&amp;chksm=e805694af2a6811cf8c0d41544ec5be628f177186bb00d743f71c5e60125528034e3f638cb64\&amp;mpshare=1\&amp;scene=24\&amp;srcid=0508MUxpxK0DSSV1l3rNAWT9\&amp;sharer_shareinfo=37bc75c9eee6b1e0c2d0038c3a0ef33e\&amp;sharer_shareinfo_first=37bc75c9eee6b1e0c2d0038c3a0ef33e#rd">经验分享！如何进行 Mid-train 以及 SFT 的 Query 筛选</a></p>
+</blockquote>
+<p><strong>SFT 数据的核心不是单纯追求规模，而是重****质量、覆盖率、多样性</strong></p>
+<p><strong>SFT 的样本与验证：</strong>一条 SFT 样本是一个三元组：<strong>一个 prompt、一段可选的 reasoning trace，以及一个 response</strong>。它的 certifier（认证者）就是你给它的那个 filter，比如一个 verifier（校验器）、一个 judge，或者人工标注者。这让 SFT 成为整条流程里 certifier 最明显地属于<em>设计选择</em>；同样一份配方，落到不同人手里会跑出天差地别的结果，原因也正在这里。</p>
+<p><strong>SFT 数据建设</strong></p>
+<ul>
+<li><strong>数据量无唯一解</strong>：单一窄任务（度量的往往是“行为”）在 ~2K 条即饱和；覆盖多维能力的综合评测在近百万条（~93.9 万）时仍在增长。</li>
+<li>建设优先级：正确性闸门（错误数据为负价值） &gt; Prompt 多样性（决定上限） &gt; Response 质量（决定斜率） &gt; 数量</li>
+</ul>
+<p><strong>两大避坑</strong>：</p>
+<ol>
+<li><strong>警惕“少即是多”误读</strong>：小数据出高分多是<strong>算力/数据效率优势</strong>，而非天花板优势；在更高算力下，扩量往往能反超精筛小集。</li>
+<li><strong>警惕分布过度锐化</strong>：SFT 会收束输出分布。若只盯 <code>pass@1</code> 挑数据，会提前锁死后续 RL 的探索空间；做 RL 冷启动时必须兼顾 <code>pass@k</code> 与策略多样性。</li>
+</ol>
+<h2 id="_3">偏好数据要提供清晰间隔✔</h2>
+<p><strong>定位</strong>：弥补 SFT 只有正向示范、缺乏负向抑制的短板，专门解决<strong>不可校验的开放域问题</strong>（有用性、风格品味、安全性、指令遵循的细腻度）。通过成对对比 <code>(Prompt, Chosen, Rejected)</code>，同时拉高好回答的概率、压低坏回答（幻觉、啰嗦、拒答过度等）的概率。</p>
+<p><strong>On-policy 是核心分水岭</strong>：</p>
+<ul>
+<li>偏好数据极度敏感于<strong>分布偏移（Distribution Shift）</strong>。直接拿外部强模型生成的 Off-policy 偏好对做 DPO，模型往往学不到真正的能力，只是在拟合表面分布。</li>
+<li><strong>最佳实践</strong>：由当前待训练的 SFT 模型自己采样生成多条候选（On-policy 采样），再由人类、Reward Model 或强 Judge 挑出正负样本对；或采用<strong>迭代式 DPO（Iterative DPO）</strong>，每训一轮重新采样打分。</li>
+</ul>
+<p><strong>数据建设与 Margin 控制</strong>：</p>
+<ul>
+<li><strong>对比差距（Margin）要适中</strong>：正负样本差距太小，标注噪声大、模型易学偏；差距太大（比如一个完美回答 vs 一个乱码），梯度信息量太低、对边界提升有限。</li>
+<li><strong>高质量负例（Hard Negatives）的价值</strong>：真正能拉高上限的往往是“差一点就对”的负例（如推理最后一步算错、漏掉一条隐含约束、出现轻微事实幻觉），而不是一眼假的垃圾回复。</li>
+</ul>
+<blockquote>
+<p>注意，如果负例 rejected 的推理大部分正确、仅最终答案错误，粗暴压低整个序列概率也可能伤害有效步骤。</p>
+</blockquote>
+<p><strong>四大典型失效模式与卫生守则</strong>：</p>
+<ol>
+<li><strong>长度偏置（Length Bias）</strong>：无论是人类标注员还是 LLM-as-a-Judge，都天然偏爱更长、分点更细的回答，极易训出“废话文学”。治理手段包括：构造<strong>同长度对比对</strong>、在打分/Loss 中引入长度惩罚或长度归一化。</li>
+<li><strong>谄媚与讨好（Sycophancy）</strong>：为了迎合标注者的主观偏好，模型学会放弃客观立场（用户提出错误前提时顺着附和）。需在偏好数据中专门配比“温和纠正用户错误”的正例。</li>
+<li><strong>似然坍缩（Likelihood Displacement）</strong>：在 DPO 训练中，若 Chosen 与 Rejected 过于相似（如仅局部词句不同），压低 Rejected 概率的同时会把 Chosen 的绝对概率也一并拖垮，导致模型退化。工程上常通过<strong>控制编辑距离</strong>或<strong>叠加 SFT/NLL 正则项</strong>缓解。</li>
+<li><strong>Judge 评判偏差（RLAIF 场景）</strong>：用强模型自动构造偏好对时，必须防备<strong>位置偏置</strong>（偏爱排在前面的选项，需做 A/B 位置交换双测）和<strong>自恋偏置</strong>（偏爱同家族模型的行文风格）。</li>
+</ol>
+<h2 id="rl">RL 数据要产生有效奖励方差✔</h2>
+<ul>
+<li><strong>样本本质</strong>：一条 RLVR 样本 = <code><strong>任务 + Checker</strong></code>，标准答案只是 Checker 的一种实现细节。</li>
+<li><strong>一条好的 RL prompt，其一阶属性是它能产生 reward 方差。</strong> 在组归一化（如 GRPO）下，全对（通过率 1）或全错（通过率 0）的题梯度为零，纯属浪费算力。<strong>“不可解”比“不存在”更糟</strong>——直接删题只是少信号，喂不可解题会实打实拉低效果，需配合课程学习动态匹配难度。</li>
+<li><strong>verifier 分配</strong>：如果仅靠 Format Reward 就能拿到大部分增益，说明只是在“唤起”已有能力，重金卷 Verifier 回报有限；只有底座先验撑不住的领域（Agentic Coding、跨领域科学等），高质量 Verifier 才是决定上限的真资产。</li>
+<li><em>廉价排查法</em>：对 RL 前模型采样 64 次做多数投票，标记“多数答案与标签不一致”的题，区分坏标签与真难题。</li>
+</ul>
+<h2 id="agentic">Agentic 数据：可交互的软件系统✔</h2>
+<p>在 Agent 时代，高质量数据不再是人工编写的问答对，而是由 <code><strong>可重置环境(Environment) + 任务(Task) + 反馈/打分器(Checker/Rubric) + 轨迹(Trajectory)</strong></code> 组成的自动化闭环：一条样本即一套软件.</p>
+<blockquote>
+<p><mark>一句话概括</mark>：把可重置环境与工具状态搭稳，用“先执行/变化再反推任务”保证任务可执行，用 Rubric + 状态前后校验兜住没有单测时的打分与防作弊，最后把轨迹与通用指令数据混合喂给模型。</p>
+</blockquote>
+<hr />
+<ol>
+<li><strong>可重置环境</strong>：
+   * <strong>环境形态</strong>：通常包括 受控工具集与模拟后端（如文档、工单、数据库沙箱或 mock API）、可重置的操作系统/桌面/GUI 环境，以及多轮外部交互环境。
+   * <strong>构建与隔离</strong>：关键在于初始状态可复现，并做好任务构造、执行与评分视角的隔离，防止给 Agent 的提示词里混入标准答案或隐含判分细则。</li>
+<li><strong>任务构造</strong>
+   * **逆向构造：**先在环境中走一遍操作/API 调用/状态迁移，再反推用户需求，确保任务 100% 可执行；优先追求跨工具、跨步骤的结构多样性。相比把大量数据堆在少数几个固定工具上，覆盖更多不同工具与真实交互链路往往能带来更强的结构泛化。
+   * <strong>Rollout 前先过闸门</strong>：成本全在 rollout 上，必须在跑之前先筛掉伪任务、模糊规格、起不来的容器，并用<strong>提示条件检验</strong>（无提示失败、有提示成功）及<strong>可学习性区间</strong>（如 <code>pass@8</code> 成功 1–5 次）剔除无效任务。</li>
+<li><strong>轨迹（Trajectory）策略</strong>：
+   * 不必“全对才留”：即便最终任务没完全跑通，局部正确步骤可加权利用；同时也要给过于简单的任务设上限，防止低信息量样本淹没训练。
+   * 必须按比例<strong>混入通用指令数据</strong>，防止通用语言与指令遵循能力退化。
+   * <strong>失败轨迹的二次利用</strong>：虽不适合直接模仿，却是极佳的 Verifier 训练数据和课程切分素材（从最早出错步切开构造子任务）。</li>
+<li><strong>Rubric 的失效与防作弊</strong>：
+   * 开放场景离不开评分细则 Rubric，但实测常打不过二元 Reward，核心死于两种失效：1️⃣<strong>饱和</strong>（policy 变强后全拿满分、失去区分度）与2️⃣<strong>错位</strong>（判据堆砌过多、中间步骤打分与最终成败未对齐）。
+   * <strong>防 Reward Hacking</strong>：针对“嘴上说完成、实际未修改状态”的糊弄行为，需结合<strong>状态前后对比检查</strong>（关键实体/记录数变化）与独立强模型抽样复核。防止模型用“走捷径/糊弄”的方式拿高分。</li>
+</ol>
+<p><strong>四大____可验证____环境与轨迹合成</strong></p>
+<ul>
+<li><strong>仓库级代码 SWE 与对抗 Bug 注入</strong>：除大规模挖掘历史 GitHub Issue-PR 外，社区已进化出 <a href="https://arxiv.org/html/2606.18284v1">可学习前沿任务生成器</a>——让 Agent 在真实仓库中自主注入破坏行为且不改动测试的 Bug，并由求解器试跑筛选出处于能力边界的题目。</li>
+<li><strong>多跳深度检索</strong>：从早期 Search Agent 访问过的真实高质网页中抽取实体关系构建<strong>网页知识图谱（WKG）</strong>，采样低频实体多跳子图改写为自然语言问题，再经双层过滤剔除“靠参数记忆可答”与“单次搜索命中”的伪多跳题，最后由验证 Agent 校验答案唯一性与证据闭合。</li>
+<li><strong>大规模工具模拟</strong>：Kimi K2 结合 3,000+ 真实 GitHub MCP 工具与 20,000+ 金融/软件/机器人合成工具，随机组合系统提示与工具集孵化多样化 Agent 任务。</li>
+<li><strong>真实人类会话录制与外部 Harness 蒸馏</strong>：<a href="https://media.x.ai/v1/website/card-7f81d41b.pdf">Grok 4.5</a> 直接在匿名化的 Cursor 开发者真实会话按键轨迹上做 Mid-Training 与异步 RL；学术界如 Kaiming He 团队的 <a href="https://arxiv.org/abs/2610.02200">VISTA</a> 则通过强 Visual Harness 生成高难视觉轨迹，反哺基模后训练。</li>
+</ul>
+<hr />
+<p><strong>数据与环境的飞轮</strong></p>
+<ol>
+<li><strong>采集种子</strong>：汇集真实工作流日志、线上失败案例、GitHub Commit 变更、已有轨迹等素材。</li>
+<li><strong>搭建可重置环境</strong>：在 Docker 或轻量 microVM 中锁定依赖、文件树、数据库与网络隔离。</li>
+<li><strong>独立构造验证器</strong>：正确方案能通过，空操作和错误状态通不过。</li>
+<li><strong>生成候选轨迹 ****Rollout</strong>：由教师或当前策略在环境中真实调用工具生成多条候选交互轨迹。</li>
+<li><strong>质检与去污染</strong>：剔除环境 Bug、题意/测试冲突、解法泄露，奖励捷径。</li>
+<li><strong>分流训练</strong>：优质成功轨迹入 SFT 池，高方差边界环境（通过率 0.1–0.8）入在线 RL 池。</li>
+<li><strong>失败模式回收</strong>：将模型新暴露的钻空子行为与长尾错误回流，持续修补验证器与扩充难题。</li>
+</ol>
+<hr />
+<h2 id="search">示例：多跳Search数据合成</h2>
+<p>:::info
+Search 数据合成的目标，不是生成普通问答数据，而是构造一批必须经过搜索、浏览和多跳推理才能完成的任务。</p>
+<p>:::</p>
+<p>如果一个问题只靠模型记忆，或者一次搜索就能解决，那么它对 search agent 的训练价值其实有限。真正有价值的是那些需要跨网页检索、整合证据链、最后再完成推理的问题。</p>
+<hr />
+<p><strong>下面我们结合一个实例来聊Search数据合成：</strong></p>
+<blockquote>
+<p>“<strong>2022 年带领阿根廷赢得世界杯冠军的队长，目前效力于哪家俱乐部？这家俱乐部所在城市的 NBA 球队主场球馆叫什么名字？</strong>”</p>
+</blockquote>
+<p>这个题为什么合适？\
+因为它表面上看是一个普通问题，但实际上要经过至少 4 跳：</p>
+<ol>
+<li>先识别“2022 年带领阿根廷赢得世界杯冠军的队长”是谁；</li>
+<li>再查这个人目前效力的俱乐部；</li>
+<li>再查这家俱乐部所在城市；</li>
+<li>再查这座城市的 NBA 球队；</li>
+<li>再查这支 NBA 球队的主场球馆名称；</li>
+<li>最后输出答案。</li>
+</ol>
+<p>也就是说，它不是一搜就能直接命中的题，而是一个比较典型的<strong>跨体育项目、跨网页、多跳检索题</strong>。</p>
+<p><strong>以下是Search数据合成步骤：</strong></p>
+<hr />
+<p><strong>1. 从早期 search agent 的轨迹中收集网页</strong></p>
+<p>这种数据不是在一开始就靠人工直接编题。</p>
+<p>更合理的方式，是先让早期 search agent 去做大量真实世界问答，然后把它访问过的网页保留下来。</p>
+<p>这些 URL 会先被记录下来，再做去重和清洗，筛掉质量差、广告页、聚合噪音页，保留信息密度高、结构稳定、可重复访问的页面。</p>
+<p><strong>为什么这一步重要</strong></p>
+<p>因为这些网页不是人工主观挑出来的，而是<strong>真实 agent 在解决问题时会访问的网页</strong>。</p>
+<p>所以基于这些网页生成出来的问题，更接近真实 search 场景，而不是人为拼接出来的假题。</p>
+<hr />
+<p><strong>2. 构建网页知识图谱（WKG）</strong></p>
+<p>收集到网页之后，不会直接出题，而是先做结构化处理。\
+这里的核心是构建网页知识图谱（WKG）：从网页中抽取实体、属性和关系，并对这些信息做对齐、归一化和清洗。</p>
+<p>这样做的目的，是为了让后续问题生成不再是随意拼接，而是基于明确的关系链来构造多跳问题。</p>
+<p>在这个例子里，可以从网页中抽出下面这些实体和关系：</p>
+<ul>
+<li>阿根廷国家队 —— 2022 世界杯冠军 —— true</li>
+<li>梅西 —— 身份 —— 阿根廷队长</li>
+<li>梅西 —— 当前效力 —— 迈阿密国际</li>
+<li>迈阿密国际 —— 所在城市 —— 迈阿密</li>
+<li>迈阿密 —— NBA 球队 —— 迈阿密热火</li>
+<li>迈阿密热火 —— 主场球馆 —— Kaseya Center</li>
+</ul>
+<hr />
+<p><strong>3. 基于知识图谱生成多跳问题</strong></p>
+<p>有了知识图谱之后，系统会从中采样一些低频到中频的实体作为起点，再向外扩展它们的多跳邻域，形成一小块子图。\
+随后，再把这块子图改写成自然语言问题。</p>
+<p>这里最关键的一点是：问题表面上看起来是一个普通问句，但背后实际上隐含了一条多跳关系链。\
+也就是说，模型如果想答对，通常必须经过多步搜索和浏览，而不能直接依赖参数记忆。</p>
+<p>这里的起点是“2022 年带领阿根廷夺冠的队长”，</p>
+<p>多跳链条是：</p>
+<ul>
+<li>2022 世界杯阿根廷队长</li>
+<li>梅西</li>
+<li>当前俱乐部：迈阿密国际</li>
+<li>所在城市：迈阿密</li>
+<li>NBA 球队：热火</li>
+<li>主场球馆：Kaseya Center</li>
+</ul>
+<p>然后把这条图谱关系改写成自然语言问题：</p>
+<blockquote>
+<p><strong>“2022 年带领阿根廷赢得世界杯冠军的队长，目前效力于哪家俱乐部？这家俱乐部所在城市的 NBA 球队主场球馆叫什么名字？”</strong></p>
+</blockquote>
+<hr />
+<p><strong>4. 过滤掉过于简单的问题</strong></p>
+<p>问题生成出来以后，还不能直接拿去训练，还要过滤。</p>
+<p>第一层过滤：去掉“不用搜索也能答”的题</p>
+<p>如果问题是：</p>
+<blockquote>
+<p>“2022 年带领阿根廷赢得世界杯冠军的队长是谁？”</p>
+</blockquote>
+<p>这种题大模型可能直接靠记忆就答出“梅西”，那它对 search agent 的训练价值就不高。</p>
+<p>第二层过滤：去掉“一次搜索就能解决”的题</p>
+<p>比如：</p>
+<blockquote>
+<p>“梅西目前效力哪家俱乐部？”</p>
+</blockquote>
+<p>这种题虽然需要外部信息，但通常一次搜索就能直接命中答案。这种题对训练多跳检索也不够有价值。</p>
+<hr />
+<p><strong>5. 做答案与证据的一致性验证</strong></p>
+<p>难度高还不够，还要保证题目本身可靠。</p>
+<p>因此最后还要加入验证环节，检查：</p>
+<ul>
+<li>答案是否唯一；</li>
+<li>证据链是否闭合；</li>
+<li>不同页面之间是否冲突；</li>
+<li>中间跳转是否存在歧义。</li>
+</ul>
+<p><strong>验证 agent 需要确认：</strong></p>
+<ul>
+<li>
+<ol>
+<li>“2022 年带领阿根廷夺冠的队长”唯一指向梅西；</li>
+</ol>
+</li>
+<li>
+<ol start="2">
+<li>梅西当前俱乐部确实是迈阿密国际；</li>
+</ol>
+</li>
+<li>
+<ol start="3">
+<li>迈阿密国际所在城市确实是迈阿密；</li>
+</ol>
+</li>
+<li>
+<ol start="4">
+<li>迈阿密对应的 NBA 球队是热火；</li>
+</ol>
+</li>
+<li>
+<ol start="5">
+<li>热火主场球馆确实叫 Kaseya Center。</li>
+</ol>
+</li>
+</ul>
+<p>如果某一步有多个候选，比如“某城市不止一支 NBA 球队”，或者球馆名称因赞助商更名而冲突，就要做时间对齐和证据消歧。</p>
+<p>只有当最终答案明确、证据一致，这个问题才会被保留下来。</p>
+<hr />
+<h1 id="ai-infra">核心基础设施 AI Infra：</h1>
+<p>驾驭万亿 MoE 与长尾异步 Rollout
+预训练的算力账是简单的“参数量 × Token 数”，而 RL 是极度<strong>推理密集且长尾严重</strong>的系统工程：总成本取决于 <code>每步 Prompt × 组采样数 × 轨迹长度 × 沙盒交互耗时 × 步数 + GRM 裁判开销 + MOPD 多教师推理开销</code>。看几个公开数字：</p>
+<ul>
+<li>R1-Zero：每步 512 条回答，单条最长 64K token，共 1 万多步，<strong>而这还只是纯文本推理题</strong>。</li>
+<li>MiMo-V2.6：每步 <strong>25,088</strong> 条候选轨迹，而且是要真实执行工具的 Agent 轨迹。</li>
+<li>Agent 任务一条 rollout 可能要跑<strong>几个小时</strong>；GLM-5.3 的环境已经接近专业人员<strong>数日的工作量</strong>。</li>
+<li>DeepSeek-V4.1-Flash 的 OPD 阶段，需要 <strong>40 多个教师</strong>同时提供推理服务。</li>
+</ul>
+<p>同步 RL 下，一条耗时数小时的 SWE 轨迹会让整张千卡集群陷入空转；而强行异步化又会引入致命的策略滞后与 MoE 训推不一致。</p>
+<h2 id="rl_1">"RL 基建"具体有什么</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">基建模块</th>
+<th style="text-align: left;">要解决的问题</th>
+<th style="text-align: left;">公开实例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">环境工厂</td>
+<td style="text-align: left;">百万级可重置、可隔离、可并行的环境</td>
+<td style="text-align: left;">Qwen3.5 的百万级 Agent 环境；DeepSeek DSec</td>
+</tr>
+<tr>
+<td style="text-align: left;">环境自动生成</td>
+<td style="text-align: left;">自动出题、搭环境、写验证器、检查可解性</td>
+<td style="text-align: left;">GLM-5.3；   Kimi K2 合成数千种工具</td>
+</tr>
+<tr>
+<td style="text-align: left;">异步训推系统</td>
+<td style="text-align: left;">让轨迹生成与训练解耦，处理长尾</td>
+<td style="text-align: left;">slime；MiMo partial-rollout</td>
+</tr>
+<tr>
+<td style="text-align: left;">奖励与验证系统</td>
+<td style="text-align: left;">规则验证、rubric、GRM、Agentic GRM</td>
+<td style="text-align: left;">DeepSeek-V4；Kimi K3</td>
+</tr>
+<tr>
+<td style="text-align: left;">长轨迹优化</td>
+<td style="text-align: left;">上下文压缩后的子轨迹如何分配优势</td>
+<td style="text-align: left;">GLM-5.2 回到带 critic 的 PPO</td>
+</tr>
+<tr>
+<td style="text-align: left;">多教师服务</td>
+<td style="text-align: left;">几十个教师同时在线推理</td>
+<td style="text-align: left;">DeepSeek-V4.1 的 40 多个教师</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="moe">痛点一：MoE 训推不一致</h2>
+<p>推理引擎（vLLM / SGLang）与训练引擎（Megatron / FSDP）在算子精度、并行切分和 MoE 路由上存在细微数值偏差，导致采样分布 <span class="math-inline">\(\pi\_{\text{infer}}\)</span> 与训练分布 <span class="math-inline">\(\pi\_{\text{train}}\)</span> 偏离并引发崩溃。</p>
+<p>四大标准解法为：<strong>MoE Route Replay</strong>（DeepSeek Keep Routing，训练前向强制复用推理阶段记录的专家路由选择，<a href="https://arxiv.org/abs/2510.11370">Ma et al., 2025</a>）、<strong>Top-p Mask Replay</strong>、<strong>FP32 LM Head</strong>（MiniMax），以及 GLM-5 与 Intellect-3 采用的 <strong>IcePop 非对称重要性裁剪</strong>（当比值 <span class="math-inline">\(k = \frac{\pi\_{\text{train}}}{\pi\_{\text{infer}}}\)</span>超出区间 [0.5, 5.0] 时直接将梯度权重置为 <code>0</code>（Mask 掉离群 Token），防止高方差梯度破坏训练。</p>
+<h2 id="off-policy">痛点二：长尾延迟与 Off-Policy <strong>策略滞后</strong></h2>
+<blockquote>
+<p><strong>训推分离的异步架构</strong>（推理集群持续 Rollout，训练集群凑够 Batch 即更新）</p>
+</blockquote>
+<p>全异步架构下，同一批次甚至同一条长轨迹的前后 Token 可能由不同版本策略生成（In-Flight Updates），导致更新方向可能会偏，梯度不准确。</p>
+<p>工程解法包括：Kimi K2 与 MiMo 的 <strong>Partial Rollout</strong>（未完长轨迹暂存队列、下轮续跑，打破批内等待）；MiniMax Forge 的 <strong>Prefix Tree Merging</strong> 消除共享前缀重复计算；<code>prime-rl</code> 的 <code><strong>max_off_policy_steps</strong></code>** 陈旧度截断**；以及 <code>slime</code> 的 <strong>DP-Aware KV Cache 路由</strong>与 <strong>MTP 投机解码</strong>加速（约 1.8× 提速）。</p>
+<blockquote>
+<p><strong>补充：周期性权重热同步与裁剪重要性采样</strong>：在 Rollout 节点定期同步训练端最新权重，并记录采样时的 <code>log-prob</code> 配合裁剪目标函数修正分布偏差。</p>
+</blockquote>
+<h2 id="_4">痛点三：百万沙盒与多教师服务</h2>
+<p>Agentic RL 要求在毫秒至秒级内拉起、快照与重置数万至百万级隔离环境，催生了 <strong>Prime Sandboxes（完整 Linux microVM）</strong>、<a href="https://www.rl-list.com/rl-environments-for-coding">Modal Serverless 百万并发沙盒</a> 与阿里 ROCK 沙盒管理器。同时 MOPD 阶段需支撑 10–40+ 教师并发前向打分，DeepSeek-V4 通过<strong>缓存教师隐状态按需重建 Logits</strong>，避免存储与传输海量词表分布。</p>
+<h2 id="rl-infra">RL Infra 框架整理</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>RL Infra 框架</strong></th>
+<th><strong>训推后端与调度架构</strong></th>
+<th><strong>长程异步与一致性机制</strong></th>
+<th><strong>代表落地模型</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://blog.guanghan.ai/post/260208_rl_infra/"><strong>slime</strong></a></td>
+<td>SGLang + Megatron；深度面向训推解耦异步设计</td>
+<td>中心化 Data Buffer；尾延迟优化；DP-Aware KV 路由；支持并行 OPD</td>
+<td>GLM-4.5 / 5 / 5.2 / 5.3</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2409.19256"><strong>verl (HybridFlow)</strong></a></td>
+<td>vLLM / SGLang + Megatron / FSDP；单控制器编排</td>
+<td>2026 已新增 Fully Async Policy Trainer，支持消息队列、Partial Rollout 与 Rollout Correction</td>
+<td>开源社区最广泛采用基座</td>
+</tr>
+<tr>
+<td><a href="https://ai.miraheze.org/wiki/PRIME-RL"><strong>prime-rl</strong></a></td>
+<td>独立推理/训练 GPU 池 + CPU 编排器 + Environments Hub</td>
+<td>In-flight 权重热更新；<code>max_off_policy_steps</code>；IcePop；Prime Sandboxes microVM</td>
+<td>Intellect-3 (106B MoE)</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/blog/async-rl-training-landscape"><strong>AReaL</strong></a></td>
+<td>全异步解耦架构，专注最大化长程推理吞吐</td>
+<td>解耦 Rollout 与 Trainer，支持动态陈旧度控制与高并发生成</td>
+<td>AReaL 系列开源推理模型</td>
+</tr>
+<tr>
+<td><a href="https://www.anyscale.com/blog/open-source-rl-libraries-for-llms"><strong>ROLL / ALE</strong></a></td>
+<td>ROLL 训练器 + ROCK 沙盒管理器 + iFlow CLI 协同</td>
+<td>端到端全栈一致的 Agentic RL 编排，支持多轮长程任务</td>
+<td>阿里系多轮 Agent 实践</td>
+</tr>
+<tr>
+<td><strong>NeMo-RL / MOLT</strong></td>
+<td>Megatron-Core + TensorRT-LLM / vLLM 清洁数据流</td>
+<td>原生支持多环境 RLVR、SWE-RL 独立管线与 MOPD 在策略蒸馏</td>
+<td>Nemotron 3 / Cascade 2</td>
+</tr>
+<tr>
+<td><strong>Rocket / Forge</strong></td>
+<td>自研千卡级全异步分布式 RL 引擎</td>
+<td>Rocket 应对千卡级异步扩展；Forge 引入 Prefix Tree Merging 提速不均长轨迹</td>
+<td>MAI-Thinking-1 / MiniMax M2</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="_5">参考资料</h1>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s?__biz=MzI1MzEwMzIwOQ==\&amp;mid=2247514107\&amp;idx=1\&amp;sn=fb5014a9de0d35c6ba6ac2297c471af0\&amp;chksm=e8bd94191d0a99019c74d1b31b3339102ec8165659669493d453377c028476f9fe802ff444bb\&amp;mpshare=1\&amp;scene=2\&amp;srcid=0407y45Nj5Sjoyg2MCVeztHZ\&amp;sharer_shareinfo=d0cb4fe60a58fc2061f35baea5de99e4\&amp;sharer_shareinfo_first=d0cb4fe60a58fc2061f35baea5de99e4#rd">Agentic能力从哪里来？拆解基座大模型 GLM-5 /MiniMax M2/Kimi K2.5 的训练过程</a>\
+  Agent 时代的基座大模型训练方法 展开，重点以 GLM-5 为主线，MiniMax M2 和Kimi K2.5为支线，系统梳理一个基模从预训练到后训练对齐、从数据构造到强化学习优化的完整链路。</li>
+<li><a href="https://lonepatient.top/2026/02/20/frontier_training_cn">开源前沿大模型训练方法：深度解析与实践指南</a>：主要以 SmolLM3 技术报告为主，辅以 HuggingFace 发布的模型训练手册《 <a href="https://huggingface.co/spaces/HuggingFaceTB/smol-playbook-toc">The Smol Training Playbook</a> 》。</li>
+<li><a href="https://mp.weixin.qq.com/s/e6KS3lo2_A_o7wYzZDdkpA">Inkling 2 Small 技术报告</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="fpMejyOjl2T_MtZb.html">英伟达最新成果GDPO，解决多奖励 RL 训练的优势崩溃</a></span><span><a href="XvflX9.html">下一篇：SFT--ybq</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
