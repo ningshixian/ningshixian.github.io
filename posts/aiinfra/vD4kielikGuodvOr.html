@@ -64,12 +64,12 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </blockquote>
 <p>:::info
 缓存历史 Token 的 <span class="math-inline">\(K,V\)</span>：</p>
-<p><span class="math-inline">\(K\_{\text{cache}}=\[K_1,K_2,\dots,K_t]\)</span></p>
-<p><span class="math-inline">\(V\_{\text{cache}}=\[V_1,V_2,\dots,V_t]\)</span></p>
+<p><span class="math-inline">\(K\_{\text{cache}}=[K_1,K_2,\dots,K_t]\)</span></p>
+<p><span class="math-inline">\(V\_{\text{cache}}=[V_1,V_2,\dots,V_t]\)</span></p>
 <p>只需要针对新 Token 计算：</p>
 <p><span class="math-inline">\(q\_{t+1}=x\_{t+1}W_Q \ k\_{t+1}=x\_{t+1}W_K \ v\_{t+1}=x\_{t+1}W_V\)</span></p>
 <p>然后追加到 Cache：</p>
-<p><span class="math-inline">\(K\_{\text{cache}}\leftarrow\[K\_{\text{cache}},k\_{t+1}] \V\_{\text{cache}}\leftarrow\[V\_{\text{cache}},v\_{t+1}]\)</span></p>
+<p><span class="math-inline">\(K\_{\text{cache}}\leftarrow[K\_{\text{cache}},k\_{t+1}] \V\_{\text{cache}}\leftarrow[V\_{\text{cache}},v\_{t+1}]\)</span></p>
 <p>Attention 变成：</p>
 <p><span class="math-inline">\(\text{Attention} = \text{softmax} \left( \frac{q\_{t+1}K\_{\text{cache}}^T}{\sqrt d} \right) V\_{\text{cache}}\)</span></p>
 <p>其中：</p>

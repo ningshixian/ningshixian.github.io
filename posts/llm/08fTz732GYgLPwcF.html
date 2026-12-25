@@ -65,19 +65,19 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>:::warning</p>
 <h3 id="importance-sampling">重要性采样（Importance Sampling）的数学本质</h3>
 <p><strong>用分布</strong><span class="math-inline">\(Q\)</span><strong>的样本去估算分布</strong><span class="math-inline">\(P\)</span><strong>的性质。</strong></p>
-<p><span class="math-inline">\(\mathbb{E}*{x \sim p}\[f(x)] = \int p(x) f(x) dx = \int q(x) \frac{p(x)}{q(x)} f(x) dx = \mathbb{E}*{x \sim q} \left\[ \frac{p(x)}{q(x)} f(x) \right]\)</span></p>
+<p><span class="math-inline">\(\mathbb{E}*{x \sim p}[f(x)] = \int p(x) f(x) dx = \int q(x) \frac{p(x)}{q(x)} f(x) dx = \mathbb{E}*{x \sim q} \left[ \frac{p(x)}{q(x)} f(x) \right]\)</span></p>
 <p>这里 <span class="math-inline">\(\frac{P(x)}{Q(x)} \\)</span> 就是<strong>重要性权重</strong>：</p>
 <p><strong>直观理解：</strong>如果某个样本 <span class="math-inline">\(x\)</span> 在目标分布 <span class="math-inline">\(p\)</span> 中出现的概率很高，但在收集数据的分布 <span class="math-inline">\(q\)</span> 中出现的概率很低，那么这个样本就非常“重要”，我们需要给它一个很大的权重（<span class="math-inline">\(p/q &gt; 1\)</span>）来弥补它在 <span class="math-inline">\(q\)</span> 中出现次数过少的问题。反之亦然。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1793952680505-b1bf7155-36e6-4459-880c-dd04ee934fbb.png" /></p>
 <p>:::</p>
 <p>:::color2
 从 <strong>On-policy</strong> 到 <strong>Off-policy</strong> 的数学演进链条如下：</p>
-<p><span class="math-inline">\(\underbrace{J(\theta) = \mathbb{E}*{s_t, a_t \sim \pi*{\theta}} \big\[ A^{\pi\_{\theta}}(s_t, a_t) \big]}\_{\textbf{On-policy Objective}}\)</span></p>
+<p><span class="math-inline">\(\underbrace{J(\theta) = \mathbb{E}*{s_t, a_t \sim \pi*{\theta}} \big[ A^{\pi\_{\theta}}(s_t, a_t) \big]}\_{\textbf{On-policy Objective}}\)</span></p>
 <p><strong>限制</strong>：要求采样策略必须是当前最新的$ \pi_{\theta} $，数据无法复用。</p>
 <p>**代价：**每更新一次参数，就得把旧数据扔掉，重新去环境里重新收集数据。这导致采样效率（Sample Efficiency）极低，训练非常慢。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="策略（或重要性）比率" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1767099860803-4d6b6410-1c62-4eec-9fd9-d9d11343103a.jpeg" /></p>
 <p>↓引入重要性采样 (Importance Sampling)</p>
-<p><span class="math-inline">\(\underbrace{J(\theta) \approx \mathbb{E}*{s_t, a_t \sim \pi*{\theta\_{old}}} \left\[ \frac{\pi\_{\theta}(a_t|s_t)}{\pi\_{\theta\_{old}}(a_t|s_t)} A^{\pi\_{\theta\_{old}}}(s_t, a_t) \right]}\_{\textbf{Off-policy / Surrogate Objective}}\)</span></p>
+<p><span class="math-inline">\(\underbrace{J(\theta) \approx \mathbb{E}*{s_t, a_t \sim \pi*{\theta\_{old}}} \left[ \frac{\pi\_{\theta}(a_t|s_t)}{\pi\_{\theta\_{old}}(a_t|s_t)} A^{\pi\_{\theta\_{old}}}(s_t, a_t) \right]}\_{\textbf{Off-policy / Surrogate Objective}}\)</span></p>
 <p><strong>突破</strong>：使用<strong>重要性采样</strong>来修正行为策略 <span class="math-inline">\(\pi\_{\theta\_{old}}\)</span> 和目标策略 <span class="math-inline">\(\pi\_\theta\)</span> 之间的分布差异。这样$ \theta_{old} <span class="math-inline">\(采样的数据也可以用来更新\)</span> \theta $，实现了数据的异策略利用。</p>
 <p>**好处：**我们可以多次利用同一批旧数据来更新当前策略$ \theta $，极大地提高了训练效率</p>
 <p>:::</p>
@@ -88,7 +88,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ul>
 <li>若$ A&gt;0 $：该动作优于平均，增加其概率。</li>
 <li>若$ A&lt;0 $：该动作劣于平均，降低其概率。</li>
-<li>统计性质：在当前策略下，优势函数的期望严格为零：<span class="math-inline">\(\mathbb{E}\_{a \sim \pi(s)} \[A(s, a)] = 0\)</span>。</li>
+<li>统计性质：在当前策略下，优势函数的期望严格为零：<span class="math-inline">\(\mathbb{E}\_{a \sim \pi(s)} [A(s, a)] = 0\)</span>。</li>
 </ul>
 <p>在实际计算中，由于<span class="math-inline">\(Q(s,a)\)</span>未知，通常有两种估计方法：第一种是用单步或多步的“时序差分（TD）目标值”来近似代替 <span class="math-inline">\(Q(s, a)\)</span>；第二种是直接用蒙特卡洛（MC）采样的真实累积回报 $ G_{t} <span class="math-inline">\(来作为\)</span> Q(s, a) $的无偏估计。</p>
 <h4 id="td">单步 TD 误差（最省参数，偏差较大）</h4>
@@ -111,7 +111,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </ul>
 <h4 id="gae">广义优势估计（GAE）（终极解决方案）</h4>
 <p>为了融合前两者的优点（既不想像单步 TD 偏差那么大，也不想像 MC 方差那么大），现代算法（如 PPO）几乎<strong>100% 采用 <strong><code></strong>GAE</strong></code>****。</p>
-<p>GAE 的核心思想是将<strong>多步 TD 误差进行指数加权平均</strong>。它引入了一个衰减超参数 <span class="math-inline">\(λ∈\[0,1]\)</span>：</p>
+<p>GAE 的核心思想是将<strong>多步 TD 误差进行指数加权平均</strong>。它引入了一个衰减超参数 <span class="math-inline">\(λ∈[0,1]\)</span>：</p>
 <ol>
 <li>首先计算每一单步的 TD 误差：<span class="math-inline">\(\delta_t = r_t + \gamma V(s\_{t+1}) - V(s_t)\)</span></li>
 <li>然后利用$ λ <span class="math-inline">\(对未来所有步的\)</span> \delta <span class="math-inline">\(进行衰减求和，得到 t 时刻的优势函数估计值\)</span> {A}_t^{\mathrm{GAE}} $：</li>
@@ -174,7 +174,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h2 id="_2">一、基石与瓶颈</h2>
 <h3 id="reinforce">原生 REINFORCE 的物理局限</h3>
 <p>标准策略梯度（PG）的更新梯度形式为：<mark>“对产生动作的概率求导，并用奖励的大小来加权”</mark></p>
-<p><span class="math-inline">\(g = \mathbb{E}*{\tau \sim \pi*\theta} \left\[ \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a_t\vert{}s_t) \cdot G_t \right]\)</span></p>
+<p><span class="math-inline">\(g = \mathbb{E}*{\tau \sim \pi*\theta} \left[ \sum\_{t=0}^{T} \nabla\_\theta \log \pi\_\theta(a_t\vert{}s_t) \cdot G_t \right]\)</span></p>
 <p>其中 <span class="math-inline">\(G_t = \sum\_{k=0}^{T-t} \gamma^k r\_{t+k}\)</span> 为从当前步直到整条轨迹结束的累计折扣回报。</p>
 <p><strong>原生 REINFORCE 存在严重的工程与数学瓶颈：</strong></p>
 <ul>
@@ -200,25 +200,25 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>**目的：**我们可以多次利用同一批旧数据来更新当前策略$ \theta $，极大地提高了训练效率</p>
 </blockquote>
 <p>为了提高数据利用效率，实现「采样一批轨迹、重复多次迭代更新」——允许使用旧策略$ \pi_{\theta_{\text{old}}} <span class="math-inline">\(采集的数据去优化新策略\)</span> \pi_\theta $。引入重要性采样（Importance Sampling），将目标转化为 Off-policy 形式：</p>
-<p><span class="math-inline">\(\mathbb{E}*{x \sim p}\[f(x)] = \int p(x) f(x) dx = \int q(x) \frac{p(x)}{q(x)} f(x) dx = \mathbb{E}*{x \sim q} \left\[ \frac{p(x)}{q(x)} f(x) \right]\)</span></p>
+<p><span class="math-inline">\(\mathbb{E}*{x \sim p}[f(x)] = \int p(x) f(x) dx = \int q(x) \frac{p(x)}{q(x)} f(x) dx = \mathbb{E}*{x \sim q} \left[ \frac{p(x)}{q(x)} f(x) \right]\)</span></p>
 <p>将此变换应用于单步决策概率：</p>
-<p><span class="math-inline">\(\nabla\_\theta J(\theta) = \mathbb{E}*{(s_t, a_t) \sim \pi*{\theta\_{\text{old}}}} \left\[ \frac{\pi\_\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \nabla\_\theta \log \pi\_\theta(a_t\vert{}s_t) A^{\pi\_{\theta\_{\text{old}}}}(s_t, a_t) \right]\)</span></p>
+<p><span class="math-inline">\(\nabla\_\theta J(\theta) = \mathbb{E}*{(s_t, a_t) \sim \pi*{\theta\_{\text{old}}}} \left[ \frac{\pi\_\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \nabla\_\theta \log \pi\_\theta(a_t\vert{}s_t) A^{\pi\_{\theta\_{\text{old}}}}(s_t, a_t) \right]\)</span></p>
 <p><strong>从梯度反推目标函数</strong></p>
 <p>利用对数函数的导数恒等式：</p>
 <p><span class="math-inline">\(\nabla\_\theta \log \pi\_\theta(a\vert{}s) = \frac{\nabla\_\theta \pi\_\theta(a\vert{}s)}{\pi\_\theta(a\vert{}s)}\)</span></p>
 <p>将其代入上述重要性采样梯度公式中，分子分母的 <span class="math-inline">\(\pi\_\theta(a\vert{}s)\)</span> 刚好对消：</p>
 <p>$ \frac{\pi_\theta(a\vert{}s)}{\pi_{\theta_{\text{old}}}(a\vert{}s)} \cdot \nabla_\theta \log \pi_\theta(a\vert{}s) = \frac{\pi_\theta(a\vert{}s)}{\pi_{\theta_{\text{old}}}(a\vert{}s)} \cdot \frac{\nabla_\theta \pi_\theta(a\vert{}s)}{\pi_\theta(a\vert{}s)} = \frac{\nabla_\theta \pi_\theta(a\vert{}s)}{\pi_{\theta_{\text{old}}}(a\vert{}s)} = \nabla_\theta \left( \frac{\pi_\theta(a\vert{}s)}{\pi_{\theta_{\text{old}}}(a\vert{}s)} \right) $</p>
 <p>因此，整个梯度表达式可重写为求导算子置于最外侧的形式：</p>
-<p><span class="math-inline">\(g = \nabla\_\theta , \mathbb{E}*{(s, a) \sim \pi*{\theta\_{\text{old}}}} \left\[ \frac{\pi\_\theta(a\vert{}s)}{\pi\_{\theta\_{\text{old}}}(a\vert{}s)} A(s, a) \right]\)</span></p>
+<p><span class="math-inline">\(g = \nabla\_\theta , \mathbb{E}*{(s, a) \sim \pi*{\theta\_{\text{old}}}} \left[ \frac{\pi\_\theta(a\vert{}s)}{\pi\_{\theta\_{\text{old}}}(a\vert{}s)} A(s, a) \right]\)</span></p>
 <p>对上述梯度反向积分，即可得到对应的<strong>无约束/未裁剪（Unclipped）PPO 代理目标函数</strong>：</p>
-<p><span class="math-inline">\(L^{\text{CPI}}(\theta) = \hat{\mathbb{E}}*t \left\[ \frac{\pi*\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \hat{A}\_t \right] = \hat{\mathbb{E}}\_t \left\[ r_t(\theta) \hat{A}\_t \right]\)</span></p>
+<p><span class="math-inline">\(L^{\text{CPI}}(\theta) = \hat{\mathbb{E}}*t \left[ \frac{\pi*\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \hat{A}\_t \right] = \hat{\mathbb{E}}\_t \left[ r_t(\theta) \hat{A}\_t \right]\)</span></p>
 <p>其中 $ r_t(\theta) = \frac{\pi_\theta(a_t\vert{}s_t)}{\pi_{\theta_{\text{old}}}(a_t\vert{}s_t)} $是重要性采样概率比率。</p>
 <h3 id="is_1">IS 的代价：方差大</h3>
 <p>虽然 IS 很美好，但它有一个致命弱点：<strong>方差爆炸</strong>。</p>
 <p>当新策略 <span class="math-inline">\(\pi\_\theta\)</span> 偏离旧策略 <span class="math-inline">\(\pi\_{\theta\_{\text{old}}}\)</span> 哪怕很小一段距离，在高维状态-动作空间中，比率 <span class="math-inline">\(r_t(\theta)\)</span> 极易骤增或趋近于 0，导致方差急剧发散。这就意味着，在采样次数较少时，基于重要性采样得到的样本并不能很好反映变量的原始分布，从而产生较大误差。</p>
 <h3 id="trpo_1">TRPO 解决方案</h3>
 <p>TRPO 将无约束的 <span class="math-inline">\(L^{\text{CPI}}\)</span> 转化为带有显式硬约束的优化问题：对目标施加了一个硬约束，限制新旧策略之间的 KL 散度小于阈值 <code>δ</code> ，避免重要性采样的方差爆炸。</p>
-<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{t \sim \pi*{\theta\_{old}}} \left\[ r_t(\theta) \hat{A}*t \right] \quad \text{s.t.} \quad \mathbb{E}*t \left\[ D*{KL}(\pi*{\theta\_{old}}(\cdot\vert{}s_t) \parallel \pi\_\theta(\cdot\vert{}s_t)) \right] \le \delta\)</span></p>
+<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{t \sim \pi*{\theta\_{old}}} \left[ r_t(\theta) \hat{A}*t \right] \quad \text{s.t.} \quad \mathbb{E}*t \left[ D*{KL}(\pi*{\theta\_{old}}(\cdot\vert{}s_t) \parallel \pi\_\theta(\cdot\vert{}s_t)) \right] \le \delta\)</span></p>
 <p>这里：</p>
 <ul>
 <li><span class="math-inline">\(\delta\)</span>是预设的<strong>信赖域</strong>（Trust Region）阈值，所谓信赖域就是要让 <span class="math-inline">\(\pi\_\theta\)</span> 落在 <span class="math-inline">\(\pi\_{\theta\_\text{old}}\)</span> 附近，这个区域是可信的；</li>
@@ -233,7 +233,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>之所以 TRPO 的优化过程复杂，就是因为它<strong>将约束条件独立于目标函数之外</strong>，使得必须通过更复杂的共轭梯度算法来解决这个问题。因此，为了简化 TRPO 的实现，<strong>PPO-Penalty</strong> 移除了 KL 显式约束，将约束条件表述为 Loss 惩罚项，使我们能够避免复杂的优化技术，更简单且可通过基本的梯度上升来解决。然而，优化过程中引入了一个新的超参数<code>β</code>，这使得调参变得敏感和困难。这些问题（实现复杂、β敏感）促成了 <strong>PPO-Clip</strong> 的提出，它<u>用裁剪机制替代了硬 KL 约束</u>，以更简单的方式强制执行信任域，实现更加简单，效果更好。</p>
 <h3 id="ppo-penalty">PPO-Penalty</h3>
 <p>为了摆脱 TRPO 自然梯度与共轭梯度的复杂求解，PPO-Penalty 用拉格朗日乘数法直接将 KL 散度的限制放进了目标函数中，这就变成了一个无约束的优化问题，在迭代的过程中不断更新 KL 散度前的系数。即：</p>
-<p><span class="math-inline">\(L^{KLPEN}(\theta) = \ \mathbb{E}*{t,a\sim\pi*{\theta\_{old}}}\left\[r_t(\theta) ~ \hat{A}*t  - \beta·\mathbb{D}*{KL}\left(\pi\_{\theta\_{old}} | \pi\_{\theta}\right) \right]\)</span></p>
+<p><span class="math-inline">\(L^{KLPEN}(\theta) = \ \mathbb{E}*{t,a\sim\pi*{\theta\_{old}}}\left[r_t(\theta) ~ \hat{A}*t  - \beta·\mathbb{D}*{KL}\left(\pi\_{\theta\_{old}} | \pi\_{\theta}\right) \right]\)</span></p>
 <p>符号解释：</p>
 <ul>
 <li>$ r_t(\theta) \ <span class="math-inline">\(是重要性采样比率，即**新/旧策略下**动作概率的比值\)</span> r_t(θ) = \frac{π_θ(a_t|s_t)}{π_{θ_{old}}(a_t|s_t)} \ $</li>
@@ -255,7 +255,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h3 id="ppo-clip">PPO-Clip</h3>
 <p>在实际应用中，KL 散度的动态调整很麻烦，PPO-Clip相比于PPO Penalty效果更好，也更直接！</p>
 <p>核心思想：<strong>与其费心随着时间的推移改变惩罚，PPO-Clip 直接对重要性权重 <strong><span class="math-inline">\(r_t(\theta)\)</span></strong> 进行强制标量裁剪，从而限制新策略的变化幅度，构建悲观下界目标函数：</strong></p>
-<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min\left( r_t(\theta)\hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \right) \right]\)</span></p>
+<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left[ \min\left( r_t(\theta)\hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \right) \right]\)</span></p>
 <p>其中 <span class="math-inline">\(\epsilon\)</span> 为超参数（通常设为 0.1 或 0.2）。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794234319189-05165b4c-8531-4fbd-99a4-ddb8db1f48df.png" /></p>
 <p><strong><mark>PPO-Clip 算法的工程步骤如下：（采样、优势计算、策略更新）</mark></strong></p>
@@ -279,7 +279,7 @@ for i in sample_times:</p>
 <p>*(注意：这里的 <em><span class="math-inline">\(π*{old}\)</span></em> 是指本次 PPO 迭代更新前的旧参数，不是 Ref 模型)_
 4. Optimise actor$ \pi_{\theta} <span class="math-inline">\(&lt;font style=&quot;color:rgb(44, 62, 80);&quot;&gt;：计算 PPO-Clip 目标函数&lt;/font&gt;\)</span> L_{clip}(\theta) <span class="math-inline">\(&lt;font style=&quot;color:rgb(44, 62, 80);&quot;&gt;，通过梯度上升法更新策略网络参数&lt;/font&gt;\)</span> θ $。
 5. Update critic <span class="math-inline">\(V_ϕ\)</span>: Critic 的任务是预测未来的总回报（Return），预测得越准，GAE 算得就越准。使用均方误差（<code>MSE</code>）</p>
-<p><span class="math-inline">\(L\_{vf}=-\mathbb{E}*t\left\[ V(s_t)-V*{\mathrm{target}})^2 \right]= (new_values - returns)^2\)</span></p>
+<p><span class="math-inline">\(L\_{vf}=-\mathbb{E}*t\left[ V(s_t)-V*{\mathrm{target}})^2 \right]= (new_values - returns)^2\)</span></p>
 <pre><code>6. &lt;font style=&quot;color:rgb(44, 62, 80);&quot;&gt;总 Loss = &lt;/font&gt;$ L_{clip} - c1 * L_{vf} + c2 * {Entropy} $
 </code></pre>
 <p>:::</p>
@@ -375,7 +375,7 @@ for i in sample_times:</p>
 </blockquote>
 <p><strong>Pairwise Ranking 目标函数</strong></p>
 <p>人类直接打绝对分 方差大、主观性强，因此采用成对偏好对比（Bradley-Terry 偏好模型）：</p>
-<p><span class="math-inline">\(\mathcal{L}*{\text{RM}} = -\mathbb{E}*{(x, y_w, y_l)} \left\[ \log \sigma \big( r\_\theta(x, y_w) - r\_\theta(x, y_l) \big) \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}*{\text{RM}} = -\mathbb{E}*{(x, y_w, y_l)} \left[ \log \sigma \big( r\_\theta(x, y_w) - r\_\theta(x, y_l) \big) \right]\)</span></p>
 <p>具体而言，针对一组提示，我们使用指令微调后的模型生成多个不同的回复。再由人类标注者根据偏好进行<strong>排序，两两组合</strong>形成了成对的偏好数据，用于训练奖励模型。其中，每条训练数据由 <span class="math-inline">\((x,y\_{w},y\_{l})\)</span> 三元组构成，其中 x 是查询，<span class="math-inline">\(y\_{win}\)</span> 和 <span class="math-inline">\(y\_{lose}\)</span> 分别是被选中的回复和被拒绝的回复。</p>
 <p>它的训练目标是尽可能增大chosen回复和reject回复的分数差，训练损失函数如下：</p>
 <pre><code class="language-python">def compute_reward_loss(
@@ -457,7 +457,7 @@ gen_mask = (is_action_zone &amp; valid_until_eos &amp; padding_mask.bool()).floa
 <li>\beta \cdot \mathbb{D}<em>{KL} (\pi</em>\theta \parallel \pi_{\text{ref}}) + r_\psi(x, y) &amp; t = T \end{cases} $</li>
 </ul>
 <h3 id="gae_4">阻断式 GAE 优势估计</h3>
-<p>在 LLM 的自回归序列中，由于动作是因果不可逆的，通常取折现因子 <span class="math-inline">\(\gamma = 1.0\)</span>（传统 RL 常用 <span class="math-inline">\(\gamma = 0.99\)</span>），GAE 衰减因子 <span class="math-inline">\(\lambda \in \[0.95, 0.99]\)</span>。反向递推时，若 <span class="math-inline">\(t+1\)</span> 步非有效 Token，必须立即截断自举（Bootstrap）：</p>
+<p>在 LLM 的自回归序列中，由于动作是因果不可逆的，通常取折现因子 <span class="math-inline">\(\gamma = 1.0\)</span>（传统 RL 常用 <span class="math-inline">\(\gamma = 0.99\)</span>），GAE 衰减因子 <span class="math-inline">\(\lambda \in [0.95, 0.99]\)</span>。反向递推时，若 <span class="math-inline">\(t+1\)</span> 步非有效 Token，必须立即截断自举（Bootstrap）：</p>
 <p><span class="math-inline">\(\delta_t = R_t + \gamma , V(s\_{t+1}) \cdot \text{mask}\_{t+1} - V(s_t)\)</span></p>
 <p><span class="math-inline">\(\hat{A}*t = \delta_t + (\gamma \lambda) \cdot \hat{A}*{t+1} \cdot \text{mask}\_{t+1}\)</span></p>
 <p>通过 (<code>gen_mask[:, t+1]</code>) 判断下一步是否为有效 Token。</p>
@@ -479,9 +479,9 @@ gen_mask = (is_action_zone &amp; valid_until_eos &amp; padding_mask.bool()).floa
 <p><strong>Critic 损失（Value Clipping）</strong></p>
 <p>用于预测当前状态下（前缀序列）未来累积奖励的期望值，记为期望总回报（Return）。通常 RM 相似的结构，都是在SFT基础上添加了一个 Value Head，但价值模型会对序列中的<strong>每个状态</strong>进行评分，并全部返回。</p>
 <p>通常使用<strong>均方误差</strong>（<code>MSE</code>）来定义：</p>
-<p><span class="math-inline">\(\mathcal{L}\_V(ϕ)=-\mathbb{E}*t\left\[ ||V_ϕ(s_t)-V*{\mathrm{target}}||^2 \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}\_V(ϕ)=-\mathbb{E}*t\left[ ||V_ϕ(s_t)-V*{\mathrm{target}}||^2 \right]\)</span></p>
 <p>为了训练稳定，Critic 同样采用双边界截断，防止单步梯度击穿价值估计：</p>
-<p><span class="math-inline">\(\mathcal{L}*V = \frac{1}{2} \mathbb{E} \left\[ \max \left( (V*\phi - V\_{\mathrm{target}})^2, ; (\text{clip}(V\_\phi, V\_{\text{old}} - \epsilon_v, V\_{\text{old}} + \epsilon_v) - V\_{\mathrm{target}})^2 \right) \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}*V = \frac{1}{2} \mathbb{E} \left[ \max \left( (V*\phi - V\_{\mathrm{target}})^2, ; (\text{clip}(V\_\phi, V\_{\text{old}} - \epsilon_v, V\_{\text{old}} + \epsilon_v) - V\_{\mathrm{target}})^2 \right) \right]\)</span></p>
 <p><strong>符号解释：</strong></p>
 <ul>
 <li><span class="math-inline">\(V_ϕ(s_t)\)</span>：当前 Critic 模型的预测值。</li>
@@ -494,11 +494,11 @@ gen_mask = (is_action_zone &amp; valid_until_eos &amp; padding_mask.bool()).floa
 <p>定义单步动作重要采样比率：</p>
 <p><span class="math-inline">\(r_t(\theta) = \frac{\pi\_\theta(a_t \mid s_t)}{\pi\_{\theta\_{\text{old}}}(a_t \mid s_t)} = \exp\big(\log \pi\_\theta(a_t \mid s_t) - \log \pi\_{\theta\_{\text{old}}}(a_t \mid s_t)\big)\)</span></p>
 <p>Actor 采用悲观下界损失函数：</p>
-<p><span class="math-inline">\(\mathcal{L}\_{\text{CLIP}}(\theta) = -\mathbb{E}\_t \left\[ \min\Big( r_t(\theta)\hat{A}\_t, ; \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \Big) \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}\_{\text{CLIP}}(\theta) = -\mathbb{E}\_t \left[ \min\Big( r_t(\theta)\hat{A}\_t, ; \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \Big) \right]\)</span></p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794236817932-c0f8852b-6d0d-4f78-ae59-4c814b1a3b60.png" /></p>
 <p><strong>联合更新总损失</strong></p>
 <p>在每个 PPO 迭代中，屏蔽无效 Token 后联合加权计算（<code><strong>gen_mask</strong></code>）：</p>
-<p><span class="math-inline">\(\mathcal{L}^{\text{total}}(\theta, \phi) = \mathcal{L}^{\text{CLIP}}(\theta) + c_1 \mathcal{L}^{V}(\phi) - c_2 S\[\pi\_\theta]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}^{\text{total}}(\theta, \phi) = \mathcal{L}^{\text{CLIP}}(\theta) + c_1 \mathcal{L}^{V}(\phi) - c_2 S[\pi\_\theta]\)</span></p>
 <ul>
 <li><span class="math-inline">\(c_1 \approx 0.1 \sim 0.5\)</span>（Critic 损失系数）；</li>
 <li><span class="math-inline">\(c_2 \approx 0.0 \sim 0.01\)</span>（熵正则系数，一个极小值）；</li>
@@ -589,7 +589,7 @@ gen_mask = (is_action_zone &amp; valid_until_eos &amp; padding_mask.bool()).floa
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="RLHF流程图" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1766996396811-b4b05081-fc34-4f77-8227-390f90feec52.png" /></p>
 <h3 id="ppo_1">标准 PPO 实现</h3>
 <p>PPO-Clip 重点在于计算广义优势估计（GAE）以及 Actor 的比率截断损失（<strong>Clip</strong>），以限制每次参数更新的幅度，防止训练崩盘。</p>
-<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min\left( r_t(\theta)\hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \right) \right]\)</span></p>
+<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left[ \min\left( r_t(\theta)\hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t \right) \right]\)</span></p>
 <pre><code class="language-python">def ppo_update_step(
     model: PPONetwork,
     optimizer: torch.optim.Optimizer,
@@ -685,7 +685,7 @@ def rollout(...):
 </li>
 <li>在每步更新循环时，重新计算 Log Probs &amp; Value</li>
 <li>KL 惩罚可以从<strong>对数概率</strong>的角度来实现：<span class="math-inline">\(D\_{\text{KL}}^{(t)} \approx \log \pi\_\theta(y_t \mid x, y\_{\&lt;t}) - \log \pi\_{\text{ref}}(y_t \mid x, y\_{\&lt;t})\)</span></li>
-<li>GAE：通常取折现因子 <span class="math-inline">\(\gamma = 1.0\)</span>（传统强化学习为 <span class="math-inline">\(\gamma = 0.99\)</span>），GAE 衰减因子 <span class="math-inline">\(\lambda \in \[0.95, 0.99]\)</span>。</li>
+<li>GAE：通常取折现因子 <span class="math-inline">\(\gamma = 1.0\)</span>（传统强化学习为 <span class="math-inline">\(\gamma = 0.99\)</span>），GAE 衰减因子 <span class="math-inline">\(\lambda \in [0.95, 0.99]\)</span>。</li>
 <li><strong>训练节拍</strong>：PPO Epoch 通常设为 <span class="math-inline">\(E \in {1, 2}\)</span>，避免离线数据重要度采样失效；</li>
 <li>在 KL 散度约束、GAE 计算及Loss梯度回传，必须 <strong>Mask 掉 Prompt 和 Padding</strong> 的计算，确保策略梯度与优势函数仅严格作用于模型实际生成的有效 Response Token</li>
 <li>计算与旧模型相关的策略比率。下面的脚本对每个数据批次Mini-batch执行多次策略更新。策略比率中的“旧”模型是指批次第一次更新前的模型。</li>

@@ -287,7 +287,7 @@ V = \underbrace{2MK \cdot \frac{N}{n}}</em>{A\text{ 重读 } N/n\text{ 次}} + \
 <p>将 <code>RMSNorm + Linear</code>、<code>RoPE（旋转位置编码）+ KV Cache 写入</code>、<code>SwiGLU</code> 等碎小算子融合成单个 Kernel，减少中间张量的显存读写开销.</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794497917194-48ada170-3e93-4374-969f-b46af6f3b585.png" /></p>
 <h3 id="_5">机制一：按中间张量计价</h3>
-<p>以 FFN 中的 SwiGLU 门控链 <span class="math-inline">\(Z = \text{SiLU}(G) \odot U\)</span> 为例，其中 <span class="math-inline">\(G, U, Z\)</span> 形状均为 <span class="math-inline">\(\[1024, 12288]\)</span> BF16（各占 <strong>24 MiB</strong>）：</p>
+<p>以 FFN 中的 SwiGLU 门控链 <span class="math-inline">\(Z = \text{SiLU}(G) \odot U\)</span> 为例，其中 <span class="math-inline">\(G, U, Z\)</span> 形状均为 <span class="math-inline">\([1024, 12288]\)</span> BF16（各占 <strong>24 MiB</strong>）：</p>
 <ul>
 <li><strong>分开执行</strong>（2 个 Kernel）：
   1. <code>Kernel 1</code> 计算 <span class="math-inline">\(T = \text{SiLU}(G)\)</span>：读 <span class="math-inline">\(G\)</span>（24）+ 写 <span class="math-inline">\(T\)</span>（24）= <strong>48 MiB</strong>；

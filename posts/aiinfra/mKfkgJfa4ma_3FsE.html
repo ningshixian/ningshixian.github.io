@@ -299,7 +299,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>OOM 先分静态与动态：加载阶段即失败的是静态问题，常驻 <span class="math-inline">\(16N\)</span> 放不下，解法只有分片（ZeRO）与卸载（Offload）；能启动、跑到某一步才失败的是动态问题，峰值随 <span class="math-inline">\(B,S,V\)</span> 变化，处理顺序按代价从低到高：</p>
 <ol>
 <li><strong>ZeRO-2 分摊静态状态</strong>：分片梯度与优化器状态，先把静态基线压低、为动态留余量。静态仍放不下再升 ZeRO-3（连参数一并分片），代价是每层参数 AllGather 的额外通信。</li>
-<li><strong>Chunked Cross-Entropy 抹平词表尖峰</strong>：<span class="math-inline">\(\[B, S, V]\)</span> 的 FP32 logits 及其 softmax 中间量是动态峰值的常见尖峰源；分块计算损失、不物化完整 logits，速度代价近乎为零。</li>
+<li><strong>Chunked Cross-Entropy 抹平词表尖峰</strong>：<span class="math-inline">\([B, S, V]\)</span> 的 FP32 logits 及其 softmax 中间量是动态峰值的常见尖峰源；分块计算损失、不物化完整 logits，速度代价近乎为零。</li>
 <li><strong>减小 micro-batch + 梯度累积</strong>：激活驻留随 micro-batch 线性缩放，等效 batch 不变；代价是 micro-batch 过小会掉 GPU 利用率。</li>
 <li><strong>选择性或全量激活重计算</strong>：前向只保留重建便宜的中间值，其余在反向前重算，以约 +33% 额外计算（多一次前向）换激活显存大幅下降。长序列场景再叠加 CP 序列切分。</li>
 </ol>

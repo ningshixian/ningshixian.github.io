@@ -738,7 +738,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>统计平均每 token 耗时时，必须用<strong>总时间除以总产出</strong>（绝不能把各轮的 ms/token 简单求平均）：</p>
 <p><span class="math-inline">\(\bar{t}\_{\mathrm{spec}} = \frac{\sum_r T_r}{\sum_r N_r}\)</span></p>
 <p>设草稿长度为 <span class="math-inline">\(\gamma\)</span>，每位独立接受概率为 <span class="math-inline">\(a\)</span>，由于第 <span class="math-inline">\(j\)</span> 位能被接受的前提是前 <span class="math-inline">\(j-1\)</span> 位全对，每轮期望产出的 token 数是一个等比数列求和（保底至少产出 1 个修正 token）：</p>
-<p><span class="math-inline">\(\mathbb{E}\[N] = 1 + a + a^2 + \dots + a^\gamma = \frac{1 - a^{\gamma+1}}{1 - a}\)</span></p>
+<p><span class="math-inline">\(\mathbb{E}[N] = 1 + a + a^2 + \dots + a^\gamma = \frac{1 - a^{\gamma+1}}{1 - a}\)</span></p>
 <p>代入 <span class="math-inline">\(\gamma = 4\)</span> 直观感受一下：</p>
 <ul>
 <li>接受率偏低（<span class="math-inline">\(a = 1/4\)</span>）：每轮平均产出约 <strong>1.33 个</strong> token；</li>
@@ -746,7 +746,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </ul>
 <p><strong>推测解码能成立的物理基石在于：验证 <strong><span class="math-inline">\(\gamma\)</span></strong> 个位置几乎不增加 GPU 单步耗时！</strong> 因为 decode 本身卡在显存带宽上，验证 4–8 个位置读的权重和 KV 跟普通 decode 几乎一模一样，多出来的矩阵计算只有约 65 GFLOP（约 <strong>0.2 ms</strong>），整轮耗时依然停留在 <strong>26.26 ms</strong> 左右（DFlash 实测验证 8 位中位耗时 15.2 ms，与同配置普通 decode 16.9 ms 几乎持平）。</p>
 <p>于是期望加速比近似为：</p>
-<p><span class="math-inline">\(\mathrm{Speedup} \approx \frac{\mathbb{E}\[N] \cdot t\_{\mathrm{decode}}}{T\_{\mathrm{draft}} + T\_{\mathrm{verify}}}\)</span></p>
+<p><span class="math-inline">\(\mathrm{Speedup} \approx \frac{\mathbb{E}[N] \cdot t\_{\mathrm{decode}}}{T\_{\mathrm{draft}} + T\_{\mathrm{verify}}}\)</span></p>
 <p>假设查表起草仅需 0.1 ms：即便接受率只有 <span class="math-inline">\(1/4\)</span>，每 token 均摊耗时也降至 <strong>19.8 ms</strong>；接受率达 <span class="math-inline">\(3/4\)</span> 时更直接砍到 <strong>8.64 ms</strong>（远快于普通 decode 的 26.26 ms）——因为每轮保底产 1 个 token，草稿够便宜时几乎稳赚不赔。</p>
 <h3 id="453">4.5.3 五类主流草稿来源与取舍</h3>
 <div class="tablewrap"><table>
@@ -914,7 +914,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ul>
 <li>仅处理 1 个 token 时，CPU（AVX-512）算完只要 <strong>1.46 ms</strong>，而 GPU 要 <strong>12.5 ms</strong>（其中 11.1 ms 全花在把权重从主存搬上 GPU）；</li>
 <li>处理 128 个 token 时，AVX-512 涨到 22.2 ms 被 GPU 反超，但 Intel AMX 仍只需 <strong>2.57 ms</strong> 全程占优。</li>
-<li><strong>盈亏交点</strong>：AVX-512 约在每专家 <strong>71–72 token</strong>，AMX 约在 <strong>689 token</strong>。因此最佳实践是<strong>热专家常驻 GPU，冷专家放 CPU</strong>。不过批大小 <span class="math-inline">\(M\)</span> 越大，被激活的期望专家数 <span class="math-inline">\(\mathbb{E}\[U] = E\[1 - (1 - K/E)^M]\)</span> 越接近总专家数 <span class="math-inline">\(E\)</span>，能省下的显存也就越少。</li>
+<li><strong>盈亏交点</strong>：AVX-512 约在每专家 <strong>71–72 token</strong>，AMX 约在 <strong>689 token</strong>。因此最佳实践是<strong>热专家常驻 GPU，冷专家放 CPU</strong>。不过批大小 <span class="math-inline">\(M\)</span> 越大，被激活的期望专家数 <span class="math-inline">\(\mathbb{E}[U] = E[1 - (1 - K/E)^M]\)</span> 越接近总专家数 <span class="math-inline">\(E\)</span>，能省下的显存也就越少。</li>
 </ul>
 <p><strong>EP（专家并行）的天然偏斜与冗余副本</strong>：\
 哪怕路由完全均匀随机，EP256（每 token 选 8 专家）模拟中，最忙的那张卡调用量仍比均值高 <strong>52%</strong>，真实业务只会更偏。工业界标准解法是<strong>给热点专家部署冗余副本 + 动态负载均衡（EPLB）</strong>：如 DeepSeek 在 decode 阶段采用 EP144 并配 32 个冗余专家；V4.1 生产口径下 prefill 用 EP2–8、decode 用 EP64–128，经 EPLB 再平衡后负载不均衡度 <code>moe_lb</code> 可压到 <strong>1.045–1.090</strong>。</p>

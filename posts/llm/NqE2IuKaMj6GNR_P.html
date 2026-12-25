@@ -240,11 +240,11 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li>使用奖励模型对响应评分</li>
 <li>使用 PPO 目标更新模型：</li>
 </ol>
-<p><span class="math-inline">\(\mathcal{L}\_{\text{PPO}} = \mathbb{E}\left\[\min\left(r_t(\theta)\hat{A}\_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t\right)\right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}\_{\text{PPO}} = \mathbb{E}\left[\min\left(r_t(\theta)\hat{A}\_t, \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\hat{A}\_t\right)\right]\)</span></p>
 <p>其中 <span class="math-inline">\(r_t(\theta) = \frac{\pi\_\theta(a_t|s_t)}{\pi\_{\text{old}}(a_t|s_t)}\)</span> 是概率比，<span class="math-inline">\(\hat{A}\_t\)</span> 是优势估计。</p>
 <h4 id="dpo">DPO</h4>
 <p>直接偏好优化（DPO）通过将偏好学习问题重新表述为分类问题，避免了训练单独奖励模型的需要。给定一个偏好数据集，其中包含提示 <span class="math-inline">\(x\)</span>、选择的响应 <span class="math-inline">\(y_w\)</span> 和拒绝的响应 <span class="math-inline">\(y_l\)</span>，DPO 优化以下目标：</p>
-<p><span class="math-inline">\(\mathcal{L}*{\text{DPO}} = -\mathbb{E}\left\[\log \sigma\left(\beta \log \frac{\pi*\theta(y_w|x)}{\pi\_{\text{ref}}(y_w|x)} - \beta \log \frac{\pi\_\theta(y_l|x)}{\pi\_{\text{ref}}(y_l|x)}\right)\right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}*{\text{DPO}} = -\mathbb{E}\left[\log \sigma\left(\beta \log \frac{\pi*\theta(y_w|x)}{\pi\_{\text{ref}}(y_w|x)} - \beta \log \frac{\pi\_\theta(y_l|x)}{\pi\_{\text{ref}}(y_l|x)}\right)\right]\)</span></p>
 <p>其中 <span class="math-inline">\(\pi\_\theta\)</span> 是策略模型，<span class="math-inline">\(\pi\_{\text{ref}}\)</span> 是参考模型，<span class="math-inline">\(\beta\)</span> 是控制偏离参考模型的 KL 散度惩罚强度的超参数。</p>
 <p>除了普通的 <strong>DPO</strong>（<a href="https://arxiv.org/abs/2305.18290">直接偏好优化</a>），研究人员探索了多种替代方案：</p>
 <ol>
@@ -266,10 +266,10 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="具有动态权重更新的管道强化学习" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1772272888157-ef067fc9-dc92-41a8-aca8-633c34996bc4.png" /></p>
 <p>在 Intellect-3 的背景下，它在两个集群（一个用于训练，一个用于推理）之间使用 CPU 编排器，编排器持续轮询训练器以在新策略可用时更新推理池，推理池暂时停止生成以更新权重，然后继续 rollout。这样，长 rollout 可能由多个策略生成，但他们通过 <code><mark>max_off_policy_steps</mark></code> 参数限制策略漂移。此外，他们实现 <a href="https://www.emergentmind.com/topics/icepop">IcePop</a> 来稳定 MoE 训练：</p>
 <p>$ \mathcal{J}<em>{\text{IcePop}}(\theta)=\mathbb{E}</em>{x \sim \mathcal{D}, {y_i}<em>{i=1}^N \sim \pi</em>{\text{infer}}}\left[\frac1{\sum_{i=1}^N \lvert y_i \rvert} \sum_{i=1}^N \sum_{t=1}^{\lvert y_i \rvert}\left[\mathcal{M}\left(\frac{\pi_{\text{train}}(y_{i, t} \mid x, y_{i, <t>};\theta)}{\pi_{\text{infer}}(y_{i, t} \mid x, y_{i, <t>};\theta_{\text{old}})}; \alpha, \beta\right)\hat{A}_{i,t}\right] \right] $</p>
-<p>其中 如果 <span class="math-inline">\(k \in \[\alpha, \beta]\)</span>时<span class="math-inline">\(\mathcal{M}(k)=k\)</span> ，否则为 <span class="math-inline">\(0\)</span>。<span class="math-inline">\(\mathcal{M}\)</span> 的目的是考虑训练策略和推理策略之间的离策略性质，使它们不会在每个 token 上显著分歧。当重要性权重 <span class="math-inline">\(k\)</span> 落在 <span class="math-inline">\(\[\alpha, \beta]\)</span> 之外时，<span class="math-inline">\(\mathcal{M}\)</span> 将其裁剪为 0，有效地忽略该 token 对梯度的贡献。</p>
+<p>其中 如果 <span class="math-inline">\(k \in [\alpha, \beta]\)</span>时<span class="math-inline">\(\mathcal{M}(k)=k\)</span> ，否则为 <span class="math-inline">\(0\)</span>。<span class="math-inline">\(\mathcal{M}\)</span> 的目的是考虑训练策略和推理策略之间的离策略性质，使它们不会在每个 token 上显著分歧。当重要性权重 <span class="math-inline">\(k\)</span> 落在 <span class="math-inline">\([\alpha, \beta]\)</span> 之外时，<span class="math-inline">\(\mathcal{M}\)</span> 将其裁剪为 0，有效地忽略该 token 对梯度的贡献。</p>
 <p>这是<strong><mark>重要性采样（Importance Sampling）</mark></strong>的想法，其中 rollout 来自推理策略，但我们正在优化训练策略。Prime 使用默认值 <span class="math-inline">\(\alpha = 0.5, \beta = 5\)</span>。<span class="math-inline">\(\alpha\)</span> 和 <span class="math-inline">\(\beta\)</span> 在乘法意义上不必对称。原因之一是在 <span class="math-inline">\(\pi\_\text{infer}\)</span> 很小（大 <span class="math-inline">\(k\)</span>）的罕见情况下，更紧的 <span class="math-inline">\(\beta\)</span> 会裁剪高熵 token，这会使学习动态变差。</p>
 <p>Kimi K2 从其之前的模型 K1.5 采用了不同的策略优化方法：</p>
-<p><span class="math-inline">\(L\_\text{RL}(\theta) = \mathbb{E}*{x \sim \mathcal{D}}\left\[\frac1{K} \sum*{i=1}^K\left\[\left(r(x, y_i) - \overline{r}(x) - \tau \log\frac{\pi\_\theta(y_i | x)}{\pi\_\text{old}(y_i | x)}\right)^2\right]\right]\)</span></p>
+<p><span class="math-inline">\(L\_\text{RL}(\theta) = \mathbb{E}*{x \sim \mathcal{D}}\left[\frac1{K} \sum*{i=1}^K\left[\left(r(x, y_i) - \overline{r}(x) - \tau \log\frac{\pi\_\theta(y_i | x)}{\pi\_\text{old}(y_i | x)}\right)^2\right]\right]\)</span></p>
 <p>其中 <span class="math-inline">\(\overline{r}(x)= \frac1{K} \sum\_{i=1}^K r(x,y_i) \\)</span> 是采样响应的平均奖励，<span class="math-inline">\(\tau &gt; 0\)</span> 是用于稳定学习的正则化参数，类似于 <strong><mark>KL 散度</mark></strong>。</p>
 <p>另一个考量是**<mark>PTX损失</mark>**：预训练交叉熵损失。在联合 RL 训练期间，模型可能灾难性地遗忘有价值的高质量数据。因此，他们使用手工选择的高质量样本策划数据集，并通过 PTX loss 将其整合到 RL 目标中。优点是双重的：可以利用高质量数据，并且可以缓解 RL 期间任务过拟合的风险，从而实现更好的泛化。</p>
 <p>为了在整个训练过程中平衡探索和利用，他们实施**<mark>温度衰减</mark>**。对于创意写作和复杂推理等任务，初始阶段的高温度对于生成多样化和创新的响应很重要；这可以防止过早收敛到局部最优，并促进发现有效策略。在后期阶段，温度被衰减（遵循调度），这样就不会有过多的随机性，也不会损害模型输出的可靠性和一致性。</p>

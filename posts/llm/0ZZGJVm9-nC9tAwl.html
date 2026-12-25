@@ -112,7 +112,7 @@ Grokked Transformers are Implicit Reasoners: A Mechanistic Journey to the Edge o
 <p>transformer能够通过grokking来掌握组合规则，控制实验表面数据分布（例如，推论/原子比率φ）是表征模型泛化的关键因素。然而，一些重要的问题仍然存在：在grokking过程中发生了什么，为什么会发生，以及为什么transformers在处理分布外（OOD）的例子时会遇到困难？回答这些问题需要更深入地理解（模型内部工作的变化），作者将在接下来进行调查。</p>
 <h3 id="grokking_1">分析模型在grokking时的内部机制</h3>
 <p><mark>在 grokking 过程中发生了什么？为什么会发生 grokking？为什么模型在组合的 OOD 泛化中失败，但在比较中却成功了？</mark></p>
-<p>用 <div class="math-display">\[S\[i,a],a∈{h,r1,r2}\]</div> 表示在「第i层, a位置」的hidden states。作者通过将一个组合任务的输入（h, r1, r2）交给语言模型，并在某个hidden states处，<strong>使用由（h, r1‘, r2）产生的hidden states进行替换。通过分析最后模型的输出变化，即可反应出被修改的hidden states的作用。</strong></p>
+<p>用 <div class="math-display">\[S[i,a],a∈{h,r1,r2}\]</div> 表示在「第i层, a位置」的hidden states。作者通过将一个组合任务的输入（h, r1, r2）交给语言模型，并在某个hidden states处，<strong>使用由（h, r1‘, r2）产生的hidden states进行替换。通过分析最后模型的输出变化，即可反应出被修改的hidden states的作用。</strong></p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730406-6a34d37e-e696-469e-9151-0a0fa964c023.png" /></p>
 <p><strong>泛化回路（generalizing circuit）</strong></p>
 <p>作者在训练过程中的不同模型checkpoint上运行了一系列 logit lens和causal tracing 实验。在图4中展示了<mark>发现的泛化回路（即发生grokking后的因果计算路径）</mark>。具体来说，作者定位了一个高度可解释的因果图，它由第0层、第5层和第8层的状态组成，作者剔除了弱节点/连接（详见附录D）。第5层将回路分成了较低层和较高层，其中 1）较低层从输入h, r1中检索第一跳事实(h, r1, b)，将桥接实体b存储在S[5, r1]中，并将r2的处理“延迟”到S[5, r2]；2）较高层从S[5, r1]和S[5, r2]中检索第二跳事实(b, r2, t)，并将尾部t存储到输出状态S[8, r2]。</p>

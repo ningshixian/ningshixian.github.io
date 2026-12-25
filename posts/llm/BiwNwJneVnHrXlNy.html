@@ -202,11 +202,11 @@ print(f&quot;Sin-Cos output shape: {output.shape}&quot;)
 <p><mark></mark></p>
 <p><strong>二维情况（复数几何视角）</strong></p>
 <p>RoPE 最优美的地方在于其内积的平移不变性。我们要证明的是：两个向量 <span class="math-inline">\(q\)</span> 和 <span class="math-inline">\(k\)</span> 分别旋转了 <span class="math-inline">\(m\theta\)</span> 和 <span class="math-inline">\(n\theta\)</span> 后，它们的内积只与相对距离 <span class="math-inline">\((m-n)\theta\)</span> 有关。</p>
-<p>假设向量是二维的 <span class="math-inline">\(\mathbf{q} = \[q_0, q_1]^T\)</span>，我们可以将其看作复平面上的一个复数 <span class="math-inline">\(q_0 + i q_1\)</span>。根据复数乘法的几何意义，将向量逆时针旋转 <span class="math-inline">\(m\theta\)</span> 角度，等价于乘以 <span class="math-inline">\(e^{im\theta}\)</span>：</p>
+<p>假设向量是二维的 <span class="math-inline">\(\mathbf{q} = [q_0, q_1]^T\)</span>，我们可以将其看作复平面上的一个复数 <span class="math-inline">\(q_0 + i q_1\)</span>。根据复数乘法的几何意义，将向量逆时针旋转 <span class="math-inline">\(m\theta\)</span> 角度，等价于乘以 <span class="math-inline">\(e^{im\theta}\)</span>：</p>
 <p><span class="math-inline">\(f(\mathbf{q}, m) = \mathbf{q} e^{im\theta}\)</span></p>
 <p>同理，位置 <span class="math-inline">\(n\)</span> 的 Key 旋转 <span class="math-inline">\(n\theta\)</span> 角度：<span class="math-inline">\(f(\mathbf{k}, n) = \mathbf{k} e^{in\theta}\)</span>。</p>
-<p>计算两者的<u>复数内积</u>（<span class="math-inline">\(\text{Re}\[\mathbf{q} \mathbf{k}^\*]\)</span>）：</p>
-<p><span class="math-inline">\(\langle f(\mathbf{q}, m), f(\mathbf{k}, n) \rangle = \text{Re}\left\[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left\[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
+<p>计算两者的<u>复数内积</u>（<span class="math-inline">\(\text{Re}[\mathbf{q} \mathbf{k}^\*]\)</span>）：</p>
+<p><span class="math-inline">\(\langle f(\mathbf{q}, m), f(\mathbf{k}, n) \rangle = \text{Re}\left[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
 <p>可以看到，旋转因子$ e^{im\theta} <span class="math-inline">\(和\)</span> e^{in\theta} <span class="math-inline">\(相乘后，指数部分的绝对位置\)</span> m <span class="math-inline">\(和\)</span> n <span class="math-inline">\(相减，变成了**相对位置**\)</span> (m-n) $。这就是为什么 RoPE 能够通过乘性的旋转，实现比加性位置编码更好的<strong>相对位置感知</strong>。</p>
 <p>:::warning
 Attention 机制里唯一传递信息交互的通道就是 <span class="math-inline">\(\mathbf{q}\_m\)</span> 与 <span class="math-inline">\(\mathbf{k}\_n\)</span> 的内积。当这个内积的结果既不丢掉词义（保留 <span class="math-inline">\(\mathbf{q}\mathbf{k}^\*\)</span>），又只随相对距离 <span class="math-inline">\(m-n\)</span> 发生规律性变化（乘以 <span class="math-inline">\(e^{i(m-n)\theta}\)</span>）时，模型在计算注意力分布的瞬间，就已经同时完成了“语义匹配”和“相对位置定位”这两件事——这就是最理想的位置编码。</p>
@@ -214,7 +214,7 @@ Attention 机制里唯一传递信息交互的通道就是 <span class="math-inl
 <blockquote>
 <p>复数旋转 <span class="math-inline">\(\mathbf{q} e^{im\theta}\)</span> 如何变成二维旋转矩阵？</p>
 </blockquote>
-<p>工程计算中神经网络的张量都是实数，我们需要把复数乘法 <span class="math-inline">\(\mathbf{q} e^{im\theta}\)</span> 还原回实数向量 <span class="math-inline">\(\[q_0&#x27;, q_1&#x27;]^T\)</span>。利用欧拉公式（<span class="math-inline">\(e^{i\theta} = \cos \theta + i \sin \theta\)</span>），把这个复数乘法用欧拉公式展开成实数：</p>
+<p>工程计算中神经网络的张量都是实数，我们需要把复数乘法 <span class="math-inline">\(\mathbf{q} e^{im\theta}\)</span> 还原回实数向量 <span class="math-inline">\([q_0&#x27;, q_1&#x27;]^T\)</span>。利用欧拉公式（<span class="math-inline">\(e^{i\theta} = \cos \theta + i \sin \theta\)</span>），把这个复数乘法用欧拉公式展开成实数：</p>
 <p><span class="math-inline">\(\begin{aligned} \mathbf{q} e^{im\theta} &amp;= (q_0 + i q_1)(\cos m\theta + i \sin m\theta) \ &amp;= q_0 \cos m\theta + i q_0 \sin m\theta + i q_1 \cos m\theta + i^2 q_1 \sin m\theta \end{aligned}\)</span></p>
 <p>因为虚数单位满足 <span class="math-inline">\(i^2 = -1\)</span>，整理实部和虚部：</p>
 <p><span class="math-inline">\(\mathbf{q} e^{im\theta} = \underbrace{(q_0 \cos m\theta - q_1 \sin m\theta)}*{\text{新的第 0 维（实部）}} + i \underbrace{(q_0 \sin m\theta + q_1 \cos m\theta)}*{\text{新的第 1 维（虚部）}}\)</span></p>
@@ -231,7 +231,7 @@ Attention 机制里唯一传递信息交互的通道就是 <span class="math-inl
 <ol>
 <li>RoPE 将相邻（或前后半段配对）的两个维度分为一组，共 <span class="math-inline">\(d/2\)</span> 组，</li>
 </ol>
-<p>→ <span class="math-inline">\(\[x_1, ..., x\_{d/2}]\)</span>+<span class="math-inline">\(\[x\_{d/2+1}, ..., x_d]\)</span></p>
+<p>→ <span class="math-inline">\([x_1, ..., x\_{d/2}]\)</span>+<span class="math-inline">\([x\_{d/2+1}, ..., x_d]\)</span></p>
 <ol start="2">
 <li>每组赋予不同的旋转频率 <span class="math-inline">\(\theta_j\)</span>：</li>
 </ol>
@@ -250,15 +250,15 @@ Attention 机制里唯一传递信息交互的通道就是 <span class="math-inl
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767002438814-377dcba0-87e4-42cd-9539-6dfe6718454d.png" /></p>
 <p>这个高维旋转矩阵 <span class="math-inline">\(\mathbf{R}\_{\Theta, m}^d ∈ d \times d\)</span> 通常是一个稀疏矩阵（除了对角线附近的块，其他地方全是 0）。为了避免稀疏矩阵乘法的低效，工程实现上直接利用逐元素乘法（Hadamard 积）等价计算：</p>
 <p>$ \mathbf{R}<em>{\Theta, m}^d \mathbf{x} = \begin{pmatrix} x_0 \ x_1 \ x_2 \ x_3 \ \vdots \ x</em>{d-2} \ x_{d-1} \end{pmatrix} \otimes \begin{pmatrix} \cos m\theta_0 \ \cos m\theta_0 \ \cos m\theta_1 \ \cos m\theta_1 \ \vdots \ \cos m\theta_{d/2-1} \ \cos m\theta_{d/2-1} \end{pmatrix} + \begin{pmatrix} -x_1 \ x_0 \ -x_3 \ x_2 \ \vdots \ -x_{d-1} \ x_{d-2} \end{pmatrix} \otimes \begin{pmatrix} \sin m\theta_0 \ \sin m\theta_0 \ \sin m\theta_1 \ \sin m\theta_1 \ \vdots \ \sin m\theta_{d/2-1} \ \sin m\theta_{d/2-1} \end{pmatrix} $</p>
-<p>(注：HuggingFace 的实现中，通常将前半维 <span class="math-inline">\(\[0, d/2)\)</span> 与后半维 <span class="math-inline">\(\[d/2, d)\)</span> 配对，即 <code>q * cos + rotate_half(q) * sin</code>，数学性质完全等价且内存访问更连续)</p>
+<p>(注：HuggingFace 的实现中，通常将前半维 <span class="math-inline">\([0, d/2)\)</span> 与后半维 <span class="math-inline">\([d/2, d)\)</span> 配对，即 <code>q * cos + rotate_half(q) * sin</code>，数学性质完全等价且内存访问更连续)</p>
 <h3 id="feature-pairing">feature-pairing</h3>
 <p>最初的 RoPE 论文（RoFormer）采用的是<strong>相邻交错配对</strong>（Interleaved），即 <span class="math-inline">\((x_0, x_1), (x_2, x_3), \dots\)</span>；</p>
 <p>但现在大多数代码实现几乎全部转向了<strong>前后对半分割</strong>（Split-halves），即 <span class="math-inline">\((x_0, x\_{d/2}), (x_1, x\_{d/2+1}), \dots\)</span>。</p>
 <p>这两种写法在<strong>数学上完全等价</strong>，转向前后分割的核心原因全部来自<strong>底层硬件访存效率、向量化指令对齐以及工程代码简洁性</strong>。</p>
 <p>Split-halves（前后分割）的优势：</p>
 <ol>
-<li>将长度为 <span class="math-inline">\(d\)</span> 的向量从正中间一刀切开，前半段 <span class="math-inline">\(\mathbf{x}\_1 = \mathbf{x}\[0 : d/2]\)</span> 和后半段 <span class="math-inline">\(\mathbf{x}\_2 = \mathbf{x}\[d/2 : d]\)</span> 各自在物理显存中都是完全连续的一大块内存。</li>
-<li>构造旋转项 <span class="math-inline">\(\[-\mathbf{x}\_2, \mathbf{x}\_1]\)</span> 只需要两次连续块读取和拼接，完美契合 GPU 的合并访存（Memory Coalescing）与向量化加载指令。</li>
+<li>将长度为 <span class="math-inline">\(d\)</span> 的向量从正中间一刀切开，前半段 <span class="math-inline">\(\mathbf{x}\_1 = \mathbf{x}[0 : d/2]\)</span> 和后半段 <span class="math-inline">\(\mathbf{x}\_2 = \mathbf{x}[d/2 : d]\)</span> 各自在物理显存中都是完全连续的一大块内存。</li>
+<li>构造旋转项 <span class="math-inline">\([-\mathbf{x}\_2, \mathbf{x}\_1]\)</span> 只需要两次连续块读取和拼接，完美契合 GPU 的合并访存（Memory Coalescing）与向量化加载指令。</li>
 </ol>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794982363644-1560b0e7-5afd-4c59-8d5c-b1af7b896adf.png" /></p>
 <h3 id="pytorch">PyTorch 核心实现</h3>
@@ -334,7 +334,7 @@ def apply_rotary_pos_emb(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, si
 <tr>
 <td><strong>PI（线性位置插值）</strong></td>
 <td><span class="math-inline">\(\left(\frac{m}{s}\right) \cdot \theta_i\)</span></td>
-<td><strong>位置压缩</strong>：不改频率 <span class="math-inline">\(\theta_i\)</span>，直接把长序列的位置索引 <span class="math-inline">\(m\)</span> 按比例缩小 <span class="math-inline">\(s\)</span> 倍，硬塞进 <span class="math-inline">\(\[0, L]\)</span> 的训练舒适区内。必须微调恢复</td>
+<td><strong>位置压缩</strong>：不改频率 <span class="math-inline">\(\theta_i\)</span>，直接把长序列的位置索引 <span class="math-inline">\(m\)</span> 按比例缩小 <span class="math-inline">\(s\)</span> 倍，硬塞进 <span class="math-inline">\([0, L]\)</span> 的训练舒适区内。必须微调恢复</td>
 </tr>
 <tr>
 <td>**NTK-aware   **<strong>（调大基频 base）</strong></td>
@@ -343,7 +343,7 @@ def apply_rotary_pos_emb(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, si
 </tr>
 <tr>
 <td><a href="https://arxiv.org/abs/2309.00071"><strong>YaRN</strong></a><br/><strong>(NTK-by-parts + 温度缩放)</strong></td>
-<td><span class="math-inline">\(m \cdot \left\[(1 - \gamma_i)\frac{\theta_i}{s} + \gamma_i \theta_i\right]\)</span><br/>(配合注意力缩放 <span class="math-inline">\(\frac{1}{\sqrt{t}} \mathbf{q}\_m^T \mathbf{k}\_n\)</span>)</td>
+<td><span class="math-inline">\(m \cdot \left[(1 - \gamma_i)\frac{\theta_i}{s} + \gamma_i \theta_i\right]\)</span><br/>(配合注意力缩放 <span class="math-inline">\(\frac{1}{\sqrt{t}} \mathbf{q}\_m^T \mathbf{k}\_n\)</span>)</td>
 <td><strong>按波长分频段 + 熵补偿</strong>：高频维度不缩放（保局部精度），低频维度按<span class="math-inline">\(1/s\)</span>插值缩放（防角度越界），中频平滑过渡，再配合注意力温度补偿抵消长序列下的注意力熵增。</td>
 </tr>
 </tbody>

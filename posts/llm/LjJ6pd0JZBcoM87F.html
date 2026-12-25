@@ -120,7 +120,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </blockquote>
 <h3 id="2-loss-bug">2. Loss 出现负数是 Bug 吗？</h3>
 <p>在训练 GRPO 时，你可能会发现 Loss 变成了负数，且接近 0。<strong>别慌，这是正常现象！</strong>\
-看公式：<span class="math-inline">\(Loss=−\[min(ratio⋅A,clip⋅A)−β⋅KL]\)</span>\
+看公式：<span class="math-inline">\(Loss=−[min(ratio⋅A,clip⋅A)−β⋅KL]\)</span>\
 当组内 Reward 方差较大导致优势 <span class="math-inline">\(A\_{i,t}\)</span>很大，且正向收益超过了 <span class="math-inline">\(β⋅KL\)</span>惩罚项时，Loss 就会出现负数。但问题不大！ loss本身是衡量模型预测结果和真实结果的差异，其主要作用是为了提供梯度（参数更新的方向以及数值），与其值本身没有关系。只要它能持续提供正确的梯度更新方向，模型就能正常收敛。</p>
 <blockquote>
 <p><a href="https://zhuanlan.zhihu.com/p/28326620566">GRPO的Loss为什么会有负值？XDG</a></p>

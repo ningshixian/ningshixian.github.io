@@ -984,7 +984,7 @@ def topological_sort(graph):
 <h3 id="39">39. 组合总和</h3>
 <p><strong><mark>题目链接：</mark></strong> <a href="https://leetcode.cn/problems/combination-sum/">39. 组合总和</a></p>
 <p><strong>题目要求：</strong>给你一个 <strong>无重复元素</strong> 的整数数组 <code>candidates</code> 和一个目标整数 <code>target</code> ，找出 <code>candidates</code> 中可以使数字和为目标数 <code>target</code> 的 所有* *<strong>不同组合</strong> ，并以列表形式返回。你可以按 <strong>任意顺序</strong> 返回这些组合。<code>candidates</code> 中的 <strong>同一个</strong> 数字可以 <strong>无限制重复被选取</strong> 。如果至少一个数字的被选数量不同，则两种组合是不同的。 </p>
-<p>**<mark>思路：</mark>**用 <span class="math-inline">\(dfs(i,left)\)</span> 来回溯，设当前枚举到 <span class="math-inline">\(candidates\[j]\)</span>，剩余要选的元素之和为 <span class="math-inline">\(left\)</span>，考虑枚举下个元素是谁：在$ [i,n−1]  <span class="math-inline">\(中枚举要填在\)</span> path <span class="math-inline">\(中的元素\)</span> candidates[i] <span class="math-inline">\(，然后递归到\)</span> dfs(j,left−candidates[j]) <span class="math-inline">\(。注意这里是递归到  78  不是  79 ，表示\)</span> candidates[j] $可以重复选取。</p>
+<p>**<mark>思路：</mark>**用 <span class="math-inline">\(dfs(i,left)\)</span> 来回溯，设当前枚举到 <span class="math-inline">\(candidates[j]\)</span>，剩余要选的元素之和为 <span class="math-inline">\(left\)</span>，考虑枚举下个元素是谁：在$ [i,n−1]  <span class="math-inline">\(中枚举要填在\)</span> path <span class="math-inline">\(中的元素\)</span> candidates[i] <span class="math-inline">\(，然后递归到\)</span> dfs(j,left−candidates[j]) <span class="math-inline">\(。注意这里是递归到  78  不是  79 ，表示\)</span> candidates[j] $可以重复选取。</p>
 <pre><code class="language-python">class Solution:
     def combinationSum(self, candidates: List[int], target: int) -&gt; List[List[int]]:
         def dfs(trace, idx, left):

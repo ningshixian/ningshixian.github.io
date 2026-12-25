@@ -117,7 +117,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><span class="math-inline">\(M\_{\mathrm{persistent}}=16N\approx 131.1\ \mathrm{GB}\approx 122.1\ \mathrm{GiB}\quad(N=8 GiB)\)</span></p>
 <p>注意梯度格式是独立选择：梯度改 FP32 则每参数再加 2 bytes，总量变 18 bytes——「混合精度」一词本身并不规定梯度格式。MoE 的状态容量由全部可训练参数决定，与每步激活多少专家无关——未被路由到的专家同样持有参数与优化器历史。</p>
 <p>常驻状态之外还有激活与临时缓冲区。第 <span class="math-inline">\(i\)</span> 张卡的峰值取决于三类数据在同一时刻的叠加：</p>
-<p><span class="math-inline">\(M\_{\mathrm{peak},i}=\max_t\left\[M\_{\mathrm{persistent},i}(t)+M\_{\mathrm{activation},i}(t)+M\_{\mathrm{temporary},i}(t)\right]\)</span></p>
+<p><span class="math-inline">\(M\_{\mathrm{peak},i}=\max_t\left[M\_{\mathrm{persistent},i}(t)+M\_{\mathrm{activation},i}(t)+M\_{\mathrm{temporary},i}(t)\right]\)</span></p>
 <p>8 GiB 激活与 4 GiB 收集缓冲同时出现就共同占用 12 GiB，错峰则可复用同一片空间。容量优化因此只有两个方向——减小张量本身，或缩短同时驻留的时间——3.3 节的三件套分别对应这两条路线。</p>
 <p>:::info
 Adam 优化器需要为每个参数维护两个状态参数：一阶动量 <code>m</code>和 二阶方差 <code>v</code>，</p>
@@ -184,7 +184,7 @@ Adam 优化器需要为每个参数维护两个状态参数：一阶动量 <code
 <p>训练持续数周时，故障不是偶发事件。Meta 的集群统计：1024 卡作业平均约 7.9 小时中断一次，中断率与卡数成正比，折合每卡 MTBF 约 337 天。设每次保存耗时 <span class="math-inline">\(c\)</span>、保存间隔 <span class="math-inline">\(\tau\)</span>、故障率 <span class="math-inline">\(\lambda\)</span>、恢复耗时 <span class="math-inline">\(r\)</span>，单位有用训练时间的附加成本一阶模型为：</p>
 <p><span class="math-inline">\(L(\tau)=\frac{c}{\tau}+\lambda\frac{\tau}{2}+\lambda r,\qquad \tau^\*=\sqrt{\frac{2c}{\lambda}}\)</span></p>
 <p>代入约 115 GB checkpoint 以 7 GB/s 保存（<span class="math-inline">\(c\approx16.4\)</span> s）、<span class="math-inline">\(r=120\)</span> s、1024 卡故障率，得 <span class="math-inline">\(\tau^\*\approx965\)</span> s（约 16 分钟），且最低点平缓（间隔 5/15/30 分钟时附加成本 6.4%/3.8%/4.5%）。</p>
-<p>不中断作业的退化同样要计入：同步训练的步时间由最慢的卡决定。<span class="math-inline">\(N\)</span> 张卡计算时间独立同分布（均值 <span class="math-inline">\(\mu\)</span>、标准差 <span class="math-inline">\(\sigma\)</span>）时，<span class="math-inline">\(E\[\max]\)</span> 在 <span class="math-inline">\(N=8/48/1024\)</span> 时约为 <span class="math-inline">\(\mu+1.42\sigma\)</span>、<span class="math-inline">\(\mu+2.23\sigma\)</span>、<span class="math-inline">\(\mu+3.25\sigma\)</span>；48 卡、<span class="math-inline">\(\sigma=5%\mu\)</span> 时每步多约 5.8 s，吃掉 15.7 s 余量的四成。保存、恢复与容错的完整工程见第 6 章。</p>
+<p>不中断作业的退化同样要计入：同步训练的步时间由最慢的卡决定。<span class="math-inline">\(N\)</span> 张卡计算时间独立同分布（均值 <span class="math-inline">\(\mu\)</span>、标准差 <span class="math-inline">\(\sigma\)</span>）时，<span class="math-inline">\(E[\max]\)</span> 在 <span class="math-inline">\(N=8/48/1024\)</span> 时约为 <span class="math-inline">\(\mu+1.42\sigma\)</span>、<span class="math-inline">\(\mu+2.23\sigma\)</span>、<span class="math-inline">\(\mu+3.25\sigma\)</span>；48 卡、<span class="math-inline">\(\sigma=5%\mu\)</span> 时每步多约 5.8 s，吃掉 15.7 s 余量的四成。保存、恢复与容错的完整工程见第 6 章。</p>
 <hr />
 <h2 id="33">3.3 显存优化三件套：分片、重计算、卸载</h2>
 <p>三类方法作用的对象不同：分片减少重复保存的状态，重计算减少激活的驻留，卸载把状态移出显存。它们的代价分别是通信、计算、传输。</p>
@@ -214,7 +214,7 @@ Adam 优化器需要为每个参数维护两个状态参数：一阶动量 <code
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794328277951-1d5ee773-935d-4620-9dfb-c2a83c22cfe0.png" /></p>
 <h3 id="332">3.3.2 选择性重计算</h3>
 <p><strong>瓶颈。</strong> 参数梯度 <span class="math-inline">\(dW=X^{\mathsf T}dY\)</span> 需要前向输入 <span class="math-inline">\(X\)</span>，于是激活必须从前向一直驻留到反向用完。micro-batch 越多、流水线中等待反向的激活越多，这部分占用越大。</p>
-<p><strong>机制。</strong> 只保留重建便宜的中间值，其余在反向前重算。以 Qwen3-8B 的 MLP 为例：门控结果 <span class="math-inline">\(a\)</span> 与上投影结果 <span class="math-inline">\(u\)</span> 已为非线性算子反向保留，则乘积 <span class="math-inline">\(h=a\odot u\)</span> 不必驻留，下投影反向前重新相乘即可。128 token、FP32 下 <span class="math-inline">\(h\)</span> 为 <span class="math-inline">\(\[128,12288]\)</span>、占 6 MiB，重建只需约 157 万次乘法；同层另两个归一化加权输出各 2 MiB 也可重建。每层省 10 MiB，九层流水阶段从 135 MiB 降到 45 MiB，重建逐层发生、工作区只需复用最大的一块 6 MiB；四个 micro-batch 同时等待反向时，长期保存量减少约 360 MiB。</p>
+<p><strong>机制。</strong> 只保留重建便宜的中间值，其余在反向前重算。以 Qwen3-8B 的 MLP 为例：门控结果 <span class="math-inline">\(a\)</span> 与上投影结果 <span class="math-inline">\(u\)</span> 已为非线性算子反向保留，则乘积 <span class="math-inline">\(h=a\odot u\)</span> 不必驻留，下投影反向前重新相乘即可。128 token、FP32 下 <span class="math-inline">\(h\)</span> 为 <span class="math-inline">\([128,12288]\)</span>、占 6 MiB，重建只需约 157 万次乘法；同层另两个归一化加权输出各 2 MiB 也可重建。每层省 10 MiB，九层流水阶段从 135 MiB 降到 45 MiB，重建逐层发生、工作区只需复用最大的一块 6 MiB；四个 micro-batch 同时等待反向时，长期保存量减少约 360 MiB。</p>
 <p><strong>权衡与局限。</strong> 收益来自数据生命周期：等待反向的 micro-batch 越多、驻留越久，省得越多；它与流水调度耦合（反向越早开始，等待的激活越少）。代价是新增计算是否落在关键路径上。<u>选择哪些张量重算的标准是「重建 FLOPs / 节省字节」比，而非一刀切全量 checkpointing </u>。</p>
 <h3 id="333-cpu-gpu">3.3.3 CPU / GPU 卸载</h3>
 <p>**核心机制：**卸载的本质是把数据搬到更大的主机内存里，省下显存，但代价是引入了数据搬运时间。算子到底需不需要干等，看一个公式：</p>
@@ -255,7 +255,7 @@ Adam 优化器需要为每个参数维护两个状态参数：一阶动量 <code
 <tr>
 <td>2</td>
 <td>Chunked Cross-Entropy</td>
-<td>词表 logits 尖峰：<span class="math-inline">\(\[B,S,V]\)</span> 的 FP32 logits 及 softmax 中间量不物化、分块算损失</td>
+<td>词表 logits 尖峰：<span class="math-inline">\([B,S,V]\)</span> 的 FP32 logits 及 softmax 中间量不物化、分块算损失</td>
 <td>速度代价近乎为零</td>
 </tr>
 <tr>

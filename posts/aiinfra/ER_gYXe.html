@@ -241,7 +241,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </blockquote>
 <h3 id="1">1. 预热与预测准备：刚好就绪即可，不必更早</h3>
 <p>将环境准备藏进模型调用时间可隐藏延迟。设准备耗时 <span class="math-inline">\(P\)</span>、提前量 <span class="math-inline">\(L\)</span>、工具预测命中率 <span class="math-inline">\(h\)</span>，发出调用后的平均等待时间为：</p>
-<p><span class="math-inline">\(E\[W] = h \max(P - L, 0) + (1 - h)P = P - h \min(P, L)\)</span></p>
+<p><span class="math-inline">\(E[W] = h \max(P - L, 0) + (1 - h)P = P - h \min(P, L)\)</span></p>
 <p>取 <span class="math-inline">\(P = 2\text{ s}\)</span>、<span class="math-inline">\(h = 0.75\)</span>：不提前等 2 s，提前 1 s 等 1.25 s，提前 2 s 降至 0.5 s；若继续提前到 3 s，等待时间不再减少，反而平白多占 1.5 GiB·秒内存。本地实测更极端：准备时机由提前 50 ms 改为模型等待一开始，累计内存占用暴涨约 24 倍（0.0193 → 0.467 GiB·秒），工具耗时却毫无变化。</p>
 <h3 id="2">2. 成组分配与资源碎片</h3>
 <p>多卡作业要求特定卡型与配套 CPU 同时落在同一节点，全池总量够只是必要条件。bojieli 算例中，作业需要同节点 4 张 H100 + 16 核，但节点 1 剩 4 张 H100 + 8 核、节点 2 剩 A100 + 32 核，无一节点能接。三种破局策略对比：</p>
@@ -347,7 +347,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </table></div>
 <h3 id="3_1">3. 重试树与每通过任务成本</h3>
 <p>把成功与失败尝试的全部支出除以达标任务数（含按时达标 <span class="math-inline">\(N\_{q,d}\)</span>），才是真实单位成本；部署前可用有限重试树按条件概率估算期望成本：</p>
-<p><span class="math-inline">\(\bar{C}*q = \frac{C*{\text{all}}}{N_q}, \qquad \bar{C}*{q,d} = \frac{C*{\text{all}}}{N\_{q,d}}, \qquad E\[C] = \sum\_{\pi} p\_{\pi} c\_{\pi}\)</span></p>
+<p><span class="math-inline">\(\bar{C}*q = \frac{C*{\text{all}}}{N_q}, \qquad \bar{C}*{q,d} = \frac{C*{\text{all}}}{N\_{q,d}}, \qquad E[C] = \sum\_{\pi} p\_{\pi} c\_{\pi}\)</span></p>
 <p><strong>bojieli 例 11-8（1,000 项提交，期限 20 s）</strong>：首次尝试 0.010 美元 / 10 s（80% 成功、12% 进局部修复 +0.006 美元 / 4 s 条件成功率 60%、其余直接或修复失败后升级强模型 +0.030 美元 / 8 s 条件成功率 98%）。</p>
 <ul>
 <li><strong>仅做首次尝试</strong>：每项 0.0125 美元，但成功率仅 80%，无法满足 95% SLO。</li>

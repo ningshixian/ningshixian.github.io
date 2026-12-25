@@ -141,8 +141,8 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </tr>
 <tr>
 <td style="text-align: left;">优化目标 <span class="math-inline">\(J(\theta)\)</span></td>
-<td style="text-align: left;"><span class="math-inline">\(\mathbb{E}*{x, y\sim\pi*\theta}\[r(x,y)]\)</span></td>
-<td style="text-align: left;"><span class="math-inline">\(\mathbb{E}*{\tau \sim \pi*\theta}!\left\[\sum\_{t=0}^{T}\gamma^t r_t\right]\)</span></td>
+<td style="text-align: left;"><span class="math-inline">\(\mathbb{E}*{x, y\sim\pi*\theta}[r(x,y)]\)</span></td>
+<td style="text-align: left;"><span class="math-inline">\(\mathbb{E}*{\tau \sim \pi*\theta}!\left[\sum\_{t=0}^{T}\gamma^t r_t\right]\)</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -157,7 +157,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ul>
 <li><strong>值函数与优势函数</strong>：</li>
 </ul>
-<p><span class="math-inline">\(V^\pi(s) = \mathbb{E}*\pi\[G_t \mid s_t = s], \qquad Q^\pi(s,a) = \mathbb{E}*\pi\[G_t \mid s_t = s, a_t = a], \qquad A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)\)</span></p>
+<p><span class="math-inline">\(V^\pi(s) = \mathbb{E}*\pi[G_t \mid s_t = s], \qquad Q^\pi(s,a) = \mathbb{E}*\pi[G_t \mid s_t = s, a_t = a], \qquad A^\pi(s,a) = Q^\pi(s,a) - V^\pi(s)\)</span></p>
 <ul>
 <li>其中 <span class="math-inline">\(V^\pi(s)\)</span> 充当状态基线（Baseline），<span class="math-inline">\(A^\pi(s,a)\)</span> 衡量「在状态 <span class="math-inline">\(s\)</span> 下选动作 <span class="math-inline">\(a\)</span> 比平均水平好多少」，用于显著降低策略梯度的估计方差。</li>
 <li><strong>Bellman 期望方程与最优方程</strong>：</li>
@@ -312,7 +312,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><strong>直觉</strong>：每次更新策略时套上一条「安全绳」（Clipping），防止新策略一次迈步太大把模型训崩。</p>
 </blockquote>
 <p>PPO（<a href="https://arxiv.org/abs/1707.06347">Schulman et al., 2017</a>）最大化如下裁剪代理目标（仅对模型生成 Token 计算，即 <span class="math-inline">\(m_t = 1\)</span>）：</p>
-<p><span class="math-inline">\(J\_{\mathrm{PPO}}(\theta) = \mathbb{E}*{(s_t, a_t) \sim \pi*{\theta\_{\mathrm{old}}}}!\left\[\min!\Big(\rho_t(\theta)\hat{A}\_t,; \mathrm{clip}\big(\rho_t(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}\_t\Big)\right]\)</span></p>
+<p><span class="math-inline">\(J\_{\mathrm{PPO}}(\theta) = \mathbb{E}*{(s_t, a_t) \sim \pi*{\theta\_{\mathrm{old}}}}!\left[\min!\Big(\rho_t(\theta)\hat{A}\_t,; \mathrm{clip}\big(\rho_t(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}\_t\Big)\right]\)</span></p>
 <p>其中优势 <span class="math-inline">\(\hat{A}\_t\)</span> 通常由广义优势估计（GAE）计算：</p>
 <p><span class="math-inline">\(\delta_t = r_t + \gamma V\_\phi(s\_{t+1}) - V\_\phi(s_t), \qquad \hat{A}*t = \sum*{l=0}^{T-t}(\gamma\lambda)^l \delta\_{t+l}\)</span></p>
 <p><strong>系统代价</strong>：PPO 必须同时维护 <strong>Actor、Critic（Value）、Reference、Reward</strong> 四个模型（RLVR 场景可省去 Reward 模型，但仍需与 Actor 同等体量的 Critic）。训练分为 <code>Generation -&gt; Forward (One-Pass) -&gt; Training</code> 三阶段，显存占用高；且在长程多轮稀疏奖励下，Critic 本身极难训准，冷启动阶段容易把 Actor 带偏。早期 Agentic 工作 <strong>AGILE</strong> 即采用 token-level MDP + SFT 初始化 + PPO 优化的路线。</p>
@@ -322,7 +322,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </blockquote>
 <p>RLOO（REINFORCE Leave-One-Out，<a href="https://huggingface.co/blog/putting_rl_back_in_rlhf_with_rloo">Ahmadian et al., 2024</a>；<a href="http://web.stanford.edu/class/msande319/lectures/lecture-12-slides.pdf">Stanford MS\&amp;E 319</a>）对同一问题 <span class="math-inline">\(x\)</span> 独立采样 <span class="math-inline">\(G\)</span> 条轨迹 <span class="math-inline">\({\tau_1, \dots, \tau_G}\)</span>，第 <span class="math-inline">\(i\)</span> 条轨迹的优势定义为：</p>
 <p><span class="math-inline">\(\hat{A}*i^{\mathrm{RLOO}} = R(\tau_i) - \frac{1}{G-1}\sum*{j \neq i} R(\tau_j)\)</span></p>
-<p><strong>关键数学性质（无偏性与常数缩放等价）</strong>：由于基线 <span class="math-inline">\(b\_{-i}(x) = \frac{1}{G-1}\sum\_{j\neq i} R(\tau_j)\)</span> 与当前样本 <span class="math-inline">\(\tau_i\)</span> 统计独立，<span class="math-inline">\(\mathbb{E}\[\nabla\_\theta \log \pi\_\theta(\tau_i)\cdot b\_{-i}(x)] = 0\)</span>，因此 RLOO 严格保持策略梯度的无偏性。此外，<a href="https://ar5iv.labs.arxiv.org/html/2505.10978">GiGPO 附录 B</a> 给出了一个简洁恒等式——若在组均值减法中<strong>不除以标准差</strong>（即 <span class="math-inline">\(F\_{\mathrm{norm}} = 1\)</span>）：</p>
+<p><strong>关键数学性质（无偏性与常数缩放等价）</strong>：由于基线 <span class="math-inline">\(b\_{-i}(x) = \frac{1}{G-1}\sum\_{j\neq i} R(\tau_j)\)</span> 与当前样本 <span class="math-inline">\(\tau_i\)</span> 统计独立，<span class="math-inline">\(\mathbb{E}[\nabla\_\theta \log \pi\_\theta(\tau_i)\cdot b\_{-i}(x)] = 0\)</span>，因此 RLOO 严格保持策略梯度的无偏性。此外，<a href="https://ar5iv.labs.arxiv.org/html/2505.10978">GiGPO 附录 B</a> 给出了一个简洁恒等式——若在组均值减法中<strong>不除以标准差</strong>（即 <span class="math-inline">\(F\_{\mathrm{norm}} = 1\)</span>）：</p>
 <p><span class="math-inline">\(\frac{G}{G-1}!\left(R(\tau_i) - \frac{1}{G}\sum\_{j=1}^{G} R(\tau_j)\right) = \frac{G}{G-1}R(\tau_i) - \frac{1}{G-1}R(\tau_i) - \frac{1}{G-1}\sum\_{j\neq i}R(\tau_j) = \hat{A}\_i^{\mathrm{RLOO}}\)</span></p>
 <p>这意味着「减去全组均值、不除标准差」与 RLOO 仅相差常数倍 <span class="math-inline">\(\frac{G-1}{G}\)</span>，可直接吸收进学习率中。</p>
 <h3 id="23-grpodapo-cispo">2.3 组相对优化家族：GRPO、DAPO 与 CISPO</h3>
@@ -346,15 +346,15 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li><strong>Clip-Higher</strong>：非对称放宽上界（<span class="math-inline">\(\epsilon\_{\mathrm{low}}=0.2, \epsilon\_{\mathrm{high}}=0.28\)</span>），给低概率探索 Token 留出上涨空间，同时不放宽下界以免概率被压到 0 导致采样空间不可逆塌缩。</li>
 <li><strong>Dynamic Sampling</strong>：过滤全对/全错退化组，持续重采样直到 Batch 填满（消融贡献 +8 点）。</li>
 <li><strong>Token-Level Policy Gradient Loss</strong>：按组内（或全局 Batch）生成 Token 总数统一归一化，消除长序列权重稀释。</li>
-<li><strong>Overlong Reward Shaping</strong>：由 <strong>Overlong Filtering</strong>（直接屏蔽截断样本的 Loss，消融贡献 +6 点）与 <strong>Soft Overlong Punishment</strong>（在缓冲区间 <span class="math-inline">\(\[L\_{\max}-L\_{\mathrm{cache}}, L\_{\max}]\)</span> 内施加线性递减至 <span class="math-inline">\(-1\)</span> 的软惩罚，消融贡献 +3 点）两段组成，分别负责消除错误标签与提供平滑长度梯度。</li>
+<li><strong>Overlong Reward Shaping</strong>：由 <strong>Overlong Filtering</strong>（直接屏蔽截断样本的 Loss，消融贡献 +6 点）与 <strong>Soft Overlong Punishment</strong>（在缓冲区间 <span class="math-inline">\([L\_{\max}-L\_{\mathrm{cache}}, L\_{\max}]\)</span> 内施加线性递减至 <span class="math-inline">\(-1\)</span> 的软惩罚，消融贡献 +3 点）两段组成，分别负责消除错误标签与提供平滑长度梯度。</li>
 </ol>
 <h4 id="cispominimax-clip-is-token">CISPO（MiniMax）：把 Clip 从更新搬到 IS 权重，保留全 Token 梯度</h4>
 <blockquote>
 <p><strong>直觉</strong>：DAPO 通过「放宽上界」缓解低概率词被裁；<strong>CISPO</strong>（Clipped IS-weight Policy Optimization，MiniMax-M1/M2）则更彻底——不裁 Token 更新本身，而是<strong>截断乘在梯度前面的重要性权重标量系数</strong>，让每一个 Token 永远保留梯度。</p>
 </blockquote>
-<p><span class="math-inline">\(J\_{\mathrm{CISPO}}(\theta) = \mathbb{E}!\left\[\frac{1}{\sum\_{i=1}^G |y_i|}\sum\_{i=1}^G \sum\_{t=1}^{|y_i|} m\_{i,t},\mathrm{sg}\bigl(\hat{\rho}*{i,t}(\theta)\bigr),\hat{A}*{i,t}\log\pi\_\theta(y\_{i,t}\mid x, y\_{i,\&lt;t})\right]\)</span></p>
+<p><span class="math-inline">\(J\_{\mathrm{CISPO}}(\theta) = \mathbb{E}!\left[\frac{1}{\sum\_{i=1}^G |y_i|}\sum\_{i=1}^G \sum\_{t=1}^{|y_i|} m\_{i,t},\mathrm{sg}\bigl(\hat{\rho}*{i,t}(\theta)\bigr),\hat{A}*{i,t}\log\pi\_\theta(y\_{i,t}\mid x, y\_{i,\&lt;t})\right]\)</span></p>
 <p><span class="math-inline">\(\hat{\rho}*{i,t}(\theta) = \mathrm{clip}\bigl(\rho*{i,t}(\theta),; 1-\epsilon\_{\mathrm{low}}^{\mathrm{IS}},; 1+\epsilon\_{\mathrm{high}}^{\mathrm{IS}}\bigr)\)</span></p>
-<p><strong>为什么必须加 <strong><code>stop_gradient</code></strong>（</strong><span class="math-inline">\(\mathrm{sg}(\cdot)\)</span><strong>，即 PyTorch <strong><code>.detach()</code></strong>）</strong>？若不加 <span class="math-inline">\(\mathrm{sg}\)</span>，链式法则会对 <span class="math-inline">\(\hat{\rho}*{i,t}\)</span> 求导产生多余项 <span class="math-inline">\((1 + \log\pi*\theta)\)</span>；由于 <span class="math-inline">\(\log\pi\_\theta\)</span> 为较大的负数（如 <span class="math-inline">\(p=10^{-3}\)</span> 时 <span class="math-inline">\(1+\log p \approx -5.9\)</span>），会直接翻转梯度方向。加上 <span class="math-inline">\(\mathrm{sg}\)</span> 后，<span class="math-inline">\(\hat{\rho}*{i,t}\)</span> 退化为纯标量幅度调制器，在未截断区间内梯度与 PPO 完全一致；越界后 PPO 梯度归零，而 CISPO 仅将系数钳位并继续反向传播。在 MiniMax-M2 中，截断区间进一步改为非对称 <span class="math-inline">\(\[0, 1+\epsilon*{\mathrm{high}}^{\mathrm{IS}}]\)</span>，且将训练原子单元解耦为单步 <span class="math-inline">\((s_t, a_t)\)</span>，使策略无需感知历史上下文压缩过程。</p>
+<p><strong>为什么必须加 <strong><code>stop_gradient</code></strong>（</strong><span class="math-inline">\(\mathrm{sg}(\cdot)\)</span><strong>，即 PyTorch <strong><code>.detach()</code></strong>）</strong>？若不加 <span class="math-inline">\(\mathrm{sg}\)</span>，链式法则会对 <span class="math-inline">\(\hat{\rho}*{i,t}\)</span> 求导产生多余项 <span class="math-inline">\((1 + \log\pi*\theta)\)</span>；由于 <span class="math-inline">\(\log\pi\_\theta\)</span> 为较大的负数（如 <span class="math-inline">\(p=10^{-3}\)</span> 时 <span class="math-inline">\(1+\log p \approx -5.9\)</span>），会直接翻转梯度方向。加上 <span class="math-inline">\(\mathrm{sg}\)</span> 后，<span class="math-inline">\(\hat{\rho}*{i,t}\)</span> 退化为纯标量幅度调制器，在未截断区间内梯度与 PPO 完全一致；越界后 PPO 梯度归零，而 CISPO 仅将系数钳位并继续反向传播。在 MiniMax-M2 中，截断区间进一步改为非对称 <span class="math-inline">\([0, 1+\epsilon*{\mathrm{high}}^{\mathrm{IS}}]\)</span>，且将训练原子单元解耦为单步 <span class="math-inline">\((s_t, a_t)\)</span>，使策略无需感知历史上下文压缩过程。</p>
 <h3 id="24-moe-gspo">2.4 序列级优化与 MoE 破局：GSPO</h3>
 <blockquote>
 <p><strong>直觉</strong>：GRPO 给整条回答打一个总分，却拿「单个 Token 的概率比值」去做重要性采样校正——这在 MoE 模型上会出大事：哪怕参数只微调了一步，同一条轨迹里约 10% 的 Token 路由到的专家（Expert）就换了人，导致单 Token 概率比值剧烈震荡。<strong>GSPO</strong> 干脆把重要性采样和裁剪都升到<strong>序列级</strong>，与序列级奖励对齐，单个 Token 的路由抖动在整条序列的几何平均下被天然抹平。</p>
@@ -362,7 +362,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>Qwen 团队提出的 <strong>GSPO</strong>（Group Sequence Policy Optimization，<a href="https://arxiv.org/pdf/2507.18071">arXiv:2507.18071</a>；<a href="https://qwenlm.github.io/blog/gspo/">Qwen Blog</a>）定义<strong>长度归一化的序列级重要性比率</strong> <span class="math-inline">\(s_i(\theta)\)</span>：</p>
 <p><span class="math-inline">\(s_i(\theta) = \left(\frac{\pi\_\theta(y_i\mid x)}{\pi\_{\theta\_{\mathrm{old}}}(y_i\mid x)}\right)^{\frac{1}{|y_i|}} = \exp!\left(\frac{1}{|y_i|}\sum\_{t=1}^{|y_i|} \log \frac{\pi\_\theta(y\_{i,t}\mid x, y\_{i,\&lt;t})}{\pi\_{\theta\_{\mathrm{old}}}(y\_{i,t}\mid x, y\_{i,\&lt;t})}\right)\)</span></p>
 <p>目标函数直接在序列维度执行裁剪（典型 Clip 范围极其紧凑，为 <span class="math-inline">\(3\times 10^{-4} / 4\times 10^{-4}\)</span>）：</p>
-<p><span class="math-inline">\(J\_{\mathrm{GSPO}}(\theta) = \mathbb{E}*{x\sim\mathcal{D},,{y_i}*{i=1}^G \sim \pi\_{\theta\_{\mathrm{old}}}}!\left\[\frac{1}{G}\sum\_{i=1}^G \min!\Big(s_i(\theta)\hat{A}\_i,; \mathrm{clip}\big(s_i(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}\_i\Big)\right]\)</span></p>
+<p><span class="math-inline">\(J\_{\mathrm{GSPO}}(\theta) = \mathbb{E}*{x\sim\mathcal{D},,{y_i}*{i=1}^G \sim \pi\_{\theta\_{\mathrm{old}}}}!\left[\frac{1}{G}\sum\_{i=1}^G \min!\Big(s_i(\theta)\hat{A}\_i,; \mathrm{clip}\big(s_i(\theta), 1-\epsilon, 1+\epsilon\big)\hat{A}\_i\Big)\right]\)</span></p>
 <p>（若需细粒度步级或 Token 级自定义优势 <span class="math-inline">\(\hat{A}\_{i,t}\)</span>，GSPO 亦给出 <code>GSPO-token</code> 变体。）</p>
 <p><strong>工程红利与争议</strong>：</p>
 <ul>
@@ -750,7 +750,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <tr>
 <td style="text-align: left;"><strong>算法层·掩码/截断</strong></td>
 <td style="text-align: left;"><strong>IcePop</strong>（Ring-1T） / <strong>DIS</strong>（GLM）</td>
-<td style="text-align: left;"><span class="math-inline">\(M(r_t^{\mathrm{dis}}; \alpha,\beta)\)</span> 在 <span class="math-inline">\(\[\alpha,\beta]\)</span>（如 <span class="math-inline">\(\[0.5,5]\)</span>）内保留并校准，区间外直接清零；DIS 更进一步省掉 <span class="math-inline">\(\pi\_{\theta\_{\mathrm{old}}}\)</span>，直接以 <span class="math-inline">\(\pi\_{\mathrm{rollout}}\)</span> 作分母</td>
+<td style="text-align: left;"><span class="math-inline">\(M(r_t^{\mathrm{dis}}; \alpha,\beta)\)</span> 在 <span class="math-inline">\([\alpha,\beta]\)</span>（如 <span class="math-inline">\([0.5,5]\)</span>）内保留并校准，区间外直接清零；DIS 更进一步省掉 <span class="math-inline">\(\pi\_{\theta\_{\mathrm{old}}}\)</span>，直接以 <span class="math-inline">\(\pi\_{\mathrm{rollout}}\)</span> 作分母</td>
 <td style="text-align: left;">双侧清零防止平台期停滞（AIME25 优于 TIS ~6%）；DIS 省去旧策略前向与版本追踪</td>
 </tr>
 <tr>
@@ -762,7 +762,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <tr>
 <td style="text-align: left;"><strong>算法层·掩码/截断</strong></td>
 <td style="text-align: left;"><strong>MIS-PO</strong>（StepFun） / <strong>HisPO</strong>（LongCat）</td>
-<td style="text-align: left;">MIS-PO 对 <span class="math-inline">\(x_t\)</span> 与轨迹几何平均 <span class="math-inline">\(\bar{\rho}(\tau)\)</span> 设双层 0/1 开关（Token <span class="math-inline">\(\[0.5,2]\)</span>、轨迹 <span class="math-inline">\(\[0.996,1.001]\)</span>），留下样本权重恒为 1；HisPO 先用 <span class="math-inline">\(r^{\mathrm{dis}}\)</span> 序列+Token 双层筛选，再对 <span class="math-inline">\(r^{\mathrm{dis}}\cdot r^{\mathrm{stale}}\)</span> 做三界 Dual-Clip</td>
+<td style="text-align: left;">MIS-PO 对 <span class="math-inline">\(x_t\)</span> 与轨迹几何平均 <span class="math-inline">\(\bar{\rho}(\tau)\)</span> 设双层 0/1 开关（Token <span class="math-inline">\([0.5,2]\)</span>、轨迹 <span class="math-inline">\([0.996,1.001]\)</span>），留下样本权重恒为 1；HisPO 先用 <span class="math-inline">\(r^{\mathrm{dis}}\)</span> 序列+Token 双层筛选，再对 <span class="math-inline">\(r^{\mathrm{dis}}\cdot r^{\mathrm{stale}}\)</span> 做三界 Dual-Clip</td>
 <td style="text-align: left;">MIS-PO 梯度方差极小，Search Agent 在 20 步 Staleness 下依然稳定；HisPO 精确解耦偏差筛选与陈旧截断</td>
 </tr>
 <tr>
@@ -786,7 +786,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>为什么 KPop 比 IcePop 更合理（数值推导直觉）</strong>？固定比值区间 <span class="math-inline">\(\[0.5, 5.0]\)</span> 存在反直觉错判：</p>
+<p><strong>为什么 KPop 比 IcePop 更合理（数值推导直觉）</strong>？固定比值区间 <span class="math-inline">\([0.5, 5.0]\)</span> 存在反直觉错判：</p>
 <ul>
 <li>低概率噪声：<span class="math-inline">\(\pi\_{\mathrm{train}}=5\times 10^{-5},; \pi\_{\mathrm{infer}}=1\times 10^{-5}\)</span>，比值高达 <span class="math-inline">\(5\)</span>（撞线被 IcePop 掩掉），但绝对概率差仅 <span class="math-inline">\(4\times 10^{-5}\)</span>。</li>
 <li>高概率严重分歧：<span class="math-inline">\(\pi\_{\mathrm{train}}=0.9,; \pi\_{\mathrm{infer}}=0.45\)</span>，比值仅 <span class="math-inline">\(2\)</span>（被 IcePop 放行），但概率质量剧烈偏移。</li>
@@ -1433,7 +1433,7 @@ if __name__ == &quot;__main__&quot;:
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>超参经验起点</strong>：KL 系数 <span class="math-inline">\(\beta \in \[0, 0.05]\)</span>（视任务是否易格式漂移决定），学习率 Actor 常设 <span class="math-inline">\(1\times 10^{-6} \sim 5\times 10^{-6}\)</span>（LoRA 可放宽至 <span class="math-inline">\(1\times 10^{-5}\)</span>），Clip 阈值 <span class="math-inline">\(\epsilon\_{\mathrm{low}}=0.2,; \epsilon\_{\mathrm{high}}=0.28\)</span>，Group Size <span class="math-inline">\(G \in \[8, 16]\)</span>；扩卡增大总 Batch Size 时，学习率按 <span class="math-inline">\(\sqrt{\text{Batch 倍数}}\)</span> 近似缩放。</p>
+<p><strong>超参经验起点</strong>：KL 系数 <span class="math-inline">\(\beta \in [0, 0.05]\)</span>（视任务是否易格式漂移决定），学习率 Actor 常设 <span class="math-inline">\(1\times 10^{-6} \sim 5\times 10^{-6}\)</span>（LoRA 可放宽至 <span class="math-inline">\(1\times 10^{-5}\)</span>），Clip 阈值 <span class="math-inline">\(\epsilon\_{\mathrm{low}}=0.2,; \epsilon\_{\mathrm{high}}=0.28\)</span>，Group Size <span class="math-inline">\(G \in [8, 16]\)</span>；扩卡增大总 Batch Size 时，学习率按 <span class="math-inline">\(\sqrt{\text{Batch 倍数}}\)</span> 近似缩放。</p>
 </blockquote>
 <h3 id="64">6.4 多轮评估体系与部署速查</h3>
 <p>在单轮与多轮 Agent 评估中，仅看总准确率极易掩盖退化，建议建立<strong>三维指标 + 错误四分类 + 难度分层</strong>的评估面板：</p>

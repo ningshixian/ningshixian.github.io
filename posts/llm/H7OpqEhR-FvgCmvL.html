@@ -340,7 +340,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li><strong>不占用真实 Token 位置：</strong> gpt-oss 并没有强迫模型去盯住序列里的第 1 个真实 Token，而是为<strong>每一个注意力头（Attention Head）<strong><strong>引入了一个</strong></strong>&#x72EC;立的可学习标量参数（Sink Logit / Bias）</strong>。</li>
 <li><strong>写入 Softmax 分母但不关联 Value：</strong> 在计算注意力得分时，这个可学习的标量会被拼接到当前 Token 对所有 Key 的点积得分向量末尾，共同参与 Softmax 归一化：</li>
 </ul>
-<p><span class="math-inline">\(\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{\[Q K^T,; s\_{\text{head}}]}{\sqrt{d_k}}\right) \begin{bmatrix} V \ \mathbf{0} \end{bmatrix}\)</span></p>
+<p><span class="math-inline">\(\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{[Q K^T,; s\_{\text{head}}]}{\sqrt{d_k}}\right) \begin{bmatrix} V \ \mathbf{0} \end{bmatrix}\)</span></p>
 <p>其中 <span class="math-inline">\(s\_{\text{head}}\)</span> 就是该注意力头专属的 Sink 参数。由于它对应的 Value 向量恒为零（<span class="math-inline">\(\mathbf{0}\)</span>），分配给它的注意力概率不会向输出注入任何冗余特征。</p>
 <hr />
 <h2 id="grok-25">Grok 2.5</h2>

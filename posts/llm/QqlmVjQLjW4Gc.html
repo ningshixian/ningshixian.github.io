@@ -56,7 +56,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>:::</p>
 <h2 id="rl">一、RL 核心矛盾：不可导的奖励信号</h2>
 <p>RL 的目标是“期望累计奖励”最大化，</p>
-<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{\tau \sim \pi*\theta} \[R(\tau)]\)</span></p>
+<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{\tau \sim \pi*\theta} [R(\tau)]\)</span></p>
 <p><span class="math-inline">\(\max\_\theta \sum\_\tau P(\tau|\pi\_\theta)R(\tau)\)</span></p>
 <p>但这个奖励 R 通常是不可导的，<strong>根据链式法则：</strong></p>
 <p>****<span class="math-inline">\(\frac{\partial R}{\partial\theta}=\underbrace{\frac{\partial R}{\partial a}}*{\text{断点}1}\cdot\underbrace{\frac{\partial a}{\partial P}}*{\text{断点}2}\cdot\frac{\partial P}{\partial\mathrm{Logits}}\cdot\frac{\partial\mathrm{Logits}}{\partial\theta}\)</span></p>
@@ -129,7 +129,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </ul>
 <p><code><strong>高方差的原因分析</strong></code></p>
 <p>在 VPG 中，我们通常使用 REINFORCE 算法来估计策略梯度。其梯度的估计公式为：</p>
-<p><span class="math-inline">\(\nabla\_{\theta} J(\theta) = \mathbb{E}*{\tau \sim \pi*{\theta}} \left\[ \sum\_{t=0}^{T} \nabla\_{\theta} \log \pi\_{\theta}(a_t|s_t) G_t \right]\)</span></p>
+<p><span class="math-inline">\(\nabla\_{\theta} J(\theta) = \mathbb{E}*{\tau \sim \pi*{\theta}} \left[ \sum\_{t=0}^{T} \nabla\_{\theta} \log \pi\_{\theta}(a_t|s_t) G_t \right]\)</span></p>
 <p>其中 <span class="math-inline">\(G_t = \sum\_{k=t}^{T} \gamma^{k-t} r_k\)</span> 是从时间步$ t $开始的<strong>累积回报（Return）</strong>。</p>
 <p>高方差主要源于以下几个方面：</p>
 <ol>
@@ -147,7 +147,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>这篇论文 <a href="https://arxiv.org/abs/1506.02438">High-dimensional continuous control using generalized advantage estimation</a> 里就汇总了若干种**<mark>方差削减技术 (Variance Reduction)</mark>**，不再是「根据回合的输赢来判断这个回合中的每1步好坏」的糙方式，而是在每个时间步 t 都能够获取到这一步的具体评价。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767098199512-108ca4ba-8ed1-4f5d-b1d2-a72a53db79c4.png" /></p>
 <p>首先，策略梯度的计算被总结为一个更通用的表达式：</p>
-<p><span class="math-inline">\(g=\nabla\_\theta J(\theta)=  \mathbb{E}\left\[\sum\_{t=0}^{\infty} \Psi\_{t} \nabla\_{\theta} \log \pi\_{\theta}\left(a\_{t} \mid s\_{t}\right)\right]\)</span></p>
+<p><span class="math-inline">\(g=\nabla\_\theta J(\theta)=  \mathbb{E}\left[\sum\_{t=0}^{\infty} \Psi\_{t} \nabla\_{\theta} \log \pi\_{\theta}\left(a\_{t} \mid s\_{t}\right)\right]\)</span></p>
 <p>我们的奖励项 <code>G(𝜏)</code> 更改为一个通用的 <code>Ψ_t</code> 项，它可以被设置为几个不同的表达式：</p>
 <ol>
 <li>原始轨迹总回报 <span class="math-inline">\(Ψ_t = R(𝜏)\)</span> → 蒙特卡洛回报</li>
