@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Seq2Seq几种mask策略 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 预训练经典</p>
+<h1 class="title">Seq2Seq几种mask策略</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-04-25<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>预训练经典</p>
+<article class="article"><p>本文参考和总结自<strong>苏剑林. (Sep. 18, 2019). 《从语言模型到Seq2Seq：Transformer如戏，全靠Mask 》[Blog post]. Retrieved from <strong><a href="https://kexue.fm/archives/6933"><strong>https://kexue.fm/archives/6933</strong></a></strong>。</strong>目标是理清Attention矩阵的Mask方式与各种预训练方案的关系；</p>
+<h2 id="_1">背景：语言模型的结构</h2>
+<p>图中方块代表序列中的元素，线代表attention。深色的线代表全可见attention，浅色的线代表因果掩码（causal masking），即当前时刻只能看见之前的元素，不能看见未来的元素。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Attention矩阵" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1652436953812-27600789-9693-416c-b2ae-054e43ee1c09.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="上述 Attention 对应的 Mask 矩阵" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1652437094743-d3c69094-ae42-4629-8a14-c6b25532ddfd.png" /></p>
+<ul>
+<li>左图：完全可见矩阵，模型输出可以看见任意时刻的输入。Transformers 的 Encoder，BERT 用的就是这种掩码。</li>
+<li>中图：因果掩码矩阵，模型输出只能看见当前时刻之前的输入（黑色部分），这样可以防止未来的输入干预当前输出的结果。Transformers 的 Decoder，GPT 等单向语言模型使用的就是这种掩码。</li>
+<li>右图：带有前缀的因果掩码矩阵，前缀部分和完全可见矩阵一样，输出能够看见前缀任意时刻的输入，超过前缀范围使用因果掩码。UniLM采用这种掩码。</li>
+</ul>
+<h2 id="_2">单向语言模型<a href="https://spaces.ac.cn/archives/6933#%E5%8D%95%E5%90%91%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B">#</a></h2>
+<p><strong>语言模型可以说是一个无条件的文本生成模型</strong>，即是给定序列，预测下一个token出现的概率分布。我们一般说的“语言模型”，就是指单向的（更狭义的只是指正向的）语言模型。单向语言模型相当于把训练语料通过下述条件概率分布的方式“记住”了：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647792504901-d61b9baa-a1fb-4acb-9212-f03e33a26424.png" /></p>
+<p>语言模型的关键点是要防止看到“未来信息”。如上式，预测x1的时候，是没有任何外部输入的；而预测x2的时候，只能输入x1，预测x3的时候，只能输入x1,x2；依此类推。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647796214921-952eb779-324b-4002-b7c2-1fe44280e4ac.png" /></p>
+<p>单向语言模型图示。每预测一个token，只依赖于前面的token。</p>
+<p>要想使用 Transformer做语言模型，那需要一个下三角矩阵形式的Attention矩阵：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647792528027-bc722e5e-f352-44ef-9240-252b40d5814b.png" /></p>
+<p>单向（正向）语言模型的Mask方式<br />
+行代表着输出，列代表着输入；白色方格代表0</p>
+<p>如图所示，Attention矩阵的每一行事实上代表着输出，而每一列代表着输入，而Attention矩阵就表示输出和输入的关联。假定白色方格都代表0，那么第1行表示“北”只能跟起始标记<s>相关了，而第2行就表示“京”只能跟起始标记<s>和“北”相关了，依此类推。<strong>所以，只需要在Transformer的Attention矩阵中引入下三角形形式的Mask，并将输入输出错开一位训练，就可以实现单向语言模型了。</strong>（至于Mask的实现方式，可以参考<a href="https://spaces.ac.cn/archives/6810#Mask">《“让Keras更酷一些！”：层中层与mask》的Mask一节</a>。）</p>
+<h2 id="_3">乱序语言模型<a href="https://kexue.fm/archives/6933#%E4%B9%B1%E5%BA%8F%E8%AF%AD%E8%A8%80%E6%A8%A1%E5%9E%8B">#</a></h2>
+<p>乱序语言模型是XLNet提出来的概念，它主要用于XLNet的预训练上。那怎么做到这一点呢？还是以“北京欢迎你”的生成为例，假设随机的一种生成顺序为“<s> → 迎 → 京 → 你 → 欢 → 北 → <e>”，那么我们只需要用下图中第二个子图的方式去Mask掉Attention矩阵，就可以达到目的了：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650870988199-0bc812f7-e3b6-4708-bb8f-f8d5d9dfe852.png" /><br/>正向语言模型的Mask</th>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650870987948-9961a587-a422-4b73-9a27-6638e31c99c8.png" /><br/>乱序语言模型的Mask</th>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650870987824-46568ab3-6ebe-4fe5-89a8-c5819fb6c512.png" /><br/>倒序语言模型的Mask</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>跟前面的单向语言模型类似，第4行只有一个蓝色格，表示“迎”只能跟起始标记<s>相关，而第2行有两个蓝色格，表示“京”只能跟起始标记<s>和“迎”相关，依此类推。直观来看，这就像是<u>把单向语言模型的下三角形式的Mask“打乱”了</u>。</p>
+<p>也就是说，实现某种特定顺序的语言模型，就相当于<strong>将原来的下三角形式的Mask以某种方式打乱</strong>。正因为Attention提供了这样的一个<span class="math-inline">\(n×n\)</span>的Attention矩阵，我们才有足够多的自由度去以不同的方式去Mask这个矩阵，从而实现多样化的效果。</p>
+<h2 id="seq2seq">Seq2Seq<a href="https://kexue.fm/archives/6933#Seq2Seq">#</a></h2>
+<p>将Bert与Seq2Seq结合的比较知名的工作有两个：<a href="https://arxiv.org/abs/1905.02450">MASS</a>和<a href="https://arxiv.org/abs/1905.03197">UNILM</a>，两者都是微软的工作，两者还都在同一个月发的～其中MASS还是普通的Seq2Seq架构，分别用Bert类似的Transformer模型来做encoder和decoder，它的主要贡献就是提供了一种Seq2Seq思想的预训练方案；真正有意思的是UNILM，它提供了一种很优雅的方式，<strong>能够<strong><strong><u>让我们直接用单个Bert模型就可以做Seq2Seq任务，而不用区分encoder和decoder</u></strong></strong>。而实现这一点几乎不费吹灰之力——<strong><strong>只需要一个特别的Mask</strong></strong>。</strong></p>
+<p>UNILM直接将Seq2Seq当成句子补全来做。假如输入是“你想吃啥”，目标句子是“白切鸡”，那UNILM将这两个句子拼成一个：[CLS] 你 想 吃 啥 [SEP] 白 切 鸡 [SEP]。经过这样转化之后，最简单的方案就是训练一个语言模型，然后输入“[CLS] 你 想 吃 啥 [SEP]”来逐字预测“白 切 鸡”，直到出现“[SEP]”为止，即如下面的左图的Mask矩阵：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647792772173-974a3dc3-f88d-4f99-887e-953a9ae0bcaa.png" /><br/>用单向语言模型的方式做Seq2Seq<br/>行代表着输出，列代表着输入；白色方格代表0，蓝色方格代表 1</th>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647792772385-c75377fd-d707-4df4-ba11-d748fd6acbb4.png" /><br/><strong>设计更适合的Mask做Seq2Seq</strong><br/>白色方格代表0，蓝色方格代表 1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>不过左图只是最朴素的方案，它把“你想吃啥”也加入了预测范围了（导致它这部分的Attention是单向的，即对应部分的Mask矩阵是下三角），事实上这是不必要的，属于额外的约束。真正要预测的只是“白切鸡”这部分，所以我们可以把“你想吃啥”这部分的Mask去掉，得到上面的右图的Mask。</p>
+<p>这样一来，输入部分的Attention是双向的，输出部分的Attention是单向，满足Seq2Seq的要求，而且没有额外约束。<strong>这便是UNILM里边提供的用单个Bert模型就可以完成Seq2Seq任务的思路，只要添加上述右边形状的Mask，而不需要修改模型架构，并且还可以直接沿用Bert的 Masked Language Model 预训练权重，收敛更快</strong>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1647792772300-4ff17abc-c42c-47ff-b00f-3c2312fdace5.png" /></p>
+<p>UNILM做Seq2Seq模型图示。输入部分内部可做双向Attention，输出部分只做单向Attention。</p>
+<h4 id="unilmseq2seq">利用UNILM的思路做Seq2Seq示例</h4>
+<ul>
+<li><a href="http://thuctc.thunlp.org/#%E4%B8%AD%E6%96%87%E6%96%87%E6%9C%AC%E5%88%86%E7%B1%BB%E6%95%B0%E6%8D%AE%E9%9B%86THUCNews">THUCNews</a>的原始数据集</li>
+<li>以字为基本单位，并且引入了4个额外标记，分别代表mask、unk、start、end</li>
+<li>以 <strong>UniLM</strong> 为基础架构，训练一个Seq2Seq模型</li>
+<li>代码实现：<a href="https://github.com/bojone/bert4keras/blob/master/examples/task_seq2seq_autotitle.py">task_seq2seq_autotitle.py</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="-9pamvbUDuwjrDdO.html">BERT的优化改进方法</a></span><span><a href="bNBXclNesXrSjtEZ.html">下一篇：MLM 详解 &amp;进阶</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

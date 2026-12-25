@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>解码策略有哪些？ · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">解码策略有哪些？</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-09-15<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><h1 id="background">Background</h1>
+<h2 id="_1">名词介绍</h2>
+<ul>
+<li>Logits：模型对词汇中每个词汇量输出的原始、未归一化分数。更高的 logits 表示模型认为更有可能出现的词。</li>
+<li>Softmax：一种将 logits 转换为适当概率分布的数学函数——值介于 0 和 1 之间且总和为 1。</li>
+<li>Entropy ：衡量概率分布中不确定性或随机性的指标。更高的熵意味着模型对下一个应该出现的词更不确定。</li>
+<li>Perplexity ：与熵相关，困惑度衡量模型对文本的"惊讶程度"。更低的困惑度表示更高的置信度。</li>
+<li>n-gram：n 个连续的 token 序列。例如，“once upon a”是一个 3-gram。</li>
+<li>上下文窗口 （或序列长度）：LLM 一次能处理的 token 的最大数量，包括提示和生成的输出。</li>
+<li>概率分布 ：一个将概率分配给所有可能结果（token）的函数，使得它们的总和为 1。</li>
+</ul>
+<h2 id="how-llms-generate-content">How LLMs Generate Content</h2>
+<p>LLMs 的工作原理是自回归（Autoregressive），逐个token 进行文本生成，这个过程涉及两个关键步骤：</p>
+<ol>
+<li>预测：对于每个位置，模型计算其词汇表中所有可能下一个 token 的概率分布。</li>
+<li>选择：从该分布中选择一个合适的token作为本次生成的token，也即解码策略（decoding strategy）。</li>
+</ol>
+<p>第一个步骤是固定的——由训练后的模型参数决定。然而，第二个步骤——token选择——是采样发生的地方。虽然我们可以简单地始终选择最可能的标记（称为"贪婪"采样），但这往往会生成重复的、确定性文本。采样 sampling 引入了受控的随机性，使输出更加多样化。</p>
+<h1 id="_2"><strong>解码策略</strong></h1>
+<p>LLM 的解码算法大致可以分成两类：</p>
+<ol>
+<li>确定性解码，就是当输入文本固定之后，解码出来的输出文本也是固定的。典型方法包括：
+   * Greedy Search
+   * Beam Search</li>
+<li>随机采用（Sampling），顾名思义，就是哪怕输入文本固定了，解码出来的输出文本也不是固定的。模型不是始终选择概率最大的 Token，而是按照概率分布进行采样。常见 Sampling 方法包括：
+   * Random Sampling
+   * Temperature / Top-K / Top-P
+   * ...</li>
+</ol>
+<h2 id="greed-search">贪心搜索（Greed Search）</h2>
+<p>贪心搜索的思想非常简单，<mark>生成序列的每一步，都选择概率最大的那个单词</mark><mark> (即 argmax)</mark>。将其用作下一个单词，并在下一步中将其作为输入提供。继续前进，直到产生 <END> 或达到某个最大长度。</p>
+<p>贪心搜索由于缺乏回溯，输出可能很差 (例如，不合语法，不自然，荒谬)</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1657276479600-bfc8f9c2-e85c-415e-bdfa-e3fcfd009640.png" /></p>
+<p>示例代码：</p>
+<pre><code class="language-python"># encode context the generation is conditioned on
+input_ids = tokenizer.encode('I enjoy walking with my cute dog', return_tensors='tf')
+
+# generate text until the output length (which includes the context length) reaches 50
+greedy_output = model.generate(input_ids, max_length=50)
+
+print(&quot;Output:\n&quot; + 100 * '-')
+print(tokenizer.decode(greedy_output[0], skip_special_tokens=True))
+
+# Output:
+# ----------------------------------------------------------------------------------------------------
+# I enjoy walking with my cute dog, but I'm not sure if I'll ever be able to walk with my dog. I'm not sure if I'll ever be able to walk with my dog.
+</code></pre>
+<p>大家可以发现，生成的过程中开始重复了，主要原因是贪心搜索只关注眼前最大值，而忽略了后续可能有整体最大的选择，因此我们吸纳更多的选择来综合打分，尽可能选择一个全局最优解。</p>
+<h2 id="exhaustive-search">穷举搜索（Exhaustive Search）</h2>
+<p>众所周知，贪心思想往往找不到全局最优解，只能得到局部最优解。所以另一种极端的做法就是全局搜索，也叫穷举搜索。每次都选择所有的单词。如果词表大小为<em>M</em>，序列长度为<em>N</em>，全局搜索将计算所有的序列共 <span class="math-inline">\(M^N\)</span> 种情况，然后选择概率最大的序列。</p>
+<h2 id="beam-search">束搜索（Beam Search）</h2>
+<p>众所周知，穷举思想往往能找到全局最优解，但是性能过差，实用性上还不如贪心思想。而通常这种情况下，都会出现一种折中方案。</p>
+<p>集束搜索就是这样一种折中方案。它并不是每一步找最大的一个，也不是找所有，而是<strong>跟踪 <strong>_</strong>K</strong>_** 个最可能的部分序列** ，*K *是集束搜索的参数，成为束宽（beam size）。beam search通过 <em>K</em> 扩大了搜索空间，相比greedy search更容易找到全局最优解，相比贪心搜索更快，复杂度从降低到。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="http://www.showmeai.tech/article-detail/252#s0-3-4" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1657504664095-95ff9399-216c-4505-b8b6-e97456b71fd5.png" /></p>
+<blockquote>
+<p>苏剑林. (Sep. 01, 2018). 《玩转Keras之seq2seq自动生成标题 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/5861">https://spaces.ac.cn/archives/5861</a></p>
+</blockquote>
+<p>值得注意的是，<strong>beam search是每一步选择后保留最大的</strong><em><strong>K</strong></em><strong>个选择</strong>，并不是选择前选最大的*K *个。因此复杂度是<span class="math-inline">\(O(KN)\)</span>而不是<span class="math-inline">\(O(M^N)\)</span>。Beam Search不保证全局最优，但是比Greedy Search搜索空间更大，一般结果比Greedy Search要好。道理很容易理解，高手下棋想三步，深思熟虑才能走得远。</p>
+<p>beam search的逻辑比较简单，假设beam size为$ undefined <span class="math-inline">\(，字典大小为\)</span> undefined <span class="math-inline">\(，满足\)</span> undefined <span class="math-inline">\(，伪代码如下所示。对于某个step t，我们首先对当前活跃的\)</span> undefined <span class="math-inline">\(个节点做拓展产生\)</span> undefined <span class="math-inline">\(个后续节点，具体做法是：先拿到每个节点的\)</span> undefined <span class="math-inline">\(个概率值（总计\)</span> undefined <span class="math-inline">\(个），再对保留每个节点的\)</span> undefined <span class="math-inline">\(得到\)</span> undefined <span class="math-inline">\(个后续节点。随后对此处\)</span> undefined <span class="math-inline">\(个节点取全局的\)</span> undefined $个节点作为u+1步的活跃节点。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="https://www.funcwj.cn/2021/03/15/beam-search/" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1653031335143-384de1cf-4c37-4a5d-ae51-d61a5348c1a7.jpeg" /></p>
+<h3 id="beam-search_1">Beam Search 伪代码</h3>
+<ul>
+<li>集束搜索示例</li>
+</ul>
+<pre><code class="language-python">import torch
+
+def beam_search(prompt, LM, beam_width=5, max_steps=30, vocab_size=None):
+    &quot;&quot;&quot;
+    LM(seq) should return logprobs of shape [vocab_size]
+    &quot;&quot;&quot;
+
+    # --- Phase 1: Initialization ---
+    logprobs = LM(prompt)
+    vocab_size = vocab_size or logprobs.shape[-1]
+
+    # pick 2k initial candidates
+    scores, tokens = torch.topk(logprobs, 2 * beam_width)
+
+    beam = []
+    for t, s in zip(tokens, scores):
+        seq = prompt + [t.item()]
+        beam.append((seq, s.item()))   # (sequence, cumulative logprob)
+
+    # keep k best
+    beam = sorted(beam, key=lambda x: x[1], reverse=True)[:beam_width]
+
+
+    # --- Phase 2: Decoding loop ---
+    for step in range(max_steps):
+
+        all_scores = []
+
+        # expand each sequence in beam
+        for seq, cum_score in beam:
+            logprobs = LM(seq)  # shape: [vocab_size]
+            full_scores = logprobs + cum_score  # broadcast
+            all_scores.append(full_scores)
+
+        # (beam_width × vocab) -&gt; flat scores
+        flat_scores = torch.stack(all_scores).view(-1)  # shape: [k * vocab]
+
+        top_scores, top_indices = torch.topk(flat_scores, 2 * beam_width)
+
+        candidates = []
+        for score, index in zip(top_scores, top_indices):
+            index = index.item()
+
+            parent_idx = index // vocab_size
+            token_id   = index % vocab_size
+
+            parent_seq, parent_score = beam[parent_idx]
+            new_seq = parent_seq + [token_id]
+
+            candidates.append((new_seq, score.item()))
+
+        # keep k best
+        candidates = sorted(candidates, key=lambda x: x[1], reverse=True)
+        beam = candidates[:beam_width]
+
+        # stopping criteria
+        # (You can add EOS token logic here)
+
+    return beam
+
+</code></pre>
+<ul>
+<li>集束搜索（<a href="https://github.com/bojone/seq2seq/blob/master/seq2seq.py">苏神实现</a>）</li>
+</ul>
+<pre><code class="language-python">def gen_sent(s, topk=3, maxlen=64):
+    &quot;&quot;&quot;beam search解码
+    每次只保留topk个最优候选结果；如果topk=1，那么就是贪心搜索
+    &quot;&quot;&quot;
+    xid = np.array([str2id(s)] * topk) # 输入转id
+    yid = np.array([[2]] * topk) # 解码均以&lt;start&gt;开头，这里&lt;start&gt;的id为2
+    scores = [0] * topk # 候选答案分数
+    for i in range(maxlen): # 强制要求输出不超过maxlen字
+        proba = model.predict([xid, yid])[:, i, 3:] # 直接忽略&lt;padding&gt;、&lt;unk&gt;、&lt;start&gt;
+        log_proba = np.log(proba + 1e-6) # 取对数，方便计算
+        arg_topk = log_proba.argsort(axis=1)[:,-topk:] # 每一项选出topk
+        _yid = [] # 暂存的候选目标序列
+        _scores = [] # 暂存的候选目标序列得分
+        if i == 0:
+            for j in range(topk):
+                _yid.append(list(yid[j]) + [arg_topk[0][j]+3])
+                _scores.append(scores[j] + log_proba[0][arg_topk[0][j]])
+        else:
+            for j in range(topk):
+                for k in range(topk): # 遍历topk*topk的组合
+                    _yid.append(list(yid[j]) + [arg_topk[j][k]+3])
+                    _scores.append(scores[j] + log_proba[j][arg_topk[j][k]])
+            _arg_topk = np.argsort(_scores)[-topk:] # 从中选出新的topk
+            _yid = [_yid[k] for k in _arg_topk]
+            _scores = [_scores[k] for k in _arg_topk]
+        yid = np.array(_yid)
+        scores = np.array(_scores)
+        best_one = np.argmax(scores)
+        if yid[best_one][-1] == 3:
+            return id2str(yid[best_one])
+    # 如果maxlen字都找不到&lt;end&gt;，直接返回
+    return id2str(yid[np.argmax(scores)])
+</code></pre>
+<h2 id="_3">基于采样的解码</h2>
+<blockquote>
+<p>苏剑林. (Jun. 16, 2020). 《如何应对Seq2Seq中的“根本停不下来”问题？ 》[Blog post]. Retrieved from <a href="https://spaces.ac.cn/archives/7500">https://spaces.ac.cn/archives/7500</a></p>
+</blockquote>
+<p>对于Seq2Seq来说，我们很多时候希望得到确定性的结果，所以多数场景下我们都是用Beam Search。但是Beam Searc的生成结果可能会出现过于单一的现象（即类似“好的”、“不知道”、“谢谢”这类比较“安全”的回复），或者有时候我们<strong>希望增加输出的多样性</strong>，这时候就需要基于采样的随机性解码算法！</p>
+<p>采样是引入受控随机性的做法。在纯粹的"贪婪"采样中，它会每次都选择第 1 选项，但这很无聊！我们使用温度、惩罚或截断等采样方法来允许一些创意变化。</p>
+<h3 id="temperature"><a href="https://weibo.com/1402400261/Q0a1EersV">Temperature</a></h3>
+<p>LLM 中的温度参数远比表面理解复杂，它<strong>直接re-scale原有的解码词分布</strong></p>
+<ul>
+<li>温度调节实质上是 <u>softmax 函数中概率分布的“拉伸”或“压缩”，影响 token 选择的随机性与确定性。 </u></li>
+<li>低温（接近 0）使概率分布更尖锐，输出更确定；高温（如 0.7-1.0）则平概率滑分布，增强多样性与随机性。超高温（高于 1.0）会使模型变得狂野和不可预测，除非您使用其他采样方法（例如 min-p）来控制它。</li>
+<li>理解温度与熵的联系，有助于避免对“温度”含义的误读，区分“工程确定性”与严格物理意义上的决定论。 </li>
+<li>许多自称研究者未必深入掌握这些数学与物理原理，真正的洞察来自跨学科的深度理解。 </li>
+</ul>
+<p>**技术原理：**温度通过直接操控词汇表上的概率分布来工作。模型为词汇表中的每个词生成 logits（未归一化的分数），然后将这些 logits 除以温度值。应用温度后，修改后的 logits 被转换为概率分布（使用 softmax），然后从这个分布中随机采样一个词。<mark>其数学效果是，温度 </mark><code><mark>T</mark></code><mark> 通过本质上将每个概率提高到 </mark><code><mark>1/T</mark></code><mark> 的幂然后重新归一化来改变概率。</mark></p>
+<p><span class="math-inline">\(p(x|x\_{1:i-1})= \frac{e^{{x_i}/{\tau}}}{\sum\_{j}e^{{x_j}/{\tau}}}\)</span></p>
+<p>温度<span class="math-inline">\(\tau\)</span>实际上是加载softmax中的，<mark>用于锐化或拉平这个概率分布</mark>，当<span class="math-inline">\(\tau\rightarrow 0\)</span>时，概率分布<span class="math-inline">\(P_t\)</span>趋向于One-hot分布，变得更尖锐，概率高的词汇概率会变得更高，从而更容易被选择，从而缓解选出不太可能的词汇的问题；当<span class="math-inline">\(\tau\rightarrow \infty\)</span>时，概率分布<span class="math-inline">\(P_t\)</span>趋向于均匀分布，输出更多样化。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1654152582630-d1f1d535-0a83-4f8f-b3fb-a01a084a125f.png" /></p>
+<p>伪代码</p>
+<pre><code class="language-python">def temperature_sampling(logits, T):
+    &quot;&quot;&quot;
+    logits: 1D or 2D tensor of raw logits
+    T: temperature parameter
+    &quot;&quot;&quot;
+
+    # If temperature is extremely small, shift logits for stability
+    if T &lt; 0.1:
+        # Move logits so max logit becomes 1 (avoid extremely large exp)
+        logits = logits - max(logits) + 1
+
+    # Apply temperature scaling
+    logits = logits / T
+
+    return logits
+</code></pre>
+<p>下面是使用huggingface的具体例子：</p>
+<ul>
+<li>设置采样的开关在do_sample这个字段，为True的时候，就启动了采样。</li>
+</ul>
+<pre><code class="language-python"># use temperature to decrease the sensitivity to low probability candidates
+sample_output = model.generate(
+    input_ids, 
+    do_sample=True, 
+    max_length=50, 
+    top_p=0.92, 
+    top_k=3,
+    temperature=1.5,
+)
+
+print(&quot;Output:\n&quot; + 100 * '-')
+print(tokenizer.decode(sample_output[0], skip_special_tokens=True))
+</code></pre>
+<h3 id="repetition-penalty">Repetition Penalty  重复惩罚</h3>
+<p>👉 <strong>当模型老是“念叨”之前出现过的词时，就给这些词“降权”，逼它换别的说法。</strong></p>
+<p>但它跟 Top-k / Top-p 很不一样，<strong>属于直接修改 logits 的方法</strong>。\
+更特殊的是：它对正数和负数 logits 的处理方式不同。</p>
+<p>为什么正负 logits 处理不一样？</p>
+<ul>
+<li><strong>正 logits</strong> → 表示这个词“很可能出现”\
+  → 惩罚时要让它 <strong>变小</strong> → 所以用 “除以 penalty”。</li>
+<li><strong>负 logits</strong> → 表示这个词“本来就不太可能出现”\
+  → 惩罚时不要让它“更有机会”\
+  → 所以让它 <strong>变得更负</strong> → “乘以 penalty”。</li>
+</ul>
+<p>这样做有几个好处：</p>
+<ul>
+<li>不会让本来不太可能的词突然变得可能（避免乱跳）。</li>
+<li>让本来太可能的词变得不那么可能（打断循环、减少重复）。</li>
+<li>整体分布更平衡，不至于崩掉。</li>
+</ul>
+<p>它惩罚哪些词？</p>
+<p>只要是“已经出现过的词”，都要惩罚：</p>
+<ul>
+<li>出现在 <strong>prompt（输入）</strong> 里</li>
+<li>出现在 <strong>已生成 output</strong> 里</li>
+</ul>
+<p>→ 所以要把 prompt 和 output 的出现词做个 “联合 mask”。</p>
+<pre><code class="language-python">def apply_repetition_penalty(logits, prompt_tokens, output_tokens, penalty):
+    &quot;&quot;&quot;
+    logits: shape [T, V], 每个位置的 vocabulary logits
+    prompt_tokens: List[int]
+    output_tokens: List[int]
+    penalty: repetition penalty 系数，例如 1.2
+    &quot;&quot;&quot;
+
+    V = logits.shape[1]  # vocabulary size
+
+    # 1. 构建 mask：哪些 token 出现过？
+    seen = set(prompt_tokens) | set(output_tokens)
+    mask = [1 if i in seen else 0 for i in range(V)]
+
+    # 2. 对每个时间步的每个 logit 进行处理
+    for t in range(logits.shape[0]):
+        for token_id in range(V):
+            if mask[token_id] == 1:  # 出现过，需要惩罚
+                if logits[t][token_id] &gt; 0:
+                    logits[t][token_id] /= penalty
+                else:
+                    logits[t][token_id] *= penalty
+
+    return logits
+</code></pre>
+<p>进一步地，研究人员还提出了相对“温和”的惩罚机制来降低生成重复词元的概率，而不是“一刀切”地完全避免某些短语的生成，如<strong>出现惩罚(Presence Penalty)和频率惩罚(Frequency Penalty)</strong>。</p>
+<ul>
+<li>出现惩罚(Presence Penalty) 在生成过程中会将已经生成词元的 logits减去惩罚项 𝛼 来降低该词元之后生成的概率</li>
+<li>频率惩罚(Frequency Penalty) 相较于出现惩罚，会记录每个token生成的数目，然后减去出现次数乘以惩 罚项 𝛼，因此如果一个词元生成得越多，惩罚也就越大。</li>
+</ul>
+<p>在实践中，𝛼 的取值范围 通常在 0.1 到 1 之间。</p>
+<h3 id="presence-penalty">Presence Penalty 出现惩罚</h3>
+<p>—— <strong>只要一个 token 在生成过程中出现过一次，它的下一次出现就会被降低概率（logit 里减去固定惩罚值）。</strong></p>
+<p>Presence Penalty 的特点：</p>
+<p>✔ <strong>不关心频率</strong>（出现多少次都一样）\
+✔ <strong>只要出现过就受罚</strong>（一次就够）\
+✔ <strong>惩罚是统一固定值</strong>\
+✔ <strong>目的是减少重复，但会让模型偏离原本概率分布</strong>\
+✔ <strong>通常不推荐使用</strong>，因为 frequency penalty 或 DRY penalty 更自然</p>
+<pre><code class="language-python">def presence_penalty(logits, used_tokens, λ):
+    mask = [1 if t in used_tokens else 0 for t in range(len(logits))]
+    return logits - λ * mask
+</code></pre>
+<h3 id="frequency-penalty">Frequency Penalty  频率惩罚</h3>
+<p>让模型更倾向于换词、避免重复。</p>
+<p>和 Presence Penalty 的区别？</p>
+<ul>
+<li><strong>Frequency penalty = “出现越多次，惩罚越大，是线性递增”</strong></li>
+<li><strong>Presence penalty = “只要出现过一次，就给一次性惩罚（不管出现几次）”</strong></li>
+</ul>
+<pre><code class="language-python">for token_id in vocab:
+    logits[token_id] -= freq_penalty * count_in_output[token_id]
+</code></pre>
+<h3 id="drydont-repeat-yourself">DRY（Don’t Repeat Yourself）</h3>
+<p>它不是简单阻止单个词重复，而是基于 <strong>n-gram 模式匹配</strong>（常见的短语片段）。</p>
+<p>所以 DRY 解决什么问题？</p>
+<ul>
+<li>避免模型陷入重复循环（例如：“I think that I think that I think that…”）</li>
+<li>输出更自然、有变化</li>
+<li>特别适合写文章、小说、歌词等创意内容</li>
+</ul>
+<pre><code class="language-python">def dry_simple(logits, tokens, penalty_strength):
+
+    last = tokens[-1]
+
+    # 找到 last 在历史中出现的所有位置
+    positions = [i for i, t in enumerate(tokens[:-1]) if t == last]
+
+    for pos in positions:
+        # 看当前位置和最后一个位置的共同前缀长度（即重复的 n-gram 长度）
+        match = 0
+        while match + 1 &lt;= pos and tokens[pos - 1 - match] == tokens[-2 - match]:
+            match += 1
+
+        if match &gt; 0:
+            # 下一个会重复的 token
+            next_token = tokens[pos + 1]
+
+            # 按重复长度惩罚它
+            logits[next_token] -= penalty_strength * match
+
+    return logits
+</code></pre>
+<h3 id="length-penalty">长度惩罚 (length penalty)</h3>
+<ul>
+<li>传统的束搜索会倾向于生成较短的句子，因为每生成一个单词，都会乘以一个小于 1 的概率，使得句子的生成概率逐渐变小。</li>
+<li>因此，可以在生成概率的计算中引入<strong>长度惩罚</strong>，通过将句子概率除以其长度的指数幂 𝛼，对于句子概率进行归一化处理， <strong>从而鼓励模型生成更长的句子</strong>。</li>
+<li>在实践中，𝛼 通常设置为 0.6 到 0.7 之间的数值。</li>
+</ul>
+<h3 id="top-k">Top-K</h3>
+<p>模型不是考虑所有可能的下一个词（这可能有数万种），而是缩小到仅考虑 K 个最可能的候选词。如果 K 是 40，模型将仅从最有可能的 40 个下一个词中选择。这种方法防止模型选择极不可能的词，同时仍然保持一定的随机性。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1654152806214-830c1999-a369-4ef5-bffd-85ff8ab744c2.png" /></p>
+<p>**技术原理****：**这种方法通过对所有可能的下一个词的 logits 进行排序，并仅保留 K 个最高值，同时将其他值设置为负无穷大来工作。我们首先按升序对 logits 进行排序并获取它们的索引。然后，我们确定第 K 个最高值，并为所有低于此阈值的值创建一个掩码。任何低于此阈值的 logit 都设置为 <code>-inf</code> ，确保这些词在应用 softmax 后实际上具有零概率。然后，使用保存的索引将过滤后的 logits 恢复到原始顺序。</p>
+<pre><code class="language-python">1、预测下一个字的出现概率
+    next_proba = model.predict(inputs, output_ids, ...)
+2、保留其中最高的topk概率，并重新归一化
+    k_indices = probas.argpartition(-topk,axis=1)[:, -topk:]  # 仅保留topk
+    probas = np.take_along_axis(probas, k_indices, axis=1)  # topk概率
+    probas /= probas.sum(axis=1, keepdims=True)  # 重新归一化
+3、按照概率大小进行随机采样一个
+4、取出该概率索引对应的字 id，加到 token_ids后面
+    output_ids = np.concatenate([output_ids, sample_ids], 1)
+5、判断是否为结束标记
+    是：保存生成序列
+    否：循环上述的步骤
+</code></pre>
+<p><mark>但是在使用Top-K采样时需要注意的一个问题是，它固定了下一次采样的样本集的大小，不会动态适应从下一个单词概率分布</mark><span class="math-inline">\(P(w|w\_{1:t-1})\)</span>。这可能会导致某些单词可能是从非常尖锐的分布中采样的，而另一些单词则是从更平坦的分布中采样的。这可能会使得模型产生乱序的尖峰分布，并限制模型用于平坦分布的创造力。</p>
+<h3 id="top-p-nucleus-sampling">Top-p / Nucleus Sampling</h3>
+<p>与 Top-K 选择固定数量的选项不同，Top-P 选择概率之和超过阈值 <code>P</code> 的最小词集。通过这种方式，子集的大小可以动态的根据概率分布调整。这样的好处在于在不同时间步，随着解码词的概率分布不同，候选词集合的大小会动态变化，不像top-k sampling是一个固定的窗口大小。由于解码词还是从头部候选集中筛选，这样的动态调整可以使生成的句子在满足多样性的同时又保持通顺。</p>
+<p>**技术原理： **Top-P 通过选择累积概率超过阈值 <code>P</code> 的最小 token 集来工作。在应用 Top-K 过滤后，我们使用 softmax 将 logits 转换为概率，并按升序计算它们的累积和。然后，它创建一个掩码，用于识别累积概率仍低于 1-P 的 token（即这些 token 不属于构成 <code>P</code> 总概率质量的"核心"）。这些 token 通过将其 logits 设置为 <code>-inf</code> 被屏蔽。我们需要确保至少有一个 token 保持可用，方法是始终保留最高概率的 token（将其掩码设置为 False）。最后，使用初始排序时保存的索引将过滤后的 logits 恢复到原始顺序。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1654153863610-dc2f39b5-87e9-4f9a-a2c8-17569b27e186.png" /></p>
+<p>如上图示例设置<span class="math-inline">\(p=0.92\)</span>，定义候选集<span class="math-inline">\(V\_{top-p}\)</span>为所有单词累计概率超过0.92的最小单词子集。 在第一步采样中，包括了9个最有可能的单词，而在第二步采样中，只需选择前3个单词即可超过92％。这种方法可以使得模型<strong>，在当下一个单词的可预测性不确定时，保留较多的单词，例如</strong><span class="math-inline">\(P(w|\text{“The”})\)</span><strong>；而当下一个单词看起来比较可预测时，只保留几个单词</strong>，例如<span class="math-inline">\(P(w|\text{“The”,“car”})\)</span>。</p>
+<p>下面是伪码实现：</p>
+<pre><code class="language-python">1、预测下一个字的出现概率
+    next_proba = model.predict(inputs, output_ids, ...)
+2、保留其中最高的topk概率，并重新归一化
+    k_indices = probas.argpartition(-topk,axis=1)[:, -topk:]
+    probas = np.take_along_axis(probas, k_indices, axis=1)
+    probas /= probas.sum(axis=1, keepdims=True)
+3、构造一个最小候选概率集V，使得V的概率和大于设定的阈值 p，并重新归一化
+    cumsum_probas = np.cumsum(probas, axis=1)  # 累积概率
+    flag = np.roll(cumsum_probas &gt;= topp, 1, axis=1)  # 标记超过topp的部分
+    flag[:, 0] = False  # 结合上面的np.roll，实现平移一位的效果
+    probas[flag] = 0  # 后面的全部置零
+    probas /= probas.sum(axis=1, keepdims=True)  # 重新归一化
+4、按照概率大小进行随机采样一个
+5、取出该概率索引对应的字 id，加到 token_ids后面
+    output_ids = np.concatenate([output_ids, sample_ids], 1)
+6、判断是否为结束标记
+    是：保存生成序列
+    否：循环上述的步骤
+</code></pre>
+<h3 id="min-p">Min-P（最小概率阈值采样）</h3>
+<p><strong>通俗理解</strong></p>
+<ul>
+<li>想象你在餐厅点菜，你朋友总点最热门菜，你决定只考虑最热门菜的<strong>一定比例人气以上</strong>的菜。</li>
+<li>如果最热门菜每天被点 100 次，Min-P = 0.2，你只考虑每天被点至少 20 次的菜。</li>
+<li><mark>模型自信时，阈值高，只考虑少数选项；不自信时，阈值低，更多选项进入候选。</mark></li>
+<li>相比 Top-K/Top-P，不需要排序整个词表，更高效。</li>
+</ul>
+<p>Min-P 通常与较高的温度值（1.0-1.2）一起使用，或在非常低的值（0.1）中使用。</p>
+<p>**技术原理：**Min-P 过滤掉概率低于最高概率某个分数的标记。我们首先使用 softmax 将 logits 转换为概率，并识别每个序列的最大概率值。然后，通过将这个最大概率乘以 Min-P 值来创建一个阈值。例如，如果最高概率是 0.6，Min-P 是 0.1，那么阈值将是 0.06。</p>
+<p>任何概率低于此阈值的标记都会被屏蔽，通过将其 logit 设置为 <code>-inf</code> 来实现。这创建了一个动态过滤机制，其中截止值会根据模型对每个预测的置信度水平进行调整。Min-P 不需要像 Top-K 或 Top-P 那样对整个词汇表进行排序，因此它最终也更高效。</p>
+<pre><code class="language-python">def min_p_sampling(logits, min_p=0.1):
+    # 1. logits -&gt; probabilities
+    probs = F.softmax(logits, dim=-1)
+    # 2. 找最大概率
+    p_max = torch.max(probs)
+    # 3. 计算动态阈值
+    threshold = min_p * p_max
+    # 4. 屏蔽低于阈值的 token
+    mask = probs &lt; threshold
+    logits[mask] = float('-inf')
+    # 5. 返回修改后的 logits
+    return logits
+</code></pre>
+<h3 id="min-a-top-a">Min-A / Top-A</h3>
+<p>Top-A 是一种概率过滤方法，核心思想是：</p>
+<ul>
+<li>模型生成下一个词时，每个词都有一个概率。</li>
+<li><strong>Top-A</strong> 会根据模型最自信的那个词来设置一个阈值。</li>
+<li>阈值 = （最大概率）² × 参数 a</li>
+<li>只有概率超过这个阈值的词才会被保留，其余的都直接舍弃。</li>
+<li><mark>置信度高时（最大概率大），阈值很高，只保留最优词；置信度低时，阈值较低，允许更多词参与采样。</mark></li>
+</ul>
+<pre><code class="language-python">def top_a_sampling(logits, a=0.5):
+    # 1. 转概率
+    P = F.softmax(logits, dim=-1)
+    # 2. 找最大概率
+    Pmax = torch.max(P)
+    # 3. 计算阈值（平方关系）
+    threshold = (Pmax ** 2) * a
+    # 4. 生成 mask，过滤掉小于阈值的词
+    mask = P &lt; threshold
+    logits[mask] = float('-inf')  # 置为 -∞ 表示不可能
+    return logits
+</code></pre>
+<h3 id="_4">典型的采样流程</h3>
+<p>A typical sampling pipeline in production LLM systems follow these sequential steps:\
+在生产 LLM 系统中，典型的采样流程遵循以下顺序步骤：</p>
+<ol>
+<li>Generate Raw Logits: The model produces unnormalized logits for each token in the vocabulary.\
+   生成原始逻辑值：模型为词汇表中的每个词生成未归一化的逻辑值。</li>
+<li>Apply Token Filtering/Banning: Remove tokens that shouldn't be considred at all.\
+   应用标记过滤/禁止：移除完全不应该被考虑的标记。</li>
+<li>Apply Penalties: Apply repetition, frequency, and presence penalties to discourage repetitive outputs.\
+   应用惩罚：应用重复、频率和存在惩罚来阻止重复输出。</li>
+<li>Apply Pattern-Based Techniques: Methods like DRY (Don't Repeat Yourself) are applied to identify and penalize repetitive patterns.\
+   应用基于模式的技巧：像 DRY（不要重复自己）这样的方法被用于识别和惩罚重复模式。</li>
+<li>Apply Temperature Scaling: Temperature is either applied as the first or the last sampler (outside penalties and post-softmax samplers), depending on the implementation. For most tasks, temperature is applied first. For creative writing, it is usually last.\
+   应用温度缩放：温度作为第一个或最后一个采样器（在惩罚项和后 softmax 采样器之外）应用，具体取决于实现方式。对于大多数任务，温度首先应用。对于创意写作，通常最后应用。</li>
+<li>Apply Distribution-Shaping Methods: Techniques like Top-K, Top-P, Min-P, etc. that filter or reshape the probability distribution.\
+   应用分布塑形方法：如 Top-K、Top-P、Min-P 等技术，用于过滤或重塑概率分布。</li>
+<li>Sample from the Final Distribution: After all modifications, select a token from the resulting probability distribution.\
+   从最终分布中采样：在所有修改后，从生成的概率分布中选择一个标记。</li>
+</ol>
+<h1 id="_5">总结</h1>
+<ul>
+<li>贪心解码是在每一步<mark>都选择概率最大的那个单词</mark><mark> (即 argmax)</mark>。但由于缺乏回溯，输出可能很差 (例如，不合语法，不自然，荒谬)</li>
+<li>**Beam search **是跟踪 K 个最可能的部分序列，比贪婪提供更好的质量，但是如果 Beam 尺寸太大，可能会返回高概率但不合适的输出(如通用的或是短的)</li>
+<li><strong>采样方法</strong>来获得更多的多样性和随机性</li>
+<li>适合开放式/创意代 (诗歌，故事)</li>
+<li><span class="math-inline">\(top-k\)</span>个抽样允许控制多样性</li>
+<li><strong>Softmax 温度控制</strong>的另一种方式多样性</li>
+<li>它不是一个解码算法！这种技术可以应用在任何解码算法。</li>
+<li>此外，针对重复生成问题的ngrams重复惩罚机制、针对重复生成问题的RepetitionPenalty重复惩罚、看针对多样性生成中huggingface中还有那些实现策略等7个方向的内容。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="http://www.showmeai.tech/article-detail/252#s0-3-4" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1657505746247-9fd47517-5a2e-49b6-a884-063c26bac56f.gif" /></p>
+<h1 id="_6">参考</h1>
+<ul>
+<li><a href="http://zhaoxi-sight.com/algorithm-pamphlet/%E8%A7%A3%E7%A0%81%E7%AE%97%E6%B3%95%E7%B3%BB%E5%88%97%E4%B9%8B%E9%9B%86%E6%9D%9F%E6%90%9C%E7%B4%A2%EF%BC%88beam-search%EF%BC%89/">解码算法系列之集束搜索（Beam Search）</a></li>
+<li><a href="https://www.cnblogs.com/nickchen121/p/15499576.html">Beam Search快速理解及代码解析(下)</a></li>
+<li><a href="https://spaces.ac.cn/archives/5861">~~玩转Keras之seq2seq自动生成标题~~</a>~~-苏剑林~~</li>
+<li><a href="https://spaces.ac.cn/archives/7500">~~如何应对Seq2Seq中的“根本停不下来”问题？~~</a></li>
+<li><a href="https://www.chengzixu.top/index.php/2021/09/23/nlg%E8%BF%87%E7%A8%8B%E7%9A%84%E4%BC%98%E5%8C%96/">NLG过程的优化-小白也能学好深度学习</a></li>
+<li><a href="http://www.showmeai.tech/article-detail/252#s0-3-4">斯坦福NLP课程 | 第15讲 - NLP文本生成任务</a></li>
+<li><a href="https://www.ctfiot.com/110138.html">如何让大模型生成解码阶段的结果更好：从Beam Search到top_k、top_p等参数的实现原理与脚本实现</a></li>
+<li><a href="https://rentry.org/samplers">Dummy's Guide to Modern LLM Sampling 2025</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="2Ie8iI85YNLjTx4o.html">1.LLM概述-语言模型的前世今生</a></span><span><a href="Vso4FAdyvTD0GRaF.html">下一篇：2.手撕Transformer❗</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

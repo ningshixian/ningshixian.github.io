@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Optimizer（Adam） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 训练基础</p>
+<h1 class="title">Optimizer（Adam）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-02<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>训练基础</p>
+<article class="article"><h2 id="sgd"><strong>随机梯度下降 SGD</strong></h2>
+<p>Gradient Descent 每次计算梯度时利用所有的数据样本，其优点是这样计算的梯度较为准确，但缺点是计算量较大。随机梯度下降法（stochastic gradient descent，SGD）则是在每次迭代更新时，仅选择一个训练样本$ x^{(j)} <span class="math-inline">\(和标签\)</span> y^{(j)} $去计算代价函数的梯度，然后更新参数：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673341837152-1b47a118-c114-4cd2-950d-d628023779f2.png" /></p>
+<p>随机梯度下降法放弃了对梯度准确性的追求，每步仅随机采样一个样本来估计梯度，优点是<strong>计算速度快，内存开销小</strong>。但是由于每一步接收的信息量有限，随机梯度下降法对梯度的估计常常出现偏差，造成目标函数的<strong>收敛不稳定（迭代方向变化很大），伴有剧烈波动，甚至出现不收敛的情况。</strong></p>
+<p>在优化算法里，我们通常所说的 <strong>stochastic gradient descent</strong> 指的是<strong>minibatch stochastic methods</strong>，即每次计算梯度时利用一部分样本，其样本量是新引入的超参数batch size。</p>
+<blockquote>
+<p>对于SGD，常常会遇到两个问题，一种情况是当遇到<strong>局域极小值</strong>或是<strong>鞍点</strong>时，梯度为零，SGD无法继续更新而卡在这一局域，如下图所示。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1675955747323-b9f12cb0-87aa-4427-ad7d-98625791ca35.png" /></p>
+<p>还有一种是在不同的方向上曲率不同，而SGD过程会在曲率较高的方向上来回震荡，而在曲率较低的方向上进展缓慢（<strong>山谷震荡</strong>），如下图所示，不能选取最优路径达到极值点。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/webp/8420697/1675955747616-26371152-2f06-4b81-9602-64c6f140da67.webp" /></p>
+<p>为了解决这些问题，不同的基于SGD的修正算法被提出，如以下常用的几种。</p>
+</blockquote>
+<h2 id="momentum">引入动量（Momentum）</h2>
+<p>为了解决 SGD 的震荡问题，我们可以为梯度引入一个“惯性”。 </p>
+<p>Momentum 的优化公式如下：具体做法是<mark>给当前梯度加上一个比例因子为</mark><span class="math-inline">\(\rho\)</span><mark>的历史梯度向量</mark><span class="math-inline">\(v\)</span><mark>，使得</mark><mark>每一次的参数更新方向不仅取决于当前位置的梯度，还受到上一次参数更新方向的影响。</mark>Momentum 的优化公式如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648206882800-23829eec-7e51-459d-8534-2520ca12e319.png" /></p>
+<p>其中，$ v_{t+1} \leftarrow \rho v_{t}+\nabla_{\theta} \mathcal{L}(\theta) <span class="math-inline">\(是动量项，&lt;font style=&quot;color:rgb(25, 27, 31);&quot;&gt;它累积了过去所有梯度的指数加权平均值。 &lt;/font&gt;\)</span> \rho $是动量系数，通常设为 0.9。 原理：</p>
+<ul>
+<li>在梯度方向一致时，<span class="math-inline">\(v_t\)</span>会逐渐增大，加速收敛。</li>
+<li>在梯度方向反复变化（震荡）时，正负梯度会相互抵消，使得  减小，从而抑制震荡。</li>
+</ul>
+<blockquote>
+<p>前面提到SGD算法存在<u>山谷震荡</u>和<u>鞍点停滞</u>的问题，在解决这两个问题之前。先做一个思维实验。我们分别想象一个纸团和铁球从山顶往下滚。</p>
+<ul>
+<li>假如遇到的是山谷地形。纸团由于质量小，在山谷中滚动过程中极易受到山壁弹力的影响，从而来回震荡，这有点类似于随机梯度下降法在梯度更新时的不稳定。而铁球由于自身质量大，在下降过程中受到山壁弹力的干扰小，从而平稳地滚到山底。</li>
+<li>假如遇到的是鞍点地形。纸团在进入平原时，由于质量小导致惯性也较小，容易停滞不前。而铁球由于自身惯性较大，在来到鞍点中心时，也有一定机会冲出去平坦的陷阱。</li>
+</ul>
+<p>从上述情况综合看来，铁球由于自身质量较大，在下降过程中即便有受到其它方向的力，但是<strong>惯性</strong>却使得它的运动轨迹不易出现山谷震荡和鞍点停滞的情况。</p>
+<p>由此引入 <strong>Momentum</strong>，顾名思义，来自物理学中的动量概念，即我们用一个新的变量 <span class="math-inline">\(v\)</span> 来记录之前的梯度变化的速度（<strong>保留惯性</strong>），其优势在于对于局域极小值或鞍点的情况，由于保持了原有的速度，模型可以继续更新。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1675956125799-c0179867-adef-40b8-9ab6-e02c7c8dcc38.png" /></p>
+<p>而对于不同方向的曲率不同的问题，由于其保持一定原有方向的速度，不会在曲率较大的山峰间进行剧烈波动，如下图蓝线所示：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/webp/8420697/1675956125814-2ce5c1ee-5d2e-4664-8208-81fe89c88095.webp" /></p>
+<p>回到前面介绍的铁球实验。沿着山谷向下的铁球，会同时受到沿坡道向下的力和左右山谷碰撞的力。由于<u>向下的力稳定不变，产生的动量不断累加，左右的弹力来回摇摆，动量在累积后相互抵消，从而减弱了铁球来回的震荡。</u></p>
+<p>这里的动量法由于引入了惯性，所以它的参数轨迹类似铁球下山的轨迹。而随机梯度下降法则与纸团下山的轨迹类似，震荡不稳定。因此，相比较于随机梯度下降法，动量法收敛速度更快，收敛曲线也更稳定。</p>
+</blockquote>
+<h3 id="nestrov-momentum">动量变体：Nestrov Momentum</h3>
+<ul>
+<li><strong>标准动量</strong>：先计算当前位置的梯度，然后加上历史动量的“惯性”来共同决定更新方向。</li>
+<li><strong>Nesterov 动量</strong>：它有一个“向前看”的步骤。它首先按照历史动量的方向“预估”一下参数下一步会到达的位置，然后计算<strong>那个未来位置</strong>的梯度。最后用这个“未来梯度”来修正最终的更新方向。</li>
+</ul>
+<p><strong>直观理解</strong>：想象一下你从山坡上滚下一个球。</p>
+<ul>
+<li><strong>标准动量</strong>：球在当前位置感受坡度，然后结合自身速度决定下一步怎么滚。</li>
+<li><strong>Nesterov 动量</strong>：球先根据自身速度预判一下自己下一瞬间会滚到哪里，然后去感受那个“预判点”的坡度，再结合自身速度来修正方向。这使得它能更早地“察觉”到前方的坡度变化（比如上坡），从而提前减速，避免冲过头。</li>
+</ul>
+<blockquote>
+<p><a href="http://mpawankumar.info/teaching/cdt-big-data/nesterov83.pdf">Nesterov, Y. 1983</a> 提出的 NAG (Nesterov Accelerated Gradient) 就是这样一种赋予动量项前瞻能力的方法。Momentum 在时刻 t 的主要下降方向是由历史梯度（惯性）决定的，当前时刻的梯度权重较小，那不如先看看如果跟着惯性先走一步，那个时候外面的世界是怎祥的。也即在 Momentum 的基础上将当前时刻的梯度$ \nabla L(\theta_t) <span class="math-inline">\(换成下一时刻梯度\)</span> \nabla L(\theta_t-\beta\nabla_{t-1}) $，不用当前参数 θ 计算梯度而是用参数在未来大概率所处的位置来计算，我们就有了很强的预见能力：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673348938574-c4ec6401-23fe-4cd2-b21e-c5693736dd88.png" /></p>
+<p>以下图做示例进行图解。Momentum 方法会先计算当前梯度（图 4 中的小蓝色向量）然后跨一大步迈向更新后的累积梯度方向（大蓝色向量），而 NAG 会先往之前累积梯度的方向迈一大步（棕色向量），算下梯度然后做些修正（红色向量），二者结合实现完整的 NAG 更新（绿色向量）。这种有预见性的更新可以防止我们走得太快，加快了响应速度，<a href="https://arxiv.org/abs/1212.0901">Bengio 等人，2012</a> 证实该方法可以显著增强 RNN 在许多任务上的性能。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="NAG 与 Momentum 更新" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1670321766432-bce401aa-8903-48e5-9dff-9a1b4f8f1272.png" /></p>
+</blockquote>
+<h2 id="_1">引入自适应学习率</h2>
+<p>当我们在对模型进行参数优化时，学习率的设定也是很重要的。如果学习率过小，训练时会耗费大量时间，过大会导致训练无法收敛。为了加快收敛速度，同时又提高求解精度，通常会采用衰减学习率的方案：一开始算法采用较大的学习率，在误差曲线平缓以后，减小学习率做出更精细的调整。</p>
+<p>不同的参数可能需要不同的学习率。例如，出现频率低的特征对应的参数需要更大的学习率。Adagrad 和 RMSprop 就是这种思想的代表。</p>
+<h3 id="adagrad">Adagrad</h3>
+<p>AdaGrad 引入<mark>二阶动量</mark>来自适应地确定参数的学习率。</p>
+<p>AdaGrad 会结合<mark>历史累计梯度的平方和</mark>（均方根）调整$ \theta <span class="math-inline">\(在时间步\)</span> t <span class="math-inline">\(的通用学习率\)</span> \alpha <span class="math-inline">\(。\*\*原理：\*\*累积的梯度越大（即参数变化越频繁），学习率\)</span> \hat{\alpha}=\frac{\alpha}{\sqrt{r}+\delta} $ 就越小。这使得不频繁更新的参数获得更大的学习率，而频繁更新的参数学习率逐渐衰减。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673349792578-9cbd085e-8451-4275-9330-4d6c716ee6cc.png" /></p>
+<p>这里 <code>r</code> 是一个对角矩阵，每个对角元素都是$ \theta_i <span class="math-inline">\(截至时间步 t 时梯度的平方和，而\)</span> \delta <span class="math-inline">\(是防止除零的平滑项（一般量级在\)</span> 1e-8 $）。有意思的地方在于，不取平方根算法性能会早好很多。</p>
+<blockquote>
+<ul>
+<li>Adagrad 一大优点在于省去了手工调整学习率的麻烦，绝大多数实现都是选了默认值 0.01 后就扔那了。</li>
+<li>Adagrad 的主要缺陷出在分母上的梯度平方和：随着时间步长“t”的增加，平方梯度的总和“r”会一直增加，这导致学习率“α”萎缩并最终变得微乎其微，最后可能会导致参数无法更新。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673346474437-0241126a-069f-47b2-881c-cffcda129724.png" /></p>
+</blockquote>
+<h3 id="rmsprop">RMSprop</h3>
+<p>为了解决 Adagrad 学习率持续衰减导致后期训练困难的问题，RMSprop 引入了<strong>指数移动加权平均</strong>来代替简单的累积。</p>
+<p>**原理： **RMSprop** **不累积全部历史梯度，只关心最近一段时间内的梯度平方，使得学习率不会无限衰减，更适合处理非凸优化问题。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673346722116-e444cf33-a892-40c2-b6c2-e08575f8ed38.png" /></p>
+<p>这里$ \rho $ 是一个衰减系数，让<code>r</code>每次都以一定的比例衰</p>
+<blockquote>
+<p>为什么使用指数加权移动平均？</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673350257576-79df677b-9d64-43d5-993b-c4875d9e0451.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673350271982-932c4af3-2934-4f2d-a27b-a5efe19e3f2f.png" /></p>
+</blockquote>
+<h3 id="adadelta">Adadelta</h3>
+<p><a href="https://arxiv.org/abs/1212.5701">Zeiler，2012</a> 提出的 Adadelta 是对 Adagrad 的拓展，希望“拯救”一下它那迅速单边减小的学习率。AdaDelta 除了<u>对二阶动量计算指数加权移动平均</u>以外（同上），还对当前时刻的梯度平方也计算一个指数加权移动平均 m，并用此值替换我们预先设置的学习率 𝛼，这样我们不再需要人工设置默认学习率了！</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1673350606483-28f9acbf-8a0a-41a8-b80e-d949ff48cdbf.png" /></p>
+<h2 id="adam">Adam🔥（结合动量 + 自适应学习率）</h2>
+<p><mark>Adam (Adaptive Moment Estimation) 结合了动量和自适应学习率的优点，是目前最常用的优化器。</mark></p>
+<p>Adam 涉及两个动量项：<strong>一阶矩</strong><span class="math-inline">\(m_t\)</span><strong>（Momentum / 动量）和 二阶矩</strong><span class="math-inline">\(v_t\)</span><strong>（RMSProp / 自适应学习率）</strong></p>
+<p><strong>核心更新公式</strong></p>
+<p>设第 <span class="math-inline">\(t\)</span> 步的纯任务梯度为 <span class="math-inline">\(g_t = \nabla\_\theta \mathcal{L}\)</span>，学习率为 <span class="math-inline">\(\eta\)</span>：（超参数：<span class="math-inline">\(α\)</span>、<span class="math-inline">\(β_1=0.9\)</span>、<span class="math-inline">\(β_2=0.999\)</span>、<span class="math-inline">\(ϵ=10^{-8}\)</span>）</p>
+<ol>
+<li>一阶动量（梯度的指数移动平均，管**动量/**方向，利用惯性球下山）：</li>
+</ol>
+<p><span class="math-inline">\(m_t=β_1⋅m\_{t−1}+(1−β_1)⋅g_t\)</span></p>
+<ol start="2">
+<li>二阶动量（梯度平方的指数移动平均，管自适应步长/<strong>学习率</strong>）：</li>
+</ol>
+<p><span class="math-inline">\(v_t=β_2⋅v\_{t−1}+(1−β_2)⋅g\_{t}^2\)</span></p>
+<ol start="3">
+<li><mark>偏差修正</mark>（由于初始化阶段 <span class="math-inline">\(m_0=0、v_0=0 \\)</span>，防止训练初期向 0 偏置）：
+   * 一阶动量偏差校正：<span class="math-inline">\(\hat{m}\_t = \frac{m_t}{1 - \beta_1^t} \\)</span>
+   * 二阶动量偏差校正：<span class="math-inline">\(\hat{v}\_t = \frac{v_t}{1 - \beta_2^t} \\)</span></li>
+<li><mark>参数更新</mark>：</li>
+</ol>
+<p><span class="math-inline">\(\theta_t = \theta\_{t-1} - \eta \frac{\hat{m}\_t}{\sqrt{\hat{v}\_t} + \epsilon}\)</span></p>
+<p>*(注：若在更新末尾直接减去 <em><span class="math-inline">\(\eta \lambda \theta*{t-1}\)</span></em>，即解耦权重衰减，便是大模型标配的 <strong><strong>AdamW</strong></strong>。)_</p>
+<p>__</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><img referrerpolicy="no-referrer" loading="lazy" alt="Parameter update rule for Adam Optimizer" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648207784875-17f0fbd9-8139-407e-bd01-4644d95f8b4f.png" /></th>
+<th><img referrerpolicy="no-referrer" loading="lazy" alt="Bias Correction for Adam Optimizer" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648207875863-d4a275f0-cbc1-4176-8cb7-48983b1c4ee7.png" /></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rectified-adam">Rectified Adam</h3>
+<p>Rectified Adam 是一種改進Adam的方法，更精確來說，就是自動warmup版的Adam。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648205709838-2bbf7f90-ca64-4c15-b491-bdb9e08e2bc8.png" /></p>
+<h3 id="_2">代码实现</h3>
+<pre><code class="language-python">class AdamW:
+
+    def __init__(
+        self, params, lr=3e-4, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01
+    ):
+        self.params = params  # 参数字典列表: [{'param': W, 'grad': dW}, ...]
+        self.lr = lr
+        self.beta1, self.beta2 = betas
+        self.eps = eps
+        self.weight_decay = weight_decay
+        self.t = 0
+        self.m = [np.zeros_like(p['param']) for p in params]
+        self.v = [np.zeros_like(p['param']) for p in params]
+
+    def step(self):
+        self.t += 1
+        for i, p in enumerate(self.params):
+            g = p['grad']
+            # 1. 解耦权重衰减 (AdamW 核心)
+            p['param'] -= self.lr * self.weight_decay * p['param']
+
+            # 2. 更新一阶和二阶矩估计
+            self.m[i] = self.beta1 * self.m[i] + (1 - self.beta1) * g
+            self.v[i] = self.beta2 * self.v[i] + (1 - self.beta2) * (g**2)
+
+            # 3. 偏差修正
+            m_hat = self.m[i] / (1 - self.beta1**self.t)
+            v_hat = self.v[i] / (1 - self.beta2**self.t)
+
+            # 4. 更新参数
+            p['param'] -= self.lr * m_hat / (np.sqrt(v_hat) + self.eps)
+
+</code></pre>
+<h2 id="adamw">AdamW🔥</h2>
+<p>AdamW（Adam with Decoupled Weight Decay，解耦权重衰减的 Adam）是目前大语言模型预训练与后训练（SFT/RLHF）中最标准的优化器。</p>
+<p>它的核心贡献极其简单却致命关键：<strong>修正了传统 Adam 中 L2 正则化与权重衰减（Weight Decay）混为一谈的数学错误，将权重衰减从自适应学习率缩放中“解耦”出来。</strong></p>
+<hr />
+<p><strong>为什么 Adam 需要改成 AdamW？</strong></p>
+<ul>
+<li>**普通 Adam 的问题（L2 正则混入梯度）：\
+  **在传统 SGD 里，“给 Loss 加 L2 惩罚项（<span class="math-inline">\(\frac{\lambda}{2}\Vert{}\theta\Vert{}^2\)</span>）”和“每次更新直接把权重按比例缩小一点（<span class="math-inline">\(\theta \leftarrow \theta - \eta \lambda \theta\)</span>）”在数学上是等价的。\
+  但在 Adam 里，梯度会被除以历史梯度平方根（<span class="math-inline">\(\sqrt{v_t}\)</span>）。如果把 L2 正则项 <span class="math-inline">\(\lambda \theta\)</span> 混进梯度里，梯度越大的参数（<span class="math-inline">\(\sqrt{v_t}\)</span> 大），其权重衰减反而被除得越小！这导致高频更新的大权重得不到有效约束，模型泛化能力变差。</li>
+<li>**AdamW 的解法（彻底解耦）：\
+  **梯度归梯度（只算纯任务 Loss 的梯度，用来更新动量 <span class="math-inline">\(m_t\)</span> 和自适应方差 <span class="math-inline">\(v_t\)</span>），衰减归衰减（在更新参数的最后一步，直接让参数 <span class="math-inline">\(\theta\)</span> 乘以一个固定的衰减比例 <span class="math-inline">\(1 - \eta \lambda\)</span>），完全不经过 <span class="math-inline">\(\sqrt{v_t}\)</span> 的缩放。</li>
+</ul>
+<hr />
+<p><strong>核心更新公式对比</strong></p>
+<p>设第 <span class="math-inline">\(t\)</span> 步的纯任务梯度为 <span class="math-inline">\(g_t = \nabla\_\theta \mathcal{L}*{\text{task}}(\theta*{t-1})\)</span>，学习率为 <span class="math-inline">\(\eta\)</span>，<u>权重衰减系数</u>为 <span class="math-inline">\(\lambda\)</span>：</p>
+<blockquote>
+<p>常用设置： <span class="math-inline">\(\lambda = 0.01\)</span>或 <span class="math-inline">\(0.001\)</span>，<span class="math-inline">\(\beta_1 = 0.9\)</span>，<span class="math-inline">\(\beta_2 = 0.999\)</span></p>
+</blockquote>
+<ol>
+<li>一阶动量（梯度的指数移动平均，管方向）：</li>
+</ol>
+<p><span class="math-inline">\(m_t = \beta_1 m\_{t-1} + (1 - \beta_1) g_t\)</span></p>
+<ol start="2">
+<li>二阶动量（梯度平方的指数移动平均，管自适应步长）：</li>
+</ol>
+<p><span class="math-inline">\(v_t = \beta_2 v\_{t-1} + (1 - \beta_2) g_t^2\)</span></p>
+<ol start="3">
+<li>偏差修正（防止初期向 0 偏置）：</li>
+</ol>
+<p><span class="math-inline">\(\hat{m}\_t = \frac{m_t}{1 - \beta_1^t}, \quad \hat{v}\_t = \frac{v_t}{1 - \beta_2^t}\)</span></p>
+<ol start="4">
+<li><mark>参数更新（核心差异所在，</mark><mark>单独对权重进行衰减</mark><mark>）：</mark></li>
+</ol>
+<p><span class="math-inline">\(\theta_t = \theta\_{t-1} - \eta \left( \frac{\hat{m}*t}{\sqrt{\hat{v}*t} + \epsilon} + \underbrace{\lambda \theta*{t-1}}*{\text{独立于 }\sqrt{\hat{v}\_t}\text{ 直接衰减}} \right)\)</span></p>
+<p>简单来说，AdamW 让权重衰减变得更纯粹、更有效，不会受到梯度历史（二阶矩 ）的影响。这在训练大型模型（如 Transformers）时，被证明能够带来更好的泛化性能和更稳定的训练过程。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1770263258264-7f1aea75-dec9-4be3-9fdc-7e29ac153787.png" /></p>
+<p><a href="https://kexue.fm/archives/11593">Adam优化器的最优超参数是β1=β2 ？</a></p>
+<h2 id="muon">Muon</h2>
+<p>Muon（基于牛顿-舒尔茨正交化的动量优化器）是近年来在大语言模型预训练中极具突破性的二阶近似优化器（由 Keller Jordan 等人提出，并在 Moonlight / Kimi K2 等模型中验证了显著的样本效率提升）。</p>
+<p>它的核心洞察是：<strong>神经网络中隐藏层的权重本质上是二维矩阵（线性变换算子），把矩阵拍扁成一维向量做逐元素（Element-wise）自适应缩放（如 AdamW）会破坏矩阵的几何结构；对梯度动量矩阵做“正交化”，才能让所有特征方向均衡学习。</strong></p>
+<hr />
+<p><strong>Muon 到底做了什么？</strong></p>
+<ul>
+<li>传统优化器（SGD / AdamW）的局限： 梯度矩阵 <span class="math-inline">\(G\)</span> 往往是“病态”的（少数几个主奇异值极大，绝大多数奇异值接近 0）。如果直接按梯度更新，权重只会在少数几个主导方向上疯狂移动，其余大量正交方向几乎学不到东西。</li>
+<li>Muon 的做法： 先像普通动量 SGD 一样累积一阶动量矩阵 <span class="math-inline">\(M_t\)</span>，然后把 <span class="math-inline">\(M_t\)</span> 强行投影成离它最近的半正交矩阵（Semi-Orthogonal Matrix）。</li>
+<li>在奇异值分解（SVD）视角下，<span class="math-inline">\(M_t = U \Sigma V^\top\)</span>，正交化就是把所有非零奇异值 <span class="math-inline">\(\Sigma\)</span> 全部拉平为 <span class="math-inline">\(1\)</span>，只保留纯粹的旋转/映射方向 <span class="math-inline">\(U V^\top\)</span>！</li>
+<li>这样既抑制了梯度爆炸的主导方向，又放大了原本微弱的稀有特征方向，训练收敛速度（Token 效率）通常比 AdamW 快 1.5 倍 ~ 2 倍。</li>
+</ul>
+<p><strong>核心更新公式与 Newton-Schulz 迭代</strong></p>
+<p>设二维权重矩阵 <span class="math-inline">\(W \in \mathbb{R}^{m \times n}\)</span>，学习率为 <span class="math-inline">\(\eta\)</span>，动量系数为 <span class="math-inline">\(\mu\)</span>（常用 <span class="math-inline">\(0.95\)</span>）：</p>
+<ol>
+<li>计算 Nesterov 动量矩阵（1D 状态，省显存）：</li>
+</ol>
+<p><span class="math-inline">\(M_t = \mu M\_{t-1} + G_t, \quad \tilde{M}\_t = \mu M_t + G_t\)</span></p>
+<ol start="2">
+<li>用 Newton-Schulz 迭代近似求正交矩阵（无需昂贵的 SVD 分解）：\
+   先做 Frobenius 范数归一化保证收敛：</li>
+</ol>
+<p><span class="math-inline">\(X\_{k+1} = a X_k + b (X_k X_k^\top) X_k + c (X_k X_k^\top)^2 X_k\)</span></p>
+<p>(其中系数如 (a, b, c) = (3.4445, -4.7750, 2.0315)经过专门优化，能以五次多项式极快地把[0, 1]区间内的奇异值全部推向 <span class="math-inline">\(1\)</span>)</p>
+<ol start="3">
+<li>权重更新（含解耦权重衰减与尺度对齐）：</li>
+</ol>
+<p><span class="math-inline">\(W_t = W\_{t-1} - \eta \left( \alpha \cdot X_K + \lambda W\_{t-1} \right)\)</span></p>
+<p>(注：为兼容 AdamW 的超参习惯，工程上常引入维度缩放因子 <span class="math-inline">\(\alpha \propto \sqrt{\max(m, n)}\)</span> 来匹配更新步长的 RMS 量级)</p>
+<p><strong>为什么实战中必须“Muon + AdamW”混合使用？</strong></p>
+<p>Muon 用一半的算力（FLOPs 只要 AdamW 的 52%），就能达到差不多的效果。规模法则实验里，不管模型多大，Muon 的损失曲线都压着 AdamW 走，尤其算力少时更明显。</p>
+<p>一些实现，包括 Arcee 的 Trinity Large，选择混合方法：对隐藏层使用 muon，而对嵌入和输出层保留 AdamW。这个决定源于这些层表现出的不同优化动态——嵌入和输出投影受益于按参数的自适应学习率，而隐藏层从 muon 的矩阵级结构感知中获益更多。</p>
+<p><strong>Muon 的缺陷</strong></p>
+<p>但由于 muon 在矩阵级别操作，应用 NewtonSchulz 需要访问完整的梯度张量。一种方法使用<strong>重叠轮询方案</strong>，其中每个 rank 负责收集对应其索引的所有梯度矩阵并在本地应用 muon。由于 FSDP 期望分片的梯度/更新，每个 rank 都有其 muon 更新梯度的分片，然后优化器步骤可以正常进行。然而，这会在许多矩阵上发出大量重叠的集合通信，在大规模时会崩溃。</p>
+<p>Prime 采用的替代方案基于<strong>全对全集合通信</strong>，它进行批量置换，以便每个 rank 暂时拥有其矩阵的完整梯度，运行 muon，然后批量置换回来。这可能需要填充，因为许多张量被打包到连续缓冲区中，这可能会改变预期的大小。然而，这需要更少的集合通信，扩展性更好。</p>
+<p>基于 Muon，Kimi K2 引入了 <strong><em>MuonClip</em></strong>，一种防止注意力 logits 爆炸的稳定化技术，这是大规模训练中常见的失败模式。其他策略包括 <a href="https://arxiv.org/abs/2408.00118">logit soft-cap</a>，它对 softmax 前的 logits 应用 <span class="math-inline">\(\tanh\)</span> 裁剪，或 QK-norm，它对 QK 矩阵应用 LayerNorm。然而，这些会导致缩放点积爆炸（使边界太晚）和 logit soft-cap 中模型不稳定区域周围梯度扭曲的问题，以及 key 矩阵在推理期间不被物化（从潜在变量投影）。</p>
+<p>对于每个注意力头 <span class="math-inline">\(h\)</span>，考虑 <span class="math-inline">\(\mathbf{Q}^h\)</span>、<span class="math-inline">\(\mathbf{K}^h\)</span> 和 <span class="math-inline">\(\mathbf{V}^h\)</span>（头 <span class="math-inline">\(h\)</span> 的 query、key 和 value 矩阵）。对于批次 <span class="math-inline">\(B\)</span> 和输入表示 <span class="math-inline">\(\mathbf{X}\)</span>，将<strong>最大 logit</strong> 定义为每个头的标量，作为 softmax 的最大输入：</p>
+<p><span class="math-inline">\(S\_\text{max}^h = \frac1{\sqrt{d}} \max\_{\mathbf{X} \in B} \max\_{i, j} \mathbf{Q}\_i^h \mathbf{K}\_j^{h\top}\)</span></p>
+<p>其中 <span class="math-inline">\(d\)</span> 是 query/key 向量的维度，<span class="math-inline">\(i\)</span> 和 <span class="math-inline">\(j\)</span> 索引序列中的位置，<span class="math-inline">\(\frac1{\sqrt{d}}\)</span> 缩放因子匹配标准注意力缩放。设置 <span class="math-inline">\(S\_\text{max} = \max_h S\_\text{max}^h\)</span>（所有头的最大值）和目标阈值 <span class="math-inline">\(\tau\)</span>（控制裁剪何时激活的超参数）。想法是每当 <span class="math-inline">\(S\_\text{max}^h\)</span> 超过 <span class="math-inline">\(\tau\)</span> 时重新缩放 <span class="math-inline">\(\mathbf{W}\_k^h\)</span> 和 <span class="math-inline">\(\mathbf{W}*q^h\)</span>（头 <span class="math-inline">\(h\)</span> 的 key 和 query 投影权重矩阵）。此外，<span class="math-inline">\(\gamma=\min(1, \frac{\tau}{S*\text{max}})\)</span>（全局裁剪因子），一种方法是同时裁剪所有头：</p>
+<p><span class="math-inline">\(\mathbf{W}\_q^h \leftarrow \gamma^\alpha \mathbf{W}\_q^h \quad \mathbf{W}\_k^h \leftarrow \gamma^{1-\alpha} \mathbf{W}\_k^h\)</span></p>
+<p>其中 <span class="math-inline">\(\gamma\)</span> 指数对 <span class="math-inline">\(\mathbf{Q}^h \mathbf{K}^{h\top}\)</span> 强制乘法权重衰减；通常，<span class="math-inline">\(\alpha=0.5\)</span> 以确保对 query 和 key 的等比例缩放。然而，并非所有头都表现出爆炸 logits，这促使基于 <span class="math-inline">\(\gamma_h = \min(1, \frac{\tau}{S\_\text{max}^h})\)</span> 的每头裁剪，这对 MHA 更直接但对 MLA 不太直接。MLA 的挑战是 key 从潜在变量投影而不是直接物化，因此裁剪必须应用于潜在到 key 的投影权重和潜在变量本身。他们仅在 <span class="math-inline">\(\mathbf{q}^C\)</span> 和 <span class="math-inline">\(\mathbf{k}^C\)</span>（头特定组件）上应用裁剪，按 <span class="math-inline">\(\sqrt{\gamma_h}\)</span> 缩放，<span class="math-inline">\(\mathbf{q}^R\)</span>（头特定旋转）按 <span class="math-inline">\(\gamma_h\)</span> 缩放，以及 <span class="math-inline">\(\mathbf{Q}^R\)</span>（共享旋转）。除此之外，主 muon 算法被修改以匹配 Adam RMS 并启用权重衰减。对于每个权重 <span class="math-inline">\(\mathbf{W} \in \mathbb{R}^{n \times m}\)</span>：</p>
+<p>$ \begin{align*}
+g_t &amp;\leftarrow \nabla_\theta \mathcal{L}<em>t(\theta</em>{t-1}) \
+B_t &amp;\leftarrow \mu B_{t-1} + G_t \
+O_t &amp;\leftarrow \text{NewtonSchulz5}(B_t) \cdot \sqrt{\max(n,m)} \cdot 0.2 \
+\theta_t &amp;\leftarrow (1-\eta \lambda)\theta_{t-1} - \eta O_t
+\end{align*} $</p>
+<p>其中 <span class="math-inline">\(n\)</span> 和 <span class="math-inline">\(m\)</span> 是权重矩阵 <span class="math-inline">\(\mathbf{W}\)</span> 的维度，<span class="math-inline">\(\sqrt{\max(n,m)} \cdot 0.2\)</span> 是适应矩阵大小的更新幅度的缩放因子（匹配 Adam 的 RMS 缩放行为），其他符号遵循标准 Muon 算法中的相同定义。权重衰减项 <span class="math-inline">\((1-\eta \lambda)\)</span> 在梯度更新之前乘法应用。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1772272886463-0cf4429f-11f2-447a-87a9-ff9b2576db21.png" /></p>
+<p><strong>图 6</strong>：左：9B 激活、53B 总计 MoE 的中等规模训练运行，注意力 logits 快速发散。右：KimiK2 使用 MuonClip 和 <span class="math-inline">\(\tau=100\)</span> 的最大 logits，最大 logits 最终在约 30% 的训练步骤后衰减到稳定范围。来自 <a href="https://arxiv.org/pdf/2507.20534">Kimi K2</a>。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="Lc2-LUrUjLJFxBWa.html">Gradient Descent（梯度下降）</a></span><span><a href="8FmEBPLPnJtWmcLB.html">下一篇：学习率调度</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

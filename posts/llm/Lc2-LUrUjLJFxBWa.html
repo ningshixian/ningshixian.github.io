@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Gradient Descent（梯度下降） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 训练基础</p>
+<h1 class="title">Gradient Descent（梯度下降）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-18<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>训练基础</p>
+<article class="article"><p><a href="https://www.yuque.com/docs/share/f2c47350-9342-43ed-b3d6-ec4fb47d63c3?#">数值优化：梯度下降法</a> </p>
+<p>梯度下降（Gradient Descent）是机器学习与深度学习中最核心的优化算法。它的核心目标只有一个：**通过不断迭代调整模型的参数（权重 <span class="math-inline">\(\theta\)</span>），使损失函数（Loss Function）的值降到最低。<br />
+**</p>
+<p><strong>梯度下降的本质</strong>：是一种<strong>使用梯度去迭代更新权重参数使目标函数最小化</strong>的方法。</p>
+<h3 id="_1">直观解释（最为经典的"下山"例子）</h3>
+<p><strong>首先来看看梯度下降的一个直观的解释。比如我们在一座大山上的某处位置，由于我们不知道怎么下山，于是决定走一步算一步，也就是在每走到一个位置的时候，求解当前位置的梯度，沿着梯度的负方向，也就是当前最陡峭的位置向下走一步，然后继续求解当前位置梯度，向这一步所在位置沿着最陡峭最易下山的位置走一步。这样一步步的走下去，一直走到觉得我们已经到了山脚。当然这样走下去，有可能我们不能走到山脚，而是到了某一个局部的山峰低处。</strong></p>
+<hr />
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648205235211-9c225a9d-afad-4a61-afcb-1d26cdf921c4.png" /></p>
+<p><strong>从上面可以看出，梯度下降不一定能够找到全局的最优解，有可能是一个局部最优解。当然，如果损失函数是凸函数，梯度下降法得到的解就一定是全局最优解。</strong></p>
+<hr />
+<h3 id="_2">核心数学公式</h3>
+<p>假设模型的参数为 <span class="math-inline">\(\theta\)</span>，损失函数为 <span class="math-inline">\(\mathcal{L}(\theta)\)</span>，第 <span class="math-inline">\(t\)</span> 步的更新公式为：</p>
+<p><span class="math-inline">\(\theta_{t+1} = \theta_t - \eta \cdot \nabla_\theta \mathcal{L}(\theta_t)\)</span></p>
+<ul>
+<li><span class="math-inline">\(\theta_t\)</span>：当前步的模型参数。</li>
+<li><span class="math-inline">\(\eta\)</span>（Eta）：学习率（超参数），控制每次更新的幅度。</li>
+<li><span class="math-inline">\(\nabla_\theta \mathcal{L}(\theta_t)\)</span>：损失函数对参数 <span class="math-inline">\(\theta\)</span> 的偏导数向量（即梯度）。</li>
+</ul>
+<h3 id="_3">三种常见变体</h3>
+<p>根据每次计算梯度时使用的样本数量，梯度下降分为三种形式：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>变体名称</strong></th>
+<th><strong>每次使用的样本数</strong></th>
+<th><strong>优点</strong></th>
+<th><strong>缺点</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BGD（批量梯度下降）</strong></td>
+<td>全量训练集 (<span class="math-inline">\(N\)</span>)</td>
+<td>梯度方向最准确，收敛稳定</td>
+<td>样本量大时单步计算极慢，内存放不下</td>
+</tr>
+<tr>
+<td><strong>SGD（随机梯度下降）</strong></td>
+<td>单条样本 (<span class="math-inline">\(1\)</span>)</td>
+<td>更新极快，噪声有助于跳出局部极小值</td>
+<td>梯度噪声极大，收敛过程剧烈震荡</td>
+</tr>
+<tr>
+<td><strong>Mini-Batch SGD（小批量）</strong></td>
+<td>一小批样本 (<span class="math-inline">\(B\)</span>, 如 32~1024)</td>
+<td><strong>现代深度学习标配</strong>，兼顾 GPU 并行效率与梯度稳定性</td>
+<td>需要额外调节 Batch Size 大小</td>
+</tr>
+</tbody>
+</table></div>
+<p>在现代大模型训练中，我们不会对全量数据算一次梯度（太慢），也不会单条数据算一次（噪声太大），而是采用 <strong>Mini-Batch SGD</strong>（小批量随机梯度下降），每次取一个 Batch 的序列计算平均梯度。</p>
+<h3 id="_4">基础梯度下降的局限性</h3>
+<p>在训练现代大模型（如 Transformer）时，原始的梯度下降面临几个严峻挑战，这也催生了后续的 <strong>Momentum、RMSProp 和 Adam</strong> 等高级优化器：</p>
+<ol>
+<li><strong>峡谷震荡（病态曲率）</strong>：当损失曲面在一个方向极陡、另一个方向极平缓时，固定学习率会导致参数在陡峭方向剧烈来回震荡，而在平缓方向几乎不前进。</li>
+<li><strong>鞍点（Saddle Points）困局</strong>：在高维空间中，许多梯度为 <span class="math-inline">\(0\)</span> 的点并不是最低点，而是“马鞍面”的中心（一个方向上升，另一个方向下降），基础梯度下降容易在此停滞。</li>
+<li><strong>统一学习率的缺陷</strong>：不同参数的更新频率不同（例如低频词与高频词的 Embedding），对所有参数使用相同的学习率并不合理。</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="YYdqk8-14VVI1ExO.html">Backpropagation（反向传播）</a></span><span><a href="Z9jfIRZX0xKCm.html">下一篇：Optimizer（Adam）</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

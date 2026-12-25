@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>KL 蒙特卡洛估计方法 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
+<h1 class="title">KL 蒙特卡洛估计方法</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-12-29<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<article class="article"><blockquote>
+<p>搬运 <a href="https://xihuai18.github.io/reinforcement-learning/2025/12/01/kl-estimators-zh.html">简单理解 RL 中的 KL 散度估计器：从数值估计到梯度估计</a></p>
+</blockquote>
+<p>在策略优化（PPO、GRPO 等）或对齐训练（RLHF/RLAIF）中，<strong>KL 惩罚</strong>是约束新策略不偏离参考策略的核心手段，用以防止训练不稳定或策略崩溃。然而，KL 惩罚的实现涉及多个层次的选择：<strong>用哪个估计器</strong>（<span class="math-inline">\(k_1,k_2,k_3\)</span>）、<strong>从谁采样</strong>（on-policy vs off-policy）、以及<strong>如何使用</strong>（作为 reward shaping 还是作为 loss 回传）。本文将系统地拆解这些选择及其相互关系。</p>
+<h2 id="kl">KL 散度回顾</h2>
+<h3 id="kl_1">KL及其基本特性</h3>
+<blockquote>
+<p><a href="https://www.yuque.com/ningshixian/pz2e1w/sv27ug?singleDoc#DwZKz">信息量、熵、交叉熵、相对熵（KL散度）</a></p>
+</blockquote>
+<p><strong>KL散度又称为相对熵，信息散度，信息增益</strong>。</p>
+<p>KL 散度用于衡量两个概率分布 <span class="math-inline">\(P\)</span> 和 <span class="math-inline">\(Q\)</span> 之间的差异程度。在数学与信息论中，它表示用分布$ Q <span class="math-inline">\(拟合/编码真实分布\)</span> P $ 时所产生的额外信息损失（差异）。</p>
+<p>利用数学期望和信息熵的形式表示：</p>
+<p>$ D_{\mathrm{KL}}(P | Q)
+\=\mathbb{E}_{x \sim P}\left[\log \frac{P(x)}{Q(x)}\right]
+\= \sum P(x)log \frac{P(x)}{Q(x)} $</p>
+<p>其中，<u>P 代表真实分布，Q 代表预测分布</u></p>
+<p><u></u></p>
+<p>核心数学性质：</p>
+<ul>
+<li>**非负性 **<span class="math-inline">\(D\_{\text{KL}}(P \parallel Q) \ge 0\)</span><u>\
+  </u><mark>利用琴生不等式（Jensen's Inequality）：</mark><span class="math-inline">\(D\_{\text{KL}}(P \parallel Q)\)</span><mark>本质上是“用 Q 去编码 P 所需的额外信息量”，信息量不可能为负。 </mark></li>
+<li>
+<p><strong>非对称性</strong><span class="math-inline">\(D\_{KL}(P∥Q)≠D\_{KL}(Q∥P)\)</span>\
+  正因不对称，KL 散度在数学上不是严格的距离度量（Metric）。</p>
+<ul>
+<li>前向 KL：零避免，倾向于平铺覆盖支持集，</li>
+<li>反向 KL：零逼近，倾向于局部收敛到单峰（生成模型/RLHF 常用）。</li>
+</ul>
+</li>
+</ul>
+<p>利用对数性质亦可拆解为交叉熵与信息熵之差：（<strong>KL散度=交叉熵-熵</strong>）</p>
+<p><span class="math-inline">\(D\_{KL}(P \parallel Q) = \sum\_{x \in \mathcal{X}} P(x) \log P(x) - \sum\_{x \in \mathcal{X}} P(x) \log Q(x) = H(P, Q) - H(P)\)</span></p>
+<h3 id="kl-kl">正向 KL 与反向 KL 的区别</h3>
+<p>假设<span class="math-inline">\(p\)</span>为目标分布（参考真实分布），<span class="math-inline">\(q\_\theta\)</span>为近似分布（当前正在学习的分布）</p>
+<p>首先，目标分布<span class="math-inline">\(p\)</span>如下图所示：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1744105135055-9aeb1e77-dcd0-40d0-8ce6-4b8ce2d21edb.png" /></p>
+<p><strong><mark>正向 KL</mark></strong>： </p>
+<p><u>常用于传统监督学习以及 Off-policy KD</u></p>
+<p>$ D_{\mathrm{KL}}(p | q_\theta)
+\= \mathbb{E}<em>{x \sim p}\left[\log \frac{p(x)}{q</em>\theta(x)}\right]
+$</p>
+<ul>
+<li><strong>采样来源：</strong><span class="math-inline">\(x \sim p\)</span> (真实数据/Teacher)。<span class="math-inline">\(x \sim \pi\_{\text{ref}}\)</span></li>
+<li><strong>目标：</strong>调整<span class="math-inline">\(q\_\theta\)</span>，使得 <span class="math-inline">\(p\)</span> 高的地方<span class="math-inline">\(q\_\theta\)</span>也必须高。</li>
+</ul>
+<p><strong><mark>Forward KL: Mean-Seeking (求均值)</mark></strong></p>
+<ul>
+<li><strong>行为：</strong>为了最小化<span class="math-inline">\(D\_{\mathrm{KL}}(p | q\_\theta)\)</span>，只要<span class="math-inline">\(p(x) &gt; 0\)</span> ，你的<span class="math-inline">\(q\_\theta(x)\)</span>就绝对不能是 0（否则分母为 0，Loss 爆炸）。</li>
+<li><strong>结果：</strong>为了覆盖老师的所有解法（既要覆盖 A 也要覆盖 B），学生模型<span class="math-inline">\(q\_\theta(x)\)</span>会倾向于铺开，变成一个覆盖 A、B 以及中间低概率区域的大宽分布。</li>
+<li><strong>代价</strong>：学生可能会生成A 和 B 的混合体，这在数学推理或代码中通常意味着错误的语法或逻辑不通（“四不像”）。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Forward KL" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1766989235419-03bfe422-46d3-4717-b892-87eabb743184.png" /></p>
+<p><strong><mark></mark></strong></p>
+<p><strong><mark>反向 KL（Reverse KL）</mark></strong>：</p>
+<p><u>常用作 RL 阶段的惩罚项 / On-Policy Distillation</u></p>
+<p><span class="math-inline">\(D\_{\mathrm{KL}}(q\_\theta | p) = \mathbb{E}*{x \sim q*\theta}\left\[\log \frac{q\_\theta(x)}{p(x)}\right]\)</span></p>
+<ul>
+<li><strong>采样来源：</strong><span class="math-inline">\(x \sim q\_\theta\)</span> (学生模型自己)。<span class="math-inline">\(x \sim \pi\_\theta\)</span></li>
+<li><strong>目标：</strong>调整<span class="math-inline">\(q\_\theta\)</span>，使得 <span class="math-inline">\(p\)</span> 高的地方<span class="math-inline">\(q\_\theta\)</span>也必须高。</li>
+</ul>
+<p><strong><mark>Reverse KL: Mode-Seeking (求众数)</mark></strong></p>
+<ul>
+<li><strong>行为：</strong>为了最小化<span class="math-inline">\(D\_{\mathrm{KL}}(p | q\_\theta)\)</span>，如果 <span class="math-inline">\(p(x) \to 0\)</span> 在某个地方很小（接近 0），那么 <span class="math-inline">\(q\_\theta(x)\)</span> 必须是 0（否则分子大分母小，Loss 爆炸）。</li>
+<li><strong>结果：</strong>学生模型 <span class="math-inline">\(q\_\theta\)</span> 会选择 <span class="math-inline">\(p\)</span> 的其中一个峰（比如解法 A），并完全通过拟合这个峰来降低 Loss，而彻底放弃解法 B。</li>
+<li><strong>收益</strong>：学生生成的任何东西都在老师的高概率区间内。虽然丢失了多样性（不再生成 B），但保证了生成的 A 是高质量的。</li>
+</ul>
+<blockquote>
+<p>它约束策略 <span class="math-inline">\(\pi\_\theta\)</span> 不要探索或偏离到基线模型 <span class="math-inline">\(\pi\_{\text{ref}}\)</span> 概率极低的未知/离群文本区域，防止模型策略崩溃或胡言乱语。<span class="math-inline">\(D\_{KL}(\pi\_\theta \parallel \pi\_{\text{ref}}) = \sum\_{y} \pi\_\theta(y \mid x) \log \left( \frac{\pi\_\theta(y \mid x)}{\pi\_{\text{ref}}(y \mid x)} \right)\)</span></p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Reverse KL" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1766989209975-e0de0cd1-1e12-481d-bcbd-fc206ffb73b3.png" /></p>
+<p>:::info</p>
+<h3 id="_1">总结</h3>
+<ul>
+<li><strong>Forward KL</strong>：倾向于「质量覆盖」，<strong>“一个都不放过”</strong>（不敢遗漏，产生平滑、模糊或均值化）。</li>
+<li><strong>Reverse KL</strong>：倾向于「模式寻优」（mode-seeking），<strong>“宁缺毋滥”</strong>（只挑最有把握的单峰拟合，输出样本质量更高但多样性降低）。</li>
+</ul>
+<p>:::</p>
+<h2 id="kl_2">KL 常用的三种近似估计方法</h2>
+<blockquote>
+<p>John Schulman blog 《<a href="http://joschu.net/blog/kl-approx.html">Approximating KL Divergence</a>》提供了三种KL散度的蒙特卡洛估计方法。示例代码→<a href="https://github.com/OpenRLHF/OpenRLHF/blob/main/openrlhf/models/utils.py">OpenRLHF/blob/main/openrlhf/models/utils.py</a></p>
+</blockquote>
+<p>在语言模型强化学习中，策略模型为 <span class="math-inline">\(\pi\_\theta(y \mid x)\)</span>，基准参考模型为 <span class="math-inline">\(\pi\_{\text{ref}}(y \mid x)\)</span>。</p>
+<p>在给定上下文条件下的期望 KL 散度：</p>
+<p><span class="math-inline">\(D\_{KL}(\pi\_\theta \parallel \pi\_{\text{ref}}) = \sum\_{y} \pi\_\theta(y \mid x) \log \left( \frac{\pi\_\theta(y \mid x)}{\pi\_{\text{ref}}(y \mid x)} \right)\)</span></p>
+<p><strong>为什么要算 KL 的近似估计？</strong></p>
+<p>尽管 KL 反应了估计分布与真实分布之间的差异程度，但是在实际计算过程中仍然有如下问题：</p>
+<ul>
+<li>高计算复杂度：需要在整个分布空间上求和，因此较多的计算或内存</li>
+<li>没有解析解：KL 散度的完整解析解可能未知</li>
+</ul>
+<p><strong>常用单样本蒙特卡洛无偏估计</strong></p>
+<p>由于对整个词表求和计算成本高（或使用已采样的序列计算），实际工程实现多采用蒙特卡洛采样近似。设比率 <span class="math-inline">\(r_t = \frac{\pi\_{\text{ref}}(y_t \mid \cdot)}{\pi\_\theta(y_t \mid \cdot)} \\)</span>，近似为：</p>
+<ul>
+<li>**k1：**朴素估计器\
+  (<strong>最常用PPO/reinforce++</strong>，但作为单样本估计值时可能出现负值，导致其方差极高)</li>
+</ul>
+<p><span class="math-inline">\(D\_{KL} \approx \log \pi\_\theta(y_t \mid x, y\_{\&lt;t}) - \log \pi\_{\text{ref}}(y_t \mid x, y\_{\&lt;t})\)</span></p>
+<ul>
+<li><strong>k2：</strong>基于 f-散度的低方差估计器</li>
+</ul>
+<p><span class="math-inline">\(D\_{KL} = \frac{1}{2}(\log r_t)^2\)</span></p>
+<pre><code>- &lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;设计动机：k2 通过取平方保证每个样本都是正的&lt;/font&gt;
+- &lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;但对于估计反向 KL 的数值，&lt;/font&gt;&lt;u&gt;&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;k2 是&lt;/font&gt;&lt;/u&gt;&lt;u&gt;有偏的&lt;/u&gt;（但很小），方差较低。
+</code></pre>
+<ul>
+<li><strong>k3：无偏低方差「最优」估计器</strong>\
+  (基于二阶展开，具有天然非负性且在 <span class="math-inline">\(r_t \approx 1\)</span> 时方差极小，广泛用于稳定 PPO/RLHF 训练)</li>
+</ul>
+<p><span class="math-inline">\(D\_{KL} \approx (r_t - 1) - \log r_t\)</span></p>
+<pre><code>- **&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;设计动机&lt;/font&gt;**&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;：由于 log 是凹函数，有&lt;/font&gt;$ \log x \leq x - 1 $&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;，因此 &lt;/font&gt;$ (r - 1) - \log r \geq 0 $
+- **&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;始终非负&lt;/font&gt;**&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;！这保证了每个样本都在「正向」贡献信息，消除了正负抵消的问题。&lt;/font&gt;
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794211889409-e3da8994-84da-4dda-8f8d-1dbf448db6ea.png" /></p>
+<h2 id="kl-in-rl">{KL in RL} 的两种用法</h2>
+<p>在实际实现中，KL 惩罚有两种截然不同的使用方式：加入 reward 进行 shaping（不需要回传梯度），或作为 loss 的一部分参与反传（需要梯度）。</p>
+<ol>
+<li><strong>KL 作为 Reward（stop-gradient）</strong>：<span class="math-inline">\(\tilde{r}(s,a) = r(s,a) - \beta \cdot \text{KL}(s)\)</span></li>
+</ol>
+<pre><code class="language-python">kl = compute_kl(log_prob_q, log_prob_p).detach()
+shaped_reward = reward - beta * kl
+</code></pre>
+<ol start="2">
+<li><strong>KL 作为 Loss（backprop）</strong>：外挂的约束项</li>
+</ol>
+<pre><code class="language-python">actor_loss = -advantage * log_prob + beta * kl  # kl 参与梯度计算
+</code></pre>
+<p><mark>这两种做法看似只是代码里一个 </mark><code><mark>detach</mark></code><mark> 的区别，实际上对应着截然不同的优化行为。</mark></p>
+<p>:::warning</p>
+<h3 id="_2">核心差异</h3>
+<p>前者将 KL 视作环境动力学的一部分，通过修改即时奖励间接影响 Critic 与优势估计（无梯度回传，通过策略梯度传导）；后者将 KL 视作纯粹的参数正则化项，直接对策略概率求导来施加梯度约束更新步长。</p>
+<p>:::</p>
+<h3 id="kl-reward">KL 作为 Reward 惩罚（不需要梯度）</h3>
+<p>当 KL 仅作为标量惩罚加入 reward shaping 时，我们只需要准确的<strong>数值估计</strong>，不需要反传梯度。此时应参考前文「<a href="https://xihuai18.github.io/reinforcement-learning/2025/12/01/kl-estimators-zh.html#%E4%BC%B0%E8%AE%A1-kl-%E6%95%B0%E5%80%BC%E6%97%B6%E7%9A%84%E5%81%8F%E5%B7%AE%E4%B8%8E%E6%96%B9%E5%B7%AE">估计 KL 数值时的偏差与方差</a>」中的分析。</p>
+<p><strong>推荐</strong>：</p>
+<ul>
+<li>使用 k1 或 k3（两者对反向 KL 数值均无偏）</li>
+<li>当策略已接近参考策略时，k3 往往更低方差</li>
+<li>覆盖不足或尾部错配明显时，k1 更稳健</li>
+<li>Off-policy 时加重要性权重 <span class="math-inline">\(\frac{q\_\theta}{\mu}\)</span> 即可</li>
+</ul>
+<h3 id="kl-loss">KL 作为 Loss（需要梯度回传）</h3>
+<p>当 KL 作为 loss 的一部分参与反传时，必须考虑梯度的正确性。</p>
+<p>1、<code>On-policy：优化反向 KL</code>（最常见场景）</p>
+<p>目标：控制 actor 不偏离 reference policy。</p>
+<p><strong>正确做法</strong>：使用 k2 作为 loss。</p>
+<p>其梯度期望 <span class="math-inline">\(\mathbb{E}*q\[\nabla k_2] = \nabla*\theta D\_{\mathrm{KL}}(q | p)\)</span> 正是反向 KL 的真梯度。</p>
+<p>2、<code>Off-policy：优化反向 KL</code></p>
+<p>目标：数据来自行为策略 <span class="math-inline">\(\mu\)</span>，仍希望优化反向 KL。</p>
+<p><strong>推荐做法</strong>：使用 <span class="math-inline">\(\dfrac{q\_\theta}{\mu} k_3\)</span> 或 <span class="math-inline">\(\mathrm{sg}\left(\dfrac{q\_\theta}{\mu}\right) k_2\)</span> 作为 loss（两者梯度完全等价）。</p>
+<p><span class="math-inline">\(\mathcal{L} = \dfrac{q\_\theta(x)}{\mu(x)} \cdot \left(\dfrac{p(x)}{q\_\theta(x)} - 1 - \log \dfrac{p(x)}{q\_\theta(x)}\right)\)</span></p>
+<p>或</p>
+<p><span class="math-inline">\(\mathcal{L} = \mathrm{sg}\left(\dfrac{q\_\theta(x)}{\mu(x)}\right) \cdot \dfrac{1}{2}\left(\log \dfrac{p(x)}{q\_\theta(x)}\right)^2\)</span></p>
+<ul>
+<li>梯度无偏</li>
+<li>在 <span class="math-inline">\(q\_\theta \approx p\)</span> 时方差都显著更低</li>
+</ul>
+<p><strong>备选方案</strong>：使用 <span class="math-inline">\(\dfrac{q\_\theta}{\mu} k_1\)</span>（梯度同样无偏，但方差更高）</p>
+<p><strong>避免</strong>：使用 <span class="math-inline">\(\dfrac{q\_\theta}{\mu} k_2\)</span>（权重参与梯度计算）——梯度有偏，不是反向 KL 的正确方向</p>
+<h3 id="_3">核心结论</h3>
+<blockquote>
+<blockquote>
+<p>关于<span class="math-inline">\(k_1,k_2,k_3\)</span> 三种估计器的核心分析，详见<a href="https://xihuai18.github.io/reinforcement-learning/2025/12/01/kl-estimators-zh.html">https://xihuai18.github.io/reinforcement-learning/2025/12/01/kl-estimators-zh.html</a></p>
+</blockquote>
+</blockquote>
+<p>:::warning
+<strong>KL 作为 reward 惩罚（无需梯度，</strong>约束通过 advantage 间接作用于策略<strong>）</strong></p>
+<ul>
+<li>k1 或 k3（均对反向 KL 无偏）；off-policy 时加重要性权重即可</li>
+</ul>
+<p><strong>KL 作为 loss（需要梯度，</strong>约束作为独立梯度项直接作用于策略<strong>）</strong></p>
+<pre><code>- **&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;On-policy&lt;/font&gt;**&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;：优化反向 KL → 用 &lt;/font&gt;`&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;k2&lt;/font&gt;`&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;；优化正向 KL → 用 &lt;/font&gt;`&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;k3&lt;/font&gt;`
+- **&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;Off-policy&lt;/font&gt;**&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;：优化反向 KL → 用&lt;/font&gt;$ \frac{q}{\mu} k_3 $&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt;或 &lt;/font&gt;$ \text{sg}\left(\frac{q}{\mu}\right) k_2 $&lt;font style=&quot;color:rgb(0, 0, 0);&quot;&gt; （两者梯度等价，均为无偏 + 低方差的推荐选择）&lt;/font&gt;
+</code></pre>
+<p>:::</p>
+<h2 id="qa">Q\&amp;A</h2>
+<h3 id="kl_3">为什么分类多用交叉熵，而不是KL散度？</h3>
+<p>答案其实非常简单直接：<strong>在标准的分类任务中，优化交叉熵（Cross Entropy, CE）和优化 KL 散度（KL Divergence）在数学上是完全等价的，但交叉熵计算起来更省事。</strong></p>
+<p>假设：</p>
+<ul>
+<li><span class="math-inline">\(P(x)\)</span>：<strong>真实分布</strong>。在分类任务中，通常是 One-hot 编码（例如 <code><strong>[0, 1, 0]</strong></code>）。</li>
+<li><span class="math-inline">\(Q(x)\)</span>：<strong>预测分布</strong>。模型 Softmax 输出的概率（例如 <code><strong>[0.1, 0.8, 0.1]</strong></code>）。</li>
+</ul>
+<p>交叉熵的公式：</p>
+<p><span class="math-inline">\(H(P,Q)=−∑P(x)log⁡Q(x)\)</span></p>
+<p>KL 散度的公式：</p>
+<p><span class="math-inline">\(D\_{KL}(P||Q)=\sum P(x)\log\frac{P(x)}{Q(x)}\)</span></p>
+<p>利用对数性质 <span class="math-inline">\(log⁡(a/b)=log⁡a−log⁡b\)</span>，拆开变成：</p>
+<p><span class="math-inline">\(D\_{KL}(P||Q)=\underbrace{\sum P(x)\log P(x)}*{\text{真实分布的熵 }H(P)}-\underbrace{\sum P(x)\log Q(x)}*{\text{交叉熵 }H(P,Q)}\)</span></p>
+<p>在监督学习的分类任务中，标签（Label）是给定的，不会变。</p>
+<ul>
+<li>因此，<span class="math-inline">\(H(p)=  ∑P(x)log⁡P(x)\)</span> 是一个<strong>常数（Constant）</strong>。</li>
+</ul>
+<p><strong>这意味着：优化交叉熵，就是在优化 KL 散度。它们的梯度方向和大小完全一模一样。</strong></p>
+<p>:::info
+如果目标分布$ H(p) $是会变化的，那么就不能使用交叉熵，例如</p>
+<ol>
+<li><strong>知识蒸馏（Knowledge Distillation）</strong>：
+   * 这里$ P(x) <span class="math-inline">\(是“老师模型”的输出（软标签，Soft Label），\)</span> Q(x) $是“学生模型”的输出。
+   * 虽然老师的输出通常也是固定的，但在公式表达上，我们更强调“让学生的分布逼近老师的分布”，所以论文中常写 KL Loss（尽管代码实现里可能还是写成交叉熵形式，因为老师固定时两者依然差个常数）。</li>
+<li><strong>强化学习（如 PPO, TRPO）</strong>：
+   * 正如上一个问题讨论的，这里的 P 是“旧策略”，Q__ 是“新策略”。
+   * 随着训练进行，“旧策略”本身就是上一轮的“新策略”，它是不断变化的。我们需要明确知道两个分布差了多少（作为一个具体的数值约束），而不仅仅是求导方向。</li>
+</ol>
+<p>:::</p>
+<h3 id="rlhf-kl-step-reward">为什么 RLHF 中只能用“反向 KL”作为 Step Reward？</h3>
+<p>核心原因可精简为三点：</p>
+<ol>
+<li><strong>xxx</strong></li>
+</ol>
+<p>RL 的采样来自当前策略 <span class="math-inline">\(y \sim \pi\_\theta\)</span>。只有反向 KL 的期望分布同样是 <span class="math-inline">\(\pi\_\theta\)</span>，才能借助自回归链式法则，直接把整条序列的惩罚无偏分解为每个 Token 处的即时奖励 <span class="math-inline">\(-\beta \log \frac{\pi\_\theta(y_t)}{\pi\_{ref}(y_t)}\)</span>。若用前向 KL，采样$ y \sim \pi_{ref} $，在线 RL 强行转换会导致重要性采样权重累乘，方差彻底爆炸。</p>
+<ol start="2">
+<li><strong>零容忍越界（Zero-Forcing 防欺骗）</strong></li>
+</ol>
+<p>反向 KL 具有 Mode-seeking 特性：当 <span class="math-inline">\(\pi\_\theta &gt; 0\)</span> 而 <span class="math-inline">\(\pi\_{ref} \to 0\)</span> 时，惩罚直奔 <span class="math-inline">\(+\infty\)</span>。这能精准狙击乱编、胡话和 Reward Hacking，死锁策略在基座模型的安全表达流形内；反之前向 KL 是 Mode-covering，会强迫模型去覆盖基座的所有平庸表达，无法提炼出高分策略。</p>
+<ol start="3">
+<li><strong>存在玻尔兹曼形式的最优解析解</strong></li>
+</ol>
+<p>在带反向 KL 约束的期望回报极值问题中，利用拉格朗日变分法可直接导出解析解$ \pi^*(y\vert{}x) \propto \pi_{ref}(y\vert{}x) \exp\left(\frac{r(x,y)}{\beta}\right) $。这是后续 DPO 等直接偏好对齐方法得以闭式推导的理论根基。</p>
+<h3 id="opd-reverse-kl">为什么 OPD 必须用 Reverse KL？</h3>
+<p><a href="https://zhuanlan.zhihu.com/p/1996277720846471471">https://zhuanlan.zhihu.com/p/1996277720846471471</a></p>
+<h3 id="rl-kl">为什么 RL 要用“KL 估计量”？</h3>
+<p>一句话总结：RLHF <strong>需要 KL 约束</strong>，是为了压制策略坍塌和 Reward Hacking；而<strong>需要 KL 估计量</strong>，是为了避开遍历数十万全词表 Logits 的显存灾难，用极低的单点采样计算代价，换取对策略分布漂移的有效无偏监控与梯度约束。</p>
+<details class="lake-collapse"><summary id="u4b6f7ad9"><strong><span class="ne-text">为什么会发生“策略坍塌”？</span></strong></summary><ol class="ne-ol"><li id="u5f58b376" data-lake-index-type="0"><span class="ne-text">Reward Hacking：利用 RM 的漏洞（例如无限堆叠感叹号、高频输出特定格式词、车轱辘话重复），以此骗取极高分数。</span></li><li id="u7f873691" data-lake-index-type="0"><span class="ne-text">熵骤降：策略在几次参数更新后，某些高奖励 Token 的概率被过度放大，导致策略分布急剧收缩，完全失去自回归语言模型原有的通用语言理解、逻辑连贯性与多样性，甚至反复陷入死循环。</span></li></ol></details>
+<details class="lake-collapse"><summary id="u3d389db6"><strong><span class="ne-text">为什么不能算真 KL，而必须用“KL 估计量”？</span></strong></summary><p id="u9ee4727a" class="ne-p"><span class="ne-text">理论上，两个离散分布在某个上下文 </span><span id="hZcBJ" class="ne-math"><img referrerpolicy="no-referrer" loading="lazy" src="https://cdn.nlark.com/yuque/__latex/712ecf7894348e92d8779c3ee87eeeb0.svg"></span><span class="ne-text"> 下的真实反向 KL 散度需要遍历整个词表：</span></p><p id="u8a100f81" class="ne-p" style="text-align: center"><span id="cdNtV" class="ne-math"><img referrerpolicy="no-referrer" loading="lazy" src="https://cdn.nlark.com/yuque/__latex/33f0423fc32d69892df9e2215185ba81.svg"></span></p><p id="u245cd0bc" class="ne-p"><span class="ne-text">在大模型中，词表大小 </span><span id="ep88J" class="ne-math"><img referrerpolicy="no-referrer" loading="lazy" src="https://cdn.nlark.com/yuque/__latex/70d0519bd9b95d95893ff374181ed2ed.svg"></span><span class="ne-text"> 通常在 </span><span id="n4fvC" class="ne-math"><img referrerpolicy="no-referrer" loading="lazy" src="https://cdn.nlark.com/yuque/__latex/306460a27dcc5b72d318e78166815765.svg"></span><span class="ne-text">。</span><strong><span class="ne-text">显存与计算瓶颈</span></strong><span class="ne-text">：如果在每个生成 Step 对全词表计算并回传梯度，需要保存整个词表的 Logits，在大批次和长上下文下，显存会瞬间 OOM。因此，训练中必须依赖</span><strong><span class="ne-text">基于单点采样的蒙特卡洛无偏估计量（Sample-based KL Estimator）</span></strong><span class="ne-text">。</span></p></details></article>
+<nav class="pn"><span>← 上一篇：<a href="9ydXFUbKOYcN7ARn.html">Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间</a></span><span><a href="IhEptCoGeY7S9cOv.html">下一篇：GRPO-KL估计-组合实验</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

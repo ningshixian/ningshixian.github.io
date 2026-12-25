@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>MiniMax M系列 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 前沿模型</p>
+<h1 class="title">MiniMax M系列</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-23<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>前沿模型</p>
+<article class="article"><h2 id="_1">摘要</h2>
+<p>MiniMax M系列模型自M1到M3逐代演进，引入了混合专家(MoE)、稀疏注意力和多模态训练等技术，以提升长文本推理、编程和多模态能力。M1采用4560亿参数MoE结构和Lightning Attention支持100万token上下文；M2系列（2300亿参数、10B活跃）通过高效激活参数和强化学习训练实现了卓越的编程与Agent能力；M3进一步扩展到4280亿参数、原生图像/视频输入和1M上下文，使用新型MSA稀疏注意力大幅提升超长上下文效率。各代在编码、工具调用和长上下文任务上均刷新了开源SOTA，但也带来偏见、鲁棒性和算力成本等潜在风险。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1785727755140-8b64d7f7-78fd-4e78-93bf-626b016e4462.png" /></p>
+<h2 id="minimax-text-01">基座：MiniMax-Text-01</h2>
+<blockquote>
+<ul>
+<li><a href="https://filecdn.minimax.chat/_Arxiv_MiniMax_01_Report.pdf">MiniMax-01 技术报告</a></li>
+<li>AI Dance 对 MiniMax 的技术报告分析 ✔  <a href="https://x.com/AI_Whisper_X/status/1879664666240069775">https://x.com/AI_Whisper_X/status/1879664666240069775</a></li>
+<li>MiniMax-01 技术报告深度解读与 DeepSeek-V3 对比 - 知乎✔ <a href="https://zhuanlan.zhihu.com/p/18653363414">https://zhuanlan.zhihu.com/p/18653363414</a></li>
+</ul>
+</blockquote>
+<p>Kimi开创的长上下文赛道的天要被捅破了…</p>
+<p>MiniMax 重磅开源 MiniMax-01 系列模型，包括两个大模型：⽤于⽂本处理的MiniMax-Text-01 和 ⽤于多模态理解任务的MiniMax-VL-01。<strong>重点说说 MiniMax-Text-01 吧，要点：</strong></p>
+<ol>
+<li>这是一个<mark>开源MoE模型</mark>，可以<mark>支持超长上下文</mark>，并且在benchmark上可以和最顶尖的闭源模型PK（GPT-4o 和 Claude-3.5-Sonnet 等）。</li>
+<li>提出 <mark>lightning attention</mark>。在技术上，这是第一次在大规模模型训练中成功应用linear attention，这个需要团队在算法设计和工程优化的扎实工作。需要从模型架构，数据，和训练(computaion)上下功夫。</li>
+<li>总参数量456B，激活参数量45.9B，32个expert（作为对比，刚刚发布的 DeepSeek V3 这两个数字分别是671B和37B，1+256）。这个设定，使得模型可以在一个8卡的服务器上部署(8bit weight only，需要fp8或int8)，并且<mark>支持到1M token 长度的训练，以及 4M token 长度的推理</mark> ！！！</li>
+</ol>
+<h3 id="_2">核心卖点：超长上下文！</h3>
+<p>这次是真的是超长……MiniMax-Text-01训练的时候达到 <strong>1M token</strong> 的上下文长度，并且（在合理的成本下）最多可以外推到 <strong>4M</strong>。是的，你没看错是是四百万的上下文长度。。。现有的语言模型和视觉语言模型的上下文窗口通常限制在 32K 到 256K token 之间，MiniMax这次比GPT-4o 和 Claude-3.5-Sonnet 要长 20-32 倍（DeepSeek-V3 为128K）。\
+<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745378589312-bae4ab95-7cf5-421d-986f-fb7a9883f460.png" /></p>
+<h3 id="lightning-attention">技术基石：<a href="../../posts/llm/azTU1s6MzcSvCV40.html">Lightning Attention</a></h3>
+<p>原因：Transformer 架构中的自注意力机制的计算复杂度与序列长度呈平方关系O(n²)，这导致在处理长上下文输入/出时，计算开销会随着序列长度的增加而急剧上升。</p>
+<p><u>Linear Attention 去掉 Softmax</u>，得到$ QK^T V <span class="math-inline">\(，由于矩阵乘法满足结合律，可以改变计算顺序：\)</span> Q(K^T V) <span class="math-inline">\(，这样算法复杂度降低从\)</span> O(n²) <div class="math-display">\[到\]</div> O(n) $。但由于累积求和(cumsum)操作的限制，现行注意力的循环训练并行度很差</p>
+<p>Lightning Attention 借鉴 flash attention 的思路进一步解决：将整个序列划分成多个固定大小的 <strong>Chunk</strong>。<strong>Chunk 内</strong>：采用 Linear Attention 并行计算； <strong>Chunk 间</strong>：只维护 Chunk 级别的状态更新。 大大提升了 GPU 利用效果和并行度。</p>
+<h3 id="_3">模型架构</h3>
+<p>下图是huggingface上的描述和论文截图，基本概括了模型结构，比较特别的就是：每 8 个 block 中有 7 个使用 Lightning Attention，1 个使用 Softmax Attention。\
+<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745378867766-3a59d5d7-0aed-4639-8eb2-5879ddd68374.png" /><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745378868233-cd79b1b3-4617-404d-a5ae-153a4c295f55.png" /></p>
+<h3 id="_4">长上下文训练策略</h3>
+<ul>
+<li>数据方面：他们构建了一个高质量、多样化的预训练数据集，并采用了一套复杂的数据实验范式来验证数据质量和配比。</li>
+<li>在训练策略上，MiniMax-01 采用 <mark>数据打包 (data-packing) 技术</mark>，将不同长度的样本连接在一起，以减少计算浪费。</li>
+<li>为了有效处理长上下文，MiniMax-01 采用 <mark>多阶段训练方法</mark>，逐步将上下文窗口扩展到 100 万 token，并最终在推理阶段外推到 400 万 token。</li>
+<li>第一阶段：短上下文训练，序列长度限制在 8,192 token。</li>
+<li>第二阶段：扩展上下文训练，序列长度扩展到 1,032,192 token，并加入 50% 的长上下文提示。</li>
+<li>第三阶段：短上下文偏好优化，序列长度恢复到 8192 token，并使用直接偏好优化 (DPO) 进行微调。</li>
+<li>第四阶段：长上下文偏好优化，序列长度保持在 1032192 token，并使用 DPO 进行微调。</li>
+<li>第五阶段：在线强化学习，序列长度保持在 8192 token。\
+    实施多阶段训练方法，以增强模型处理长文本的能力，同时保持短文本的性能。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745378914122-3c24a7cc-a958-4a03-bb89-e349ef3b24e8.png" /></p>
+<h3 id="moe">MoE 中的负载均衡</h3>
+<ul>
+<li>在 MoE 架构中，如何将 token 均匀地分配给各个 expert 是一个关键问题。如果某些 expert 处理的 token 过多，而另一些 expert 处理的 token 过少，就会导致负载不均衡，影响训练效率。</li>
+<li>为了解决这个问题，MiniMax 提出了一种全局路由（global router）策略。他们会在每个 expert 并行组内进行一次 all-gather 操作，同步各个 expert 的负载情况，然后根据全局的负载信息来重新分配 token，从而实现更好的负载均衡。</li>
+</ul>
+<h3 id="_5">高效的训练和推理框架</h3>
+<p>总之就是为了让长文本训练和推理可行和更高效。</p>
+<ul>
+<li><strong>训练框架优化：</strong></li>
+<li>针对闪电注意力和 MoE 架构，MiniMax-01 重新设计了训练框架，采用专家张量并行 (ETP) 和 专家数据并行 (EDP) 来实现 MoE 的全对全通信，以最小化GPU间通信开销。</li>
+<li>为了支持无限扩展的上下文窗口，MiniMax-01 设计了 变长环注意力 (Varlen Ring Attention)，以减少计算冗余，并改进了 线性注意力序列并行 (LASP) 算法，以充分利用设备的并行能力。</li>
+<li>此外，MiniMax-01 还实现了针对闪电注意力推理的 CUDA 内核优化，实现了超过 75% 的模型浮点运算利用率 (MFU)。</li>
+<li>**推理框架优化：\
+  **<strong>为了提高推理效率，MiniMax-01 采用了以下策略：</strong></li>
+<li>批量内核融合：将多个内存密集型内核融合，并扩展支持所有批量输入，减少中间结果存储和内存访问操作。</li>
+<li>分离的预填充和解码执行：将长度为 1 的 token 与长度大于 1 的 token 分开处理，并使用不同的 CUDA 流进行调度，以提高计算效率。</li>
+<li>多级填充：根据输入序列长度动态选择计算规模，以最小化填充开销。</li>
+<li>跨步批量矩阵乘法扩展：利用 NVIDIA cuBLAS 库中的优化函数，并集成张量内存加速器 (TMA) 的异步操作，以提高计算效率。</li>
+</ul>
+<h3 id="_6">基准测试</h3>
+<ul>
+<li>在 MMLU、MMLU-Pro、SimpleQA、C-SimpleQA、IFEval、GPQA、DROP、GSM8k、MATH、HumanEval 和 MBPP Plus 等核心学术基准测试中，MiniMax-Text-01 表现出卓越的性能。</li>
+<li>在 MR-NIAH、Ruler 和 LongBench-V2 等长文本基准测试中，MiniMax-Text-01 表现出强大的长文本检索和理解能力。</li>
+<li>在 MTOB 基准测试中，MiniMax-Text-01 展示了强大的上下文学习能力。</li>
+<li>在内部基准测试中，MiniMax-Text-01 在通用助手、知识问答、创意写作和长文本处理方面表现出卓越的性能。\
+  <img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745378961237-9e5f9330-7c0f-43e4-af2f-937431a1c8b1.png" /></li>
+</ul>
+<h3 id="minimax-01-deepseek-v3">MiniMax-01 与 DeepSeek-V3 对比</h3>
+<p>MiniMax-01 和 DeepSeek-V3 都是致力于突破现有 LLM 性能瓶颈的创新模型，各有侧重：</p>
+<ul>
+<li>MiniMax-01 更注重长上下文处理能力，其线性注意力机制和混合架构使其在处理超长序列时更具优势。</li>
+<li>DeepSeek-V3 则在保持高效训练和推理的同时，在数学和编码任务上表现出色，并且在长上下文理解方面也展现出强大的能力。</li>
+</ul>
+<p>两者都采用了 MoE 架构和先进的训练策略，在提升模型性能的同时，也考虑了训练成本和效率。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">方面</th>
+<th style="text-align: left;">MiniMax-01</th>
+<th style="text-align: left;">DeepSeek-V3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">模型架构</td>
+<td style="text-align: left;">基于线性注意力机制，采用混合架构 (Hybrid-Lightning)，并集成了 MoE 架构。</td>
+<td style="text-align: left;">基于 Transformer 架构，采用 MLA 和 <a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=DeepSeekMoE\&amp;zhida_source=entity">DeepSeekMoE</a><br/> 架构，并引入了辅助损失无关的<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=2\&amp;q=%E8%B4%9F%E8%BD%BD%E5%9D%87%E8%A1%A1\&amp;zhida_source=entity">负载均衡</a><br/>策略。</td>
+</tr>
+<tr>
+<td style="text-align: left;">参数规模</td>
+<td style="text-align: left;">4560 亿总参数，459 亿激活参数。</td>
+<td style="text-align: left;">6710 亿总参数，370 亿激活参数。</td>
+</tr>
+<tr>
+<td style="text-align: left;">训练数据</td>
+<td style="text-align: left;">14.8 万亿 token，涵盖学术文献、书籍、网络内容和编程代码等。</td>
+<td style="text-align: left;">14.8 万亿 token，涵盖高质量、多样化的文本数据，并优化了数学和编程样本的比例。</td>
+</tr>
+<tr>
+<td style="text-align: left;">训练策略</td>
+<td style="text-align: left;">采用三阶段训练方法，将上下文窗口扩展到 100 万 token，并最终外推到 400 万 token。</td>
+<td style="text-align: left;">采用两阶段上下文扩展训练，将上下文窗口从 4K 扩展到 32K，再扩展到 128K。</td>
+</tr>
+<tr>
+<td style="text-align: left;">训练成本</td>
+<td style="text-align: left;">未明确说明，但强调其训练效率高。</td>
+<td style="text-align: left;">278.8 万个 H800 GPU 小时，总成本约为 557.6 万美元。</td>
+</tr>
+<tr>
+<td style="text-align: left;">多模态能力</td>
+<td style="text-align: left;">MiniMax-VL-01 通过集成图像<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=%E7%BC%96%E7%A0%81%E5%99%A8\&amp;zhida_source=entity">编码器</a><br/>和图像适配器，扩展了模型的多模态理解能力。</td>
+<td style="text-align: left;">未提及多模态能力。</td>
+</tr>
+<tr>
+<td style="text-align: left;">性能表现</td>
+<td style="text-align: left;">在长上下文处理方面表现出色，在 <a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=Ruler\&amp;zhida_source=entity">Ruler</a><br/> 和 LongBench-V2 等长上下文基准测试中表现优异。</td>
+<td style="text-align: left;">在大多数<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=2\&amp;q=%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95\&amp;zhida_source=entity">基准测试</a><br/>中表现优异，尤其是在数学和编码任务上。在长上下文理解任务中，<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=4\&amp;q=DeepSeek-V3\&amp;zhida_source=entity">DeepSeek-V3</a><br/> 也展现出强大的能力，例如在 FRAMES 和 LongBench v2 上表现优异。</td>
+</tr>
+<tr>
+<td style="text-align: left;">优势</td>
+<td style="text-align: left;">- 线性注意力机制和混合架构使其在处理超长上下文时更具优势。   - MoE 架构和<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=2\&amp;q=%E5%85%A8%E5%B1%80%E8%B7%AF%E7%94%B1\&amp;zhida_source=entity">全局路由</a><br/>策略提高了训练效率。   - 变长环注意力和改进的 LASP 算法进一步提升了长上下文处理能力。</td>
+<td style="text-align: left;">- MLA 和 DeepSeekMoE 架构在保证高效训练和推理的同时，实现了强大的性能。   - 辅助损失无关的负载均衡策略和多 token 预测训练目标提升了模型性能。   - FP8 <a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=%E6%B7%B7%E5%90%88%E7%B2%BE%E5%BA%A6%E8%AE%AD%E7%BB%83\&amp;zhida_source=entity">混合精度训练</a><br/>框架降低了训练成本。</td>
+</tr>
+<tr>
+<td style="text-align: left;">局限性</td>
+<td style="text-align: left;">- 混合架构中仍保留部分 softmax 注意力层，可能影响长上下文处理效率。   - 复杂编程任务的性能有待提升。   - 缺乏对长<a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=%E4%B8%8A%E4%B8%8B%E6%96%87%E6%A3%80%E7%B4%A2\&amp;zhida_source=entity">上下文检索</a><br/>和推理能力的更深入评估。</td>
+<td style="text-align: left;">- 推荐的部署单元较大，可能对小型团队造成负担。   - <a href="https://zhida.zhihu.com/search?content_id=252753039\&amp;content_type=Article\&amp;match_order=1\&amp;q=%E6%8E%A8%E7%90%86%E9%80%9F%E5%BA%A6\&amp;zhida_source=entity">推理速度</a><br/>仍有提升空间。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="m1">M1</h2>
+<p><strong>M1 是基于 Text-01 继续训练出来的推理模型</strong>，两者关系类似于：<strong>DeepSeek V3 → DeepSeek R1</strong></p>
+<p>MiniMax M1是全球首个开源大规模混合专家(MoE)推理模型，拥有4560亿总参数（每token激活45.9B）。它原生支持100万Token超长上下文，并采用自创的<code><strong>Lightning Attention</strong></code>机制来显著降低超长序列推理的计算复杂度。M1在预训练基础上通过大规模强化学习(RL)进一步优化（包含数学推理和软件工程等任务），并提出了<code><strong>CISPO</strong></code>算法，通过裁剪重要性采样权重加速RL收敛。在17项主流基准测试中，M1-80K版本在长上下文理解、编程和工具使用等复杂场景表现优异，超过其他开源模型，并在部分任务上接近甚至超越闭源领先模型。举例而言，M1-80K在面向软件工程的SWE-Bench上得分56.0%，仅略低于DeepSeek-R1的57.6%，但其在百万级上下文任务中表现全球第二。</p>
+<blockquote>
+<p>M1 激进押注，采用7:1的混合架构（7个线性注意力层+1个Softmax层）</p>
+</blockquote>
+<h2 id="m2">M2系列<strong>（全面回归）</strong></h2>
+<blockquote>
+<p>比较有意思的一点：</p>
+<ul>
+<li>M2**全面回归<strong>，放弃混合架构，改为</strong>纯全注意力**。</li>
+<li><strong>M2.5</strong>：基于M2引入<strong>稀疏MoE</strong>优化，保留全注意力</li>
+<li><strong>M3</strong>：彻底告别线性注意力，全面转向<strong>稀疏Softmax注意力（MSA）</strong></li>
+</ul>
+</blockquote>
+<h3 id="21-m2-202510">2.1 M2 (2025年10月)</h3>
+<p>MiniMax M2针对高效编码和Agent工作流设计，是一个62层的解码器Transformer MoE模型，总参数229.9B，每token激活仅9.8B。它使用<strong>全注意力(GQA)机制（48个查询头×8个键值头）和256个细粒度专家（每token激活8个专家），在192K上下文长度内训练。M2通过在29.2万亿token文本数据上进行自监督预训练（含多Token预测模块），并结合Forge</strong>等Agent化强化学习系统构建了大规模可执行环境训练管道。这种“小激活”(10B)设计大幅降低了推理计算量，使M2在保持强大智能的同时具备优异的部署效率。发布时，M2在代码生成和复杂工具调用任务中表现强劲，成本仅为Claude Sonnet的8%，推理速度接近其两倍。其API提供多达197K上下文（40K+100K输出）支持，进一步降低部署成本。</p>
+<h3 id="22-m25-20262">2.2 M2.5 (2026年2月)</h3>
+<p>随后发布的M2.5系列（2026年2月）继续以M2为架构基础，通过大规模RL在数十万真实复杂环境中训练。M2.5仍为<strong>230B/10B</strong> MoE模型，主要创新在于优化任务分解和推理效率：在代理链规划任务中，其完成SWE-Bench测试速度比M2.1快37%。M2.5在编程评测上大幅提升，对多语言编码表现尤为突出，在升级后的VIBE-Pro基准上已与Claude Opus 4.5不相上下；在SWE-Bench、BrowseComp等任务上刷新开源SOTA，甚至在多分辨率检索任务中领先于Claude 4.6。此外，M2.5显著降低了使用成本：每秒100 token推理一小时仅需$1；在每秒50 token时仅$0.30。这些提升得益于扩展的RL训练数据管线和更高效的推理优化（如多Token预测等），使M2.5在性能和经济性上双双创新高。</p>
+<blockquote>
+<p>稍早发布的 GLM-5 和 Kimi K2.5 是流行的开源权重模型，但根据 OpenRouter 的统计数据，它们与于 2 月 12 日发布的 MiniMax M2.5 相比显得黯然失色。</p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/jpeg/8420697/1772247769874-34f22c0b-a697-4ef2-8c9c-c96ac59381d5.jpeg" /></p>
+<h3 id="23-m27-20263">2.3 M2.7 (2026年3月)</h3>
+<p>MiniMax M2.7进一步基于M2.5迭代，是首个深度参与自身进化的模型版本。其总体架构仍为230B MoE，主要创新在于<strong>模型自我迭代</strong>和更加丰富的训练管道：团队让M2.7在训练过程中自动构建和优化任务技能包（Agent Team），自我调试训练流程，部分实现了闭环的“训练-评估-优化”自动迭代。M2.7在软件工程场景获得更强能力：在SWE-Pro基准上得分56.22%，接近当前最佳模型水平；在VIBE-Pro（完整项目交付）得分55.6%；Terminal Bench 2得分57.0%。Office办公任务上也有显著进步，例如保持97%的技能正确率并在40余种复杂技能上表现稳定。总体而言，M2.7通过更深层次的强化学习和自演化策略，在编码、深度搜索与Office自动化等领域进一步缩小了与闭源旗舰的差距（如SWE-Multilingual从M2.5的+52.7提升到M2.7的+56.2）。</p>
+<h2 id="m3">M3</h2>
+<p>MiniMax M3（2026年6月发布）是<u>集成编码、代理和多模态</u>三大前沿能力的首个开源旗舰模型。M3规模达4280B 参数（每token激活23B），并从训练伊始即<strong>原生多模态</strong>地融合了文本、图像和视频数据。其核心创新是提出了<code><strong>MSA (MiniMax Sparse Attention)</strong></code>稀疏注意力架构，使得模型在1,000,000上下文窗口内的计算复杂度大幅降低：与M2相比，M3在1M上下文下预填和生成分别加速9倍和15倍，单token计算仅为原来1/20。</p>
+<p>在实际能力上，M3在代码与代理基准上达到业界前沿水平：SWE-Bench Pro得分59.0%，Terminal Bench 2.1得66.0%，KernelBench Hard得28.8%，MCP Atlas（多轮协作）得74.2%。更重要的是，M3具备自主执行复杂任务的能力：内部测试中，M3在12小时内“自主复现”了ICLR2025优秀论文的全部实验（18次代码提交、23幅图表），并在无外部帮助下完成了12小时的FP8矩阵乘核优化，峰值性能提升9.4倍。MiniMax Code作为配套Agent工具，可完全调用M3的长上下文和多模态能力，在实际办公场景中实现跨程序自动化操作。</p>
+<h2 id="_7">技术演进与创新对比</h2>
+<ul>
+<li><strong>架构与规模</strong>：M1→M2时模型参数从456B降至230B，活跃参数从45.9B降至≈10B，通过MoE精细化设计大幅降低了推理计算量。M2系列均采用全注意力机制（GQA）和多Token预测以加速推理；而M3将参数量增至428B，采用MSA稀疏注意力应对1M上下文。</li>
+<li><strong>训练方法</strong>：M1/M2/M3均在自监督预训练基础上广泛采用强化学习。M1引入CISPO算法加速RL收敛；M2系列构建了以可执行环境为基础的Agent数据管道和Forge系统，提高了长序列RL的稳定性和效率；M2.7更进一步让模型参与自身的训练和评估循环。M3在多模态训练时采用穿插混合数据方式，以实现更深层的语义对齐。</li>
+<li><strong>上下文能力</strong>：M1和M3均实现了百万级上下文，其中M1依靠Lightning Attention在不增加硬件成本的情况下扩展上下文；M3通过MSA彻底避免了全注意力的二次增长，使1M上下文下的计算开销仅为原来的1/20。M2系列上下文规模相对较小（≈192K），侧重效率与核心任务。</li>
+<li><strong>多模态支持</strong>：M3首次从训练起即支持图像和视频输入，与文本语义空间深度融合；此前版本则仅处理文本（M1/M2无视觉输入）。多模态训练使M3具备视觉理解与跨模态生成能力。</li>
+<li><strong>性能与部署</strong>：每代技术创新均带来性能飞跃：如M1使长文本和工具任务性能领先开源界；M2系列显著提升了编程和Agent基准表现；M3则达到了编码与Agent的前沿水平。同时，MoE架构和注意力优化降低了部署成本（如M1强化训练仅$53.5万即可完成；M2和M3在推理时均可启用混合精度和量化以进一步节省资源）。每个创新点（混合专家、CISPO、GQA/MTP、MSA、自我迭代等）都是针对特定挑战的解决方案，综合提升了模型的推理速度、泛化能力和多模态适应性。</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="L734HXGYsaOBeyA4.html">Kimi K系列</a></span><span><a href="B-2W16qX1Ax69gng.html">下一篇：DeepSeek V系列🔥</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
