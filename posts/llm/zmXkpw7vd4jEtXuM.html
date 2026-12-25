@@ -131,7 +131,7 @@ $</p>
 </ol>
 <p><strong>第三类：排列语言模型（PLM）</strong></p>
 <hr />
-<p>为了能够结合自回归LM和DAE LM两者的优点，XLNet 提出了排序语言模型 Permuted Language Model(PLM)。对于一个长度为 T 序列 x，共有 <span class="math-inline">\(T!\)</span> 种不同的方式进行 AR 分解，随机选择一部分作为模型预训练的输入，如果模型共享不同分解顺序的参数，那么模型就能学习到两侧所有位置的信息。令 <span class="math-inline">\(Z_T\)</span> 为长度为 T 的索引序列 <span class="math-inline">\(\[1,2,…,T]\)</span> 的所有可能排列，<span class="math-inline">\(z_t\)</span> 和 <span class="math-inline">\(z\_{\&lt;t}\)</span> 分别表示一个排列 <span class="math-inline">\(z∈Z_T\)</span> 第 t 个和前 t−1 个元素。则排列语言模型的优化目标为：</p>
+<p>为了能够结合自回归LM和DAE LM两者的优点，XLNet 提出了排序语言模型 Permuted Language Model(PLM)。对于一个长度为 T 序列 x，共有 <span class="math-inline">\(T!\)</span> 种不同的方式进行 AR 分解，随机选择一部分作为模型预训练的输入，如果模型共享不同分解顺序的参数，那么模型就能学习到两侧所有位置的信息。令 <span class="math-inline">\(Z_T\)</span> 为长度为 T 的索引序列 <span class="math-inline">\([1,2,…,T]\)</span> 的所有可能排列，<span class="math-inline">\(z_t\)</span> 和 <span class="math-inline">\(z\_{\&lt;t}\)</span> 分别表示一个排列 <span class="math-inline">\(z∈Z_T\)</span> 第 t 个和前 t−1 个元素。则排列语言模型的优化目标为：</p>
 <p>$ \max_{\theta} \quad \mathbb{E}<em>{\mathbf{z} \sim \mathcal{Z}</em>{T}}\left[\sum_{t=1}^{T} \log p_{\theta}\left(x_{z_{t}} | \mathbf{x}<em>{\mathbf{z}</em>{\&lt;t}}\right)\right]
 $</p>
 <hr />

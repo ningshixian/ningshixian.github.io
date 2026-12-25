@@ -302,7 +302,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><strong>MOPD 工作机制</strong></p>
 <p>MOPD 可以解决“多阶段训练灾难性遗忘”与“多领域能力拉扯”，其核心机制：</p>
 <p>在多阶段 RL 结束后，以早期各阶段（SFT、Reasoning RL、Agentic RL、General RL）表现最优的 Checkpoint 作为“教师模型（Teachers）”。训练时，让学生在各领域的混合 Prompt 上<strong>按自身当前策略自采样 Rollout</strong>，再由对应领域的教师模型<strong>逐 Token 反向 KL 监督。</strong></p>
-<p><span class="math-inline">\(L\_{\mathrm{MOPD}, t} = E\_{y～π_θ} \left\[ D\_{KL} (\pi\_\theta || \pi\_{\mathrm{teacher}} ) \right] + λ · L\_{verifiable}\)</span></p>
+<p><span class="math-inline">\(L\_{\mathrm{MOPD}, t} = E\_{y～π_θ} \left[ D\_{KL} (\pi\_\theta || \pi\_{\mathrm{teacher}} ) \right] + λ · L\_{verifiable}\)</span></p>
 <p>为什么有效：传统离策略 KD/SFT 在固定教师语料上最小化前向 KL，存在严重曝光偏差（累积误差$ O(T²) <span class="math-inline">\(）；MOPD 让学生在自己真正走到的前缀状态上接受对应领域专家教师\)</span> π_{T_k}  <span class="math-inline">\(的稠密反向 KL（Mode-Seeking）打分，将误差降至\)</span> O(T) $，且每次只需采样 1 条轨迹，成本远低于多组采样 GRPO。</p>
 <p><mark></mark></p>
 <p><strong><mark>工程落地的两条铁律</mark></strong></p>

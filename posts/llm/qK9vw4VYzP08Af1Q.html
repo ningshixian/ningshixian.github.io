@@ -53,7 +53,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><a href="https://www.yuque.com/ningshixian/pz2e1w/sv27ug?singleDoc#DwZKz">信息量、熵、交叉熵、相对熵（KL散度）</a></p>
 <p><a href="../../posts/llm/Y1fB4MTFh42ihGRR.html">KL estimators in RL</a> 看这个</p>
 </blockquote>
-<p><strong><mark>正向 KL（Forward KL）</mark></strong>： <span class="math-inline">\(D\_{\mathrm{KL}}(\pi\_{\text{T}} | \pi\_{\theta}) = \mathbb{E}*{x \sim \pi*{\text{T}}}\left\[\log \frac{\pi\_{\text{T}}}{\pi\_{\theta}}\right]\)</span></p>
+<p><strong><mark>正向 KL（Forward KL）</mark></strong>： <span class="math-inline">\(D\_{\mathrm{KL}}(\pi\_{\text{T}} | \pi\_{\theta}) = \mathbb{E}*{x \sim \pi*{\text{T}}}\left[\log \frac{\pi\_{\text{T}}}{\pi\_{\theta}}\right]\)</span></p>
 <ul>
 <li>采样主体：从教师模型采样轨迹（<span class="math-inline">\(x \sim p\)</span>），学生向老师学习（<span class="math-inline">\(p | q\_\theta\)</span>）。</li>
 <li>惩罚机制：若 <span class="math-inline">\(p(x) &gt; 0\)</span> 但 <span class="math-inline">\(q\_\theta(x) \to 0\)</span>，则比值 <span class="math-inline">\(\to \infty\)</span>，导致惩罚爆炸</li>
@@ -74,7 +74,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </tr>
 </tbody>
 </table></div>
-<p><strong><mark>反向 KL（Reverse KL）</mark></strong>： <span class="math-inline">\(D\_{\mathrm{KL}}(\pi\_{\theta} | \pi\_{\text{T}}) = \mathbb{E}*{x \sim \pi*{\theta}}\left\[\log \frac{\pi\_{\theta}}{\pi\_{\text{T}}}\right]\)</span></p>
+<p><strong><mark>反向 KL（Reverse KL）</mark></strong>： <span class="math-inline">\(D\_{\mathrm{KL}}(\pi\_{\theta} | \pi\_{\text{T}}) = \mathbb{E}*{x \sim \pi*{\theta}}\left[\log \frac{\pi\_{\theta}}{\pi\_{\text{T}}}\right]\)</span></p>
 <ul>
 <li>采样主体：从学生模型采样轨迹（<span class="math-inline">\(x \sim \pi\_\theta\)</span>），老师给学生打分（<span class="math-inline">\(\pi\_{\theta} | \pi\_{\text{T}}\)</span>）。</li>
 <li>惩罚机制：若 <span class="math-inline">\(q\_\theta(x) &gt; 0\)</span> 但 <span class="math-inline">\(p(x) \to 0\)</span>，则比值 <span class="math-inline">\(\to \infty\)</span>，导致惩罚爆炸</li>
@@ -287,8 +287,8 @@ advantages = teacher_logps - student_logps  # shape: [G, seq_len]
 </tr>
 <tr>
 <td><strong>显存与通信</strong></td>
-<td>极高，需要保留/传输 <span class="math-inline">\(\[B, T, \vert{}\mathcal{V}\vert{}]\)</span> 张量或大核融合</td>
-<td>极低，传输张量仅为 <span class="math-inline">\(\[B, T]\)</span> 的一维标量</td>
+<td>极高，需要保留/传输 <span class="math-inline">\([B, T, \vert{}\mathcal{V}\vert{}]\)</span> 张量或大核融合</td>
+<td>极低，传输张量仅为 <span class="math-inline">\([B, T]\)</span> 的一维标量</td>
 </tr>
 <tr>
 <td><strong>优化稳定性</strong></td>
@@ -306,7 +306,7 @@ advantages = teacher_logps - student_logps  # shape: [G, seq_len]
 <p><strong>纯蒸馏路线</strong>（GLM-5、DeepSeek V4）：OPD 阶段只使用 KL 散度作为信号，完全不叠加 outcome reward。</p>
 <p>GLM-5 的逻辑是：OPD 是最终收尾阶段，目标纯粹是 " 恢复能力 "，不需要再探索新的行为空间，只需高效对齐前序 RL checkpoint。DeepSeek V4 则是用 OPD 完全替代了 V3.2 中的 mixed RL 阶段，整个统一化过程只有 KL 信号驱动。</p>
 <p><strong>OPD + ORM 混合路线</strong>（MiMo MOPD，Section 4.4，Eq. 9）：</p>
-<p><span class="math-inline">\(\hat{A}*{\mathrm{MOPD}, t} = \mathrm{sg}\left\[ \log \frac{\pi*{\mathrm{teacher}}(y_t \mid x, y\_{\&lt;t})}{\pi\_\theta(y_t \mid x, y\_{\&lt;t})} \right] + \alpha \cdot \hat{A}\_{\mathrm{ORM}}\)</span></p>
+<p><span class="math-inline">\(\hat{A}*{\mathrm{MOPD}, t} = \mathrm{sg}\left[ \log \frac{\pi*{\mathrm{teacher}}(y_t \mid x, y\_{\&lt;t})}{\pi\_\theta(y_t \mid x, y\_{\&lt;t})} \right] + \alpha \cdot \hat{A}\_{\mathrm{ORM}}\)</span></p>
 <p>KL 项提供 token 级别的 dense 局部信号，ORM（Outcome Reward Model）项提供序列级别的 sparse 全局信号，二者通过系数 α 调和。</p>
 <h3 id="checkpoint-vs">教师选取策略：同架构 checkpoint vs 异构多专家</h3>
 <ol>

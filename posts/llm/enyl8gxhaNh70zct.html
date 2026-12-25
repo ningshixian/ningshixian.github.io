@@ -116,24 +116,24 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>PPO的最终优化目标是一个复合函数，由三个核心部分组成：策略损失（Clipped Surrogate Objective）、价值损失（Value Function Loss）和熵奖励（Entropy Bonus）。</p>
 <p><strong>1.2.1. 策略损失（截断代理目标）</strong></p>
 <p>这是PPO算法的核心，旨在在不进行过大策略更新的前提下最大化优势函数（Advantage Function）。其数学表达式为：</p>
-<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min(r_t(\theta) \hat{A}\_t, \text{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}\_t) \right]\)</span></p>
+<p><span class="math-inline">\(L^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left[ \min(r_t(\theta) \hat{A}\_t, \text{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}\_t) \right]\)</span></p>
 <p>这里我们对每个组成部分进行详细解释：</p>
 <ul>
-<li><span class="math-inline">\(\mathbb{E}\[...]\)</span> 表示期望，即一个批次（batch）的样本上取经验平均。</li>
+<li><span class="math-inline">\(\mathbb{E}[...]\)</span> 表示期望，即一个批次（batch）的样本上取经验平均。</li>
 <li><span class="math-inline">\(r_t(\theta)\)</span> 是重要性采样比率（importance ratio），定义为新策略<span class="math-inline">\(\pi\_{\theta}\)</span>和旧策略<span class="math-inline">\(\pi\_{\theta\_{old}}\)</span>（即进行梯度更新前的策略）在时间步 t 对动作<span class="math-inline">\(a_t\)</span>的概率之比.</li>
 </ul>
 <p><span class="math-inline">\(r_t(\theta)=\frac{ \pi\_{\theta}(a\_{t} \mid s\_{t}) }{\pi\_{\theta\_{old}}(a\_{t}\mid s\_{t}) }\)</span> </p>
 <p>这个比率衡量了策略更新的幅度。如果<span class="math-inline">\(r_t(\theta)&gt;1\)</span>，说明新策略更倾向于生成这个token；反之则更不倾向。</p>
 <ul>
 <li><span class="math-inline">\(A_t\)</span>是在时间步 t 的优势估计。它衡量了在状态<span class="math-inline">\(s_t\)</span>下采取动作<span class="math-inline">\(a_t\)</span>相对于平均水平的好坏程度。一个正的优势值意味着这个动作比预期的要好，反之则差。</li>
-<li><span class="math-inline">\(clip(ratio, 1-\epsilon, 1+\epsilon)\)</span> 是截断函数。它将比率 r 限制在<span class="math-inline">\(\[1-\epsilon, 1+\epsilon]\)</span>的区间内（<span class="math-inline">\(\epsilon\)</span>通常为0.2）。<strong>clip 方法实际上是通过设置上界**** <strong><span class="math-inline">\(1+\epsilon\)</span></strong>（适用于 A &gt; 0）和下界</strong> <span class="math-inline">\(1-\epsilon\)</span><strong>（适用于 A &lt; 0）防止过度更新；</strong></li>
+<li><span class="math-inline">\(clip(ratio, 1-\epsilon, 1+\epsilon)\)</span> 是截断函数。它将比率 r 限制在<span class="math-inline">\([1-\epsilon, 1+\epsilon]\)</span>的区间内（<span class="math-inline">\(\epsilon\)</span>通常为0.2）。<strong>clip 方法实际上是通过设置上界**** <strong><span class="math-inline">\(1+\epsilon\)</span></strong>（适用于 A &gt; 0）和下界</strong> <span class="math-inline">\(1-\epsilon\)</span><strong>（适用于 A &lt; 0）防止过度更新；</strong></li>
 <li><span class="math-inline">\(min(...)\)</span>操作是PPO的关键，目的是采取最保守的更新<strong>，增强模型训练的稳定性。</strong></li>
 <li>当优势<span class="math-inline">\(A_t&gt;0\)</span>时，目标函数变为<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1766562548333-318926d0-ace8-475f-9e14-cc419c8ac774.png" />。这意味着即使 r 变得非常大，对目标函数的贡献也被限制在 ，从而防止策略为了获得高奖励而进行过于激进的更新。</li>
 <li>当优势<span class="math-inline">\(A_t&lt;0\)</span>时，目标函数变为<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1766562640399-4fc9af4a-382f-4092-8f5e-d66964f6a869.png" />（因为<span class="math-inline">\(A_t\)</span>是负数，所以min变成了max）。这防止了策略为了避免惩罚而过度降低某个动作的概率。</li>
 </ul>
 <p><strong>1.2.2. 价值函数损失 (LVF)</strong></p>
 <p>PPO通常与一个评论家（critic）网络（即价值函数<span class="math-inline">\(V\_\psi(s_t)\)</span>）一起训练，该网络的目标是准确估计在给定状态<span class="math-inline">\(s_t\)</span>下未来奖励的总和。价值函数的主要作用是作为基线（baseline）来计算优势<span class="math-inline">\(A_t\)</span>，从而显著降低策略梯度的方差。价值函数的损失通常是一个简单的均方误差（MSE）：</p>
-<p><span class="math-inline">\(L^{\mathrm{VF}}(\psi)=\hat{\mathbb{E}}*t\left\[(V*\psi(s_t)-V_t^{\mathrm{target}})^2\right]\)</span></p>
+<p><span class="math-inline">\(L^{\mathrm{VF}}(\psi)=\hat{\mathbb{E}}*t\left[(V*\psi(s_t)-V_t^{\mathrm{target}})^2\right]\)</span></p>
 <p>其中，<span class="math-inline">\(V_t^{\mathrm{target}}\)</span>是回报 Return 的蒙特卡洛估计，即从时间步 t 开始的累积折扣奖励。</p>
 <p><strong>1.2.3. 熵奖励 (S)</strong></p>
 <p>为了鼓励策略进行充分的探索，避免过早地收敛到次优的确定性策略，PPO的目标函数中通常会加入一个熵奖励项。熵<span class="math-inline">\(S[\pi\_\theta](s_t)\)</span>衡量了策略在状态<span class="math-inline">\(s_t\)</span>下输出动作的随机性。最大化熵等同于让策略的概率分布更平坦，从而探索更多可能性。</p>
@@ -173,7 +173,7 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <ol start="3">
 <li><strong>构建最大似然目标</strong>: 有了这个只依赖于策略的偏好概率表达式，DPO就可以直接为策略模型<span class="math-inline">\(\pi\_{\theta}\)</span>构建一个最大似然目标。给定一个人类偏好数据集<span class="math-inline">\(\mathcal{D}={(x^{(i)},y_w^{(i)},y_l^{(i)})}\_{i=1}^N,\)</span>，DPO的目标是最大化观测到这些偏好的对数似然。这等价于<mark>最小化负对数似然损失</mark>，即DPO的最终损失函数：</li>
 </ol>
-<p><span class="math-inline">\(\mathcal{L}*{\text{DPO}}(\theta) = -\mathbb{E}*{(x,y_w,y_l) \sim D} \left\[ \log \sigma \left( \beta \log \frac{\pi\_\theta(y_w\mid x)}{\pi\_{\text{ref}}(y_w\mid x)} - \beta \log \frac{\pi\_\theta(y_l\mid x)}{\pi\_{\text{ref}}(y_l\mid x)} \right) \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}*{\text{DPO}}(\theta) = -\mathbb{E}*{(x,y_w,y_l) \sim D} \left[ \log \sigma \left( \beta \log \frac{\pi\_\theta(y_w\mid x)}{\pi\_{\text{ref}}(y_w\mid x)} - \beta \log \frac{\pi\_\theta(y_l\mid x)}{\pi\_{\text{ref}}(y_l\mid x)} \right) \right]\)</span></p>
 <p><mark>这个损失函数本质上是一个简单的二元交叉熵损失。它激励</mark><span class="math-inline">\(\pi\_{\theta}\)</span><mark>提高其对</mark><span class="math-inline">\(y_w\)</span><mark>的相对概率（相对于</mark><span class="math-inline">\(\pi\_{ref}\)</span><mark>），同时降低其对</mark><span class="math-inline">\(y_l\)</span><mark>的相对概率。</mark></p>
 <h4 id="23"><strong>2.3. 对比分析</strong></h4>
 <p>DPO与PPO-RLHF相比，展现出显著的优势：</p>
@@ -196,11 +196,11 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <p>ContextualAI 最近提出了一个有趣的替代方案，称为 <a href="https://github.com/ContextualAI/HALOs/blob/main/assets/report.pdf">Kahneman-Tversky Optimisation （KTO），</a>它借鉴了心理学中的<strong>前景理论</strong>（Prospect Theory），该理论认为人类对损失比对收益更为敏感。KTO将这个理论应用到模型对齐中。它不直接最大化偏好(如和DPO)，而是直接最大化一个基于前景理论构建的"效用函数"(Utility Function)。</p>
 <p>它只需要"好/坏"的二元反馈数据，无需成对偏好比较。KTO通过非对称地处理正面和负面反馈来优化策略，使其更能反映人类的这种非对称偏好 (<a href="https://huggingface.co/blog/pref-tuning">Preference Tuning LLMs with Direct Preference Optimization Methods</a>)。</p>
 <p><strong>KTO 损失函数：</strong></p>
-<p><span class="math-inline">\(L\_{KTO}=\mathbb{E}\_{x\sim D}\[\lambda_y-v(x,y)]\)</span></p>
+<p><span class="math-inline">\(L\_{KTO}=\mathbb{E}\_{x\sim D}[\lambda_y-v(x,y)]\)</span></p>
 <ul>
 <li>关键组件解析：</li>
 <li>隐含奖励: <span class="math-inline">\(r(x,y)=log \frac{\pi\_{\theta}(y|x)}{\pi\_{ref}(y|x)}\)</span>，量化模型改进幅度；</li>
-<li>参考点：<span class="math-inline">\(z_0=\mathbb{E}*{x\sim D}{\[D*{KL}(\pi\_{\theta}(y|x)|| \pi\_{ref}(y|x))]}\)</span>，模拟人类的基准对比；<ul>
+<li>参考点：<span class="math-inline">\(z_0=\mathbb{E}*{x\sim D}{[D*{KL}(\pi\_{\theta}(y|x)|| \pi\_{ref}(y|x))]}\)</span>，模拟人类的基准对比；<ul>
 <li>以模型与参考模型的KL散度为基准，模拟人类"对收益/损失"的判断习惯，避免绝对价值判断的偏差。若<span class="math-inline">\(r\_{\theta}&gt;z_0\)</span>，则 y 的效用高于模型平均水平；反之则低于。</li>
 </ul>
 </li>
@@ -309,7 +309,7 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <h4 id="32-grpo"><strong>3.2. GRPO目标函数</strong></h4>
 <p>GRPO的目标函数在形式上与 <code>PPO-Clip</code> 类似，但其优势项<span class="math-inline">\(A\_{i,t}\)</span>的计算方式完全不同。</p>
 <p>首先PPO的优化目标为：</p>
-<p><span class="math-inline">\(J\_{\text{PPO}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min(r_t(\theta) \hat{A}\_t, \text{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}\_t) \right]\)</span></p>
+<p><span class="math-inline">\(J\_{\text{PPO}}(\theta) = \hat{\mathbb{E}}\_t \left[ \min(r_t(\theta) \hat{A}\_t, \text{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}\_t) \right]\)</span></p>
 <p>GRPO的目标函数<span class="math-inline">\(J\_{\mathrm{GRPO}}(\theta)\)</span>定义为：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745380463470-89fd3215-877b-4d0a-9b83-6eaf74e1b9fa.png" /></p>
 <p>其中，<span class="math-inline">\(G\)</span>是组大小（每个 prompt 生成的 rollout 数量），<span class="math-inline">\(A\_{i,t}\)</span>是对应的<strong>优势估计</strong>。这个 token 级别的优势由组内归一化给出：（对于同一回答<span class="math-inline">\(o_i\)</span>中的所有token t 都相同）</p>
@@ -357,7 +357,7 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 </ul>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1754634806679-ca6c2fcf-424a-4ada-842e-71004800e2d8.png" /></p>
 <p><code>GSPO 目标函数</code></p>
-<p><span class="math-inline">\(J\_{\mathrm{GSPO}}(\theta)=\mathbb{E}\left\[\frac{1}{G}\sum\_{i=1}^{G}\min(s_i(\theta) \hat{A_i},\operatorname{clip}(s_i(\theta),1-\epsilon\_{low},1+\epsilon\_{high})\hat{A_i})\right]\)</span></p>
+<p><span class="math-inline">\(J\_{\mathrm{GSPO}}(\theta)=\mathbb{E}\left[\frac{1}{G}\sum\_{i=1}^{G}\min(s_i(\theta) \hat{A_i},\operatorname{clip}(s_i(\theta),1-\epsilon\_{low},1+\epsilon\_{high})\hat{A_i})\right]\)</span></p>
 <p>该优化目标相比GRPO，仅改变了重要性采样的系数，从 token 级改为 sequence 级。<mark>一个序列中的所有token都受到同一个、更稳定的序列级重要性比率的加权。</mark>这点对于MoE模型RL训练十分有帮助。</p>
 <ul>
 <li><strong>影响</strong>: sequence-level clip从sequence维度进行切割，避免高熵sequence参与模型训练，提高训练的稳定性。笔者认为RL是为了充分发挥模型自身多样性探索的自身能力，而高熵sequence携带的信息有利于模型多样性的探索，更激进[高熵]的sequence更有力RL训练。所以GSPO在一定程度上能够提高稳定性，但限制模型训练的能力。</li>

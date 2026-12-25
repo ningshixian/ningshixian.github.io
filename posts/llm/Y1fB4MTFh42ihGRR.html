@@ -103,7 +103,7 @@ $</p>
 <p><strong><mark></mark></strong></p>
 <p><strong><mark>反向 KL（Reverse KL）</mark></strong>：</p>
 <p><u>常用作 RL 阶段的惩罚项 / On-Policy Distillation</u></p>
-<p><span class="math-inline">\(D\_{\mathrm{KL}}(q\_\theta | p) = \mathbb{E}*{x \sim q*\theta}\left\[\log \frac{q\_\theta(x)}{p(x)}\right]\)</span></p>
+<p><span class="math-inline">\(D\_{\mathrm{KL}}(q\_\theta | p) = \mathbb{E}*{x \sim q*\theta}\left[\log \frac{q\_\theta(x)}{p(x)}\right]\)</span></p>
 <ul>
 <li><strong>采样来源：</strong><span class="math-inline">\(x \sim q\_\theta\)</span> (学生模型自己)。<span class="math-inline">\(x \sim \pi\_\theta\)</span></li>
 <li><strong>目标：</strong>调整<span class="math-inline">\(q\_\theta\)</span>，使得 <span class="math-inline">\(p\)</span> 高的地方<span class="math-inline">\(q\_\theta\)</span>也必须高。</li>
@@ -193,7 +193,7 @@ shaped_reward = reward - beta * kl
 <p>1、<code>On-policy：优化反向 KL</code>（最常见场景）</p>
 <p>目标：控制 actor 不偏离 reference policy。</p>
 <p><strong>正确做法</strong>：使用 k2 作为 loss。</p>
-<p>其梯度期望 <span class="math-inline">\(\mathbb{E}*q\[\nabla k_2] = \nabla*\theta D\_{\mathrm{KL}}(q | p)\)</span> 正是反向 KL 的真梯度。</p>
+<p>其梯度期望 <span class="math-inline">\(\mathbb{E}*q[\nabla k_2] = \nabla*\theta D\_{\mathrm{KL}}(q | p)\)</span> 正是反向 KL 的真梯度。</p>
 <p>2、<code>Off-policy：优化反向 KL</code></p>
 <p>目标：数据来自行为策略 <span class="math-inline">\(\mu\)</span>，仍希望优化反向 KL。</p>
 <p><strong>推荐做法</strong>：使用 <span class="math-inline">\(\dfrac{q\_\theta}{\mu} k_3\)</span> 或 <span class="math-inline">\(\mathrm{sg}\left(\dfrac{q\_\theta}{\mu}\right) k_2\)</span> 作为 loss（两者梯度完全等价）。</p>

@@ -67,7 +67,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li>span shuffling  +  二维位置编码技术。</li>
 </ol>
 <h2 id="_3"><mark>自回归空格填充任务</mark></h2>
-<p>给定一个输入文本<span class="math-inline">\(x=\[x_1,⋯,x_n]\)</span>，可以采样得到多个文本<span class="math-inline">\({s_1,...s_m}\)</span> 。为了充分捕捉各spans之间的相互依赖关系，可以对spans的顺序进行随机排列，得到所有可能的排列集合<span class="math-inline">\(Z_m\)</span>，其中：<span class="math-inline">\(s\_{z\&lt;i}=\[s\_{z_1}, ..., s\_{z{\_{i-1}}}]\)</span> 。所以预训练目标很清晰：</p>
+<p>给定一个输入文本<span class="math-inline">\(x=[x_1,⋯,x_n]\)</span>，可以采样得到多个文本<span class="math-inline">\({s_1,...s_m}\)</span> 。为了充分捕捉各spans之间的相互依赖关系，可以对spans的顺序进行随机排列，得到所有可能的排列集合<span class="math-inline">\(Z_m\)</span>，其中：<span class="math-inline">\(s\_{z\&lt;i}=[s\_{z_1}, ..., s\_{z{\_{i-1}}}]\)</span> 。所以预训练目标很清晰：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1694144487070-1286ffe7-19aa-4602-8a39-e2a0eddbab6a.png" /></p>
 <p>GLM自回归空格填充任务的技术细节：</p>
 <p>1、输入x可以被分成两部分：Part A是被损坏的文本 xcorruptx_{corrupt}x_{corrupt} ，Part B由masked spans组成。假设原始输入文本是[x1, x2, x3, x4, x5, x6]，采样的两个文本片段是[x3]以及[x5, x6]。那么mask后的文本序列是：x1, x2, [M], x4, [M]，即Part A；同时我们需要对Part B的片段进行shuffle。每个片段使用[S]填充在开头作为输入，使用[E]填充在末尾作为输出。</p>

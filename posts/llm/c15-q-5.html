@@ -52,7 +52,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="Basic problem setup for RL" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767001034769-3097c161-2af9-437d-be55-6db55f47b500.png" /></p>
 <h3 id="_2">目标函数</h3>
 <p>在强化学习（RL）中，我们的核心目标是寻找一个最佳策略<span class="math-inline">\(\pi\)</span>，使得智能体在与环境交互的过程中获得的<strong>期望奖励</strong>**最大化。**</p>
-<p><span class="math-inline">\(\max \mathbb{E}\_{\tau \sim P(\cdot|\pi)} \[R(\tau)]\)</span></p>
+<p><span class="math-inline">\(\max \mathbb{E}\_{\tau \sim P(\cdot|\pi)} [R(\tau)]\)</span></p>
 <p>这个公式可以解读为：<strong>在策略</strong><span class="math-inline">\(\pi\)</span><strong>下，所有可能产生的路径（轨迹）</strong><span class="math-inline">\(\tau\)</span><strong>的累积奖励</strong><span class="math-inline">\(R(\tau)\)</span><strong>的统计平均值（期望）。</strong></p>
 <p><u>展开这个期望值</u>可以得到一个按轨迹概率加权的轨迹总和（右）。即，在给定 $ \theta <span class="math-inline">\(的情况下采取该轨迹的概率\)</span> p_{\theta}(\tau) <span class="math-inline">\(和该轨迹的回报\)</span> R(\tau) $，计算加权和?</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767075557802-ad9cb1d4-cfad-45bc-b984-5f2602a67bac.png" /></p>
@@ -62,7 +62,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><span class="math-inline">\(R(\tau) = \sum\_{t=0}^{T} \gamma^t r_t = r_0 + \gamma r_1 + \gamma^2 r_2 + \dots\)</span></p>
 <ul>
 <li><span class="math-inline">\(r_t\)</span>: 在时刻 <span class="math-inline">\(t\)</span> 获得的即时奖励。</li>
-<li><span class="math-inline">\(\gamma \in \[0, 1]\)</span>: 折扣因子 (Discount Factor)。它决定了智能体对“眼前利益”和“长远利益”的重视程度。<span class="math-inline">\(\gamma\)</span> 越接近 0 越近视，越接近 1 越远见。</li>
+<li><span class="math-inline">\(\gamma \in [0, 1]\)</span>: 折扣因子 (Discount Factor)。它决定了智能体对“眼前利益”和“长远利益”的重视程度。<span class="math-inline">\(\gamma\)</span> 越接近 0 越近视，越接近 1 越远见。</li>
 </ul>
 <p><u>最大化整个轨迹上的累积折扣奖励</u>。通过引入折扣因子 <code>γ</code> ，我们奖励策略更快获得奖励而不是更晚获得奖励。In other words, <em>money now is better than money later</em>.</p>
 <p><strong>B. 轨迹的概率分布 (Trajectory Distribution)</strong></p>
@@ -92,7 +92,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </ul>
 </blockquote>
 <p>RL 的目标是“期望累计奖励”最大化，但这个奖励 R 通常是不可导的。</p>
-<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{\tau \sim \pi*\theta} \[R(\tau)]\)</span></p>
+<p><span class="math-inline">\(\max\_\theta \mathbb{E}*{\tau \sim \pi*\theta} [R(\tau)]\)</span></p>
 <p>既然不可导，就无法进行反向传播（Backpropagation）。那么，RL 是如何训练模型的？</p>
 <p><strong>1. 核心矛盾：采样的“梯度阻断”</strong></p>
 <p>在深度学习的计算图（Computational Graph）中，反向传播依赖于<strong>链式法则</strong>。</p>
@@ -118,7 +118,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><strong>核心逻辑</strong>：我们不再计算$ \frac{∂_R}{∂_θ} \ $（这是做不到的），而是计算<strong>期望奖励的梯度</strong></p>
 <p>:::</p>
 <p>通用形式为：</p>
-<p><span class="math-inline">\(\nabla\_\theta J(\theta) = \mathbb{E}*{\pi*\theta} \left\[ \sum\_{t=0}^T \nabla\_\theta \log \pi\_\theta(a_t \vert{} s_t) \cdot \Psi_t \right]\)</span></p>
+<p><span class="math-inline">\(\nabla\_\theta J(\theta) = \mathbb{E}*{\pi*\theta} \left[ \sum\_{t=0}^T \nabla\_\theta \log \pi\_\theta(a_t \vert{} s_t) \cdot \Psi_t \right]\)</span></p>
 <p>推导过程 如下：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="最终策略梯度公式（红色框）" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1767093623485-7cdadfcf-9e9c-4447-b58e-76f4b2497c71.jpeg" /></p>
 <ul>
@@ -151,7 +151,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li>Actor-Critic → TRPO
    * <strong>核心升级点</strong>：引入 <strong><u>重要性采样 </u></strong><u>与 </u><strong><u>信任域（Trust Region）</u>****硬约束防止“策略崩溃”</strong>。
    * **重要性采样（IS）：**引入概率比率 <span class="math-inline">\(r_t(\theta) = \frac{\pi\_\theta(a_t\vert{}s_t)}{\pi\_{\theta\_{\text{old}}}(a_t\vert{}s_t)} \\)</span>，打破严格 On-Policy 限制，让同一批采集的数据可以多次复用更新。
-   * **KL 散度硬约束：**施加 <span class="math-inline">\(\mathbb{E}\[D\_{\text{KL}}(\pi\_{\theta\_{\text{old}}} ,\Vert{}, \pi\_\theta)] \le \delta \\)</span>，从理论上限制新旧策略分布的偏移幅度，根治了“步长稍大策略就瞬间坍缩”的顽疾。
+   * **KL 散度硬约束：**施加 <span class="math-inline">\(\mathbb{E}[D\_{\text{KL}}(\pi\_{\theta\_{\text{old}}} ,\Vert{}, \pi\_\theta)] \le \delta \\)</span>，从理论上限制新旧策略分布的偏移幅度，根治了“步长稍大策略就瞬间坍缩”的顽疾。
    * <strong>代价</strong>：依赖二阶优化（Fisher 矩阵与共轭梯度），大模型场景下显存与算力无法承受。</li>
 <li>TRPO → PPO-Clip（核心：去二阶，又稳又快）
    * <strong>核心升级点</strong>：放弃昂贵的二阶优化与硬约束，用 <strong>一阶标量剪裁（Clip）</strong> 逼近信任域效果。
@@ -159,7 +159,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
    * **<u>一阶标量剪裁</u>****：**直接在损失函数中施加 <span class="math-inline">\(\text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\)</span>，无需显式二阶计算即可约束重要性采样比率。动作再好也不准无限放大，动作再差也不准过度打压。
    * <strong>悲观下界（</strong><em><strong>min</strong></em>** 机制）：**</li>
 </ol>
-<p><span class="math-inline">\(\mathcal{L}^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left\[ \min \left( r_t(\theta) \hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}\_t \right) \right]\)</span></p>
+<p><span class="math-inline">\(\mathcal{L}^{\text{CLIP}}(\theta) = \hat{\mathbb{E}}\_t \left[ \min \left( r_t(\theta) \hat{A}\_t, , \text{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon) \hat{A}\_t \right) \right]\)</span></p>
 <h2 id="reward-gae">五、评价指标——从 Reward 到 GAE</h2>
 <p>在强化学习（RL）中，智能体（Agent）的学习过程本质上是一个不断“试错”并根据反馈“修正”策略的过程。这个反馈机制的核心，就是如何定义和计算“奖励”。</p>
 <p>:::warning</p>
@@ -215,7 +215,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ul>
 <li>若$ A&gt;0 $：该动作优于平均，增加其概率。</li>
 <li>若$ A&lt;0 $：该动作劣于平均，降低其概率。</li>
-<li>统计性质：在当前策略下，优势函数的期望严格为零：<span class="math-inline">\(\mathbb{E}\_{a \sim \pi(s)} \[A(s, a)] = 0\)</span>。</li>
+<li>统计性质：在当前策略下，优势函数的期望严格为零：<span class="math-inline">\(\mathbb{E}\_{a \sim \pi(s)} [A(s, a)] = 0\)</span>。</li>
 </ul>
 <blockquote>
 <p><strong><mark>为什么需要优势函数？</mark></strong></p>
@@ -247,7 +247,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </ul>
 <h4 id="gae">广义优势估计（GAE）（终极解决方案）</h4>
 <p>为了融合前两者的优点（既不想像单步 TD 偏差那么大，也不想像 MC 方差那么大），现代算法（如 PPO）几乎<strong>100% 采用 <strong><code></strong>GAE</strong></code>****。</p>
-<p>GAE 的核心思想是将<strong>多步 TD 误差进行指数加权平均</strong>。它引入了一个衰减超参数 <span class="math-inline">\(λ∈\[0,1]\)</span>：</p>
+<p>GAE 的核心思想是将<strong>多步 TD 误差进行指数加权平均</strong>。它引入了一个衰减超参数 <span class="math-inline">\(λ∈[0,1]\)</span>：</p>
 <ol>
 <li>首先计算每一单步的 TD 误差：<span class="math-inline">\(\delta_t = r_t + \gamma V(s\_{t+1}) - V(s_t)\)</span></li>
 <li>然后利用$ λ <span class="math-inline">\(对未来所有步的\)</span> \delta <span class="math-inline">\(进行衰减求和，得到 t 时刻的优势函数估计值\)</span> {A}_t^{\mathrm{GAE}} $：</li>
@@ -358,8 +358,8 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 </tr>
 <tr>
 <td style="text-align: left;"><strong>Loss 函数</strong></td>
-<td style="text-align: left;">**时序差分误差 (TD Error) 的均方差   **<span class="math-inline">\(L = \mathbb{E}\[(y_t - Q(s, a))^2]\)</span></td>
-<td style="text-align: left;"><strong>策略梯度损失 (Policy Gradient Loss)</strong>   <span class="math-inline">\(L = - \mathbb{E}\[\log \pi(a|s)·R(\tau)]\)</span></td>
+<td style="text-align: left;">**时序差分误差 (TD Error) 的均方差   **<span class="math-inline">\(L = \mathbb{E}[(y_t - Q(s, a))^2]\)</span></td>
+<td style="text-align: left;"><strong>策略梯度损失 (Policy Gradient Loss)</strong>   <span class="math-inline">\(L = - \mathbb{E}[\log \pi(a|s)·R(\tau)]\)</span></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>直观理解</strong></td>

@@ -74,7 +74,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ol>
 <li>首先，定义一个 RL 优化目标。我们希望找到目标最大化的模型$ \pi_{\theta} $</li>
 </ol>
-<p>****<span class="math-inline">\(\max\_{\pi\_\theta} \mathbb{E}*{x \sim \mathcal{D}, y \sim \pi*\theta(y|x)}\left\[r\_{\phi}(x, y) - \beta \mathbb{D}*{\mathrm{KL}}(\pi*\theta(y | x) \parallel \pi\_{\text{ref}}(y | x))\right]\)</span></p>
+<p>****<span class="math-inline">\(\max\_{\pi\_\theta} \mathbb{E}*{x \sim \mathcal{D}, y \sim \pi*\theta(y|x)}\left[r\_{\phi}(x, y) - \beta \mathbb{D}*{\mathrm{KL}}(\pi*\theta(y | x) \parallel \pi\_{\text{ref}}(y | x))\right]\)</span></p>
 <ol start="2">
 <li>然后，我们从这个目标函数出发，<strong>找到</strong><span class="math-inline">\(\pi\)</span> <strong>的显式解（也就是在____<u>任意固定</u>____的奖励函数r的基础上最优的）</strong>：</li>
 </ol>
@@ -86,16 +86,16 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ol start="4">
 <li>最后，把这个<strong>重参数化的奖励</strong>代入奖励模型的训练优化目标中，就可以一步到位训练对齐模型。</li>
 </ol>
-<p><span class="math-inline">\(\max\_{r\_{\phi}}\left{\mathbb{E}*{(x,y*{\mathrm{win}},y\_{\mathrm{loss}})\sim\mathcal{D}}\left\[\log\sigma\left(r\_{\phi}(x,y\_{\mathrm{win}})-r\_{\phi}(x,y\_{\mathrm{loss}})\right)\right]\right}\)</span></p>
-<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left\[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
+<p><span class="math-inline">\(\max\_{r\_{\phi}}\left{\mathbb{E}*{(x,y*{\mathrm{win}},y\_{\mathrm{loss}})\sim\mathcal{D}}\left[\log\sigma\left(r\_{\phi}(x,y\_{\mathrm{win}})-r\_{\phi}(x,y\_{\mathrm{loss}})\right)\right]\right}\)</span></p>
+<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
 <p>:::</p>
 <p>RLHF-PPO 一般会分 2 步:</p>
 <ul>
 <li>第一步是训练 reward model。训练数据是同一个 prompt 的 2 个回答，提供标注哪个回答更好，reward model 会去优化如下的 loss：\
-  <span class="math-inline">\(\max\_{r\_{\phi}}\left{\mathbb{E}*{(x,y*{\mathrm{win}},y\_{\mathrm{loss}})\sim\mathcal{D}}\left\[\log\sigma\left(r\_{\phi}(x,y\_{\mathrm{win}})-r\_{\phi}(x,y\_{\mathrm{loss}})\right)\right]\right}\)</span>\
+  <span class="math-inline">\(\max\_{r\_{\phi}}\left{\mathbb{E}*{(x,y*{\mathrm{win}},y\_{\mathrm{loss}})\sim\mathcal{D}}\left[\log\sigma\left(r\_{\phi}(x,y\_{\mathrm{win}})-r\_{\phi}(x,y\_{\mathrm{loss}})\right)\right]\right}\)</span>\
   其中 <span class="math-inline">\(r\_{\phi}\)</span> 就是 reward model 用来给回答打分。<span class="math-inline">\(\mathcal{D}\)</span>是训练数据集，<span class="math-inline">\(x\)</span>是 prompt，<span class="math-inline">\(y\_{\mathrm{win}},y\_{\mathrm{loss}}\)</span>分别是好的回答和不好的回答。也就是说，要尽可能让好的回答的得分比不好的回答高，拉大他们之间的差别。</li>
 <li>第二步是用 RL 算法来对齐偏好。优化目标（即KL约束下的奖励最大化）：**\
-  **<span class="math-inline">\(\max\_{\pi\_\theta} \mathbb{E}*{x \sim \mathcal{D}, y \sim \pi*\theta(y|x)}\left\[r\_{\phi}(x, y) - \beta \mathbb{D}*{\mathrm{KL}}(\pi*\theta(y | x) \parallel \pi\_{\text{ref}}(y | x))\right]\)</span>\
+  **<span class="math-inline">\(\max\_{\pi\_\theta} \mathbb{E}*{x \sim \mathcal{D}, y \sim \pi*\theta(y|x)}\left[r\_{\phi}(x, y) - \beta \mathbb{D}*{\mathrm{KL}}(\pi*\theta(y | x) \parallel \pi\_{\text{ref}}(y | x))\right]\)</span>\
   即在与参考模型的 KL 散度约束下，最大化由奖励模型<span class="math-inline">\(r\_{\phi}\)</span>评定的期望奖励；\
   其中 <span class="math-inline">\(\pi\_{\theta}\)</span> 是我们在训练的 LLM，<span class="math-inline">\(\pi\_{ref}\)</span>是参考模型，<span class="math-inline">\(\beta\)</span>是控制 KL 散度<span class="math-inline">\(\mathbb{D}\_{\mathrm{KL}}\)</span>惩罚强度的超参数（一般默认使用<code>β = 0.1</code>）。这个 loss 意思是希望 LLM 输出的回答的评分能尽可能高，同时不要偏离 ref 太多，保证它还能正常做回答，不要训成一个评分很高但是回答乱码的东西。</li>
 </ul>
@@ -120,7 +120,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>既然有了<span class="math-inline">\(r\_{\phi}⟺\pi^\*\)</span>这层映射关系，我们上面推导出的<strong>重参数化的奖励</strong> 代入奖励模型的训练优化目标中去，从而实现「<strong><mark>明面上训练奖励模型，实际上却一步到位训练出了对齐模型</mark></strong>」！</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1767774526000-494c786d-5832-4227-bf50-8f928abc7f1b.png" /></p>
 <p>有了这个只依赖于策略的偏好概率表达式，DPO就可以直接为策略模型<span class="math-inline">\(\pi\_{\theta}\)</span>构建一个<strong>最大似然目标</strong>：</p>
-<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left\[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
+<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
 <p>这就是 DPO 的 loss。<mark>通过极大似然估计，</mark><mark>将</mark><mark> </mark><mark>PPO </mark><mark>优化目标转化为</mark><mark>一个二元交叉熵损失。</mark><mark>通过一个简单的分类目标来优化最能满足偏好的策略，拟合一个隐式奖励模型，避免显式奖励模型的偏差。</mark></p>
 <h3 id="_2">损失梯度推导</h3>
 <p>链式法则求<mark>梯度</mark>可以得到：</p>
@@ -205,7 +205,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><a href="https://hwcoder.top/RL-Note-13#dpo-loss-%E7%AE%80%E6%98%93%E5%AE%9E%E7%8E%B0">RL 学习笔记 #13 直接偏好优化（DPO）理论 - DPO简易实现</a></p>
 </blockquote>
 <p>在原论文实现过程中，一般默认使用<code>β = 0.1</code>，批次大小为<code>bs =  64</code>，并采用<code>RMSprop</code>优化器，学习率为<code>1e - 6</code>，同时学习率会在最初的150步内从0线性增加到1e - 6。对于总结任务，通常会使用<code>β = 0.5</code>，而其他参数保持不变。</p>
-<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left\[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
+<p><span class="math-inline">\(\max\_{π\_{θ}} \mathbb{E}*{(x,y*{win},y\_{loss}) \sim \mathcal{D}} \left[ \log \sigma (\beta (\log \frac{\pi\_\theta(y_w|x)}{\pi\_{ref}(y_w|x)} - \log \frac{\pi\_\theta(y_l|x)}{\pi\_{ref}(y_l|x)})) \right]\)</span></p>
 <pre><code class="language-python">import torch.nn.functional as F
 
 def dpo_loss(pi_logps, ref_logps, yw_idxs, yl_idxs, beta):
@@ -252,11 +252,11 @@ def dpo_loss(pi_logps, ref_logps, yw_idxs, yl_idxs, beta):
 <p>ContextualAI 最近提出了一个有趣的替代方案，称为 <a href="https://github.com/ContextualAI/HALOs/blob/main/assets/report.pdf">Kahneman-Tversky Optimisation （KTO），</a>它借鉴了心理学中的<strong>前景理论</strong>（Prospect Theory），该理论认为人类对损失比对收益更为敏感。KTO将这个理论应用到模型对齐中。它不直接最大化偏好(如和DPO)，而是直接最大化一个基于前景理论构建的"效用函数"(Utility Function)。</p>
 <p>它只需要"好/坏"的二元反馈数据，无需成对偏好比较。KTO通过非对称地处理正面和负面反馈来优化策略，使其更能反映人类的这种非对称偏好 (<a href="https://huggingface.co/blog/pref-tuning">Preference Tuning LLMs with Direct Preference Optimization Methods</a>)。</p>
 <p><strong>KTO 损失函数：</strong></p>
-<p><span class="math-inline">\(L\_{KTO}=\mathbb{E}\_{x\sim D}\[\lambda_y-v(x,y)]\)</span></p>
+<p><span class="math-inline">\(L\_{KTO}=\mathbb{E}\_{x\sim D}[\lambda_y-v(x,y)]\)</span></p>
 <ul>
 <li>关键组件解析：</li>
 <li>隐含奖励: <span class="math-inline">\(r(x,y)=log \frac{\pi\_{\theta}(y|x)}{\pi\_{ref}(y|x)}\)</span>，量化模型改进幅度；</li>
-<li>参考点：<span class="math-inline">\(z_0=\mathbb{E}*{x\sim D}{\[D*{KL}(\pi\_{\theta}(y|x)|| \pi\_{ref}(y|x))]}\)</span>，模拟人类的基准对比；<ul>
+<li>参考点：<span class="math-inline">\(z_0=\mathbb{E}*{x\sim D}{[D*{KL}(\pi\_{\theta}(y|x)|| \pi\_{ref}(y|x))]}\)</span>，模拟人类的基准对比；<ul>
 <li>以模型与参考模型的KL散度为基准，模拟人类"对收益/损失"的判断习惯，避免绝对价值判断的偏差。若<span class="math-inline">\(r\_{\theta}&gt;z_0\)</span>，则 y 的效用高于模型平均水平；反之则低于。</li>
 </ul>
 </li>

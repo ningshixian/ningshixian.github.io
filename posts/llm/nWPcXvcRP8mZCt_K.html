@@ -77,7 +77,7 @@ $</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648456656636-0271f500-407f-48a4-990e-b7ff03ccc26a.png" /></p>
 <p>其中，<span class="math-inline">\(U=(u\_{−k},…,u\_{−1})\)</span> 为词条的上下文向量，n 为网络层数，<span class="math-inline">\(W_e\)</span> 为词条的嵌入矩阵，<span class="math-inline">\(W_p\)</span> 为位置嵌入矩阵。</p>
 <p><strong>二、有监督微调</strong></p>
-<p>有监督任务包括：自然语言推理、问答和常识推理、语义相似度（Semantic Similarity）、分类（Classification）。在预训练模型准备好后，就可以通过构造不同的输入，利用 transformer 最后一层的输出进行不同任务的 fine-tuning。拿简单分类任务举例，假设我们有带标签的数据集<em>C</em>，对于输入序列<span class="math-inline">\(\[x_1,x_2,...x_m]\)</span>以及标签 y，首先将输入序列喂到上述预训练的模型中，得到 transformer 最后一层的输出<span class="math-inline">\(h_l^m\)</span>，然后再经过全连接层与 softmax，得到预测的概率。</p>
+<p>有监督任务包括：自然语言推理、问答和常识推理、语义相似度（Semantic Similarity）、分类（Classification）。在预训练模型准备好后，就可以通过构造不同的输入，利用 transformer 最后一层的输出进行不同任务的 fine-tuning。拿简单分类任务举例，假设我们有带标签的数据集<em>C</em>，对于输入序列<span class="math-inline">\([x_1,x_2,...x_m]\)</span>以及标签 y，首先将输入序列喂到上述预训练的模型中，得到 transformer 最后一层的输出<span class="math-inline">\(h_l^m\)</span>，然后再经过全连接层与 softmax，得到预测的概率。</p>
 <p>论文在具体微调时结合语言建模作为微调的附加目标，可以帮助提高模型的泛化能力，同时可以加速模型收敛。GPT 中采用如下的优化目标：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1672281954634-8f27dc12-3d69-4180-9bd6-a42abe94f826.png" /></p>
 <p>不同的任务有着不用的输入构造方式，但大同小异，如下图所示：</p>
@@ -204,7 +204,7 @@ print(vectors)
 <li><strong>实现本质</strong>：一个形状为 <code>(1024, 768)</code> 的可学习矩阵 <span class="math-inline">\(W\_{wpe}\)</span>（Word Position Embedding）。它限制了 GPT-2 的最大上下文窗口为 1024 个 Token。</li>
 <li>**融合方式：**直接与词嵌入逐元素相加（Element-wise Addition）：</li>
 </ul>
-<p><span class="math-inline">\(X_0 = W\_{wte}\[\text{token_ids}] + W\_{wpe}\[\text{positions}]\)</span></p>
+<p><span class="math-inline">\(X_0 = W\_{wte}[\text{token_ids}] + W\_{wpe}[\text{positions}]\)</span></p>
 <p>PyTorch 代码如下：</p>
 <pre><code class="language-python">class GPTModel(nn.Module):
     def __init__(self, cfg):

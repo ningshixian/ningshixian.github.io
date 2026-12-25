@@ -630,7 +630,7 @@ sft 的过拟合并不像传统深度学习一样，通过调整训练 epoch、�
 <ul>
 <li>loss mask 默认只算 response；多轮对话 assistant 掩码规则：</li>
 </ul>
-<p><span class="math-inline">\(\text{Labels} = \[\underbrace{-100}*{\text{Sys}}, \underbrace{-100}*{\text{User}*1}, \underbrace{\text{Tokens}}*{\text{Asst}*1}, \underbrace{-100}*{\text{User}*2}, \underbrace{\text{Tokens}}*{\text{Asst}\_2}]\)</span></p>
+<p><span class="math-inline">\(\text{Labels} = [\underbrace{-100}*{\text{Sys}}, \underbrace{-100}*{\text{User}*1}, \underbrace{\text{Tokens}}*{\text{Asst}*1}, \underbrace{-100}*{\text{User}*2}, \underbrace{\text{Tokens}}*{\text{Asst}\_2}]\)</span></p>
 <ul>
 <li><a href="https://zhuanlan.zhihu.com/p/707329908">SFT packing</a> 要配 document-level attention mask（分块下三角因果掩码）</li>
 <li>Chat template 训推一致，两端都走 <code><mark>tokenizer.apply_chat_template</mark></code></li>

@@ -108,7 +108,7 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <ul>
 <li><strong>绝对形式实现相对效果</strong>：当旋转后的 <span class="math-inline">\(q&#x27;\_m\)</span> 与 <span class="math-inline">\(k&#x27;\_n\)</span> 做点积时，根据三角函数恒等式，内积结果**仅取决于相对位置差 **<span class="math-inline">\((m - n)\)</span>：</li>
 </ul>
-<p><span class="math-inline">\(\langle R_m q, R_n k \rangle = = \text{Re}\left\[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left\[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
+<p><span class="math-inline">\(\langle R_m q, R_n k \rangle = = \text{Re}\left[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
 <p>可以看到，旋转因子$ e^{im\theta} <span class="math-inline">\(和\)</span> e^{in\theta} <span class="math-inline">\(相乘后，指数部分的绝对位置\)</span> m <span class="math-inline">\(和\)</span> n <span class="math-inline">\(相减，变成了**相对位置**\)</span> (m-n) $。这就是为什么 RoPE 能够通过乘性的旋转，实现比加性位置编码更好的<strong>相对位置感知</strong>。</p>
 <ul>
 <li><strong>LLaMA-3 的超长上下文优化</strong>：LLaMA-3 将 RoPE 的旋转基频 <code>rope_theta</code> 从初代 LLaMA 的 <code>10,000</code> 大幅提升至 <code>500,000</code>。更高的基频减缓了长距离下的相位衰减，配合高频/低频分段缩放策略，原生支持 <strong>8K</strong> 上下文并可平滑扩展至 <strong>128K</strong>。</li>
