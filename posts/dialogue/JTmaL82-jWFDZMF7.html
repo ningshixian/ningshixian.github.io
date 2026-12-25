@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>美团-NLP技术辅助⼈⼯客服⾼效服务的探索和实践 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 工业界调研</p>
+<h1 class="title">美团-NLP技术辅助⼈⼯客服⾼效服务的探索和实践</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-06-19<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>工业界调研</p>
+<article class="article"><p>NLP技术辅助⼈人⼯工客服 ⾼高效服务的探索和实践</p>
+<p>智能客服中⼼心-潘路路 2022年年5⽉月</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750299842899-73dd8a50-7576-4b76-9f6c-833a1ba804f8.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750299866143-58f7b55e-5d32-4b1a-87a5-133b40cefd1b.png" /></p>
+<p>工单记录</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750299904181-7547ee30-2dba-4ac3-91d1-fef4082015b3.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750299920477-3cc5c1d7-5bc4-4b78-a512-bb31151c50b8.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300036509-51b7c3ff-0acd-4689-8014-64aa852176f9.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300076591-4e3eea46-5f0d-4eec-9955-2d30d26b99c2.png" /></p>
+<p>实时辅助引导</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300120187-ebced5ed-071f-4e7f-9167-2fd20149acdc.png" /></p>
+<p>实时辅助引导 - 话术推荐</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300206443-f16b12f6-bc2d-4feb-a2f6-a9a1a2d5e512.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300218664-5080d194-42f1-4d72-91cf-5392a324e413.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300234091-9495c3b1-09d6-4d76-ae8c-55f811ca6197.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300256900-13961a89-5645-43bc-b364-3e203cc07fec.png" /></p>
+<p>实时辅助引导 - 流程引导</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300330968-5615a6de-e29f-4080-bd52-a2d3113f423c.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300368509-03bc4a04-c7c8-434f-b294-c8bedefed87e.png" /></p>
+<p>实时辅助引导 - 小结</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300405858-d1150133-88cc-42be-a783-6e5bb442eebb.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300506510-10a50d20-956d-4cb2-b701-0dc595fe5ba9.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="yPMiDYewb5h3uC4g.html">美团-检索式对话系统in客服2022</a></span><span><a href="kk-vE3LZmxvyD7Bh.html">下一篇：微软小冰对话机器人架构</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

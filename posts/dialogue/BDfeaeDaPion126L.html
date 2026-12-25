@@ -1,0 +1,508 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>RAG 框架学习&amp;应用 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">RAG 框架学习&amp;应用</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-03<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h2 id="llm">LLM 编排框架</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762154454606-4abfc08b-c382-4d09-bfdd-8808bd57a7de.png" /></p>
+<h3 id="langchain-119k"><a href="https://github.com/langchain-ai/langchain">langchain</a> 🌟119k</h3>
+<p>LangChain 是一个用于构建代理和 LLM 驱动的应用程序的框架。它可以帮助您将可互作的组件和第三方集成链接在一起，以简化 AI 应用程序开发，同时随着底层技术的发展做出面向未来的决策。</p>
+<p>LangChain 的更多信息，请查看<a href="https://docs.langchain.com/oss/python/langchain/overview">文档</a>。</p>
+<p>学习笔记：<a href="https://www.yuque.com/ningshixian/xa7g6q/dvoetlqkz1bmgukh?singleDoc#">LangChain 介绍&amp;实战</a></p>
+<h3 id="llamaindex-45k">LlamaIndex 🌟45k</h3>
+<p>一个开源<u>数据编排</u>框架，可用于构建大型语言模型 (LLM) 应用程序。</p>
+<p>它充当了自定义数据和大型语言模型之间的桥梁，旨在通过索引和查询技术，提升大模型处理外部数据的效率和准确性。LlamaIndex由Cohere开发，提供了一个强大的框架，用于在大语言模型中高效地管理和查询外部数据。</p>
+<p>核心组件：</p>
+<ol>
+<li><strong>数据连接器（Data Connectors）</strong>：负责读取外部数据，支持多种数据源和数据格式的集成。</li>
+<li><strong>索引结构（Index Structures）</strong>：将读取的数据构建成可查询的索引，支持多种索引方式，以满足不同场景下的数据管理需求。</li>
+<li><strong>查询接口（Query Inference）</strong>：提供与大模型对话的接口，通过检索索引和组合Prompt，使大模型能够理解和回应基于外部数据的查询。</li>
+<li>允许与您的外部应用程序框架（例如与 LangChain、Flask、Docker、ChatGPT 或其他任何东西）轻松集成。</li>
+</ol>
+<p>Github：<a href="https://github.com/run-llama/llama_index">https://github.com/run-llama/llama_index</a></p>
+<p>教程文档：<a href="https://www.aidoczh.com/llamaindex/understanding/">https://www.aidoczh.com/llamaindex/understanding/</a></p>
+<h3 id="haystack-23k">Haystack 🌟23k</h3>
+<blockquote>
+<p><a href="https://qp6kkktqa2.feishu.cn/wiki/Pa4GwWIWhi0QlpkT07wc9iPznxg">🌾Haystack深度解析：构建智能时代的认知引擎🚀</a></p>
+</blockquote>
+<p><a href="https://github.com/deepset-ai/haystack">Haystack</a>是由德国公司deepset开发的<strong><mark>开源 AI 编排框架</mark></strong>，旨在帮助开发者快速构建<mark>真实世界、复合、代理的 LLM 应用程序</mark>。它提供了一系列组件和工具，可以轻松搭建检索增强生成(RAG)系统、问答系统、语义搜索引擎(Semantic Search) 等高级自然语言处理应用。</p>
+<p><a href="https://github.com/deepset-ai/haystack">Haystack</a>的模块化设计堪称数字时代的「认知积木」。<mark>以下是开发人员选择 Haystack 的原因：</mark></p>
+<ul>
+<li><mark>比Langchain更简单，</mark><strong>Haystack 的核心架构围绕组件和管道</strong>，<mark>内置了多种组件（</mark>数据类、组件、文档存储、生成器、检索器、工具和代理<mark>），通过可插拔的方式构建灵活的管道：</mark><mark>\
+  </mark><mark>原始数据 → 清洗消毒 → 语义切片 → 向量编码 → 知识图谱构建 → 动态索引更新</mark></li>
+<li>通过在管道中添加循环和分支来实现完全控制的自定义，并定制数据流以适合您的用例。</li>
+<li>与 LLM 提供商、文档存储、工具、代理以及丰富的集成生态系统协同工作</li>
+<li>轻松部署并使用 Hayhooks将您的管道作为 REST API 或 MCP 服务器提供服务。</li>
+</ul>
+<p><strong>haystack 学习资料</strong></p>
+<ul>
+<li>📚 Start learning Haystack with our <a href="https://haystack.deepset.ai/tutorials">Tutorials</a></li>
+<li>🧑‍🍳 Check out example notebooks in our <a href="https://haystack.deepset.ai/cookbook">Cookbook</a></li>
+<li>🧪 <mark>Explore</mark> early access to new features via <a href="https://github.com/deepset-ai/haystack-experimental">haystack-experimental</a></li>
+<li>🚀 A list of <a href="https://haystack.deepset.ai/integrations">Haystack Integrations</a>, maintained by the community or deepset. </li>
+<li>Haystack 生态系统集成了许多附加技术，例如矢量数据库、model providers 和社区贡献的自定义组件。<strong>个个是宝藏！藏了好多实用的组件！需要仔细找！</strong></li>
+<li>🤗 We host our models and datasets on <a href="https://huggingface.co/deepset">Hugging Face</a></li>
+<li>📺 Regular <a href="https://www.meetup.com/open-nlp-meetup/">Open NLP Meetups</a></li>
+<li>For more info on Haystack, <mark>Read our </mark><a href="https://haystack.deepset.ai/blog"><mark>blog</mark></a><mark> and</mark><strong><mark> </mark></strong><a href="https://docs.haystack.deepset.ai/docs/intro"><strong><mark>docs</mark></strong></a><strong><mark> </mark>****<mark>🔥</mark></strong></li>
+<li><mark>Learn with the </mark><a href="https://www.deeplearning.ai/short-courses/building-ai-applications-with-haystack/"><mark>DeepLearning.AI course</mark></a></li>
+</ul>
+<h3 id="txtai-12k"><a href="https://github.com/neuml/txtai">txtai</a> 🌟12k</h3>
+<p>用于语义搜索、LLM 编排和语言模型工作流的一体化开源 AI 框架，基于 Python 3.10+、<a href="https://github.com/huggingface/transformers">Hugging Face Transformers</a>、<a href="https://github.com/UKPLab/sentence-transformers">Sentence Transformers</a>和<a href="https://github.com/tiangolo/fastapi">FastAPI</a>构建的。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1752740962413-0ca21d06-0fdf-4c41-b062-865049ee9582.png" /></p>
+<p><a href="https://neuml.github.io/txtai">txtai 的完整文档</a></p>
+<h2 id="rag"><strong>模块化RAG/组件</strong></h2>
+<h3 id="chunking">Chunking</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>Library</strong></th>
+<th><strong>Description</strong></th>
+<th><strong>Link</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chonkie</td>
+<td>RAG 分块库，轻量级、快如闪电且易于使用。严肃的 RAG 分块库。该库支持七种不同的分块策略。</td>
+<td><a href="https://github.com/chonkie-ai/chonkie">Link</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="retriever">Retriever</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>Library</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/xhluca/bm25s"><strong>bm25s</strong></a>** **</td>
+<td>Python 实现 BM25 的库，性能比主流库Elasticsearch提升了几个数量级</td>
+</tr>
+<tr>
+<td><a href="https://github.com/denser-org/denser-retriever"><strong>denser-retriever</strong></a>** **</td>
+<td>利用 <strong>xgboost</strong> 来整合多种搜索技术，支持<strong>关键字搜索</strong>、<strong>向量搜索等</strong>「异构检索器」，在MTEB检索基准测试上达到最先进的精确度。<a href="https://retriever-docs.denser.ai/docs/core">官方文档</a><br/>提供的 tutorial: <a href="https://github.com/denser-org/denser-retriever/blob/main/tutorials/question_answering/question_answering.ipynb">Build a Qusetion Answering App with Denser Retriever</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rerankers">Rerankers</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>Library</strong></th>
+<th><strong>Description</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/AnswerDotAI/rerankers"><strong>AnswerDotAI / rerankers</strong></a>** **</td>
+<td>提供各种重新排序模型的轻量级统一 API，目前支持多种主流的排序模型，涵盖了各种技术路线：[<a href="https://arxiv.org/pdf/2408.17344"><strong>paper</strong></a>]<br/>+ <strong>Sentence Transformer 或 Transformers 的交叉/双塔编码器</strong><br/>+ RankGPT：利用大型语言模型来排序，新晋黑马，效果惊艳。<br/>+ T5 系列的 listwise 排序器：基于 T5 语言模型，可用于各种排序任务。<br/>+ Cohere 和 Jina 的 API 接口：方便快捷地调用云端排序服务。<br/>+ <strong>ColBERT 编码器</strong>：虽然不是专门为排序设计的，但也能取得不错的效果。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_1">文档智能</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>工具名称</strong></th>
+<th><strong>特点</strong></th>
+<th><strong>适用场景</strong></th>
+<th><strong>性能表现</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PyMuPDF4LLM</strong></td>
+<td>PDF→Markdown转换，OCR+表格识别</td>
+<td>科研文献、技术手册</td>
+<td>开源免费，GPU加速</td>
+</tr>
+<tr>
+<td><strong>TextLoader</strong></td>
+<td>基础文本文件加载</td>
+<td>纯文本处理</td>
+<td>轻量高效</td>
+</tr>
+<tr>
+<td><strong>DirectoryLoader</strong></td>
+<td>批量目录文件处理</td>
+<td>混合格式文档库</td>
+<td>支持多格式扩展</td>
+</tr>
+<tr>
+<td><strong>Unstructured</strong></td>
+<td>多格式文档解析</td>
+<td>PDF、Word、HTML等</td>
+<td>统一接口，智能解析</td>
+</tr>
+<tr>
+<td><strong>FireCrawlLoader</strong></td>
+<td>网页内容抓取</td>
+<td>在线文档、新闻</td>
+<td>实时内容获取</td>
+</tr>
+<tr>
+<td><strong>LlamaParse</strong></td>
+<td>深度PDF结构解析</td>
+<td>法律合同、学术论文</td>
+<td>解析精度高，商业API</td>
+</tr>
+<tr>
+<td><strong>Docling</strong></td>
+<td>模块化企业级解析</td>
+<td>企业合同、报告</td>
+<td>IBM生态兼容</td>
+</tr>
+<tr>
+<td><strong>Marker</strong></td>
+<td>PDF→Markdown,GPU加速</td>
+<td>科研文献、书籍</td>
+<td>专注PDF转换</td>
+</tr>
+<tr>
+<td><strong>MinerU</strong></td>
+<td>多模态集成解析</td>
+<td>学术文献、财务报表</td>
+<td>集成LayoutLMv3+YOLOv8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="rankify">Rankify</h3>
+<blockquote>
+<ul>
+<li>📘 <a href="https://mp.weixin.qq.com/s/-dH64Q_KWvj8VQq7Ys383Q">Rankify 入门解析：如何构建统一检索与重排序框架</a></li>
+<li>📘 <a href="https://mp.weixin.qq.com/s/XcOmXGv4CqUIp0oBcOgltw">再探 Rankify：理解不同重排序模型的原理与应用</a></li>
+</ul>
+</blockquote>
+<p><mark>The All-in-One Toolkit for Retrieval, Re-Ranking, and RAG</mark></p>
+<p><mark>——整合在一起，提供了一个统一、模块化且稳健的解决方案。</mark></p>
+<ul>
+<li>多样化的检索器集成：支持 7 种检索技术，包括 BM25、DPR、ANCE、BPR、ColBERT、BGE 和 Contriever</li>
+<li>先进的重排序模型：实现 24 种主流重排序模型 和 41 种子方法，涵盖 点对、对对（pairwise）、列表级（listwise） 重排序方法</li>
+</ul>
+<h3 id="flashrag">FlashRAG</h3>
+<p><mark>一个用于高效RAG研究的Python工具包</mark>。包括RAG场景的基本组件，如检索器、重排序器、生成器和压缩器，允许灵活组装复杂的管道。</p>
+<p>包括<code>36</code>个预处理的基准RAG数据集和<code>17</code>个最先进的RAG算法，<mark>可以轻松复现现有的SOTA工作</mark>，或实现自定义的RAG流程和组件，同时也提供了一个简介易用的可视化界面 <strong>FlashRAG-UI</strong>。</p>
+<p>地址：<a href="https://github.com/RUC-NLPIR/FlashRAG">https://github.com/RUC-NLPIR/FlashRAG</a></p>
+<p>论文：<a href="https://arxiv.org/abs/2405.13576">https://arxiv.org/abs/2405.13576</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1749172195952-ae79cce0-8693-451f-9f3c-dd320c8d68a7.png" /></p>
+<h2 id="rag_1">图增强 RAG</h2>
+<h3 id="microsoft-graphrag-257k">microsoft-GraphRAG 🌟25.7k</h3>
+<p>一个模块化的基于图的检索增强生成（RAG）系统。</p>
+<p>地址：<a href="https://github.com/microsoft/graphrag">https://github.com/microsoft/graphrag</a></p>
+<h3 id="hkudslightrag-168k"><a href="https://github.com/HKUDS/LightRAG">HKUDS/LightRAG</a> 🌟16.8k ✔</h3>
+<p>简单快速的 GraphRAG 检索增强生成。比微软的GraphRAG简洁很多的LightRAG</p>
+<p>地址：<a href="https://github.com/HKUDS/LightRAG">https://github.com/HKUDS/LightRAG</a> </p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1749172681660-f112bf52-15e3-42b8-bf21-2b486ec39296.png" /></p>
+<h3 id="kag-71k">KAG 🌟7.1k</h3>
+<p>KAG 是基于 <a href="https://github.com/OpenSPG/openspg">OpenSPG</a> 引擎和大型语言模型的逻辑推理问答框架，用于构建垂直领域知识库的逻辑推理问答解决方案。KAG 可以有效克服传统 RAG 向量相似度计算的歧义性和 OpenIE 引入的 GraphRAG 的噪声问题。KAG 支持逻辑推理、多跳事实问答等，并且明显优于目前的 SOTA 方法。</p>
+<blockquote>
+<p>openspg是个知识推理引擎，内置较多规则知识定义和推理能力</p>
+</blockquote>
+<p>KAG 的目标是在专业领域构建知识增强的 LLM 服务框架，支持逻辑推理、事实问答等。KAG 充分融合了 KG 的逻辑性和事实性特点，其核心功能包括：</p>
+<ul>
+<li>知识与 Chunk 互索引结构，以整合更丰富的上下文文本信息</li>
+<li>利用概念语义推理进行知识对齐，缓解 OpenIE 引入的噪音问题</li>
+<li>支持 Schema-Constraint 知识构建，支持领域专家知识的表示与构建</li>
+<li>逻辑符号引导的混合推理与检索，实现逻辑推理和多跳推理问答</li>
+</ul>
+<p>地址：<a href="https://github.com/OpenSPG/KAG/blob/master/README_cn.md">https://github.com/OpenSPG/KAG/blob/master/README_cn.md</a></p>
+<p><strong>KAG 与 RAG、GraphRAG 差异</strong>：<a href="https://github.com/user-attachments/files/17796529/KAG.pdf">知识增强KAG框架与垂域应用.pdf</a></p>
+<hr />
+<h2 id="rag_2">多模态 RAG 框架</h2>
+<h3 id="hkudsrag-anything"><a href="https://github.com/HKUDS/RAG-Anything">HKUDS/RAG-Anything</a></h3>
+<p><strong>RAG-Anything</strong>是一个综合性多模态文档处理RAG系统。该系统能够无缝处理和查询包含文本、图像、表格、公式等多模态内容的复杂文档，提供完整的检索增强(RAG)生成解决方案。</p>
+<p><strong>🎯**** 核心特性</strong></p>
+<ul>
+<li><strong>🔄**** 端到端多模态处理流水线</strong> - 提供从文档解析到多模态查询响应的完整处理链路，确保系统的一体化运行</li>
+<li><strong>📄**** 多格式文档支持</strong> - 支持PDF、Office文档（DOC/DOCX/PPT/PPTX/XLS/XLSX）、图像等主流文档格式的统一处理和解析</li>
+<li><strong>🧠**** 多模态内容分析引擎</strong> - 针对图像、表格、公式和通用文本内容部署专门的处理器，确保各类内容的精准解析</li>
+<li><strong>🔗**** 基于知识图谱索引</strong> - 实现自动化实体提取和关系构建，建立跨模态的语义连接网络</li>
+<li><strong>⚡**** 灵活的处理架构</strong> - 支持基于MinerU的智能解析模式和直接多模态内容插入模式，满足不同应用场景需求</li>
+<li><strong>📋**** 直接内容列表插入</strong> - 跳过文档解析，直接插入来自外部源的预解析内容列表，支持多种数据来源整合</li>
+<li><strong>🎯**** 跨模态检索机制</strong> - 实现跨文本和多模态内容的智能检索，提供精准的信息定位和匹配能力</li>
+</ul>
+<hr />
+<h2 id="rag_3">本地 RAG 应用</h2>
+<h3 id="arxiv-paper-curator">arXiv Paper Curator ✅</h3>
+<blockquote>
+<p>项目地址：<a href="https://github.com/jamwithai/arxiv-paper-curator">https://github.com/jamwithai/arxiv-paper-curator</a></p>
+</blockquote>
+<p>构建<strong><mark>生产级 RAG 系统的完整实战课程</mark></strong>——从基础关键词搜索到本地 LLM 智能问答，真正掌握企业级检索增强生成架构</p>
+<ul>
+<li>系统化进阶路径：6 周循序渐进，涵盖 <code>Docker+FastAPI+PostgreSQL+OpenSearch+Airflow</code>基础设施搭建 → 自动化arXiv论文抓取与解析 → 生产级BM25关键词检索 → 智能文档切片与语义+关键词混合检索 → 本地LLM集成实时流式问答 → 生产监控与缓存优化 </li>
+<li>反直觉设计：强调“关键词搜索是根基”，先打牢BM25精确匹配基础，再引入向量语义，避免单靠向量检索带来的召回偏差和难以解释 </li>
+<li>真实生产力：本地Ollama LLM实现隐私保护，流式响应秒开，Gradio UI极简交互，Langfuse实现端到端请求跟踪，Redis缓存带来150~400倍响应加速与显著成本节约 </li>
+<li>工具链全面：集成Jina AI嵌入生成，Docling科学PDF解析，Apache Airflow自动化调度，OpenSearch强大混合搜索，支持Python 3.12+及Docker Compose一键部署 </li>
+<li>学以致用：配套Jupyter笔记本和详尽博客，手把手教你构建真正可上线的科研助手，适合AI工程师、软件开发者、数据科学家深度掌握RAG工程核心技术 </li>
+<li>生产级配置管理与监控：统一.env配置，兼顾开发与生产环境，实时性能与成本监控，支持异常优雅降级，确保系统稳定可靠 </li>
+<li>开源免费：MIT许可，零费用本地搭建，灵活接入外部API，自由扩展，助力AI工程师构筑未来AI基础设施 </li>
+</ul>
+<p>细节与代码示例全公开，完整架构设计与实操指导，打造你自己的AI论文智能助理。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762155912500-9344571f-2006-440e-8101-eebf7f9085ff.png" /></p>
+<h3 id="tencent-weknora"><a href="https://github.com/Tencent/WeKnora">Tencent /WeKnora</a></h3>
+<p>WeKnora是腾讯开源的企业级RAG（检索增强生成）框架，专为复杂文档的智能理解和检索设计。它能够处理PDF、Word、图片等多种格式，支持图文混排、表格识别，并通过混合检索策略（关键词+向量+知识图谱）精准找到答案，最后调用大语言模型生成可追溯的智能回答。</p>
+<p>**<mark>完整的企业级方案</mark>****：**内置了文档解析、向量化、检索、推理的全套流程，支持多轮对话、上下文追踪，同时提供完整的REST API和Web界面，开箱即用。</p>
+<p>**WeKnora的处理流程是：**文档上传 → 多格式解析 → 向量化存储 → 混合检索 → LLM推理 → 可追溯答案。每个环节都是独立的可配置模块，支持根据需求灵活组合调整</p>
+<blockquote>
+<p>与RAGFlow相比：RAGFlow在文档可视化编辑上更细致，但WeKnora在中文处理和微信生态集成上优势明显。</p>
+</blockquote>
+<h3 id="pathway-60k">Pathway 🌟60k ✅</h3>
+<p>Pathway 是一个用于流处理、实时分析、LLM 管道和 RAG 的 Python <mark>ETL</mark> 框架。</p>
+<blockquote>
+<p>听上去有点晦涩？是的。它其实是一个框架，用来处理“实时数据流”的。</p>
+</blockquote>
+<p>该框架提供专门的 LLM 工具包（xpack），包含解析器、嵌入器、分割器，以及最关键的——内置<strong>实时向量索引</strong>，无需依赖独立的向量数据库。</p>
+<p>Pathway 团队研发的** <strong><strong>Adaptive RAG</strong></strong> **技术通过动态调整文档数量，在保持准确率的同时，将 Token 成本降低了 4 倍。</p>
+<p>典型场景可以归纳成几大类：</p>
+<ol>
+<li>实时 ETL 管道
+   * 从MySQL数据库、文件存储、API 或 Kafka 消息队列抽数据，清洗转换后写入数据仓库、Lakehouse 或其他下游系统。
+   * 处理文本、PDF、Excel、JSON 等非结构化/半结构化数据，把文档内容解析成结构化表或特征，用于分析或下游 ML。</li>
+<li>LLM / RAG 管道
+   * Pathway 内置向量索引（它支持实时索引和相似度检索，不用额外装向量库），实现“新文档一到就能被检索”的 RAG 应用，而不是定时批量构建索引。
+   * 适合：企业私有知识库、实时客服问答、多模态 RAG（文本+音视频转写+地理信息等）。</li>
+<li>事件驱动工作流和告警
+   * 根据数据事件（订单状态变化、日志异常模式出现等）触发下游任务、通知或自动化操作，提供低延迟的事件驱动流水线。</li>
+</ol>
+<blockquote>
+<p>与 RAGFlow 的不同之处：Pathway 强调高性能和实时性，而 RAGFlow 更注重易用性和文档理解。</p>
+</blockquote>
+<p>地址：<a href="https://github.com/pathwaycom/pathway">https://github.com/pathwaycom/pathway</a></p>
+<p>:::info
+Pathway特别适合“实时更新索引 + 知识问答”这类场景，</p>
+<ul>
+<li>从 <code>MySQL</code> 数据源（知识条目、FAQ 等）拉全量初始化索引，<code>Kafka</code> 做变更/增量事件总线，<code>Pathway</code> 消费 Kafka/MySQL 的数据流。</li>
+<li>Pathway 在中间完成：抽取 → 清洗/分块 → 调用 embedding 模型生成向量 → 更新索引。</li>
+<li>自定义 Embedder 类，对接你的 <code>BERT Embedding</code>，然后挂到文档索引 / RAG 模板中。</li>
+</ul>
+<p>:::</p>
+<hr />
+<h2 id="rag_4">开源 图RAG 应用</h2>
+<h3 id="yuxi-know">Yuxi-Know ✅</h3>
+<p>面向真实业务的 RAG + 知识图谱智能体</p>
+<ul>
+<li><strong>智能体开发</strong>：基于 LangGraph，支持子智能体、Skills、MCPs、Tools 与中间件机制</li>
+<li><strong>知识库（RAG）</strong>：多格式文档上传，支持 Embedding / Rerank 配置及知识库评估</li>
+<li><strong>知识图谱</strong>：基于 LightRAG 的图谱构建与可视化，支持属性图谱并参与智能体推理</li>
+<li><strong>平台与工程化</strong>：Vue + FastAPI 架构，支持暗黑模式、Docker 与生产级部署</li>
+</ul>
+<blockquote>
+<p>GitHub: <a href="https://github.com/xerrors/Yuxi-Know">github.com/xerrors/Yuxi-Know</a></p>
+</blockquote>
+<h3 id="neo4j-graphrag-python">neo4j-graphrag-python</h3>
+<p>用Python和Neo4j构建强大的图检索增强生成（GraphRAG）应用，让知识图谱与生成式AI无缝结合。亮点：1. 官方支持Python 3.9-3.12，适配主流开发环境；2. 提供多种LLM（如OpenAI、Google等）和向量数据库（如Weaviate、Pinecone等）集成选项；3. 简化知识图谱构建流程，支持文本和PDF直接输入】 </p>
+<ul>
+<li>GitHub：<a href="https://github.com/neo4j/neo4j-graphrag-python">https://github.com/neo4j/neo4j-graphrag-python</a></li>
+</ul>
+<h3 id="cook-rag-markdown">cook-rag (Markdown)</h3>
+<blockquote>
+<p>教程：<a href="https://datawhalechina.github.io/all-in-rag/#/chapter8/01_env_architecture">https://datawhalechina.github.io/all-in-rag/#/chapter8/01_env_architecture</a></p>
+<p>项目地址：<a href="https://github.com/datawhalechina/all-in-rag/tree/main/code/C8">https://github.com/datawhalechina/all-in-rag/tree/main/code/C8</a></p>
+</blockquote>
+<p>基于<a href="https://datawhalechina.github.io/all-in-rag/#/chapter8/01_env_architecture:~:text=%E6%BA%90%E9%A1%B9%E7%9B%AE%E4%BB%8B%E7%BB%8D%E2%80%94%E2%80%94-,%E7%A8%8B%E5%BA%8F%E5%91%98%E5%81%9A%E9%A5%AD%E6%8C%87%E5%8D%97,-%E3%80%82%E8%BF%99%E6%98%AF%E4%B8%80%E4%B8%AA">HowToCook</a>项目的菜谱数据，构建一个智能的食谱问答系统。用户可以：</p>
+<ul>
+<li>询问具体菜品的制作方法："宫保鸡丁怎么做？"</li>
+<li>寻求菜品推荐："推荐几个简单的素菜"</li>
+<li>获取食材信息："红烧肉需要什么食材？"</li>
+</ul>
+<p>整体架构：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762257757666-86f1756d-181b-486b-8eee-02ba5b8117a4.png" /></p>
+<h3 id="cook-graph-rag-neo4j">cook-graph-rag (Neo4j) ✅</h3>
+<blockquote>
+<p>教程：<a href="https://datawhalechina.github.io/all-in-rag/#/chapter9/01_graph_rag_architecture?id=%e7%ac%ac%e4%b8%80%e8%8a%82-%e5%9b%berag%e7%b3%bb%e7%bb%9f%e6%9e%b6%e6%9e%84%e4%b8%8e%e7%8e%af%e5%a2%83%e9%85%8d%e7%bd%ae">https://datawhalechina.github.io/all-in-rag/#/chapter9/01_graph_rag_architecture</a></p>
+<p>项目地址：<a href="https://github.com/datawhalechina/all-in-rag/tree/main/code/C9">https://github.com/datawhalechina/all-in-rag/tree/main/code/C9</a></p>
+</blockquote>
+<p><strong>在前面cook-rag章节的基础上，接下来构建一个更先进的图RAG系统。通过引入Neo4j图数据库和智能查询路由机制，实现真正的知识图谱增强检索，解决传统RAG在复杂查询和关系推理方面的局限性。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762258478914-7935770c-57ee-4b85-9b5f-52e16b38c919.png" /></p>
+<hr />
+<h2 id="rag_5">选择正确的 RAG 框架</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>Framework</strong></th>
+<th><strong>Deployment</strong></th>
+<th><strong>Customizability</strong></th>
+<th><strong>Advanced Retrieval</strong></th>
+<th><strong>Integration Support</strong></th>
+<th><strong>Best For</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Haystack</td>
+<td>Docker, K8s, Hugging Face</td>
+<td>High</td>
+<td>Yes</td>
+<td>Elasticsearch, Hugging Face</td>
+<td>Enterprise search &amp; QA</td>
+</tr>
+<tr>
+<td>LlamaIndex</td>
+<td>Python (local/cloud)</td>
+<td>High</td>
+<td>Yes</td>
+<td>LangChain, FAISS</td>
+<td>Document-aware bots</td>
+</tr>
+<tr>
+<td>LangChain</td>
+<td>Python, JS, Cloud</td>
+<td>High</td>
+<td>Yes</td>
+<td>OpenAI, APIs, DBs</td>
+<td>LLM agents &amp; pipelines</td>
+</tr>
+<tr>
+<td>RAGFlow</td>
+<td>Docker</td>
+<td>Medium</td>
+<td>Yes</td>
+<td>Weaviate</td>
+<td>Legal or structured docs</td>
+</tr>
+<tr>
+<td>txtAI</td>
+<td>Local (Python)</td>
+<td>Medium</td>
+<td>Basic</td>
+<td>Transformers</td>
+<td>Lightweight local dev</td>
+</tr>
+<tr>
+<td>Cognita</td>
+<td>Docker + UI</td>
+<td>High</td>
+<td>Yes</td>
+<td>TrueFoundry</td>
+<td>GUI-based business tools</td>
+</tr>
+<tr>
+<td>LLMWare</td>
+<td>CLI, APIs</td>
+<td>High</td>
+<td>Yes</td>
+<td>Private LLMs</td>
+<td>Private enterprise RAG</td>
+</tr>
+<tr>
+<td>STORM</td>
+<td>Source install</td>
+<td>High</td>
+<td>Yes</td>
+<td>LangChain, LangGraph</td>
+<td>Research assistants</td>
+</tr>
+<tr>
+<td>R2R</td>
+<td>REST API</td>
+<td>High</td>
+<td>Yes</td>
+<td>Multimodal</td>
+<td>Academic &amp; hybrid RAG</td>
+</tr>
+<tr>
+<td>EmbedChain</td>
+<td>Python, SaaS</td>
+<td>Medium</td>
+<td>Basic</td>
+<td>Web, PDF, Images</td>
+<td>Rapid prototyping</td>
+</tr>
+<tr>
+<td>RAGatouille</td>
+<td>Python</td>
+<td>High</td>
+<td>Yes</td>
+<td>ColBERT</td>
+<td>Retriever experimentation</td>
+</tr>
+<tr>
+<td>Verba</td>
+<td>Cloud/Local</td>
+<td>Medium</td>
+<td>Basic</td>
+<td>Weaviate</td>
+<td>Contextual assistants</td>
+</tr>
+<tr>
+<td>Jina AI</td>
+<td>Docker, REST/gRPC</td>
+<td>High</td>
+<td>Yes</td>
+<td>Multimodal APIs</td>
+<td>Scalable multimodal apps</td>
+</tr>
+<tr>
+<td>Neurite</td>
+<td>Source setup</td>
+<td>Medium</td>
+<td>No</td>
+<td>N/A</td>
+<td>Experimentation</td>
+</tr>
+<tr>
+<td>LLM-App</td>
+<td>CLI, Git</td>
+<td>Medium</td>
+<td>No</td>
+<td>OpenAI</td>
+<td>Hackathon LLM apps</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pn"><span>← 上一篇：<a href="kiTn7enviN2b-jiW.html">进阶｜Agentic RAG</a></span><span><a href="WhxUogqMsua6SudF.html">下一篇：WeKnora：ima的内核</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

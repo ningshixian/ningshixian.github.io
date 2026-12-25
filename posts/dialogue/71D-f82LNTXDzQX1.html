@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Rasa综述 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / Rasa</p>
+<h1 class="title">Rasa综述</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2024-01-26<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>Rasa</p>
+<article class="article"><p><a href="https://www.bilibili.com/video/BV1tk4y1v73u/?spm_id_from=333.337.search-card.all.click\&amp;vd_source=6bc100acb5625cb3d2875a55797d34bc">【Rasa】自定义对话机器人教程_哔哩哔哩_bilibili</a></p>
+<p><a href="https://www.jianshu.com/p/bd1bb573511c">多轮对话 - Core篇</a></p>
+<p><a href="https://www.sunzhongwei.com/rasa-chinese-dialogue-robot-series-tutorial">对话机器人 Rasa 中文系列教程 - AI - 大象笔记</a></p>
+<h1 id="rasa">Rasa 基本操作</h1>
+<p>安装虚拟环境并命名：</p>
+<pre><code class="language-plain">conda create -name  rasa3  python=3.10.0 #虚拟环境名叫rasa3，限定Python版本
+conda activate rasa #激活rasa3
+</code></pre>
+<p>安装rasa：</p>
+<pre><code class="language-plain">pip install rasa -i https://pypi.tuna.tsinghua.edu.cn/simple
+</code></pre>
+<p>创建初始项目：</p>
+<pre><code class="language-plain">rasa init #创建新项目
+</code></pre>
+<h3 id="nlu">NLU模块：</h3>
+<h4 id="_1">简介：</h4>
+<p>Rasa中的NLU（自然语言理解）模块用于处理用户输入，从中提取意图（intents）和实体（entities）</p>
+<h4 id="_2">基础知识和操作：</h4>
+<ul>
+<li>用户意图（User Intents）： 描述用户可能发送的不同消息和其对应的意图</li>
+<li>实体（Entities）： 描述消息中可能包含的具体信息，例如日期、地点等。</li>
+<li>demo：</li>
+</ul>
+<pre><code class="language-plain">- intent: car
+  examples: |
+    - [理想](car)有哪些车型
+    - 你可以给我介绍一下[理想](car)的车型吗
+    - 我想了解一下[理想](car)主打的车型
+</code></pre>
+<h4 id="nlu_1">训练 NLU 模型：</h4>
+<pre><code class="language-plain">rasa train nlu. ##该命令将使用你在NLU文件中定义的数据来训练NLU模型,包括意图分类器和实体提取器。
+</code></pre>
+<h4 id="_3">交互式训练：</h4>
+<pre><code class="language-plain">rasa interactive #通过使用以下命令启动交互式训练，与训练后的NLU模型进行实时对话，并根据模型的预测进行实时修正
+</code></pre>
+<h4 id="nlu_2">NLU 组件：</h4>
+<ul>
+<li>Tokenizer： 将用户输入的文本切分成标记，通常是jieba</li>
+<li>Intent Classifier： 识别用户输入的意图，例如"greet"、"goodbye"等。</li>
+<li>Entity Extractor： 从用户输入中识别实体，例如日期、地点等。</li>
+</ul>
+<h4 id="nlu_3">NLU 模型评估：</h4>
+<pre><code class="language-plain">rasa test nlu #该命令将使用测试数据集评估模型的准确性。
+</code></pre>
+<h3 id="story">Story模块：</h3>
+<h4 id="_4">简介：</h4>
+<p>在Rasa中，对话故事（Stories）用于定义聊天机器人与用户之间的交互场景。它描述了用户和机器人之间的对话流程，包括用户输入、机器人动作以及可能的对话路径。</p>
+<h4 id="_5">基础知识和操作：</h4>
+<ul>
+<li>用户意图（User Intents）： 描述用户发送的消息及其对应的意图</li>
+<li>对话动作（Bot Actions）： 描述机器人在收到特定意图后采取的动作</li>
+<li>实体（Entities）： 描述在对话中可能涉及的实体信息。</li>
+<li>demo：</li>
+</ul>
+<pre><code class="language-plain">- story: happy path
+   steps:
+   - intent: greet
+   - action: utter_greet
+   - intent: mood_great
+   - action: utter_happy
+</code></pre>
+<h3 id="rule">Rule模块：</h3>
+<h4 id="_6">简介：</h4>
+<p>在 Rasa 中，Rule 是用于定义对话策略的一种方式。与 Stories 类似，Rules 描述用户和聊天机器人之间的交互，但与 Stories 不同的是，Rules 是基于对话中的用户意图和槽位的匹配条件，而不涉及实际对话流程</p>
+<h4 id="_7">基础知识和操作：</h4>
+<ul>
+<li>Rule 的名称： 定义 Rule 的名称。</li>
+</ul>
+<pre><code class="language-plain">- rule: Follow-up on weather inquiry
+</code></pre>
+<ul>
+<li>条件（Conditions）： 定义触发 Rule 的条件，通常是用户意图和槽位的组合。</li>
+</ul>
+<pre><code class="language-plain">conditions:
+- intent: inform
+- entities:
+  - service: weather
+</code></pre>
+<ul>
+<li>响应（Responses）： 定义满足条件时聊天机器人应该执行的动作。</li>
+</ul>
+<pre><code class="language-plain">steps:
+- action: action_check_weather
+- action: utter_display_weather
+</code></pre>
+<h4 id="rule_1">多条件的 Rule：</h4>
+<pre><code class="language-plain">- rule: Flight inquiry with date
+  conditions:
+  - intent: inform
+  - entities:
+    - service: flight
+    - date
+  steps:
+  - action: action_check_flight_with_date
+  - action: utter_display_flight_options
+</code></pre>
+<h4 id="rule_2">Rule 的优先级：</h4>
+<p>在 Rule 文件中，按照文件中的顺序检查条件。因此，如果有多个 Rule 的条件都被满足，将按照文件中的先后顺序触发第一个满足条件的 Rule。</p>
+<h4 id="rule_3">Rule 文件示例：</h4>
+<pre><code class="language-plain"># rules.yml
+
+- rule: Follow-up on weather inquiry
+  conditions:
+  - intent: inform
+  - entities:
+    - service: weather
+  steps:
+  - action: action_check_weather
+  - action: utter_display_weather
+
+- rule: Flight inquiry with date
+  conditions:
+  - intent: inform
+  - entities:
+    - service: flight
+    - date
+  steps:
+  - action: action_check_flight_with_date
+  - action: utter_display_flight_options
+</code></pre>
+<h3 id="actions">Actions 模块：</h3>
+<h4 id="_8">简介：</h4>
+<p>Actions 是聊天机器人执行的动作，它们用于响应用户的输入、执行特定的任务，或与外部系统进行交互。Rasa Action 是一个 Python 类，通过继承 <code>Action</code> 类并实现特定的方法，你可以定义自己的动作。</p>
+<h4 id="action">Action 类的导入：</h4>
+<pre><code class="language-plain">from rasa_sdk import Action, Tracker
+from rasa_sdk.executor import CollectingDispatcher
+from typing import Any, Text, List
+</code></pre>
+<h4 id="action_1">Action 类的定义：</h4>
+<pre><code class="language-plain">class MyCustomAction(Action):
+
+    def name(self) -&gt; Text:
+        return &quot;my_custom_action&quot;
+</code></pre>
+<h4 id="_9">执行动作的主体：</h4>
+<p>在 Action 类中，主要的执行逻辑通常在 <code>run()</code> 方法中定义。这个方法接受 <code>Tracker</code> 和 <code>Dispatcher</code> 作为参数，分别用于访问对话跟踪信息和执行响应动作。</p>
+<pre><code class="language-plain">class MyCustomAction(Action):
+
+    def name(self) -&gt; Text:
+        return &quot;my_custom_action&quot;
+
+    def run(self, dispatcher: CollectingDispatcher, tracker: Tracker, domain: dict) -&gt; List[Dict[Text, Any]]:
+        # 在这里定义你的动作逻辑
+        dispatcher.utter_message(text=&quot;Hello, I'm your custom action!&quot;)
+        #向用户发送消息，可以包括文本消息、图像、按钮等。
+        return []
+</code></pre>
+<h4 id="_10">访问对话跟踪信息：</h4>
+<p>在 <code>run()</code> 方法中，使用 <code>tracker</code> 对象访问对话跟踪信息，如用户意图、实体、槽位等。</p>
+<pre><code class="language-plain">intent = tracker.latest_message['intent'].get('name')
+entities = tracker.latest_message['entities']
+slots = tracker.slots
+</code></pre>
+<h4 id="_11">向槽位中写入信息：</h4>
+<p>如果动作需要更新槽位信息，可以使用 <code>tracker</code> 对象的 <code>set_slot()</code> 方法。</p>
+<pre><code class="language-plain">tracker.set_slot(&quot;my_slot&quot;, &quot;new_value&quot;)
+</code></pre>
+<h3 id="domain">Domain模块：</h3>
+<h4 id="intents">定义意图（Intents）：</h4>
+<pre><code class="language-plain">intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - bot_challenge
+  - car_type
+  - praise
+  - car
+</code></pre>
+<h4 id="entities">定义实体（Entities）：</h4>
+<pre><code class="language-plain">entities:
+  - service
+  - city
+  - car
+</code></pre>
+<h4 id="actions_1">定义动作（Actions）：</h4>
+<pre><code class="language-plain">actions:
+  - utter_greet
+  - utter_cheer_up
+  - utter_did_that_help
+  - utter_happy
+  - utter_goodbye
+  - utter_iamabot
+  - utter_car
+  - utter_praise
+</code></pre>
+<h4 id="response">定义响应模板（Response）:</h4>
+<pre><code class="language-plain">responses:
+  utter_greet:
+  - text: &quot;你好！吃了么？&quot;
+
+  utter_cheer_up:
+  - text: &quot;Here is something to cheer you up:&quot;
+    image: &quot;https://i.imgur.com/nGF1K8f.jpg&quot;
+
+  utter_did_that_help:
+  - text: &quot;Did that help you?&quot;
+
+  utter_happy:
+  - text: &quot;Great, carry on!&quot;
+
+  utter_goodbye:
+  - text: &quot;再见&quot;
+
+  utter_car:
+  - text: &quot;理想的车型主要有： 理想one 理想l7 理想l8 理想l9&quot;
+</code></pre>
+<h4 id="slots">定义槽位（Slots）：</h4>
+<pre><code class="language-plain">slots:
+  service:
+    type: unfeaturized
+  city:
+    type: text
+  car:
+    type: text
+</code></pre>
+<h4 id="config">定义参数（config）：</h4>
+<pre><code class="language-plain">session_config:
+  session_expiration_time: 60  
+  carry_over_slots_to_new_session: true
+</code></pre>
+<h3 id="test">Test 模块：</h3>
+<h4 id="_12">简介：</h4>
+<p><code>rasa test</code> 是一个用于测试聊天机器人模型性能的命令行工具。测试包括两个主要方面：对话故事的回放测试和 NLU 意图识别性能测试。通过运行测试，你可以评估你的模型在已知对话故事和意图上的表现，并确保模型在不同场景下的一致性。</p>
+<h4 id="_13">对话故事回放测试：</h4>
+<pre><code class="language-plain">rasa test
+</code></pre>
+<p>默认情况下，<code>rasa test</code> 将使用 <code>data/test/stories</code> 目录中的测试对话故事文件。你可以通过提供 <code>-u</code> 或 <code>--stories</code> 参数来指定其他的测试文件或目录：</p>
+<pre><code class="language-plain">rasa test -u path/to/your/test_stories.md
+</code></pre>
+<h4 id="nlu_4">NLU 意图识别性能测试：</h4>
+<pre><code class="language-plain">rasa test nlu
+</code></pre>
+<h3 id="config_1">Config 模块：</h3>
+<pre><code class="language-plain">recipe: default.v1
+
+language: zh
+
+pipeline:
+  - name: JiebaTokenizer
+  - name: LanguageModelFeaturizer
+    model_name: &quot;bert&quot;
+    model_weight: &quot;bert-base-chinese&quot;
+  - name: &quot;DIETClassifier&quot;
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="GsvAvU31ek_xu36q.html">基于RASA搭建自己的对话系统</a></span><span><a href="6JiqdhsZtrbdyctS.html">下一篇：Rasa NLU 详解</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

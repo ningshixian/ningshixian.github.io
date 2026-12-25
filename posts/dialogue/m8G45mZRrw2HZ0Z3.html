@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>类别表征：LVQ 监督聚类 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 对话系统基础</p>
+<h1 class="title">类别表征：LVQ 监督聚类</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-05-05<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>对话系统基础</p>
+<article class="article"><h2 id="_1">需求</h2>
+<p>编码-&gt;归纳-&gt;度量 三阶段架构中，目前只有编码-&gt;度量两个模块，需要完成归纳层研发。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1651733471354-262baead-a540-490b-bcd1-611433e1a309.jpeg" /></p>
+<ol>
+<li>数据经过一个 Encoder 编码层来得到每一个样本的向量表示;</li>
+<li>然后 第二层的归纳层再把样本表示归纳为类别表示;</li>
+<li>第三层的度量，或者叫关系层， 就是在新来一个样本之后，通过计算新样本与每一个类别中心的距离来判断新的 样本属于哪个类别。</li>
+</ol>
+<h2 id="_2">归纳层具体细节</h2>
+<p>类别标签可能存在错误的情况，导致问句匹配错误。为提升算法的鲁棒性和对错误标签的容忍度，我们采用改进的**Learning vector Quantization (LVQ) **监督聚类算法，目标是学得一组原型向量(聚类簇)，从而将问句特征编码归纳为多个类别表示。</p>
+<p>LVQ是由数据驱动的，数据搜索距离它最近的两个神经元，对于同类神经元采取拉拢，异类神经元采取排斥，这样相对于只拉拢不排斥能加快算法收敛的速度，最终得到数据的分布模式，开头提到，如果我得到已知标签的数据，我要求输入模式，我直接求均值就可以，用LVQ或者SOM的好处就是对于离群点并不敏感，少数的离群点并不影响最终结果，因为他们对最终的神经元分布影响很小。<a href="https://blog.csdn.net/jiabiao1602/article/details/43791897">https://blog.csdn.net/jiabiao1602/article/details/43791897</a></p>
+<p><strong>LVQ算法训练流程</strong>：①对原型向量进行随机初始化；②计算原型向量与问句特征向量之间的欧氏距离，寻找最近的获胜者；③采取同类神经元拉拢、异类神经元排斥的策略，对原型向量进行迭代优化，直到算法收敛；如下图所示：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1651733472968-734823e9-0ff8-434a-8d8d-53d3fd321a2f.jpeg" /></p>
+<p><strong>LVQ算法流程图解：</strong></p>
+<ol>
+<li>初始化原型向量，从每一类中随机选择一个点，作为初始簇心</li>
+<li>计算样本与当前各个簇中心点的距离, 取距离最小的和次小的</li>
+<li>根据公式更新原型向量；</li>
+<li>迭代停止条件：已到达最大迭代次数，且原型向量均已更新</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1651733710855-79578869-0d08-4055-b50e-90d5b5001eaf.png" /></p>
+<h2 id="_3">数据集构造</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1670317551413-698a11c4-c588-470e-8906-a2ecc7043268.png" /></p>
+<p><strong>1、train_noise.csv</strong></p>
+<p>利用nlu-resort 意图识别project生成的训练集 train.csv，将测试集样本query（添加噪音后）作为负例相似问随机加入一个 kid 中，组成带噪训练集 train_noise.csv，重训 NLU 模型并为这个标注错误 label 的噪音建立索引。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="NLU 为啥需要重训？" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1670315553372-2f401933-4492-411a-aba9-6d5e63e08638.png" /></p>
+<p><strong>2、test_acc &amp; test_robust</strong></p>
+<p>利用nlu-resort 意图识别project已生成的测试集 test_xxx.csv，通过本地nlu-conclude-lvq项目的 <strong>corpus_build_tool.py</strong> 来生成 train_noise.csv、test_acc.csv、test_robust.csv.</p>
+<ul>
+<li>准确性测试集 test_acc.csv：query被误添加为random_kid的相似问，希望不影响到其他相似问的正常预测；<ul>
+<li>随机选的 kid 下选择 2 个相似问，通过 BM25 召回 recall_id.</li>
+</ul>
+</li>
+<li>鲁棒性测试集 test_robust.csv：query被误添加为random_kid的相似问，希望仍可以正确预测出kid<ul>
+<li>针对测试集中的样本query，直接 BM25 召回 recall_id.</li>
+<li>人事 test_robust: 966、珑珠 test_robust: 214</li>
+</ul>
+</li>
+</ul>
+<h2 id="_4">评测标准</h2>
+<ol>
+<li>准确性测试：和不加归纳层比较，NLU评测集效果无明显下降；</li>
+<li>鲁棒性测试：①能够不被训练集中的噪音数据影响；②训练样本和预测样本分布不同下，依然可以给出较好的预测结果</li>
+</ol>
+<h2 id="_5">实验结果</h2>
+<p>尝试聚类算法LVQ算法及其变体LVQ2、LVQ3，在 sklearn 数据集上的可视化实验结果如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1651733471438-5991ac7e-61f7-4d77-8e7e-670aab896c7c.jpeg" /></p>
+<p>尝试聚类算法LVQ算法及其变体LVQ2、LVQ3，在 test_acc 和 test_robust 评测集的实验结果如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1651733471955-08b28b6d-79e1-4aac-8874-51b46fd5226c.jpeg" /></p>
+<p>实验比较了无归纳层、有归纳层以及平均的方式下，评估模型的性能。分析如下：在保证准确率不下降的同时，鲁棒性得到较大提升，且归纳层更胜一筹。</p>
+<h2 id="_6">工程化</h2>
+<p>1、定时拉取最新的回流数据用于训练；</p>
+<p>2、调用embedding接口向量化数据；</p>
+<p>3、生成原型向量，并更新ES Index（intent字段以特殊符号插入）</p>
+<h2 id="_7">下一步规划</h2>
+<ul>
+<li>参考达摩院在DataFunTalk 上分享的 Induction Network (EMNLP2019)，通过神经网络来显式建模类表示，引入胶囊思想和动态路由算法来构建归纳能力;</li>
+<li>步骤：先初始化参数，通过初始化的参数来计算得到一个初步的类别向量;再通 过计算当前类别向量与样本向量的距离来更新整个参数;根据更新之后的参数可 以重新计算得到新的类别向量;如此迭代即可得到最终的比较合理的类别向量。</li>
+</ul>
+<h3 id="_8">新归纳层</h3>
+<p>新归纳层主要参考阿里达摩院在EMNLP2019发表的 <a href="https://www.yuque.com/ningshixian/pz10h0/ysowl2">Induction Network</a>，主要是用来做few-shot对话场景中的意图识别。目前的新归纳层主要由三个模块组成：编码器模块，归纳模块和关系模块。</p>
+<ol>
+<li>编码器模块采用已训好的 NLU 模型；</li>
+<li>归纳模块引入<a href="https://www.yuque.com/ningshixian/pz10h0/neg171">胶囊网络Capusule Network的动态路由算法</a>来构建归纳能力，通过神经网络来显式建模类表示，从而将每一个类别中的样本表征转化凝练成为类表示；</li>
+<li>关系模块采用 cosine相似度 / <a href="https://www.yuque.com/ningshixian/pz10h0/ksqxo7">神经张量网络NTN</a> 计算query 和类表示的相关性；</li>
+</ol>
+<p>模型输入：</p>
+<ul>
+<li>shape=(1, 训练集样本数, 768) 的张量数据</li>
+<li>需要在模型实现中划分数据集为 suport set 和 query set 两部分；<ul>
+<li>suport set 用于训练模型；</li>
+<li>query set 用作验证集评估模型；</li>
+</ul>
+</li>
+</ul>
+<p>核心是归纳模块：</p>
+<ol>
+<li>将样本表征进行一次transformation，共享矩阵乘法；</li>
+<li>对转化之后的样本表征进行加权求和，得到初始的类别表征 c；</li>
+<li>将类别表征进行 squash 函数激活；</li>
+<li>对零初始化的耦合系数 b 进行更新；</li>
+<li>迭代更新。最后输出归纳模块中的 class_vector c，即类表示。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1644996770168-c1d86eb5-d52a-409f-9a7c-4275c4939dfe.png?x-oss-process=image%2Fresize%2Cw_742%2Climit_0" /></p>
+<p>关系模块：</p>
+<ul>
+<li>神经张量网络NTN计算关系得分存在如下问题：参数量过大，收敛速度很慢。可以将 NTN 关系建模改为计算余弦相似度降低复杂度。</li>
+</ul>
+<p>损失函数选择：</p>
+<ul>
+<li>MSE 均方误差</li>
+</ul>
+<p>目前问题：</p>
+<ul>
+<li>归纳网络 OOM，主要是跟 capsule 网络的参数量、输入训练样本张量过大、以及 epoch 有关。NTN 网络 or 余弦相似度层影响不大....</li>
+<li>打算尝试的解决方案：① shape=(1, 训练集样本数, 768) 的张量输入，改为输入一个一个 batch，即 shape=(batch, 768)</li>
+<li>保存下每次实验的 badcase</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="W2h3FAd74r8Q4IfT.html">对话系统のNLG</a></span><span></span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

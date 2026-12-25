@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>基于RASA搭建自己的对话系统 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / Rasa</p>
+<h1 class="title">基于RASA搭建自己的对话系统</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2021-11-17<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>Rasa</p>
+<article class="article"><blockquote>
+<p>《<a href="https://github.com/Chinese-NLP-book/rasa_chinese_book_code">Rasa实战：构建开源对话机器人</a>》官方随书代码 | The official source code of Rasa in Action: Building Open Source Conversational AI</p>
+</blockquote>
+<ul>
+<li>Rasa简介</li>
+<li>Rasa安装</li>
+<li>Windows系统下的环境要求</li>
+<li>NLU 管道依赖项<ul>
+<li>首选spaCy</li>
+<li>第二个选择:MITIE</li>
+</ul>
+</li>
+<li>Rasa教程</li>
+<li>1.创建新的项目</li>
+<li>2.构建NLU样本</li>
+<li>3.构建Core样本</li>
+<li>4.定义域</li>
+<li>5.定义你的模型配置</li>
+<li>6.训练NLU和CORE模型</li>
+<li>7.配置Http和Action</li>
+<li>8.和你的助手谈谈</li>
+<li>9.启动web服务</li>
+<li>Rasa命令备忘单</li>
+<li>Rasa架构</li>
+</ul>
+<h1 id="rasa">Rasa简介</h1>
+<p>_Rasa_是一个开源机器学习框架，用于构建上下文AI助手和聊天机器人。Rasa Open Source有两个主要模块：</p>
+<ul>
+<li><a href="https://rasa.com/docs/rasa/nlu/about/">NLU</a>：实现<code>意图识别</code>和<code>槽值</code>提取，它把用户的输入转换为结构化数据；</li>
+<li><a href="https://rasa.com/docs/rasa/core/about/">Core</a>：是一个对话管理平台，用于预测、决定下一步做什么；</li>
+</ul>
+<p><a href="https://rasa.com/docs/rasa-x/">Rasa X</a>是一个工具，可帮助您构建、改进和部署由Rasa框架提供支持的AI Assistants</p>
+<h1 id="rasa_1">Rasa安装</h1>
+<ul>
+<li>创建环境</li>
+</ul>
+<pre><code class="language-plain">  $ conda create -n rasa python=3.6
+</code></pre>
+<ul>
+<li>激活环境</li>
+</ul>
+<pre><code class="language-plain">  $conda activate rasa
+</code></pre>
+<ul>
+<li>Rasa 的推荐安装方式是通过<code>pip</code>:</li>
+</ul>
+<pre><code class="language-plain">pip --default-timeout=500 --extra-index-url https://pypi.rasa.com/simple install -U rasa-x
+</code></pre>
+<p>这将同时安装Rasa和Rasa X。如果你不想使用Rasa X,只需要运行<code>pip --default-timeout=500 install -U rasa</code></p>
+<p>在安装的过程中有可能会出现超时中断，可以尝试多执行几次上面的命令</p>
+<h2 id="windows">Windows系统下的环境要求</h2>
+<p>确保安装了Microsoft vc<u>编译器，这样python就可以编译任何依赖项。你可以从</u><a href="https://visualstudio.microsoft.com/zh-hans/visual-cpp-build-tools/?rr=https%3A%2F%2Frasa.com%2Fdocs%2Frasa%2Fuser-guide%2Finstallation%2F"><u>Visual Studio</u></a><u>获得编译器。下载安装程序并在列表中选择vc</u>构建工具。</p>
+<p>VS 2017社区版（Community）下载地址：</p>
+<ul>
+<li><a href="https://pan.baidu.com/s/1jJXyRMA">百度网盘</a>，密码: ub6c</li>
+</ul>
+<p>在单个XX中，需要勾选“<code>用于 CMake 的 Visual C++ 工具</code>”。安装完毕后，将如下路径添加到环境变量PATH中，再重启电脑使之生效；</p>
+<pre><code class="language-plain">C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin
+
+C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin
+</code></pre>
+<h2 id="nlu">NLU 管道依赖项</h2>
+<p>Rasa NLU有用于识别意图和实体的不同组件，其中大多数都有一些额外的依赖项。</p>
+<p>当你训练NLU模型时，Rasa将检查是否安装了所有必需的依赖项，并告诉你缺少哪一个依赖项。<a href="http://rasachatbot.com/1_Installation/">选择管道</a>的页面将帮助你选择要使用的管道。</p>
+<h3 id="spacy">首选spaCy</h3>
+<p>你可以用以下命令安装:</p>
+<pre><code class="language-plain">pip install rasa[spacy]==2.1.2
+python -m spacy download zh_core_web_md
+</code></pre>
+<p>若要使用spacy 中文模型，需要通过代理下载并安装：</p>
+<ul>
+<li><a href="https://github.com/explosion/spacy-models/releases/zh_core_web_md-2.3.1">spacy 中文模型下载地址</a></li>
+<li>spacy 中文模型安装\
+  （模型版本2.3.1支持spacy&gt;=2.3.0,&lt;2.4.0）：</li>
+</ul>
+<pre><code class="language-plain">pip install zh_core_web_md-2.3.1.tar.gz
+</code></pre>
+<pre><code class="language-plain">pip install https://github.com/explosion/spacy-models/releases/download/zh_core_web_md-2.3.1/zh_core_web_md-2.3.1.tar.gz
+</code></pre>
+<h3 id="mitie">第二个选择:MITIE</h3>
+<p>MITIE后端对于小型数据集执行得很好，但是如果你有数百个示例，那么训练可能会花费很长时间。我们可能会在未来弃用MITIE后端。</p>
+<p>下载<a href="https://github.com/mit-nlp/MITIE">MITIE源码</a>和中文词向量模型<a href="https://pan.baidu.com/s/1kNENvlHLYWZIddmtWJ7Pdg">total_word_feature_extractor_zh.dat(密码：p4vx)</a>，这里需要将该模型拷贝到创建的python项目data目录下(可任意位置)，后面训练NLU模型时用到；</p>
+<p>Mitie源码安装:</p>
+<pre><code class="language-plain">python setup.py build
+python setup.py install
+</code></pre>
+<h2 id="_1">验证</h2>
+<p>待安装完毕后，使用如下命令查看详情</p>
+<pre><code class="language-plain">pip show rasa
+</code></pre>
+<h1 id="rasa_2">Rasa项目初尝试</h1>
+<h2 id="1">1.创建新的项目</h2>
+<p>第一步是创建一个新的Rasa项目。要做到这一点，运行下面的代码:</p>
+<pre><code class="language-plain">rasa init --no-prompt
+</code></pre>
+<p><code>rasa init</code>命令创建rasa项目所需的所有文件，并根据一些示例数据训练一个简单的机器人。如果你省略了<code>——no-prompt</code>参数，将会询问你一些关于项目设置的问题。这将创建以下文件:</p>
+<pre><code class="language-plain">.
+├── __init__.py
+├── actions.py
+├── config.yml
+├── credentials.yml
+├── data
+│   ├── nlu.md
+│   └── stories.md
+├── domain.yml
+├── endpoints.yml
+└── models
+    └── &lt;timestamp&gt;.tar.gz
+</code></pre>
+<p>文件说明如下：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>文件名称</th>
+<th>作用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>init</strong>.py</td>
+<td>帮助python查找操作的空文件</td>
+</tr>
+<tr>
+<td>actions.py</td>
+<td>为你的自定义操作编写代码</td>
+</tr>
+<tr>
+<td>config.yml ‘*’</td>
+<td>配置NLU和Core模型</td>
+</tr>
+<tr>
+<td>credentials.yml</td>
+<td>连接到其他服务的详细信息</td>
+</tr>
+<tr>
+<td>data/nlu.md ‘*’</td>
+<td>你的NLU训练数据</td>
+</tr>
+<tr>
+<td>data/stories.md ‘*’</td>
+<td>你的故事</td>
+</tr>
+<tr>
+<td>domain.yml ‘*’</td>
+<td>你的助手的域</td>
+</tr>
+<tr>
+<td>endpoints.yml</td>
+<td>接到fb messenger等通道的详细信息</td>
+</tr>
+<tr>
+<td>models/.tar.gz</td>
+<td>你的初始模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>最重要的文件用“<code>*</code>”标记。你将在本教程中了解所有这些文件。</p>
+<h2 id="2nlu">2.构建NLU样本</h2>
+<p>Rasa助手的第一个部分是NLU模型。NLU代表自然语言理解，这意味着将用户消息转换为结构化数据。要使用Rasa做到这一点，你需要提供一些训练示例，展示Rasa应该如何理解用户消息，然后通过展示的这些示例来训练模型。</p>
+<p>查看并添加NLU模型的训练样本数据（即intent）：<code>data/nlu.md</code>。以添加【点外卖】为例：</p>
+<ul>
+<li>确定 意图 名称：request_takeway；</li>
+<li>确定需要的 槽位：refreshments、tea、address、phone_number；</li>
+<li>确定 用户 query；</li>
+<li>确定 当 某个 槽位 为空时，Bot 通过回复 什么获取 对应 槽位值</li>
+</ul>
+<pre><code class="language-plain">- intent: request_takeway
+  examples: |
+    - 点份外卖
+    - 点一份[肠粉](refreshments)，一杯[茉莉花茶](tea)，送到[南山区](address)，电话号码为[13025240602](phone_number)
+    - 麻烦送一份[蛋糕](refreshments)到[南山区](address)
+    - ...
+
+- intent: request_weather
+  examples: |
+    - 天气
+    - 查询天气
+</code></pre>
+<p>Rasa的工作是预测用户向助手发送新消息时的正确意图。你可以在<a href="http://rasachatbot.com/2_Rasa_Tutorial/">训练数据格式</a>中找到数据格式的所有细节。</p>
+<h2 id="3core">3.构建Core样本</h2>
+<p>在这个阶段，你将教会你的助手如何回复你的信息。这称为对话管理(dialogue management)，由你的Core模型来处理。</p>
+<p>Core模型以训练“故事”的形式从真实的会话数据中学习。故事是用户和助手之间的真实对话。</p>
+<p>在 NLU 识别出 query 的意图和槽位之后，需要确定其所触发的对应事件！</p>
+<p>下面是一个简单对话的例子 <code>stories.md</code></p>
+<pre><code class="language-plain">stories:
+
+- story: greet
+  steps:
+  - intent: greet
+  - action: utter_greet
+</code></pre>
+<h2 id="4">4.定义域</h2>
+<p>领域文件：<code>domain.yml</code></p>
+<p>域相当于AI助手的大脑，定义了助手所处的环境:它应该期望得到什么用户输入、它应该能够预测什么操作、如何响应以及存储什么信息。</p>
+<pre><code class="language-plain">intents:
+  - greet
+  - request_weather
+
+slots:
+  date-time:
+    type: unfeaturized
+  address:
+    type: unfeaturized
+
+entities:
+  - date-time
+  - address
+
+actions:
+  - utter_greet
+  - action_default_fallback
+
+forms:
+  - weather_form
+
+responses:
+  utter_greet:
+  - text: &quot;Hey! How are you?&quot;
+  - text: &quot;您好！请问我可以帮到您吗？&quot;
+  - text: &quot;您好！很高兴为您服务。请说出您要查询的功能？&quot;
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+</code></pre>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>解释说明</th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>intents</td>
+<td>你希望用户说的话</td>
+</tr>
+<tr>
+<td>actions</td>
+<td>你的助手能做的和能说的</td>
+</tr>
+<tr>
+<td>templates</td>
+<td>你的助手可以说的东西的模板字符串</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Rasa Core 工作机制：\
+  在对话的每个步骤中选择正确的操作来执行。在本例中，我们的操作只是向用户发送一条消息。这些简单的话语操作是从域中以utter_开头的操作。助手将根据templates部分中的模板返回一条消息。</li>
+</ul>
+<h2 id="5">5.定义你的模型配置</h2>
+<p>配置文件：config.yml</p>
+<p>配置文件定义了模型将使用的NLU和Core组件。你可以在<a href="http://rasachatbot.com/2_Rasa_Tutorial/">这里</a>了解不同的NLU管道。</p>
+<pre><code class="language-plain">language: &quot;zh&quot;
+
+pipeline:
+- name: &quot;MitieNLP&quot;
+  model: &quot;data/total_word_feature_extractor_zh.dat&quot;
+- name: &quot;JiebaTokenizer&quot;
+  dictionary_path: &quot;data/dict&quot;
+- name: &quot;MitieEntityExtractor&quot;
+- name: &quot;EntitySynonymMapper&quot;
+- name: &quot;RegexFeaturizer&quot;
+- name: &quot;MitieFeaturizer&quot;
+- name: &quot;SklearnIntentClassifier&quot;
+
+policies:
+  - name: TEDPolicy
+    epochs: 100
+    max_history: 5
+  - name: FallbackPolicy
+    fallback_action_name: 'action_default_fallback'
+  - name: MemoizationPolicy
+    max_history: 5
+  - name: FormPolicy
+</code></pre>
+<p><code>language</code>和<code>pipeline</code>键指定应该如何构建NLU模型。<code>policies</code>键定义Core模型将使用的策略。</p>
+<h2 id="6nlucore">6.训练NLU和CORE模型</h2>
+<p>每当我们添加新的NLU或Core数据，或更新域或配置时，我们都需要根据示例故事和NLU数据重新训练一个神经网络。为此，运行下面的命令。该命令将调用Rasa Core和NLU训练函数，并将训练后的模型存储到<code>models/</code>目录中。该命令只会在数据或配置发生更改时自动对不同的模型部件进行重新训练。</p>
+<pre><code class="language-plain">训练模型：rasa train
+数据增强：rasa train --augmentation 20
+</code></pre>
+<pre><code class="language-shell">python -m rasa train --config configs/config.yml --domain configs/domain.yml --data data/
+</code></pre>
+<h2 id="7httpaction">7.配置Http和Action</h2>
+<p>要在生产中运行AI助手，请在<code>credentials.yml</code>中配置所需的<a href="http://rasachatbot.com/9_Running_Rasa_with_Docker/">消息和语音通道</a>。</p>
+<p>当我们需要通过Http的形式访问Rasa Server时，就需要在该文件中配置<code>rest:</code>。rest通道将为您提供一个rest端点（即Rasa Server），用于向其发送消息，响应该请求将发送回bots消息。根据<a href="https://rasa.com/docs/rasa/user-guide/connectors/your-own-website/#rest-channels">这个文档</a>的说明，当我们请求Rasa Server的URL应为：</p>
+<pre><code class="language-plain">http://rasaServerIP:rasaServerPort/webhooks/rest/webhook
+</code></pre>
+<p>如果希望rasa server(<code>注：指rasa core</code>)能够连接到其他web，我们可以再<code>endpoints.yml</code>这个文件中进行配置，比如为了<strong>实现custom action</strong>，我们就需要在该文件中对action server进行配置，又比如我们将nlu模块放到其他的web项目中，就需要在该文件中配置nlu server等等。endpoints.yml文件内容如下：</p>
+<pre><code class="language-plain"># 指定action server的url
+# 当然，也可以将action server单独实现在一个web server项目中
+# 那么这个url为&quot;https://yourWebIp:yourWebPort/webhook“
+action_endpoint:
+ url: &quot;http://localhost:5055/webhook&quot;
+
+# 配置nlu(单独创建一个web项目):
+#  url: &quot;http://10.0.0.153:5000/&quot;
+</code></pre>
+<p>当Rasa NLU识别到用户输入Message的意图后，Rasa Core对话管理模块就会对其作出回应，而完成这个回应的模块就是action。</p>
+<h2 id="8">8.和你的助手谈谈</h2>
+<p>恭喜你! 🚀 你刚刚建立了一个完全由机器学习驱动的助手。 下一步就是尝试一下!</p>
+<p>运行以下命令在本地终端与助手对话：</p>
+<pre><code class="language-plain">rasa shell
+rasa interactive
+</code></pre>
+<p>你也可以用Rasa X来收集更多的对话以提高你的助手: 尝试安装<a href="https://rasa.com/docs/rasa-x/installation-and-setup/install/local-mode">Rasa X</a></p>
+<pre><code class="language-plain"># 仅支持和兼容ujson 1.35, 下载ujson 1.35的wheel文件
+pip install ujson-1.35-cp37-cp37m-win_amd64.whl
+# 
+pip install rasa-x --extra-index-url https://pypi.rasa.com/simple
+</code></pre>
+<p><a href="https://forum.rasa.com/t/error-failed-building-wheel-for-ujson-while-installing-rasa-x-using-pip/31377/4">https://forum.rasa.com/t/error-failed-building-wheel-for-ujson-while-installing-rasa-x-using-pip/31377/4</a></p>
+<h2 id="9web">9.启动web服务</h2>
+<p><strong>（1）启动Rasa服务</strong></p>
+<pre><code class="language-shell"># 启动rasa服务
+# 该服务实现自然语言理解(NLU)和对话管理(Core)功能
+# 注：该服务的--port默认为5005，如果使用默认则可以省略
+python -m rasa run --port 5005 --endpoints configs/endpoints.yml --credentials configs/credentials.yml --debug
+</code></pre>
+<p><strong>（2）启动Custom Action服务</strong></p>
+<pre><code class="language-shell"># Then start action manager
+rasa run actions
+
+# 启动action服务
+# 注：该服务的--port默认为5055，如果使用默认则可以省略
+Python -m rasa run actions --port 5055 --actions actions --debug
+</code></pre>
+<p><strong>（3）创建、启动server.py</strong></p>
+<pre><code class="language-plain">uvicorn api.main:app --reload --port 8089
+</code></pre>
+<p><strong>（4）效果演示</strong></p>
+<p>当<strong>Rasa Server</strong>、<strong>Action Server</strong>和<strong>Server.py</strong>运行后，在浏览器输入测试：</p>
+<pre><code class="language-plain">http://127.0.0.1:8088/ai?content=你好
+</code></pre>
+<h1 id="rasa_3">Rasa命令行 备忘单</h1>
+<p>命令行界面(CLI)为你提供易于记忆的常见任务命令。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>作用说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>rasa init</td>
+<td>使用示例训练数据，操作和配置文件创建新项目</td>
+</tr>
+<tr>
+<td>rasa train</td>
+<td>使用你的NLU数据和故事训练模型，在<code>./model</code><br/>中保存训练的模型</td>
+</tr>
+<tr>
+<td>rasa interactive</td>
+<td>启动交互式学习会话，通过聊天创建新的训练数据</td>
+</tr>
+<tr>
+<td>rasa shell</td>
+<td>加载已训练的模型，并让你在命令行上与助手交谈</td>
+</tr>
+<tr>
+<td>rasa run</td>
+<td>使用已训练的的模型启动Rasa服务。有关详细信息，请参阅<a href="http://rasachatbot.com/3_Command_Line_Interface/">运行服务</a><br/>文档</td>
+</tr>
+<tr>
+<td>rasa run actions</td>
+<td>使用Rasa SDK启动操作服务</td>
+</tr>
+<tr>
+<td>rasa visualize</td>
+<td>可视化故事</td>
+</tr>
+<tr>
+<td>rasa data validate</td>
+<td>验证域文件，NLU数据或故事数据中是否存在任何错误</td>
+</tr>
+<tr>
+<td>rasa test</td>
+<td>使用你的测试NLU数据和故事测试已训练的Rasa模型</td>
+</tr>
+<tr>
+<td>rasa data split nlu</td>
+<td>根据指定的百分比执行NLU数据的拆分</td>
+</tr>
+<tr>
+<td>rasa data convert nlu</td>
+<td>在不同格式之间转换NLU训练数据</td>
+</tr>
+<tr>
+<td>rasa x</td>
+<td>在本地启动Rasa X</td>
+</tr>
+<tr>
+<td>rasa -h</td>
+<td>显示所有可用命令</td>
+</tr>
+</tbody>
+</table></div>
+<p>具体介绍，可以查看 <a href="http://rasachatbot.com/3_Command_Line_Interface/">Rasa 命令行界面</a></p>
+<h1 id="rasa_4">Rasa架构</h1>
+<p>此图显示了使用Rasa构建的助手如何响应消息的基本步骤：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://img-blog.csdnimg.cn/20200215170601829.png?x-oss-process=image/watermark,type_ZmFuZ3poZW5naGVpdGk,shadow_10,text_aHR0cHM6Ly9ibG9nLmNzZG4ubmV0L0FuZHJFeHBlcnQ=,size_16,color_FFFFFF,t_70" /></p>
+<ol>
+<li>用户输入Message，送入Rasa NLU</li>
+<li>NLU识别Message中的"意图(intent)“和提取所有"实体”(entity)数据</li>
+<li>Tracker用于跟踪对话状态，输出Embedding\
+   用户意图的Embedding\
+   上一步系统动作的Embedding\
+   实体的Embedding</li>
+<li>Policy记录Tracker对象的当前状态，并选择执行相应的action</li>
+<li>Tracker记录系统行为action，下一次提供给Policy使用</li>
+<li>返回消息给用户</li>
+</ol>
+<h1 id="dockerrasa">在Docker上运行Rasa</h1>
+<p><a href="http://rasachatbot.com/9_Running_Rasa_with_Docker/">http://rasachatbot.com/9_Running_Rasa_with_Docker/</a></p>
+<h1 id="_2">参考</h1>
+<p>Rasa中文聊天机器人开发指南</p>
+<p><a href="https://jiangdg.blog.csdn.net/article/details/104328946">https://jiangdg.blog.csdn.net/article/details/104328946</a></p>
+<p><a href="https://github.com/jiangdongguo/ChitChatAssistant">RASA中文聊天机器人Github地址：ChitChatAssistant</a></p>
+<p><a href="http://rasachatbot.com/">Rasa 聊天机器人中文官方文档|磐创AI</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="nkhROWPsWMYhFwVv.html">LLM-enhanced Chatbot</a></span><span><a href="71D-f82LNTXDzQX1.html">下一篇：Rasa综述</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

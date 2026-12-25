@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>智能客服对话助手-技术原理 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 智能辅助</p>
+<h1 class="title">智能客服对话助手-技术原理</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-10-20<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>智能辅助</p>
+<article class="article"><p><mark>沟通是人类的一项基本需求，在绝大多数场景下，我们对沟通的追求都是以低成本、高效率和高质量为目标，而对话机器人也需要同时满足这三点要求。目前我们按照服务的群体进行划分，智能客服落地场景大体可以分为以下 3 类：</mark></p>
+<ul>
+<li><strong><mark>面向用户</mark></strong><mark>：提供智能客服机器人，来帮助他们自助解决大部分的问题。</mark></li>
+<li><strong><mark>面向座席</mark></strong><mark>：用话术推荐或者会话摘要等能力来提升人工座席的工作效率，改善人工座席的工作体验。</mark></li>
+<li><strong><mark>面向员工</mark></strong><mark>：通过对话机器人，可以自助给员工进行答疑，从而提升办公效率。</mark></li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762174608451-58dceb84-99f7-4618-a810-17811f6784b2.png" /></p>
+<h1 id="_1">预备知识：文本匹配</h1>
+<p><strong><mark>检索核心技术在于</mark>****<mark>文本匹配</mark></strong><mark>，关于这一点，可以参考笔者之前写过的相关文章</mark></p>
+<p>关键模块所需前置知识包括：</p>
+<ul>
+<li>频繁问答对数据集构造，即 <code>FAQ问答库</code> 、<code>QA对数据集</code></li>
+<li>预处理模块：对 query 进行数据清洗、纠错等</li>
+<li>NLU / 语义匹配：<a href="https://www.yuque.com/ningshixian/xa7g6q/ppu82l">对话系统のNLU</a></li>
+<li>问答特征向量化&amp;微调</li>
+<li><a href="https://www.yuque.com/ningshixian/xxdvux/tvstyr?singleDoc#">深入剖析文本嵌入：关键技术与前沿 · 语雀</a></li>
+<li><a href="https://www.yuque.com/ningshixian/xxdvux/hdvxg7heu4z0vi2a?singleDoc#">中文Embedding Leaderboard</a> </li>
+<li>向量模型 Fine-tune <a href="https://www.yuque.com/ningshixian/xxdvux/arubgmr9kdbvmttx?singleDoc#">微调嵌入模型 (Embedding Model)</a> </li>
+<li>Faiss索引构建，以加速相似性匹配 <a href="https://www.yuque.com/ningshixian/xxdvux/petuv3proioz39xu?singleDoc#">向量数据库-使用指南</a></li>
+<li>检索模块：采用多路召回方式在问题集上进行topK相似问查询</li>
+<li>Recall 可以有多条通路，如基于倒排的 <strong>BM25</strong> 相关性打分，以及<strong>语义向量召回</strong></li>
+<li>字面召回参考<a href="https://www.yuque.com/ningshixian/xxdvux/dgfbyrgyre3mqr8g?singleDoc#">文本匹配模型-传统</a><strong>、</strong><a href="https://www.yuque.com/ningshixian/xxdvux/yumkxvl9z3g8zloz?singleDoc#">模式匹配（关键词匹配）</a>** **</li>
+<li>向量召回参考<a href="https://www.yuque.com/ningshixian/xxdvux/ofe1gw9che3bqgxb?singleDoc#">文本匹配模型-深度学习</a>、<a href="https://www.yuque.com/ningshixian/xxdvux/rwrsn6ep0e37v2yp?singleDoc#">文本匹配模型-预训练</a></li>
+<li>排序模块：对检索返回的多路结果进行重新排序</li>
+<li>rank阶段，可以是融合，也可以是重排序 <a href="https://www.yuque.com/ningshixian/xa7g6q/gdgav51ee83g5ugc">Reranker 选型</a></li>
+<li>参考<a href="https://www.yuque.com/ningshixian/pz10h0/zhhpol">Learning to Rank Algorithms · 语雀</a>相关策略进行排序最优解求解</li>
+<li>问题答案获取：负责从候选相似问句中，选择与用户查询最相似的标准问句。</li>
+</ul>
+<h1 id="_2">业务背景</h1>
+<p><strong>核心驱动：消除重复建设，统一治理标准。</strong></p>
+<ul>
+<li><strong>避免重复造轮子（降本）：</strong> 消除各业务线在文档解析、向量库、RAG 流程、模型部署上的重复开发，降低硬件资源与运维成本。</li>
+<li><strong>打破数据与效果孤岛（增效）：</strong> 集中优化 Embedding、Rerank 等通用模型，沉淀共性数据，避免效果割裂。</li>
+<li><strong>统一安全与风控（合规）：</strong> 集中管理敏感词、权限审计与安全策略，避免分散治理带来的合规漏洞与维护难点。</li>
+</ul>
+<h1 id="_3">总体逻辑架构</h1>
+<h2 id="_4">设计哲学</h2>
+<p>采用微服务架构，独立扩展核心模块，通过API网关进行路由。</p>
+<p><mark>底层基础设施统一托管，核心引擎模块化解耦，业务应用层通过配置注入实现快速定制。</mark></p>
+<ol>
+<li><strong>基础设施统一托管 (MaaS)</strong>：消除重复建设。统一纳管算力（GPU）、模型（LLM/Embedding）与存储（VectorDB），实现多租户资源隔离与弹性伸缩。</li>
+<li><strong>核心引擎模块化 (Composable)</strong>：将 RAG、意图识别、Agent 编排拆解为原子能力，支持按需组合。</li>
+<li><strong>业务应用配置化 (Configurable)</strong>：业务方无需写代码，通过注入“知识、逻辑、策略”即可生成专属 Bot。</li>
+</ol>
+<h2 id="_5">三层架构</h2>
+<p>为了复用底层技术，我们采用一个<strong>三层架构模型</strong>。研发团队主要维护 <strong>L1</strong> 和 <strong>L2</strong>，业务团队只需通过配置 <strong>L3</strong> 接入。</p>
+<ul>
+<li><strong>Layer 1: 数据基础设施 (Data Infrastructure)</strong></li>
+<li>实现标准化的结构化数据/非结构化文档的清洗、解析、分块与向量化。</li>
+<li>架构支持三类集成索引：语义向量索引（Vector Index）、结构化图索引（Graph Index）、以及元数据索引。</li>
+<li><em>共享能力</em>：ETL流水线、向量数据库集群、元数据管理。</li>
+<li><strong>Layer 2: 智能引擎核心 (Intelligence Kernel)</strong></li>
+<li>提供原子化的AI能力，包括上下文理解、Retriever、Rewriter、Ranker、DM（对话管理）、Memory（记忆模块）。</li>
+<li><em>共享能力</em>：意图识别模型、重排序模型、多轮对话状态追踪、记忆管理。</li>
+<li><strong>Layer 3: 业务编排与插件 (Orchestration &amp; Plugins)</strong></li>
+<li>针对不同业务线（如销售vsIT支持）的差异化配置。</li>
+<li><em>差异化配置</em>：提示词模板、知识库命名空间、风险控制阈值、SOP流程图、对外接口。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="对话链路设计" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764322646695-a1464dfc-6611-4d3d-a405-8a147d75e1fb.png" /></p>
+<h3 id="infrastructure-layer">基础设施层 (Infrastructure Layer)</h3>
+<p>提供高可用算力与存储支持，实现<strong>模型即服务 (Model-as-a-Service)</strong>。</p>
+<ul>
+<li><strong>模型推理网关</strong>:</li>
+<li><strong>LLM</strong>: 基于 <strong>vLLM</strong> 或 <strong>TensorRT-LLM</strong> 部署，屏蔽底层模型差异，提供兼容 OpenAI 协议的标准 API。</li>
+<li><strong>Embedding/Rerank</strong>: 独立部署 Stella-v3、BGE-M3、BGE-Reranker-v2 等模型。</li>
+<li><strong>数据存储集群</strong>:</li>
+<li><strong>向量数据库</strong>: Milvus / Faiss (分布式部署，支持 Partition Key 隔离租户)。</li>
+<li><strong>关系型数据库</strong>: PostgreSQL (存储配置、对话日志、结构化业务数据)。</li>
+<li><strong>缓存</strong>: Redis Cluster (会话状态、热点知识缓存)。</li>
+</ul>
+<h3 id="core-engines">核心引擎层 (Core Engines)</h3>
+<ul>
+<li><strong>知识 ETL 引擎</strong>:</li>
+<li><strong>流水线</strong>: 文档解析 (OCR/PDF) -&gt; 清洗 -&gt; 语义切片 (Chunking) -&gt; 向量化。</li>
+<li><strong>增强</strong>: 支持 <strong>GraphRAG</strong> (提取实体关系构建知识图谱) 以解决跨文档推理问题。</li>
+<li><strong>混合检索引擎 (Hybrid Search)</strong>:</li>
+<li><strong>多路召回</strong>: 向量检索 (Dense) + 关键词检索 (BM25/Sparse) + 知识图谱检索。</li>
+<li><strong>精排策略</strong>: 使用 Cross-Encoder 模型对多路结果进行语义重排序 (Rerank)。</li>
+<li><strong>对话管理引擎 (DM)：双模驱动</strong>:</li>
+<li><strong>任务型 (SOP)</strong>: 基于 <strong>LangGraph</strong> 或 FSM (有限状态机) 执行严格的任务导向对话 (如退款、查单)。</li>
+<li><strong>问答型 (RAG)</strong>: 基于 LLM 的 Agent 编排</li>
+</ul>
+<h3 id="configuration-layer">业务配置层 (Configuration Layer)</h3>
+<p>通过“配置注入”生成特定场景 Bot（如销售助手、HR 问答、售后客服）：</p>
+<p>业务团队无需关注代码实现，仅需通过<strong>配置化/低代码</strong>方式注入以下内容即可生成专属机器人：</p>
+<ul>
+<li><strong>知识插件</strong>: 挂载业务专属知识库、FAQ。</li>
+<li><strong>逻辑插件</strong>: 定义意图分类体系 (Schema)、SOP 流程图 (JSON/YAML)、API 工具注册 (Function Calling)。</li>
+<li><strong>人设与策略注入</strong>: 定制 System Prompt、风控阈值、敏感词黑名单、指定回复话术。</li>
+<li><strong>工具注入：</strong> 业务API 工具注册 (Function Calling)，供引擎在执行时动态调用。</li>
+</ul>
+<p><strong>配置形式示例：</strong></p>
+<ul>
+<li>为避免重复造轮子，各业务线通过<strong>配置文件</strong>定义差异，而非修改代码：</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>配置项</strong></th>
+<th style="text-align: left;"><strong>销售助手 (Sales)</strong></th>
+<th style="text-align: left;"><strong>IT支持 (IT Helpdesk)</strong></th>
+<th style="text-align: left;"><strong>HR助手</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>知识库范围</strong></td>
+<td style="text-align: left;">产品手册、话术库、竞品分析</td>
+<td style="text-align: left;">运维手册、错误码库</td>
+<td style="text-align: left;">员工手册、制度文档</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>检索策略</strong></td>
+<td style="text-align: left;">语义召回优先 (模糊匹配)</td>
+<td style="text-align: left;">关键词召回优先 (精确匹配)</td>
+<td style="text-align: left;">混合召回</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>对话模式</strong></td>
+<td style="text-align: left;">激进/引导式 (Agent模式)</td>
+<td style="text-align: left;">保守/指令式 (FSM模式)</td>
+<td style="text-align: left;">严谨/问答式</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>记忆深度</strong></td>
+<td style="text-align: left;">长期记忆 (记录客户喜好)</td>
+<td style="text-align: left;">短期记忆 (仅当前会话)</td>
+<td style="text-align: left;">长期记忆 (记录员工历史)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>风控阈值</strong></td>
+<td style="text-align: left;">低 (允许一定发散)</td>
+<td style="text-align: left;">高 (必须准确)</td>
+<td style="text-align: left;">极高 (严禁错误解读)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>关联工具</strong></td>
+<td style="text-align: left;">CRM系统 (查询/录入)</td>
+<td style="text-align: left;">ITSM系统 (提单/查询)</td>
+<td style="text-align: left;">EHR系统 (查询假勤)</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-yaml">bot_id: sales-assistant
+embedding_profile: stella-large-zh-v3
+retrieval_profile: hybrid-vec-bm25
+rag_profile: faq_first_then_rag
+intent_schema: intent_schemas/sales_intent.yaml
+slot_schema: slot_schemas/sales_slot.yaml
+tools:
+  - crm_query
+  - quote_calculator
+workflows:
+  - sales_followup_v1
+risk_policy: risk_policies/customer-facing.yaml
+memory_profile: mem_light_shortterm
+</code></pre>
+<h2 id="_6">对话链路→核心微服务拆分</h2>
+<h3 id="_7">节点服务化</h3>
+<p>每个节点都作为一个独立的服务存在，可以单独开发、测试和部署。这不仅提高了系统的灵活性，也使得系统更易于维护和扩展。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">服务名称</th>
+<th style="text-align: left;">职责</th>
+<th><strong>资源特征</strong></th>
+<th style="text-align: left;">技术栈建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">文档处理服务</td>
+<td style="text-align: left;">文档解析、分块、多模态处理、清洗等</td>
+<td>CPU/IO 密集</td>
+<td style="text-align: left;">Unstructured + PaddleOCR LangChain</td>
+</tr>
+<tr>
+<td style="text-align: left;">NLU 服务</td>
+<td style="text-align: left;">Query路由、意图识别、槽位提取、Query改写</td>
+<td><strong>低延迟</strong>+高并发</td>
+<td style="text-align: left;">BERT分类器、NER，Rewriter</td>
+</tr>
+<tr>
+<td style="text-align: left;">向量化服务</td>
+<td style="text-align: left;">Embedding + 向量库</td>
+<td><strong>GPU (轻量)</strong></td>
+<td style="text-align: left;">Stella + Faiss / Milvus   TEI, Infinity，SBert</td>
+</tr>
+<tr>
+<td style="text-align: left;">混合检索服务</td>
+<td style="text-align: left;">BM25 + 向量检索 + RRF、索引管理</td>
+<td><strong>内存密集</strong></td>
+<td style="text-align: left;">HNSW / IVF_FLAT + Redis</td>
+</tr>
+<tr>
+<td style="text-align: left;">Reranker服务</td>
+<td style="text-align: left;">检索结果重排</td>
+<td><strong>GPU (轻量)</strong></td>
+<td style="text-align: left;">BGE-reranker-large</td>
+</tr>
+<tr>
+<td style="text-align: left;">对话管理服务</td>
+<td style="text-align: left;">任务型对话控制（流程编排+DST+DPL）</td>
+<td><strong>IO 密集型</strong></td>
+<td style="text-align: left;"><strong>FastAPI</strong>、FSM、<strong>LangGraph</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">LLM推理服务</td>
+<td style="text-align: left;">大模型生成+流式输出</td>
+<td>**GPU (显存密集) **</td>
+<td style="text-align: left;">vLLM/TGI/TensorRT-LLM</td>
+</tr>
+<tr>
+<td style="text-align: left;">NLG服务</td>
+<td style="text-align: left;">回复生成和后处理</td>
+<td>-</td>
+<td style="text-align: left;">FastAPI</td>
+</tr>
+<tr>
+<td style="text-align: left;">记忆存储服务</td>
+<td style="text-align: left;">对话历史长期记忆的异步更新与检索。</td>
+<td><strong>异步处理</strong></td>
+<td style="text-align: left;">Redis + PostgreSQL-持久化</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_8">组件模块化</h3>
+<p>对话链路中的每个节点均设计为独立组件，支持按需编排（自定义引擎），将“通用技术能力”与“具体业务数据”剥离。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>组件名称</strong></th>
+<th style="text-align: left;"><strong>功能描述</strong></th>
+<th style="text-align: left;"><strong>关键技术/策略</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Preprocessor</strong></td>
+<td style="text-align: left;"><strong>通用文本预处理</strong>：文本清洗、ASR 纠错、归一化。</td>
+<td style="text-align: left;">正则表达式、纠错模型 (CSC)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Rewriter</strong></td>
+<td style="text-align: left;"><strong>改写</strong>：指代消解、补全省略、多轮 Query 上下文重写。</td>
+<td style="text-align: left;">LLM Few-shot, 专门训练的 T5/BART 模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Router</strong></td>
+<td style="text-align: left;"><strong>意图分流</strong>：分流至 闲聊 / RAG / 任务型 Agent</td>
+<td style="text-align: left;">语义分类 (BERT) 或 LLM Function Calling</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Retriever</strong></td>
+<td style="text-align: left;"><strong>召回</strong>：多路召回相关文档片段。</td>
+<td style="text-align: left;">向量 (Embedding) + 关键词 (BM25)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Reranker</strong></td>
+<td style="text-align: left;"><strong>精排</strong>：对召回结果进行语义相关性打分排序。</td>
+<td style="text-align: left;">BGE-Reranker-v2-m3</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Generator</strong></td>
+<td style="text-align: left;"><strong>回复生成</strong>：基于检索内容生成符合人设的回复。</td>
+<td style="text-align: left;">LLM，Prompt Engineering (CoT)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Guardrails</strong></td>
+<td style="text-align: left;"><strong>风控</strong>：输入指令攻击检测、输出合规性校验、幻觉检测。</td>
+<td style="text-align: left;">关键词过滤、敏感词库、专门的审核模型</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Memory</strong></td>
+<td style="text-align: left;"><strong>记忆</strong>：短期对话历史维护与长期记忆（用户画像）</td>
+<td style="text-align: left;">Sliding Window, Summary, Vector Memory</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Evaluator</strong></td>
+<td style="text-align: left;"><strong>评估</strong>：在线/离线质量监测。</td>
+<td style="text-align: left;">RAGAS 指标体系, 奖励模型 (Reward Model)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="_9"><strong>可配置的工作流</strong>示例</h3>
+<p>通过定义不同的工作流来应对多样化的业务场景需求。例如，在客服场景中，可以根据用户的查询类型自动选择最合适的对话管理策略；在教育辅导场景下，则可能需要结合用户的学习进度来定制个性化的交互流程。</p>
+<ol>
+<li><strong>预处理</strong>: ASR 转写 -&gt; 文本纠错 (CSC) -&gt; 隐私去敏 (PII Removal)。</li>
+<li><strong>意图路由</strong>: 判断用户意图。
+   * <em>若为“查快递”</em>: 路由至 <strong>SOP 引擎</strong>，触发 API 查询工具。
+   * <em>若为“产品咨询”</em>: 路由至 <strong>RAG 引擎</strong>。</li>
+<li><strong>RAG 检索</strong>:
+   * <strong>Query 改写</strong>: 将“它多少钱”改写为“iPhone 15 Pro 256G 价格”。
+   * <strong>混合召回</strong>: 向量库检索 Top-50 + ES 关键词检索 Top-50。
+   * <strong>重排序</strong>: Rerank 模型对 100 条结果打分，截取 Top-5。</li>
+<li><strong>生成与风控</strong>:
+   * 拼接 Prompt (System + Context + Query)。
+   * LLM 流式生成。
+   * <strong>实时风控</strong>: 检测生成内容是否包含违规信息，若有则阻断并兜底。</li>
+</ol>
+<h1 id="_10">核心模块详解</h1>
+<h2 id="_11"><mark>数据清洗</mark></h2>
+<p><mark>数据清洗（Data Cleaning）的质量直接决定了模型回答的准确率。</mark></p>
+<p><mark>如果喂给模型的是垃圾，它吐出来的也是垃圾（Garbage In, Garbage Out）。</mark></p>
+<p><mark>将清洗方法分为四个层级：</mark><strong>物理层（去噪）、逻辑层（去重/合并）、内容层（标准化）、安全层（脱敏）</strong><mark>。</mark></p>
+<p><strong>物理层（去噪）</strong></p>
+<ul>
+<li><mark>去除 HTML/XML 标签</mark></li>
+<li><mark>去除特殊字符与乱码</mark></li>
+<li><mark>去除无意义的“停用词”与“废话”</mark></li>
+</ul>
+<p><strong>逻辑层（去重）</strong></p>
+<ul>
+<li><mark>计算文本的 MD5 或 SHA256 哈希值 → 完全去重</mark></li>
+<li><mark>计算文本的编辑距离 → 模糊去重</mark></li>
+</ul>
+<p><strong>内容层（标准化）</strong></p>
+<ul>
+<li><mark>全半角与大小写转换</mark></li>
+<li><mark>时间格式统一</mark></li>
+<li><mark>数值与单位统一</mark></li>
+<li><mark>同义词/术语归一化</mark></li>
+</ul>
+<p><strong>安全层（脱敏）</strong></p>
+<ul>
+<li><mark>规则匹配（Regex）</mark></li>
+<li><mark>命名实体识别（NER）</mark></li>
+<li><mark>建立敏感词库</mark></li>
+</ul>
+<h2 id="query"><a href="https://www.yuque.com/ningshixian/kp5efx/cs15s2wc36gnxwpk?singleDoc#">Query 预处理</a></h2>
+<p>对用户输入的 query 进行规范化处理，转化为系统“能够理解且易于检索”的结构化表达。</p>
+<ol>
+<li>拼写纠错（Spell Correction）：纠正用户输入中的错误文本
+   * <strong>非词错误</strong> (Non-word Errors)：输入的字符串在词典中不存在。例如：把 iphone 输成 ipone。
+   * <strong>真词错误</strong> (Real-word Errors)：输入的词是合法的，但在当前上下文中是错的。例如：想搜 洗发水 (shampoo)，结果输成了 洗发睡 (sleep)。</li>
+<li>同义归一：消除词汇的歧义和多样性，降低特征稀疏度，确保不同叫法能搜出同一个东西。
+   * <strong>缩写/全称</strong>：<code><strong>北大</strong></code> -&gt; <code><strong>北京大学</strong></code>，<code><strong>kfc</strong></code> -&gt; <code><strong>肯德基</strong></code>。
+   * <strong>别名/俗称</strong>：<code><strong>番茄</strong></code> -&gt; <code><strong>西红柿</strong></code>，<code><strong>凤梨</strong></code> -&gt; <code><strong>菠萝</strong></code>（在某些库存系统中可能视为同一品类）。
+   * <strong>中英互译</strong>：<code><strong>jordan</strong></code> -&gt; <code><strong>乔丹</strong></code>。
+   * <strong>口语化表达</strong>：<code><strong>本本</strong></code> -&gt; <code><strong>笔记本电脑</strong></code>。</li>
+<li>查询扩展（Query Expansion）：针对短句，引入相关词或同类表达，丰富查询内容。
+   * <strong>上位词/下位词扩展</strong>：搜 <code><strong>水果</strong></code>，扩展出 <code><strong>苹果</strong></code>、<code><strong>香蕉</strong></code>。
+   * <strong>属性/场景扩展</strong>：搜 <code><strong>感冒</strong></code>，扩展出 <code><strong>发烧</strong></code>、<code><strong>咳嗽</strong></code>（症状），或 <code><strong>感冒药</strong></code>（治疗）。
+   * <strong>用户行为协同</strong>：利用点击日志（Click-through data）。如果大量搜词 A 的用户最终点击了包含词 B 的结果，那么搜 A 时可以扩展 B。</li>
+</ol>
+<p>在实际应用场景中，这三者通常是串行或级联处理的：</p>
+<ol>
+<li><strong>用户输入</strong>：<code><strong>iPhon 充电器</strong></code></li>
+<li><strong>拼写纠错</strong>：检测到 <code><strong>iPhon</strong></code> 错误 -&gt; 修正为 <code><strong>iPhone 充电器</strong></code></li>
+<li><strong>同义归一</strong>：识别 <code><strong>充电器</strong></code> 在该品类下标准词为 <code><strong>电源适配器</strong></code> -&gt; 映射为 <code><strong>iPhone 电源适配器</strong></code></li>
+<li><strong>查询扩展</strong>：为了防止漏掉只写了“快充”的商品 -&gt; 扩展为 <code><strong>iPhone (电源适配器 OR 快充头 OR 数据线)</strong></code></li>
+<li><strong>最终检索</strong>：拿着第 4 步处理好的复杂 Query 去数据库/索引中检索。</li>
+</ol>
+<h2 id="etl">业务数据 ETL 流水线</h2>
+<p>该模块负责标准化不同业务线数据格式的 ETL 流水线：</p>
+<p><strong>标准化组件</strong>：</p>
+<ul>
+<li><strong>数据采集和清洗</strong>：包括非结构化文本、半结构化日志和结构化数据；提供四个层级的标准清洗算子——物理层（去噪）、逻辑层（去重）、内容层（标准化）、安全层（脱敏）。</li>
+<li><strong>文档解析</strong>：集成 <code>Unstructured</code> 和 <code>PaddleOCR-VL</code>，统一处理 PDF 中的表格、图片和公式，还原文档语义结构（版面分析）。</li>
+<li>文档<strong>分块 (Chunking)</strong>：可指定切分方法，强制附带父级上下文。</li>
+<li><strong>辅助知识增强</strong></li>
+<li>**QA-pairs 挖掘：**提供基于 LLM 的 <code>Document-to-QA</code> 服务，自动从文档切片生成 QA 对，解决切片语义破碎问题。</li>
+<li>**相似问合成：**提供基于 LLM 的 <code>QA-to-Sim</code> 服务，基于已有的标准问及答案扩展相似问。</li>
+<li><strong>标准问生产</strong>：从日志中挖掘可用query，并推送标注和知识挂接。</li>
+<li><strong>索引构建</strong>：自动构建三类索引：<strong>向量索引</strong>（语义检索）、<strong>元数据索引</strong>（权限/时间过滤）、<strong>图索引</strong>（结构化关系）。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="数据处理时序图 https://cloud.tencent.com/developer/article/2556491" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762164188515-e2b90444-59e5-4d14-8ac3-e7a7c60cb912.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760962918982-ed460930-2af8-41e6-b3db-784ea383a507.png" /></p>
+<p><strong>业务接入策略</strong>：</p>
+<p>业务方只需上传原始文件，系统自动执行 <code><mark>Parsing -&gt; Chunking -&gt; Embedding -&gt; Indexing</mark></code> 流程。</p>
+<hr />
+<h3 id="_12">数据接入</h3>
+<ul>
+<li>知识的获取来源大致分为以下三类：</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>来源</strong></th>
+<th><strong>数据形态</strong></th>
+<th><strong>数据特点</strong></th>
+<th><strong>处理核心</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><strong>静态知识文档</strong></code></td>
+<td>+ 格式：PDF, Word, ...<br/>+ 内容：产品说明书、员工手册、技术白皮书...</td>
+<td>+ 权威性<br/>+ 覆盖全<br/>+ 格式解析难</td>
+<td>+ Chunking<br/>+ 元数据提取<br/>+ 多模态解析</td>
+</tr>
+<tr>
+<td><code><strong>FAQ 问答库</strong></code></td>
+<td>+ 格式：CSV, ...<br/>+ 内容：高频问题（<strong>一问多答</strong>）、标准话术....</td>
+<td>+ 高精度，适合检索匹配<br/>+ 结构化，拿来即用</td>
+<td>+ 相似问泛化<br/>+ 答案分级</td>
+</tr>
+<tr>
+<td><code><strong>历史⼈⼯会话日志</strong></code></td>
+<td>+ 格式：chat log, ...<br/>+ 内容：销售 vs 客户、售后排查过程...</td>
+<td>+ 真实意图提问<br/>+ 隐性知识<br/>+ 噪音极大<br/>+ 非结构化</td>
+<td>+ 会话清洗和挖掘<br/>+ 对话摘要和重写<br/>+ 数据脱敏</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>技术要点：</strong></p>
+<ul>
+<li><strong>连接器体系</strong>：</li>
+<li>内部：业务数据库（MySQL/Postgres）、对象存储（OSS）、搜索引擎（ES）、日志平台。</li>
+<li>外部：Git、第三方工单系统、第三方呼叫中心等。</li>
+<li>采用“连接器与执行解耦”的设计模式，支持全量 + 增量（CDC / Webhook）。</li>
+<li><strong>Schema 统一</strong>：所有知识条目归一为内部 Schema：</li>
+</ul>
+<p><code>id, doc_id, title, content, source_type, updated_at, status, category, meta_data(有效期, is_delete, )...</code></p>
+<p><strong>推荐实践：</strong></p>
+<ul>
+<li>使用流式处理框架（Kafka Streams）或云原生 ETL（Databricks），实现<strong>准实时更新</strong>。</li>
+<li>以「<strong>数据产品</strong>」方式管理不同业务线知识集（销售知识库、客服 FAQ、制度文档库等），便于权限与生命周期管理。</li>
+</ul>
+<h3 id="_13">文档解析与切片</h3>
+<p>针对静态知识文档（PDF、Word....），需要提取出结构化信息，从而提供可定位、可溯源、高召回的检索底座，<strong>核心难点在于将非结构化的视觉版面还原为结构化的语义逻辑。</strong></p>
+<p>简单的文本提取（如直接使用 PyPDF2）仅返回“扁平字符串”，会丢失排版信息，导致表格错乱、段落截断、图片丢失，最终严重影响检索效果。以下是一个工业级的处理流程，分为四个主要阶段：<code>文档解析与版面分析 -&gt; 元素分类与提取 -&gt; 结构重组与元数据注入 -&gt; 自动分块</code>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762164283548-47ba8ce6-5ac9-46a3-94d2-1443f5075aa7.png" /></p>
+<p><strong>技术要点：</strong></p>
+<ol>
+<li><strong>版面分析（Layout Analysis）：</strong>
+   * 目标是对文档的整体布局进行解析，准确检测出其中所包含的各种元素（例如，文本段落、标题、图片、表格、公式等），并恢复这些元素正确的阅读顺序。参考<a href="https://www.paddleocr.ai/main/version3.x/module_usage/layout_analysis.html">版面分析模块</a>、<a href="https://www.paddleocr.ai/main/version3.x/algorithm/PaddleOCR-VL/PaddleOCR-VL.html">PaddleOCR-VL简介</a> </li>
+<li>**元素分类与提取\
+   **根据版面分析的结果，对不同区域采用不同的提取策略：<a href="https://www.paddleocr.ai/main/version3.x/algorithm/PP-StructureV3/PP-StructureV3.html">PP-StructureV3简介</a>
+   * <strong>Text</strong> -&gt; 清洗后的字符串。
+   * <strong>Table</strong> -&gt; 裁剪出表格图片 -&gt; 送入 Table Recognition 模型 -&gt; 转为 Markdown/HTML -&gt; <strong>原位插入列表</strong>。
+   * <strong>Image</strong> -&gt; 裁剪出图片 -&gt; 并行调用 OCR (提取文字) 和 VLM (生成 Caption) -&gt; 组合成一段描述文本 -&gt; <strong>原位插入列表</strong>。
+   * <strong>Formula</strong> -&gt; 转换为 LaTeX -&gt; <strong>原位插入列表</strong>。</li>
+<li><strong>索引结构重组与元数据注入</strong>
+   * <strong>索引结构重组</strong>：识别标题层级，将文档重组为树状结构<ul>
+<li><strong>各级标题的父子映射关系</strong></li>
+<li><strong>文本、图片、表格与标题的索引映射</strong></li>
+<li><strong>在元数据中写入 <strong><code></strong>section_path / page_num / 边界框坐标_bbox</strong></code><strong>，用于前端高亮与溯源。</strong></li>
+<li>可附属信息：文件名、发布时间、生效日期、适用部门等。</li>
+</ul>
+</li>
+<li><strong>自动分块：</strong><a href="https://docs.haystack.deepset.ai/docs/chinesedocumentsplitter">ChineseDocumentSplitter</a>
+   * 参考当前主流实践：基于<strong>层级 + 语义</strong>的切片，而非纯字数。
+   * 配置化参数：最大 token 数、最小段落数、是否合并标题上下文。</li>
+</ol>
+<p><strong>集成框架推荐</strong></p>
+<ul>
+<li><code><strong>Unstructured</strong></code>：目前最火的非结构化数据处理库。提供分区、清理、暂存、分块，因此可以：</li>
+<li>精准识别标题、正文、表格，还原文档语义结构；</li>
+<li>支持多种 OCR 引擎（如PaddleOCR）</li>
+<li>高效处理多语言、多格式内容；</li>
+<li>生成 RAG 就绪的高质量文本块。</li>
+<li><code><strong>Marker</strong></code>：最近很火的项目，专门将 PDF 高精度转换为 Markdown，对公式和表格支持极好（基于 PyTorch）。</li>
+</ul>
+<h3 id="_14">数据增强</h3>
+<blockquote>
+<p>参考《<a href="https://mp.weixin.qq.com/s/yvQ948Ojnx3URUCM1oUn6w">贝壳智能客服中的数据建设</a>》</p>
+</blockquote>
+<p>在智能问答系统中，数据质量决定了效果的上限。</p>
+<ul>
+<li><strong>FAQ（常见问题解答）</strong>：处理 80% 的高频问题，优势是<strong>响应快、精度高、可控性强</strong>。</li>
+<li><strong>RAG（文档检索）</strong>：处理 20% 的长尾疑难杂症，优势是<strong>覆盖全、维护成本相对低</strong>。</li>
+<li><strong>数据飞轮</strong>：利用线上会话日志（Bad Case）不断反哺 FAQ，实现知识库的自我进化。</li>
+</ul>
+<p><code>FAQ库</code>的建设是重中之重！我们从 3 个维度进行数据增强：<strong>从历史日志中挖掘（存量利用）</strong>、<strong>基于现有FAQ裂变（泛化增强）</strong>、<strong>从非结构化文档中提取（结构化转化）</strong>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="贝壳智能客服数据建设" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762832665649-da832a74-09fc-4414-acc8-79a7f3412689.png" /></p>
+<p><strong>4.1 标准问生产流程：从历史日志中挖掘（存量利用）</strong></p>
+<p>标准问挖掘流程可以分为三大部分：挖掘高价值 Query并推送、标注人员进行标准问生产、知识库的知识挂接。</p>
+<ol>
+<li><strong>挖掘高价值 Query</strong></li>
+</ol>
+<p>标准问的整体挖掘流程从拿到埋点日志开始（历史会话数据），选择点踩query、无召回/低置信度query和有返回知识但是用户没有点击的query（这些query是适合标准问产出，为整个召回排序提效的数据），然后经过分类去除寒暄等意图的query，并对包含实体做槽位抽取与模板化（如“{城市}的门店营业时间”“修改{订单号}地址”）。</p>
+<ol start="2">
+<li><strong>智能聚类与辅助标注（人机协同）</strong></li>
+</ol>
+<p>利用聚类算法（HDBSCAN/k-means）将海量零散 Query 归拢，识别高密度簇与噪声点，辅助人工决策。</p>
+<p>计算聚类中心与现有 FAQ 标准问的相似度。如果达到设定的阈值，提示“是否作为相似问挂载到现有问题ID：10086？”；否则，提示“建议新增标准问：[自动生成的标题]”。结果推送给标注人员。</p>
+<ol start="3">
+<li><strong>知识挂接</strong></li>
+</ol>
+<p>对于场景 A：相似问挂载，标注人员会首先判断query和推送标准问是否语义等价？若是，直接挂载为相似问；若 Query 表述过于口语化或含糊，人工改写为通顺句子后挂载。</p>
+<p>对于场景 B：新增标准问，标注人员判断新知识是否原子化？原子化，即一个标准问只对应一个明确的意图。如果用户问“怎么退款和修改地址”，应拆解或引导，而不是建立一个混合标准问。<strong>动作</strong>：新建标准问 -&gt; 编写标准答案 -&gt; 绑定业务技能（Skill ID） -&gt; 上线。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762164284197-186ce8e3-18e5-4dde-bf50-54d600fddef2.png" /></p>
+<p><strong>4.2 相似问合成流程：基于现有FAQ裂变（泛化增强）</strong></p>
+<p>标准问通常是书面语，而用户提问千奇百怪。通过 LLM 自动生成相似问（Paraphrasing），可以极大地提升语义匹配的泛化能力。</p>
+<ol>
+<li><strong>提示词要点</strong>：明确等价约束（不得改变语义、不引入答案之外的条件）；要求样式覆盖（正式/口语化/场景化/反问/倒装/省略/简短关键词式）；</li>
+<li><strong>语义一致性校验</strong>：用STS/NLI模型与判别式LLM双重筛查（同一问题打分阈值如≥0.85）。</li>
+<li>**人工抽检与灰度：**每次批量生成后，人工随机抽取 50-100 条检查合格率。</li>
+</ol>
+<p>同义词替换（兜底方案）：</p>
+<ul>
+<li>同义词数据量大，当其他相似问挖掘方法产出有限时，同义词替换可作为兜底数据，不需要人工过滤。</li>
+<li>建立行业同义词库（如：账号=ID=用户名），进行基于规则的关键词替换。</li>
+</ul>
+<p><strong>4.3 文档问答对提取：从非结构化文档中提取（结构化转化）</strong></p>
+<p><a href="https://www.yuque.com/ningshixian/xa7g6q/ec0rvypogw8y61i7#OHoIV">问答知识自动构造</a></p>
+<p><strong>1、为什么要做文档转QA？</strong></p>
+<ul>
+<li><strong>解决切片破碎问题</strong>：文档切片可能把上下文切断，导致检索内容不全。QA对是独立的语义单元。</li>
+<li><strong>解决指代不明</strong>：文档中常说“该功能...”，QA对会将其改写为“{具体功能名}有什么作用？”。</li>
+<li><strong><mark>对齐用户视角</mark></strong><mark>：文档是陈述句，用户是疑问句。将文档预处理为 QA，使得检索时的向量空间更接近。</mark></li>
+</ul>
+<p><strong>2、 LLM+PE 挖掘流程</strong></p>
+<ul>
+<li>Step 1: Q-Generation (根据切片生成 3～5 个问题)</li>
+<li>Step 2: QA-Refinement (根据切片内容回答刚才提出的问题。要求答案简洁、独立)</li>
+<li>Step 3: 过滤与去重</li>
+<li><strong>去重</strong>：利用 Embedding 计算生成问题之间的相似度，去除重复问题。</li>
+<li><strong>相关性打分</strong>：利用 LLM 评估 (Q, A) 对的相关性，去除“答非所问”或“问题过于宽泛”的数据。</li>
+</ul>
+<p><strong>3、高级验证方案：Self-QA</strong></p>
+<p>参考 AWS 的 Self-QA 思路，强调反向验证，确保生成的 QA 对不仅看起来对，而且<strong>真的能被检索到</strong>。</p>
+<p>参考 <a href="https://github.com/aws-samples/private-llm-qa-bot/blob/main/doc_preprocess/Enhance_FAQ.py">Enhance_FAQ.py</a> 和 <a href="https://github.com/aws-samples/private-llm-qa-bot/blob/main/doc_preprocess/Enhance_Doc.py">Enhance_Doc.py</a>。</p>
+<ol>
+<li>LLM根据文档生成 (Q, A) → 可以参考LlamaIndex 提供的 <a href="https://www.yuque.com/ningshixian/xa7g6q/ec0rvypogw8y61i7#661bb007">prompt</a></li>
+<li>将 Q 扔给现有的问答系统（不带A）。</li>
+<li>**验证 (Verify)：**检查系统检索到的文档是否是原文档？新生成的答案 A' 是否与原始生成的 A 语义一致？</li>
+<li>如果一致，说明这个QA对质量高，可以入库。</li>
+</ol>
+<h3 id="_15">向量与混合索引</h3>
+<p>该模块负责向量嵌入和创建知识索引。</p>
+<ul>
+<li>Embedding：将知识存储对象转换为稠密向量（ Dense Embedding），用于语义检索</li>
+<li><strong>embedding 嵌入技术原理：</strong><a href="https://www.yuque.com/ningshixian/xxdvux/tvstyr?singleDoc#">文本嵌入算法综述</a></li>
+<li><strong>领域向量嵌入优化：</strong><a href="https://www.yuque.com/ningshixian/xxdvux/arubgmr9kdbvmttx?singleDoc#">微调Bert系Embedding</a></li>
+<li><strong>向量索引</strong>：<a href="https://www.yuque.com/ningshixian/xxdvux/petuv3proioz39xu">vectorDB-原理、索引技术与选型指南</a></li>
+<li>确保索引的一致性和同步性。任何对源文档的更新或修改，都必须通过一个鲁棒、编排良好的数据处理管线，触发所有三个索引（向量、图、元数据）对应的更新，以保证检索到的信息不会因为索引过时而产生错误。</li>
+<li>支持元数据过滤：可实现精确过滤、权限控制、时间范围筛选等功能。</li>
+</ul>
+<h2 id="_16">语义理解模块</h2>
+<p>目标：理解用户意图、保持多轮语义一致性、推理上下文关系。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764669141465-d5a2c6a3-f6eb-46cb-821e-f8321e8089a5.png" /></p>
+<h3 id="_17"><a href="https://www.yuque.com/ningshixian/xa7g6q/ppu82l#jYamM">意图识别</a></h3>
+<p>面试题：智能客服中意图识别怎么优化？</p>
+<p>🛠️主要步骤：</p>
+<ol>
+<li><strong>意图体系</strong>建立，搭建一整套标准化拆解任务，结合相似挖掘、异常检测等工具，提升效果。</li>
+<li>意图理解，对线上各个意图理解模块进行说明。</li>
+<li><strong>长尾问题</strong>识别，抽象出一套完备的框架，保证每一部分的识别结果。</li>
+<li><strong>数据回流</strong>，提升意图识别和槽位抽取的准确性。</li>
+<li><strong>领域预训练模型</strong>，复盘整体流程，使预训练模型在智能客服领域充分发挥效果。</li>
+</ol>
+<p>🎯意图识别难点</p>
+<p>目前业界小模型，如果对话轮数过长，例如超过3轮，且每轮对话字数较多，模型回复易陷入混乱，回复质量降低。</p>
+<ul>
+<li>解决思路1：粗暴解法是删掉历史对话，仅保留最新，但这样又会影响对话的流畅度。</li>
+<li>解决思路2：基于上下文语义分割 + 基于上下文槽位关联</li>
+<li>解决思路3：基于多路多轮数据的微调</li>
+</ul>
+<p>⭕单轮意图识别</p>
+<ol>
+<li>仅针对用户的<strong>单句</strong>输入进行意图判断。例如，在一个问答系统中，用户问 “今天的天气如何？”，系统只需要分析这一个句子，就能识别出用户是想查询天气信息的意图。</li>
+<li>单轮意图识别相对简单，因为只处理一个句子的语义理解。通常可以通过关键词匹配、简单的语法分析和基于单句的机器学习模型来实现。</li>
+</ol>
+<p>👉5种常见的方案：基于规则、向量检索、深度学习、大模型、融合方案</p>
+<p>⭕多轮意图识别</p>
+<ol>
+<li>涉及对用户在一系列对话轮次中的意图进行识别。</li>
+<li>多轮意图识别要复杂得多，要考虑对话的历史信息，包括之前轮次的意图、对话的主题转移、用户情绪的变化等诸多因素。</li>
+<li>多轮意图识别系统需要能够及时捕捉到这种意图的转变，并准确理解每个意图在整个对话流程中的作用。</li>
+</ol>
+<p>👉比如在一个智能客服对话场景下，用户先问 “我买的商品坏了怎么办？”，客服回答后，用户又问 “那维修需要多长时间？”。</p>
+<p><strong>在实际应用场景中，</strong></p>
+<ul>
+<li>售前通常问题比较发散（对比、配置咨询、优惠政策），推荐使用 向量检索 (b) + LLM (d)，因为配置项太多，分类模型很难覆盖所有细节。</li>
+<li>售后通常流程比较固定（使用咨询、退换货、维修、投诉），推荐使用 层级多标签分类 (c)，因为售后涉及到工单流转，对意图识别的精确度和结构化要求更高。</li>
+</ul>
+<h3 id="_18">槽位填充</h3>
+<p>根据识别到的意图，从 query 中解析出所需的槽位（业务自定义），以便用于控制对话逻辑跳转。</p>
+<ul>
+<li><strong>实现： 结合「规则 + NER模型 + LLM」：</strong></li>
+<li>归一化（时间解析、单位标准化）</li>
+</ul>
+<p><strong><mark>遇到的难题：实体名词纠错</mark></strong></p>
+<p>针对很多特定场景中的专业名词识别，容易出现谐音词错误（同音不同字，仪器大众与一汽大众）和混淆音词错误（拼音相似词不正确，江宁福特与江铃福特）的问题。</p>
+<p>比如用户回复文本：“我想买那个别克7268”，槽位模型识别出车系：7268，直接将此错误车系回传给业务方无法入库，识别出的车系没有价值，因此我们需要对识别出的槽位实体词进行纠错，得到正确的槽位词（<strong>GL8</strong>）才能入库。</p>
+<p>可以基于组织已有的车品牌、车系库，通过拼音相似度算法进行匹配，得到相似度最大的实体词，即认为是正确的实体词（会通过阈值来控制）。<a href="https://www.6aiq.com/article/1605448505199">槽位识别与纠错在 58 智能语音机器人中的实践</a></p>
+<h3 id="contextual-nlu"><mark>多轮对话改写（Contextual NLU）</mark></h3>
+<p><strong><mark>多轮 Query Rewrite（上下文指代、补全）</mark></strong><mark>：用户后续提问常省略上文，Agent要将省略上文的提问结合上文改写成完整形式再处理，</mark><u><mark>可借助专门重写模型或精心设计Prompt引导LLM完成</mark></u><mark>。</mark></p>
+<p>在多轮对话（Multi-turn Dialogue）中，用户经常会使用指代（如“它”、“那个”）或上下文省略（如“那上海呢？”），导致单轮 Utterance 语义不完整。</p>
+<p>示例如下：如果我们直接把”它是否支持电子发票上传?“作为search query，没有任何检索结果；</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760962940402-4786c29b-1939-44d5-8aed-9b502111da34.png" /></p>
+<p>最简单的解法是基于上下文拼接，把整个 history dialogue 拿去编码检索，但这会引入很多无效信息，增加模型处理的难度和时间，通常效果都不好，尤其是dialogue的轮数多的情况.....</p>
+<p>解决这一问题的核心在于<strong>上下文建模（Context Modeling）</strong>，即如何利用历史对话信息来改写/补全当前语句（Contextual Query Rewriting, CQR），从而得到一个完整的、上下文自洽的查询。</p>
+<p><mark>基于改写的方法 (Contextual Query Rewriting, CQR) </mark>是目前工业界（尤其是搜索和任务型对话）最常用的方案。其核心思想是：在进入 NLU 模块之前，先通过一个改写模型，将不完整的句子改写为语义完整的句子。</p>
+<p>具体技术方案在《<a href="https://www.yuque.com/ningshixian/xa7g6q/td77zy2i51ka1pma">上下文Query改写</a>》</p>
+<ul>
+<li><strong>方案 A：LLM蒸馏→微调SLM</strong></li>
+<li><strong>方案 B：</strong>基于 <strong>LLM + Prompt 改写（零/少样本）</strong></li>
+</ul>
+<h2 id="_19"><a href="https://tech.meituan.com/2022/11/03/retrieval-based-dialogue-system.html">知识检索模块</a></h2>
+<p>单一的检索范式（无论是纯粹的语义搜索还是纯粹的结构化查询）都无法全面满足企业知识对话的需求，知识检索模块主要负责结合结构和语义的优势，实现简答知识问答。</p>
+<p><strong>核心技术：</strong></p>
+<ul>
+<li><strong>多路召回</strong>：</li>
+<li><strong>语义路</strong>：向量检索 (Dense Retrieval)，捕捉语义相关性。</li>
+<li><strong>字面路</strong>：BM25/倒排索引，捕捉关键词精确匹配。</li>
+<li><strong>结构化路</strong>：基于元数据（Metadata）过滤，如限定“仅搜索IT部文档”。</li>
+<li><strong>精排 (Reranking)</strong>：</li>
+<li>使用 <code><mark>bge-reranker</mark></code> 或 LLM 对多路召回结果进行打分重排，过滤低相关性内容，减少LLM幻觉。</li>
+<li><strong>多级缓存</strong>：Redis缓存热门Query的检索结果（Top-K向量），降低数据库压力。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1763970794536-17318d26-b31f-4c9f-9696-082ec0eb6c99.png" /></p>
+<p><strong>实施策略</strong>：封装统一的 <code><mark>Retrieve(query, filters, top_k)</mark></code> 接口。业务方通过 <code><mark>filters</mark></code> 传入业务线标签（如 <code><mark>dept=sales</mark></code>）。</p>
+<h3 id="_20">召回模块</h3>
+<p>召回阶段的主要目标是根据当前对话的上下文Context召回若干条相关的回复Response，这里的Context就相当于传统检索系统中的Query，Response就相当于Doc。在召回阶段，大多采用「基于文本&amp;基于向量&amp;基于知识」的多路召回方案。<mark>其中，知识的来源主要包括结构化信息（KBQA）以及个性化知识库（QABOT），主要形式是上文最后一句的单轮问答。</mark></p>
+<p>多路检索召回，</p>
+<h3 id="_21">重排序/<strong>精排</strong>策略</h3>
+<p>重排序 ReRank 是对检索返回的结果重新评估相关性（例如，一个查询和一个文档，或两个句子），优先考虑那些最有可能提供准确和相关信息的内容。常见的 reranker 梳理如下<a href="https://www.yuque.com/ningshixian/xxdvux/gdgav51ee83g5ugc">深入剖析重排序模型</a></p>
+<p>一般有如下 3 种方案：</p>
+<ul>
+<li>基于统计的重排，如倒数排名融合 (Reciprocal Rank Fusion)，通过排名的倒数来计算得分，后面简称 RRF 策略。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760962891178-f541e1d8-6557-4d15-8441-1317410cfc65.png" /></p>
+<ul>
+<li>基于交叉编码器 (Cross Encoder)的重排：通过 Point-wise 排序策略对单个候选文档与 Query 的拼接文本进行独立打分，输出单一的相关性分数。类似嵌入模型的训练过程，区别采用BinaryCrossEntropyLoss去严格区分正负样本（0/1，pointwise）；</li>
+<li>基于 LLM 的 Reranker：（如Bge-reranker-v2-m3）类：用重排任务微调LLM，使用prompt让LLM进行重排，以及利用LLM做训练数据的增强</li>
+</ul>
+<p>无论使用何种Embedding模型，重排都具有更高的命中率和MRR，表明重新排名的影响显著</p>
+<h3 id="_22">检索多级缓存</h3>
+<p>检索缓存是指将向量检索的结果集（例如 top-k 向量及其元数据）临时存储起来，下次相同或高相似度的查询，直接从缓存返回结果，而不必再次跑向量数据库的相似度搜索。</p>
+<p>使用缓存（如 Redis）减少重复计算，降低数据库检索压力，快速返回热数据结果；</p>
+<p>注意，为了避免过期数据带来错误答案，需要有缓存失效的机制。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762164549959-d60c26dd-bba9-4e60-af4f-4acf264bbded.png" /></p>
+<h2 id="dm">对话管理模块 DM</h2>
+<p><strong>对话管理 (DM)</strong> 是任务型对话系统（Task-Oriented Dialogue System）的“大脑”。它负责维护对话的上下文状态，并基于当前状态决策系统的下一步行动。</p>
+<ul>
+<li><strong>核心目标</strong>：将一系列独立的“单轮”问答，串联成有逻辑、有记忆、能完成复杂任务（如订票、报修、业务办理）的连贯对话。</li>
+<li><strong>核心公式</strong>：<strong>DM = DST (状态追踪) + DP (策略决策)</strong></li>
+</ul>
+<p>具体介绍在《<a href="https://www.yuque.com/ningshixian/xa7g6q/mvtuywcrflimpeiw?singleDoc#">对话系统の多轮DM · 语雀</a>》</p>
+<h2 id="_23">可控文本生成</h2>
+<p><strong>LLM 方案：</strong></p>
+<ul>
+<li><strong>目标：</strong> 实现<strong>可控文本生成（CTG）</strong>，即在保持流畅性的同时，严格遵守业务约束（如不承诺收益、不使用敏感词），生成符合预期的、安全的和有用的内容</li>
+<li><strong>控制手段：</strong></li>
+<li><strong>硬控制（Prompt工程）：</strong> 在Prompt中明确指令（如“请用敬语”、“回复不超过50字”）。</li>
+<li><strong>软控制（解码干预）：</strong> 在推理阶段（Decoding-time），通过分类器或奖励模型实时调整词表概率，确保输出安全合规。比如：<ul>
+<li>PPLM（<a href="https://arxiv.org/abs/1912.02164">[ICLR 2020] Plug and Play Language Models</a>）方法使用一个外部分类器在生成过程中逐步调整每个词的生成概率，以实现情感或主题的控制。</li>
+<li><a href="https://mp.weixin.qq.com/s/ZvQbg0sHdSQz0kBwxm-9dg"><strong>思维干预 (Thinking Intervention)</strong></a>** **在模型生成推理链（Thought）时插入特定的Token，直接引导模型的内部思考过程。<em>优势：</em> 比单纯Prompt更稳定，比微调更灵活。</li>
+<li>另外，还有一种「<strong>受限解码</strong>」方法可用于控制模型的格式化输出（JSON）或按照前缀树的路径进行生成。</li>
+</ul>
+</li>
+</ul>
+<p>CTG（Controllable Text Generation）</p>
+<ul>
+<li>通过<strong>干预和引导</strong>，来控制生成文本的属性、风格、关键信息等，从而使得生成符合预期的、安全的和有用的内容，从而提高其在实际应用中的可靠性和有效性。</li>
+</ul>
+<p><strong>CTG 控制范围一般包括：</strong></p>
+<ul>
+<li>内容控制（硬控制）：对具体内容与形式的明确约束，需严格遵循。如：内容结构、长度、词汇（关键词包含、禁用术语）等</li>
+<li>属性控制（软控制）：对抽象特性与语用效果的调节，允许一定灵活性。如：安全性、情感、风格、主题等</li>
+</ul>
+<p><strong><u>补充：「思维干预」方法详解</u></strong></p>
+<blockquote>
+<p>来自普林斯顿大学和英伟达的2025最新研究：思维干预 <a href="https://mp.weixin.qq.com/s/ZvQbg0sHdSQz0kBwxm-9dg">Effectively Controlling Reasoning Models through Thinking Intervention</a></p>
+<p><strong>基于论文实现的思维干预技术，GitHub 在</strong><a href="https://github.com/shibing624/thinking-intervention"><strong>shibing624/thinking-intervention</strong></a></p>
+</blockquote>
+<p>原理：思维干预方法通过<mark>在推理阶段插入或修改特定的思考标记（token）序列，直接引导模型的内部思考过程</mark>。与传统提示工程不同，思维干预不是在模型生成前优化整个输入上下文，而是在模型实时生成推理链时进行干预，这种动态干预机制可以灵活应对不同的推理轨迹，同时不破坏模型的自然推理流程，从而实现更精细、更透明的控制。</p>
+<p><strong>实现方法：具体实现可分为三种策略：推理开始干预（在推理开始时注入指导）、推理结束干预（在推理结束前加强关键点）以及推理过渡干预（在中间阶段提示模型重新考虑或纠正错误）。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762165169648-1a252dc8-aa9a-41a8-bb1f-c782fe05e5c1.png" /></p>
+<h2 id="_24">进阶：大模型时代的对话系统</h2>
+<p>重点特征：</p>
+<ul>
+<li>LLM 是核心角色：</li>
+<li>上下文理解（implicit NLU + implicit DST）</li>
+<li>策略决策（隐式 DM / Policy）</li>
+<li>工具选择与参数推理（Tool Use Planning）</li>
+<li>回复内容规划（NLG planning）</li>
+<li>Memory 是外置 + 可检索</li>
+<li>LLM Agent 的 Memory 结构</li>
+<li>DM（策略决策）从显式变为 LLM 内隐式</li>
+<li>多轮 query 改写可作为 Pre-processing 或 Memory-augmented 组件</li>
+<li>支持工具调用（Function Calling / Tool Use）</li>
+</ul>
+<p><strong>具体内容在《</strong><a href="https://www.yuque.com/ningshixian/xa7g6q/tddghb2a06c1iw2a">大模型时代的对话系统🔥</a><strong>》</strong></p>
+<h1 id="_25"><mark>人工辅助核心技术</mark></h1>
+<blockquote>
+<p><a href="https://tech.meituan.com/2021/09/30/artificial-intelligence-customer-service.html">美团智能客服核心技术与实践</a></p>
+<p><a href="https://mp.weixin.qq.com/s/dPtrdibBjmEI9SiMo1C76w">客服坐席辅助的探索与实践</a></p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300120187-ebced5ed-071f-4e7f-9167-2fd20149acdc.png" /></p>
+<h2 id="-"><mark>实时辅助引导 - 话术推荐</mark></h2>
+<p><mark>常见的做法是先准备好常用通用话术库，部分座席或商家也会准备个人常见话术库，然后系统根据用户的Query及上下文来检索最合适的话术来推荐。</mark></p>
+<p>实践落地在 <a href="https://www.yuque.com/ningshixian/xa7g6q/epcb0a2zpll6ecqq">智能辅助：猜你想问</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300206443-f16b12f6-bc2d-4feb-a2f6-a9a1a2d5e512.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300218664-5080d194-42f1-4d72-91cf-5392a324e413.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300234091-9495c3b1-09d6-4d76-ae8c-55f811ca6197.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300256900-13961a89-5645-43bc-b364-3e203cc07fec.png" /></p>
+<h2 id="-_1"><mark>实时辅助引导 - 流程引导</mark></h2>
+<p>服务流程引导（Framework Guide）、业务流程引导（SOP Guide）业务可以整合为流程引导。</p>
+<ul>
+<li>会话前部分：对流程整体信息、元素信息的配置。流程整体信息的配置，是整体的元描述，及其元素的编排。元素信息的配置，是常规节点元素属性的设定，以及特定节点元素的前置依赖项的配置。</li>
+<li>会话中部分：客服坐席再与客户交互过程中，通过客户及坐席的对话内容自动执行流程节点或坐席手动切换流程节点，同时展现相应节点话术。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300330968-5615a6de-e29f-4080-bd52-a2d3113f423c.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750300368509-03bc4a04-c7c8-434f-b294-c8bedefed87e.png" /></p>
+<h2 id="-_2"><mark>实时辅助引导 - 工单引导</mark></h2>
+<p>工单引导主要包含实体提取和自助小结两个功能：</p>
+<p>1、<strong>实体提取</strong>，的目的是从文本中识别出具有特定意义的信息片段，如人名、地名、组织名等。\
+2、<strong><mark>会话摘要/</mark>****自助小结</strong>是通过大模型总结会话内容，输出规范的模版内容，通过AI智能化的方式提升坐席话后效率。</p>
+<ul>
+<li><mark>对一些必要信息进行工单纪要，包括是什么事件，事件发生的背景是什么，用户的诉求是什么，最后的处理结果是什么等</mark></li>
+<li><mark>另外，为了持续对于服务产品进行改善，也需要对会话日志进行相应事件抽取及打上标签，从而方便经营分析。</mark></li>
+</ul>
+<p>更多资料参考 <a href="https://www.yuque.com/ningshixian/xa7g6q/pegotqdf66iqz3ns">坐席辅助-会话摘要</a></p>
+<hr />
+<h1 id="_26">监控与评估体系</h1>
+<h2 id="online-metrics">在线监控指标 (Online Metrics)</h2>
+<ul>
+<li><strong>性能指标</strong>: P99 延迟 (Latency)、QPS、Token 吞吐量、错误率。</li>
+<li><strong>业务指标</strong>:</li>
+<li><strong>拦截率/解决率</strong>: 纯机器处理未转人工的比例。</li>
+<li><strong>转人工率</strong>: 用户主动要求或机器人无法回答触发转人工。</li>
+<li><strong>参评率/满意度</strong>: 用户对回答的点赞/点踩比例。</li>
+<li><strong>成本监控</strong>: GPU 使用率、Token 消耗量 (Input/Output)。</li>
+</ul>
+<h2 id="offline-evaluation">离线评估体系 (Offline Evaluation)</h2>
+<p>建立自动化测试集，重点评估 RAG 链路质量（参考 RAGAS 框架）：</p>
+<ul>
+<li><strong>检索质量 (Retrieval)</strong>:\
+  <a href="https://towardsdatascience.com/how-to-evaluate-retrieval-quality-in-rag-pipelines-precisionk-recallk-and-f1k/">how-to-evaluate-retrieval-quality-in-rag-pipelines-precisionk-recallk-and-f1k/</a></li>
+<li><strong>Hit Rate (HR@K)</strong>: 正确文档是否在召回列表中。</li>
+<li><strong>MRR (Mean Reciprocal Rank)</strong>: 正确文档的排名位置。</li>
+<li><strong>生成质量 (Generation)</strong>:</li>
+<li><strong>Faithfulness (忠实度)</strong>: 回答是否完全基于检索到的上下文（无幻觉）。</li>
+<li><strong>Answer Relevance (相关性)</strong>: 回答是否解决了用户的问题。</li>
+<li><strong>全链路评估</strong>: 使用“问题-标准答案-参考文档”三元组数据集进行自动化打分 <a href="https://developer.baidu.com/article/detail.html?id=5128780">[10]</a>。</li>
+</ul>
+<h1 id="_27">硬件资源估算 (参考)</h1>
+<p>以支持并发 QPS 20-50 的参考配置：</p>
+<ol>
+<li>Bert Embedding Model -- Stella-large-zh</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">batch=8, seq_len=512</th>
+<th style="text-align: left;">精度</th>
+<th style="text-align: left;">估算显存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">推理部署</td>
+<td style="text-align: left;">约 1.8 GB</td>
+<td style="text-align: left;">FP16</td>
+<td style="text-align: left;">N卡6G以上显存</td>
+</tr>
+<tr>
+<td style="text-align: left;">全参数微调</td>
+<td style="text-align: left;">约 18 GB</td>
+<td style="text-align: left;">混合精度 BF16+FP32</td>
+<td style="text-align: left;">推荐 ≥ 24GB 显卡</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="2">
+<li>Reranker -- BAAI/bge-reranker-large</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">场景</th>
+<th style="text-align: left;">batch=8, seq_len=512</th>
+<th style="text-align: left;">精度</th>
+<th style="text-align: left;">估算显存</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">推理部署</td>
+<td style="text-align: left;">约 1.4 GB</td>
+<td style="text-align: left;">FP16</td>
+<td style="text-align: left;">N卡6G以上显存</td>
+</tr>
+<tr>
+<td style="text-align: left;">训练（全参数）</td>
+<td style="text-align: left;">约 14.5 GB</td>
+<td style="text-align: left;">BF16+FP32</td>
+<td style="text-align: left;">建议 ≥16GB 卡</td>
+</tr>
+<tr>
+<td style="text-align: left;">LoRA 微调</td>
+<td style="text-align: left;">约 5-6 GB</td>
+<td style="text-align: left;">BF16</td>
+<td style="text-align: left;">8GB 卡可行</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="3">
+<li>LLM 微调&amp;推理 <a href="https://apxml.com/zh/tools/vram-calculator">https://apxml.com/zh/tools/vram-calculator</a></li>
+</ol>
+<p>以<code>Qwen3-32B</code>为例</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760962892727-06a7bc0e-43cb-40dd-b121-f50799f1668c.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760962892377-51b2b8ef-a469-4688-893a-3981ac93571e.png" /></p>
+<p>以<code>Qwen2.5-14B-Instruct (FP16)</code>为例</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>场景</strong></th>
+<th style="text-align: left;"><strong>模型/服务</strong></th>
+<th style="text-align: left;"><strong>显存/内存需求</strong></th>
+<th style="text-align: left;"><strong>推荐硬件配置</strong></th>
+<th style="text-align: left;"><strong>备注</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>LLM 推理</strong></td>
+<td style="text-align: left;">Qwen2.5-14B-Instruct (FP16)</td>
+<td style="text-align: left;">~30GB 显存</td>
+<td style="text-align: left;"><strong>1x NVIDIA A10 (24GB)</strong>    或 <strong>1x RTX 4090 (24GB)</strong></td>
+<td style="text-align: left;">需使用 AWQ/GPTQ 4bit 量化以适配单卡，或使用双卡部署 FP16</td>
+</tr>
+</tbody>
+</table></div>
+<ol start="4">
+<li>向量库--Milvus</li>
+</ol>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>场景</strong></th>
+<th style="text-align: left;"><strong>模型/服务</strong></th>
+<th style="text-align: left;"><strong>显存/内存需求</strong></th>
+<th style="text-align: left;"><strong>推荐硬件配置</strong></th>
+<th style="text-align: left;"><strong>备注</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>向量库</strong></td>
+<td style="text-align: left;">Milvus  (百万级数据)</td>
+<td style="text-align: left;">~8-16GB 内存</td>
+<td style="text-align: left;">CPU 16核, 内存 32GB+</td>
+<td style="text-align: left;">内存依数据量线性增长</td>
+</tr>
+</tbody>
+</table></div>
+<h1 id="_28">参考</h1>
+<ul>
+<li><a href="https://www.thoughtworks.com/zh-cn/insights/blog/machine-learning-and-ai/how-to-design-task-based-dialogue-Agent-with-LLM">如何借助 LLM 设计和实现任务型对话 Agent</a></li>
+<li><a href="https://mp.weixin.qq.com/s/pLnB5Kkh920-TjIyZdVi4w?from=timeline\&amp;scene=2\&amp;subscene=1\&amp;sessionid=1756132078\&amp;clicktime=1756132130\&amp;enterid=1756132130">小米商品助手、汽车问答垂直领域问答 Agent 建设</a></li>
+<li><a href="https://mp.weixin.qq.com/s?__biz=MzAwOTgwMjQ4OQ==\&amp;mid=2649990182\&amp;idx=1\&amp;sn=11a98d9cecd0deecb6400d7288b793e6\&amp;chksm=835d03b0b42a8aa62d084f11f7382923267fc81ea2efcc20dce82a0e89e9e7540027b922900e\&amp;scene=21#wechat_redirect">大话知识图谱--聊聊智能客服</a></li>
+<li><a href="https://tech.meituan.com/2021/09/30/artificial-intelligence-customer-service.html">美团智能客服核心技术与实践</a></li>
+<li><a href="https://mp.weixin.qq.com/s/dPtrdibBjmEI9SiMo1C76w">客服坐席辅助的探索与实践</a></li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="sO6-rUSpn17wYtmD.html">智能客服系统-产品设计</a></span><span><a href="3qLjz0aATfTSkUi.html">下一篇：问答知识自动构造</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

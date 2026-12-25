@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>cota 对话系统-标注式策略学习 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">cota 对话系统-标注式策略学习</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-05<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h3 id="cotaaicota">CotaAI/cota</h3>
+<p><strong>Chain of Thought Agent Platform for Industrial-Grade Dialogue Systems</strong></p>
+<blockquote>
+<p><a href="https://github.com/CotaAI/cota?tab=readme-ov-file#%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87"><strong>项目地址</strong></a> | <a href="https://cotaai.github.io/cota/"><strong>Documentation</strong></a> | <a href="https://www.zhihu.com/column/c_1804161563009093633"><strong>知乎专栏</strong></a></p>
+</blockquote>
+<hr />
+<p>通用大模型在特定业务场景中面临<strong>诸多痛点</strong>：</p>
+<ol>
+<li><strong>领域知识融合难</strong> 通用LLM缺乏垂直领域专业能力，如何低成本注入领域知识？</li>
+<li><strong>业务逻辑执行不可靠</strong> 复杂业务流程无法准确执行，AI决策缺乏可追溯性</li>
+<li><strong>开发成本高</strong> 传统Agent框架概念复杂（状态机、图编排），需要深度理解AI系统</li>
+</ol>
+<hr />
+<p><strong><mark>1️⃣</mark>****<mark> COTA可以做什么</mark></strong></p>
+<p>COTA采用<strong>标注式策略学习</strong>，将领域知识以思维链的形式注入：</p>
+<pre><code class="language-plain">1. 用户编写对话示例 → 标注思维过程 (thought)
+2. COTA学习思维模式 → 构建决策策略 (DPL)
+3. 新对话触发 → 检索相似思维 → 执行可靠决策
+</code></pre>
+<p><strong>无需学习Agent复杂概念，只需编辑对话！</strong>COTA自动学习业务策略，构建可靠的领域AI助理。</p>
+<p><strong><mark>2️⃣</mark>****<mark> </mark></strong><a href="https://github.com/CotaAI/cota"><strong><mark>cota</mark></strong></a><strong><mark> 的核心优势：</mark></strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong>传统Agent框架</strong></th>
+<th><strong>COTA</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>学习成本</strong></td>
+<td>需要理解状态机、图编排</td>
+<td>✅ 只需要写对话示例即可定义业务策略</td>
+</tr>
+<tr>
+<td><strong>开发周期</strong></td>
+<td>需要设计复杂系统</td>
+<td>✅ 标注思维链即可</td>
+</tr>
+<tr>
+<td><strong>DPL</strong></td>
+<td>需要微调模型</td>
+<td>✅ 编写对话示例中的<code><mark>thought</mark></code>字段</td>
+</tr>
+<tr>
+<td><strong>可追溯性</strong></td>
+<td>黑盒决策</td>
+<td>✅ 思维链可追踪</td>
+</tr>
+<tr>
+<td><strong>可靠性</strong></td>
+<td>需要大量测试</td>
+<td>✅ 基于DST框架，稳定可靠</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong><mark>📚</mark>****<mark> 相关文档</mark></strong></p>
+<ul>
+<li><a href="https://cotaai.github.io/cota/"><strong>📖**** 完整文档</strong></a> - 详细使用指南和API文档</li>
+<li><a href="https://www.zhihu.com/column/c_1804161563009093633"><strong>📝**** 知乎专栏</strong></a> - 智能体框架深度解析和实践案例</li>
+<li><a href="https://cotaai.github.io/cota/tutorial/quick_start.html"><strong>🚀**** 5分钟快速入门</strong></a> - 从零开始构建你的第一个AI助手</li>
+<li><a href="https://cotaai.github.io/cota/configuration/overview.html"><strong>⚙️**** 配置详解</strong></a> - 了解agent.yml、endpoints.yml配置</li>
+<li><a href="https://cotaai.github.io/cota/deployment/"><strong>🚀**** 生产部署</strong></a> - 部署到生产环境的最佳实践</li>
+</ul>
+<p><a href="https://cotaai.github.io/cota/concepts/dst.html"><strong><mark>🎓</mark>****<mark> DST状态维护</mark></strong></a><mark> - 负责跟踪和更新对话状态</mark></p>
+<p>DST在多轮对话中扮演着“记忆“的角色，传统的DST设计主要通过Slots显示维护状态，依赖于预定义的槽位结构和更新逻辑；<strong>Cota的DST设计哲学：从”显式状态维护器”转变为”LLM上下文组装器”</strong></p>
+<p><a href="https://cotaai.github.io/cota/concepts/dst.html#1-%E7%8A%B6%E6%80%81%E7%BB%B4%E6%8A%A4">1. 状态维护</a></p>
+<ul>
+<li><strong>Action序列</strong>: 维护完整的Action执行顺序和结构（核心）</li>
+<li>对话历史: 记录用户和智能体的完整交互历史</li>
+<li>槽位状态: 跟踪Form动作中的槽位填充状态</li>
+<li>会话持久化: 支持跨会话的状态保存和恢复</li>
+</ul>
+<p><a href="https://cotaai.github.io/cota/concepts/dst.html#2-%E7%8A%B6%E6%80%81%E6%8F%90%E4%BE%9B">2. 状态提供</a></p>
+<p>DST为Action的prompt提供丰富的状态变量，通过<code>{{}}</code>模板语法使用：</p>
+<ul>
+<li>覆盖「任务描述、对话历史、当前状态、动作相关状态、Form相关状态」等多个维度</li>
+<li>除了固定的状态变量，Cota还支持动态内容生成<code>{{knowledge}}</code>（知识相关状态）</li>
+</ul>
+<p><strong>DST状态变量在对话过程中动态更新：</strong></p>
+<ol>
+<li>会话开始: 初始化基本状态，加载历史（如果有）</li>
+<li>用户输入: 更新<code>latest_user_query</code>、<code>history_messages</code>等</li>
+<li>Action执行: 更新<code>current_action_name</code>、action历史等</li>
+<li>Form处理: 更新Form相关的所有状态变量</li>
+<li>会话结束: 序列化状态到存储系统</li>
+</ol>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html"><strong><mark>🎓</mark>****<mark> DPL策略学习</mark></strong></a><mark> - 学习如何通过标注思维链构建可靠策略</mark></p>
+<p>DPL 在 COTA框架中<strong>提供两个主要功能：</strong></p>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html#1-%E6%80%9D%E7%BB%B4%E9%93%BE%E7%94%9F%E6%88%90-thought-generation">1. 思维链生成</a>：为即将执行的动作生成思考过程，提升对话的连贯性和解释性</p>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html#2-%E5%8A%A8%E4%BD%9C%E9%A2%84%E6%B5%8B-action-prediction">2. 动作预测</a>：基于对话历史预测下一步应该执行的动作，实现自主决策</p>
+<p><strong>COTA支持三种不同类型的DPL策略：</strong></p>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html#1-triggerdpl---%E8%A7%A6%E5%8F%91%E5%BC%8F%E7%AD%96%E7%95%A5">1. TriggerDPL - 触发式策略</a>：适用于有明确动作流程的场景（TOD / 表单填写 / SOP流程）</p>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html#2-matchdpl---%E5%8C%B9%E9%85%8D%E5%BC%8F%E7%AD%96%E7%95%A5">2. MatchDPL - 匹配式策略</a>：适用于复杂决策场景（需要详细推理过程的对话）</p>
+<p><a href="https://cotaai.github.io/cota/concepts/dpl.html#3-llmdpl---%E5%9F%BA%E4%BA%8Ellm%E6%8E%A8%E7%90%86%E7%AD%96%E7%95%A5">3. LLMDPL - 基于LLM推理策略</a>：基于 LLM 进行动态推理，适用于开放场景（开放域/创造性对话）</p>
+<p><strong>DPL通过分析用户话语（UserUtter）之间的动作序列来进行决策：</strong></p>
+<pre><code class="language-plain">UserUtter -&gt; BotUtter -&gt; FormAction -&gt; UserUtter -&gt; [预测下一个动作]
+    ↑                                      ↑
+   起点                                   当前位置
+</code></pre>
+<p><strong>设计对比</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>传统DST (Rasa)</strong></th>
+<th><strong>Cota DST</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>状态存储</td>
+<td>显式存储slots字典</td>
+<td>Action序列记录（隐式）</td>
+</tr>
+<tr>
+<td>状态获取</td>
+<td>固定的slot字段</td>
+<td>动态observe方法</td>
+</tr>
+<tr>
+<td>Slot维护</td>
+<td>规则+ML模型</td>
+<td>LLM动态生成</td>
+</tr>
+<tr>
+<td>扩展性</td>
+<td>修改代码添加slot</td>
+<td>添加observe方法</td>
+</tr>
+<tr>
+<td>上下文</td>
+<td>有限预定义变量</td>
+<td>动态丰富的上下文</td>
+</tr>
+<tr>
+<td>策略决策</td>
+<td>规则 / RL</td>
+<td>Prompt决策 / Function calling</td>
+</tr>
+<tr>
+<td>数据依赖</td>
+<td>标注数据</td>
+<td>Few-shot / In-context Learning</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pn"><span>← 上一篇：<a href="OZJ5i1.html">NL2SQL：BI-Copilot项目梳理</a></span><span><a href="nkhROWPsWMYhFwVv.html">下一篇：LLM-enhanced Chatbot</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

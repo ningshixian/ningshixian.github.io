@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>第三章 检索技术进阶 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / RAG主线</p>
+<h1 class="title">第三章 检索技术进阶</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-09-19<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>RAG主线</p>
+<article class="article"><blockquote>
+<p>pdf访问：<a href="8738733.fs1.hubspotusercontent-na1.net/hubfs/8738733/eBooks/Weaviate-Advanced-RAG-Techniques-ebook.pdf">Weaviate-Advanced-RAG-Techniques-ebook.pdf</a></p>
+<p>（如果失效了可以这里留信息获得：<a href="https://weaviate.io/ebooks/advanced-rag-techniques">weaviate.io/ebooks/advanced-rag-techniques</a>）</p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="waeviate" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758266365830-82388ad9-e70b-4e5c-a56a-ab4801031e60.png" /></p>
+<h2 id="indexing-optimization">一、索引优化（Indexing Optimization）</h2>
+<h3 id="1">1 数据预处理</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758266687267-48d6d26c-267c-4ccb-9cc6-aa2093603832.png" /></p>
+<p>1.1 数据提取与解析\
+支持 Markdown、Word、PDF、HTML、表格等格式。扫描件可用 OCR，新兴多模态检索模型（如 ColPali、ColQwen）可直接处理图像。</p>
+<p>1.2 数据清洗与转换\
+去除无关信息（页眉页脚）。\
+修复缺失值，并统一为标准化 schema。</p>
+<h3 id="2-chunking-strategies">2 切分策略（Chunking Strategies）</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758266790586-3502f7a9-6cb8-4c1d-b4e0-4f3bd58c6ed9.png" /></p>
+<p>2.1 固定大小切分 + 重叠块：实现简单，但缺乏语义感知。\
+2.2 递归切分：先段落，再句子，兼顾结构与灵活性。\
+2.3 语义切分：基于嵌入检测语义转折点。\
+2.4 LLM 辅助切分：精确但成本高。\
+2.5 文档结构切分：按标题、章节划分。\
+2.6 延迟切分（Late Chunking）：先用长上下文嵌入，再切分以保留全局语境。</p>
+<h2 id="pre-retrieval-optimization">二、检索前优化（Pre-Retrieval Optimization）</h2>
+<h3 id="1-query-transformation">1 查询改写（Query Transformation）</h3>
+<p>1.1 重写：用 LLM 改写用户问题，使其更适合检索（Rewrite-Retrieve-Read）。\
+1.2 扩展：生成多个相关查询，提升召回率，但需后续重排。</p>
+<h3 id="2-query-decomposition">2 查询分解（Query Decomposition）</h3>
+<p>2.1 将复杂问题拆分成子问题。\
+2.2 分别检索后再聚合，提高回答精度。</p>
+<h3 id="3-query-routing">3 查询路由（Query Routing）</h3>
+<p>3.1 根据问题类型选择最佳管道，例如事实型问题走知识库检索，复杂问题走摘要管道。\
+3.2 结合多索引（Multi-index）与智能体（Agentic RAG）动态决策。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758266941224-edfb19ff-a320-4ffd-a8a0-aeff73fcf148.png" /></p>
+<h2 id="retrieval-optimization">三、检索优化（Retrieval Optimization）</h2>
+<h3 id="1-metadata-filtering">1 元数据过滤（Metadata Filtering）</h3>
+<p>1.1 按时间戳、类别、来源等过滤结果。\
+1.2 提高结果相关性与时效性。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758266984421-495329e8-84d6-43b6-a68e-0f2a432b78a5.png" /></p>
+<h3 id="2-outlier-exclusion">2 剔除离群向量（Outlier Exclusion）</h3>
+<p>2.1 距离阈值过滤（Distance Thresholding）：剔除低质量匹配。\
+2.2 自适应截断（Autocut）：根据结果距离分布自动识别异常点。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758267025778-2529c830-6a9a-4d8c-bd38-a454adf792f3.png" /></p>
+<h3 id="3-hybrid-search">3 混合检索（Hybrid Search）</h3>
+<p>做法：通过结合多种搜索算法（最常见的是稀疏与密集检索）来提升搜索结果相关性和召回率。</p>
+<p>目标：解决单一检索技术的局限性。例如，关键词检索无法理解语义，而向量检索则可能忽略掉必须精确匹配的关键词（如产品型号、函数名等）。混合检索旨在同时利用稀疏向量的<strong>精确性</strong>和密集向量的<strong>泛化性</strong>，以应对复杂多变的搜索需求。</p>
+<hr />
+<p>混合检索通常并行执行两种检索算法，然后将两组异构的结果集融合成一个统一的排序列表。以下是两种主流的融合策略：</p>
+<ol>
+<li><strong><mark>倒数排序融合 (Reciprocal Rank Fusion, RRF)</mark></strong></li>
+</ol>
+<p>RRF 不关心不同检索系统的原始得分，只关心每个文档在各自结果集中的<strong>排名</strong>。其思想是：一个文档在不同检索系统中的排名越靠前，它的最终得分就越高。</p>
+<p>其计分公式为：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1776233600990-9c4196fc-abd1-4881-8515-69996917e18e.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1776233616724-304b90a8-7fe3-40c9-88cf-938bc40114a4.png" /></p>
+<ol start="2">
+<li><strong><mark>加权线性组合</mark></strong></li>
+</ol>
+<p>这种方法需要先将不同检索系统的得分进行归一化（例如，统一到 0-1 区间），然后通过一个权重参数 <code><mark>α</mark></code> 来进行线性组合。</p>
+<p><span class="math-inline">\(Hybrid\_{score}=α⋅Dense\_{score}+(1−α)⋅Sparse\_{score}\)</span></p>
+<p>通过调整 <code><mark>α</mark></code> 的值，可以灵活地控制语义相似性与关键词匹配在最终排序中的贡献比例。例如，在电商搜索中，可以调高关键词的权重；而在智能问答中，则可以侧重于语义。</p>
+<h3 id="4-embedding-model-fine-tuning">4 嵌入模型微调（Embedding Model Fine-tuning）</h3>
+<p>在特定领域数据（如医疗、法律）上微调。提高专业语境下的检索精度。</p>
+<p><a href="../../posts/dialogue/Nt4aS9gSh7d0_Qa0.html">第二章 索引构建与优化</a></p>
+<h2 id="post-retrieval-optimization">四、检索后优化（Post-Retrieval Optimization）</h2>
+<h3 id="1-re-ranking">1 重排序（Re-ranking）</h3>
+<blockquote>
+<p><a href="https://www.yuque.com/ningshixian/xxdvux/dgqhz6e1rqsdfgh1">微调Reranker</a></p>
+<p><a href="https://www.yuque.com/ningshixian/xxdvux/gdgav51ee83g5ugc">Reranker</a></p>
+</blockquote>
+<p><mark>RRF (Reciprocal Rank Fusion)</mark> 是一种简单而有效的<strong>零样本</strong>重排方法，不依赖于任何模型训练，而是纯粹基于文档在多个不同检索器（例如，一个稀疏检索器和一个密集检索器）结果列表中的<strong>排名</strong>来计算最终分数。</p>
+<p>但是如果只考虑排名信息，会忽略原始的相似度分数，可能丢失部分有用信息。</p>
+<p><strong><mark>Cross-Encoder 重排</mark></strong></p>
+<p>Cross-Encoder（交叉编码器）能提供出色的重排精度<a href="https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/15_advanced_retrieval_techniques.md#user-content-fn-2-586bf02644598db580b61122479d4db5"><sup>2</sup></a>。它的工作原理是将查询（Query）和每个候选文档（Document）<strong>拼接</strong>成一个单一的输入（例如，<code><mark>[CLS] query [SEP] document [SEP]</mark></code>），然后将这个整体输入到一个预训练的 Transformer 模型（如 BERT）中，模型最终会输出一个单一的分数（通常在 0 到 1 之间），这个分数直接代表了文档与查询的<strong>相关性</strong>。</p>
+<p>注：<strong>[SEP]</strong> 是在 BERT 这类基于 Transformer 架构的模型中，用于分隔不同文本片段（如查询和文档）的特殊标记。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/datawhalechina/all-in-rag/raw/main/docs/chapter4/images/4_5_3.svg" /></p>
+<p>上图清晰地展示了 Cross-Encoder 的工作流程：</p>
+<ol>
+<li><strong>初步检索</strong>：搜索引擎首先从知识库中召回一个初始的文档列表（例如，前 50 篇）。</li>
+<li><strong>逐一评分</strong>：对于列表中的<strong>每一篇</strong>文档，系统都将其与原始查询<strong>配对</strong>，然后发送给 Cross-Encoder 模型。</li>
+<li><strong>独立推理</strong>：模型对每个“查询-文档”对进行一次完整的、独立的推理计算，得出一个精确的相关性分数。</li>
+<li><strong>返回重排结果</strong>：系统根据这些新的分数对文档列表进行重新排序，并将最终结果返回给用户。</li>
+</ol>
+<p>这个流程凸显了其高精度的来源（同时分析查询和文档），也解释了其高延迟的原因（需要N次独立的模型推理）。</p>
+<p>常见的 Cross-Encoder 模型包括 <code><mark>ms-marco-MiniLM-L-12-v2</mark></code>、<code><mark>ms-marco-TinyBERT-L-2-v2</mark></code> 等。</p>
+<p><strong><mark>ColBERT 重排</mark></strong></p>
+<p>ColBERT（Contextualized Late Interaction over BERT）是一种创新的重排模型，它在 Cross-Encoder 的高精度和双编码器（Bi-Encoder）的高效率之间取得了平衡<a href="https://github.com/datawhalechina/all-in-rag/blob/main/docs/chapter4/15_advanced_retrieval_techniques.md#user-content-fn-3-586bf02644598db580b61122479d4db5"><sup>3</sup></a>。采用了一种“<strong>后期交互</strong>”机制。</p>
+<p>其工作流程如下：</p>
+<ol>
+<li><strong>独立编码</strong>：ColBERT 分别为查询（Query）和文档（Document）中的每个 Token 生成上下文相关的嵌入向量。这一步是独立完成的，可以预先计算并存储文档的向量，从而加快查询速度。</li>
+<li><strong>后期交互</strong>：在查询时，模型会计算查询中每个 Token 的向量与文档中每个 Token 向量之间的最大相似度（MaxSim）。</li>
+<li><strong>分数聚合</strong>：最后，将查询中所有 Token 得到的最大相似度分数相加，得到最终的相关性总分。</li>
+</ol>
+<p>通过这种方式，ColBERT 避免了将查询和文档拼接在一起进行昂贵的联合编码，同时又比单纯比较单个 <code><mark>[CLS]</mark></code> 向量的双编码器模型捕捉了更细粒度的词汇级交互信息。</p>
+<p><mark>RankLLM</mark> 代表了一类直接利用大型语言模型本身来进行重排的方法</p>
+<p><strong><mark>重排方法对比</mark></strong></p>
+<p>为了更直观地理解不同重排方法的特点和适用场景，下表对讨论过的几种主流方法进行了总结：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>特性</strong></th>
+<th><strong>RRF</strong></th>
+<th><strong>RankLLM</strong></th>
+<th><strong>Cross-Encoder</strong></th>
+<th><strong>ColBERT</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心机制</strong></td>
+<td>融合多个排名</td>
+<td>LLM 推理，生成排序列表</td>
+<td>联合编码查询与文档，计算单一相关分</td>
+<td>独立编码，后期交互</td>
+</tr>
+<tr>
+<td><strong>计算成本</strong></td>
+<td>低（简单数学计算）</td>
+<td>中 (API 费用与延迟)</td>
+<td>高（N次模型推理）</td>
+<td>中（向量点积计算）</td>
+</tr>
+<tr>
+<td><strong>交互粒度</strong></td>
+<td>无（仅排名）</td>
+<td>概念/语义级</td>
+<td>句子级（Query-Doc Pair）</td>
+<td>Token 级</td>
+</tr>
+<tr>
+<td><strong>适用场景</strong></td>
+<td>多路召回结果融合</td>
+<td>高价值语义理解场景</td>
+<td>Top-K 精排</td>
+<td>Top-K 重排</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-context-post-processing">2 上下文后处理（Context Post-processing）</h3>
+<p>2.1 上下文增强：利用元数据补充信息，如时间戳、来源。\
+2.2 上下文压缩：删除冗余 chunk，压缩保留关键信息（如句窗检索 + 文档压缩）。</p>
+<h3 id="3-prompt-engineering">3 提示工程（Prompt Engineering）</h3>
+<p>3.1 链式思维（CoT）：逐步推理，适合处理复杂或冲突信息。\
+3.2 思维树（ToT）：生成多条推理路径，选择最佳答案。\
+3.3 ReAct：结合推理与动作，支持调用外部工具和动态更新。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758267206983-3a952db2-0503-44c7-9408-1b518df94ce4.png" /></p>
+<h3 id="4-llm-llm-fine-tuning">4 LLM 微调（LLM Fine-tuning）</h3>
+<p>4.1 在特定领域数据上微调 LLM。\
+4.2 生成更专业、更契合语境的回答。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758267244201-46cade52-248e-4ffe-b9ec-9ca5f785e140.png" /></p>
+<h2 id="_1">五、总结</h2>
+<p>RAG 的核心价值在于 将外部知识与大模型结合，提升准确性并降低幻觉。通过在 索引 → 检索前 → 检索中 → 检索后 各阶段应用优化手段，可以让 RAG 系统在真实场景中更加稳健和高效。</p>
+<p>实践建议：</p>
+<ol>
+<li>从数据预处理和提示工程等低成本改进入手。</li>
+<li>逐步引入查询路由、混合检索、重排序等复杂优化。</li>
+<li>结合验证流水线，持续迭代与评估。</li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="Nt4aS9gSh7d0_Qa0.html">第二章 索引构建与优化</a></span><span><a href="4T8HKGlxzdQ.html">下一篇：第四章 结构化生成</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

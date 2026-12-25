@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>NL2SQL：BI-Copilot项目梳理 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">NL2SQL：BI-Copilot项目梳理</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-10-19<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><p><strong>BI-Copilot = Intent/DST + Slot LLM + (Time Trans) + sql-slot &amp; 消歧 + (SQL LLM / 指标 API)</strong></p>
+<hr />
+<h2 id="_1">现存问题：</h2>
+<ol>
+<li>核心管理层需要个性化分析或做内部汇报时，现有数据报表往往无法直接满足；</li>
+<li>联合多表查询答案，问题较复杂</li>
+<li>需要结合多轮对话分析；</li>
+<li>一线业务运营需要频繁进行数据查询、汇报、分析等工作，但是sql 的水平参差不齐</li>
+</ol>
+<h2 id="_2">解决思路：</h2>
+<p>用户在查看和使用数据指标时，其实都带有明确的意图，比如<strong>指标类型、时间段范围、约束范围，展现形式</strong>等，如果用户通过自然语言直接提交指标查询的问题，系统服务通过回答的形式对用户的语言进行理解并结构化输出，包含指标的场景、条件和呈现效果，再由数据服务程序进行解析和查询。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1697184431042-2b981802-6984-4ca4-a7a9-6fccf7be50cd.png" /></p>
+<h3 id="ps">PS：难点在于</h3>
+<ol>
+<li>问题中词语触发了哪些关键词操作（如Group、Order、Select、Where等）、聚合操作（如Min、Max、Count等）等；</li>
+<li>问题表达的逻辑结构，包括【逻辑运算（加减乘除等）】、【条件间关系（与或非）】、【条件筛选（in/not in/&lt;&gt;=）】</li>
+<li>语义解析效果不佳。多数指标/约束实体会对应多个表字段，消歧工作变得很重要。另槽位提取存在不稳定性；</li>
+</ol>
+<h2 id="nl2sql">NL2SQL实现简述</h2>
+<p>NL2SQL的基本思路是打造一条从自然语言到SQL的转换链路，多采用的是语义解析parser和sql生成的方式构建NL2SQL系统。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="BI copilot (text2dsl-&gt;dsl2api) 流程" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1697800589883-435408ed-4aec-488f-99b0-0f9207d5a5c5.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="BI copilot (文本2sql探索-源自王万如)" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1697721131532-c0e38a8f-e80f-416a-b786-591fb4d64364.png" /></p>
+<ol>
+<li>预处理：首先对question进行了格式统一，比如百分数转换、大写数字转阿拉伯数字、年份转换、query修正等；</li>
+<li><strong>NLE</strong>：通过Parser引擎，将自然语言解析为结构化的查询模型（Query Structure）；</li>
+<li><strong>SQL生成</strong>：结合第一步识别结果以及问题包含信息，生成满足语法的SQL查询语句。</li>
+<li>分析：包括归因分析（xxx 为什么降了）、趋势分析（近期xxx怎么样）、通用分析、漏斗分析、专题分析、对比分析。具体可见 <a href="https://doc.weixin.qq.com/sheet/e3_AGAArAZYANEVvteCtKBRBio0EWjv3?scode=AJMA1Qc4AAwvz4q0YS">BI-Copilot：分析模板</a>，目前支持基于模板的简单分析</li>
+<li>后处理：sql 校验等；</li>
+<li>模型效果评估：评测集+准确率评估；</li>
+</ol>
+<h3 id="1">1、场景&amp;指标数据梳理</h3>
+<h4 id="_3">➢ <a href="https://doc.weixin.qq.com/sheet/e3_AKcAjgZyANIXjTSjXQ1R7S0Nb8JjM?scode=AJMA1Qc4AAw8MlokhaAQ0ABQb2AFA&amp;tab=wc4ku1">应⽤场景定义</a></h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>场景类别</strong></th>
+<th style="text-align: left;"><strong>描述&amp;示例</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>支持各类日期查询</strong></td>
+<td style="text-align: left;">● 渐近类日期：近30天/ 近两周/近两个月/近五年【前期默认为累计求和】   ● 时间范围：去年7月截止到现在/截止到上月月底/截止到本季度末/本月/上月/本季度/本周/今年/Q3；   ● 时点日期：今天/昨天/本月第一天/上月月末/上月今天/上月最后一天/上周周一/上周周末/上周今天   ● 其他：~~每一天/按季度汇总【SQL较为复杂、暂不支持】~~</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>单指标查询：</strong>日期 + 维度[0~多个，每个维度仅限一个维度值] + 指标[1个]</td>
+<td style="text-align: left;">select 指标 from 表 where 时间限制 + 其他约束条件   例1：今天杭州的GTV   select sum(GTV) from t where pt = '<span class="math-inline">\({-1d_pt}&#x27; and city_name = &#x27;杭州&#x27;      &lt;/font&gt;&lt;font style=&quot;color:#333333;&quot;&gt;例2：今天杭州链家的GTV   &lt;/font&gt;&lt;font style=&quot;color:#333333;&quot;&gt;select sum(GTV) from t where pt = &#x27;\)</span>{-1d_pt}' and city_name = '杭州' and brand_name = '链家'</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多指标查询：</strong>日期 + 维度[0~多个， 每个维度仅限一个维度值] + 指标[&gt;1个]</td>
+<td style="text-align: left;">① 指标来自相同的表   例1：今天的联网门店和有效门店数分别是多少？   select count(distinct 联网门店编码) , count(distinct 有效门店编码) from t1 where pt = '<span class="math-inline">\({-1d_pt}&#x27;       &lt;/font&gt;~~&lt;font style=&quot;color:#333333;&quot;&gt;② 指标来自不同的表&lt;/font&gt;~~~~&lt;font style=&quot;color:#de3c36;&quot;&gt;【暂不支持该场景、不让用户这样说】&lt;/font&gt;~~&lt;font style=&quot;color:#333333;&quot;&gt;   &lt;/font&gt;&lt;font style=&quot;color:#333333;&quot;&gt;例1： 今天的GTV和联网门店数分别是多少？   &lt;/font&gt;&lt;font style=&quot;color:#333333;&quot;&gt;select sum(GTV) from t where pt = &#x27;\)</span>{-1d_pt}' select count(distinct 联网门店编码) from t1 where pt = '${-1d_pt}'</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>多指标多维度属性值查询：</strong>日期 + 维度[1~多个，维度值个数不限] + 指标[1~多个]</td>
+<td style="text-align: left;">select 维度，聚合函数（指标） from 表 where 时间限制 + 其他约束条件 group by 维度   例1： 今天二手新房的GTV   select bussiness_name, sum(GTV) from 表 where bussiness_name in ('二手', '新房') group by bussiness_name      例2： 今天杭州的二手新房GTV   select bussiness_name, city_name, sum(GTV) from 表 where bussiness_name in ('二手', '新房') and city_name = '杭州'group by bussiness_name, city_name</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>时点指标查询</strong>在日期维度上不可累加</td>
+<td style="text-align: left;">例：截止到上月末北京的库存门店是多少？   select count(distinct 联网门店编码) from t where pt = '20230731000000'</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>除法型复合指标查询【待定】</strong></td>
+<td style="text-align: left;">例：今天xx率是多少？ （xx率 = A/B）   select sum(A) / sum(B) from t where pt = '${-1d_pt}'</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>模糊指标查询</strong></td>
+<td style="text-align: left;">例：今天北链的GTV； 今天全国的GTV；今天的库存门店数；帮我查今天北链、上链的GTV；</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>特殊情况处理</strong></td>
+<td style="text-align: left;">① 查询指标/维度不存在   ② 查询有歧义：存在相似指标/维度等</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="_4">➢ 目前支持功能</h4>
+<p>详情见企微文档 <a href="https://doc.weixin.qq.com/sheet/e3_AKcAjgZyANIqUYjaOiQQyeSNH3766?scode=AJMA1Qc4AAwu6ILXAaAKcAjgZyANI&amp;tab=ydgs3t">BI需求列表</a></p>
+<h4 id="_5">➢ 接入数据范围</h4>
+<p><strong>涉及指标：</strong><a href="https://doc.weixin.qq.com/sheet/e3_AGAArAZYANEJ1ry3ZOETlWCTXQYck?scode=AJMA1Qc4AAwPLbK0AwAJIAMwZXANE&amp;tab=BB08J2"><strong>指标需求文档</strong></a></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>指标业务线</strong></th>
+<th style="text-align: left;"><strong>接入指标数</strong></th>
+<th><strong>说明</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">CEO</td>
+<td style="text-align: left;">15</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: left;">COO线</td>
+<td style="text-align: left;">261</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: left;">CHO线(人力)</td>
+<td style="text-align: left;">36</td>
+<td></td>
+</tr>
+<tr>
+<td style="text-align: left;">CFO线(财务)</td>
+<td style="text-align: left;">24</td>
+<td>财报指标，无维度（都是集团指标）</td>
+</tr>
+<tr>
+<td style="text-align: left;">CTO线(技术)</td>
+<td style="text-align: left;">23</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>涉及维度：</strong><a href="https://doc.weixin.qq.com/sheet/e3_AGAArAZYANEVvteCtKBRBio0EWjv3?scode=AJMA1Qc4AAwvz4q0YS&amp;tab=4a0e4p"><strong>指标维度映射表</strong></a></p>
+<ul>
+<li>区域（战区、省区、城市）</li>
+<li>业务区域（coo、贝壳coo、北京、bs）？</li>
+<li>业务层级（贝壳coo 北上 全国）？</li>
+<li>品牌（链家、链家H、贝壳 coo、贝联(德佑、KA) 等）</li>
+<li>业务类型（二手、新房、租赁、外单、省心租、普通代出等）</li>
+<li>时间（日期20231018、小时h、天d、月份m、周w、季度q、年y）-&gt;时间实体prompt</li>
+</ul>
+<p><strong>涉及数据知识库：</strong>~~<strong>（可通过</strong>~~<a href="https://wiki.lianjia.com/pages/viewpage.action?pageId=858526926#id-%E6%8C%87%E6%A0%87%E6%8E%A5%E5%8F%A3-%E6%89%B9%E9%87%8F%E6%90%9C%E7%B4%A2%E6%8C%87%E6%A0%87%E5%85%83%E6%95%B0%E6%8D%AE%E4%BF%A1%E6%81%AF%E6%8E%A5%E5%8F%A3">~~**指标魔方提供的 API **~~</a>~~<strong>查询？无需对应到表？）</strong>~~</p>
+<ul>
+<li>指标别名列表</li>
+<li>指标支持统计周期及其枚举值列表</li>
+<li>指标时点值属性列表</li>
+<li>指标默认查询维度列表</li>
+<li>指标默认返回说明列表</li>
+<li>指标支持的维度及其枚举值列表</li>
+<li>指标分析用维度列表和映射关系列表</li>
+</ul>
+<h4 id="_6">➢ 标注数据</h4>
+<ul>
+<li>多轮对话标注：<a href="https://doc.weixin.qq.com/sheet/e3_ANoAhgYWANIK16AlC1AQre3bhhTT8?scode=AJMA1Qc4AAwFoArVzxANoAhgYWANI&amp;tab=3ti8d2">多轮信息summary</a></li>
+<li><a href="https://doc.weixin.qq.com/sheet/e3_ANoAhgYWANIppe4eZLlRrefs1ALTP?scode=AJMA1Qc4AAwlduO71BAQ0ABQb2AFA&amp;tab=BB08J2">多轮槽位样本标注</a></li>
+<li>意图识别标注：<a href="https://doc.weixin.qq.com/sheet/e3_AKcAjgZyANI1CVcNsqjR52lPA3Bfz?scode=AJMA1Qc4AAwSVbAoenAKcAjgZyANI&amp;tab=BB08J2">意图识别标注</a></li>
+<li>SQL测试数据：<a href="https://doc.weixin.qq.com/sheet/e3_AKcAjgZyANIXjTSjXQ1R7S0Nb8JjM?scode=AJMA1Qc4AAwdFpqlWsAKcAjgZyANI&amp;token=oi6lcjvABHwVv1ensumBHnWOCmrNz8m3_CQMH593jFgbt48R6tSJ2UQEwu3GS0TLTdvDfxLCtYaYnPMLZDlZuIE4AKA4krW44n1nywUPqek&amp;tab=zf6c85">BI copilot测试数据</a></li>
+<li>槽位训练数据：<br />
+/aistudio/workspace/lishuai/data/text2sql_data/query_slot_raw_train_data_1025_12:181026_train_top_quanguo.json<ul>
+<li>处理脚本/aistudio/workspace/lishuai/raw_to_json_kg_1016.sh</li>
+</ul>
+</li>
+<li>槽位测试数据：<br />
+附件: newtexttest.json（附件未随站发布）</li>
+</ul>
+<h4 id="_7">➢ 数据预处理</h4>
+<ol>
+<li>百分数转换，例如<strong>百分之10</strong>转化为<strong>10%</strong>,<strong>百分之十</strong>转换为<strong>10%</strong>, 百分之一点五转化为<strong>1.5%</strong></li>
+<li>大写数字转阿拉伯数字，例如<strong>十二</strong>转换为<strong>12</strong>; <strong>二十万</strong>转化为<strong>200000</strong>; 一点二转化为<strong>1.2</strong></li>
+<li>年份转换，如将12年转换为2012年</li>
+<li>利用规则与编辑距离对query进行修正</li>
+<li>query信息标记：[CLS] -&gt; [XLS]</li>
+</ol>
+<h3 id="2">2、意图识别</h3>
+<ol>
+<li>~~对于每一个意图场景进行关键字标记，由chatGpt挑选出用户问询语句中关键字匹配最多的场景（取数/分析/其他）~~</li>
+<li>提供「指令+few-shot case+输入问题」给到 LLM 微调，让其输出对应的意图以及 summary。具体的Prompt示例：附件: 意图识别prompt.txt（附件未随站发布）</li>
+</ol>
+<pre><code class="language-plain">##问题指令及规则
+##few-shot case
+##问题拆解
+##上下文信息+当前输入
+</code></pre>
+<p>不同意图分支流转：</p>
+<ul>
+<li>取数/分析 -&gt; text2sql流程 </li>
+<li>QA -&gt; 语义匹配 or <strong>生成式问答方案探索</strong></li>
+</ul>
+<p>《Ke技术辑》<a href="https://open.work.weixin.qq.com/wwopen/mpnews?mixuin=k9U4DAAABwB2lFOVAAAUAA&amp;mfid=WW0313-epNPeAAABwBKj_SxiDnM1AvCp637a&amp;idx=0&amp;sn=c8bd394d9c1adee6976ca7e8ed902314&amp;version=4.1.10.99308&amp;platform=mac">新房看板智能小助手</a>提供的 prompt</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/webp/8420697/1697181988002-77da34a6-c547-45dd-be5e-1f1a71bd427f.webp" /></p>
+<p>获得场景识别结果：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/webp/8420697/1697181987988-15ffd449-ec57-4431-8a96-ec5dbc8845e4.webp" /></p>
+<h4 id="_8">生成式问答方案探索</h4>
+<p>目标是解决【当无法回答用户query时】，系统回复比较生硬的问题。</p>
+<p>梳理【端到端 application】、【槽位 slot】、【工程侧 rpt_bicopilot_test_feedback表(关注content字段)】这几个接口的输出字段，简单总结了需要生成回复的场景：</p>
+<ol>
+<li>intent=其他<ol>
+<li>作为闲聊机器人给予回复</li>
+<li>告知想查数应该输入哪些信息；</li>
+</ol>
+</li>
+<li>缺少时间槽位 time=""，可通过多轮追问；<ol>
+<li>有默认值，可以告知当前指标支持哪些时间维度告知用户（API找小鱼）</li>
+<li>我们的默认时间取值是多少</li>
+</ol>
+</li>
+<li>缺少指标 indicator=[]<ol>
+<li>告知想查数应该输入哪些信息；</li>
+<li>"talkOtherStr":"请明确查询指标"</li>
+</ol>
+</li>
+<li>指标消歧：可以理解为相似指标查询（相似指标+支持的维度），可以告知用户还有哪些指标与用户想要查的相近，做一个推荐<ol>
+<li>"<mark>指标消歧.indicator</mark>": [{}]  # 相似指标</li>
+<li>"<mark>指标消歧.indicator_cols_info</mark>": [{},{}]  # 指标支持的维度</li>
+</ol>
+</li>
+<li>同一个文本片段 text 对应了多个相似指标 indicator=[{},{},{}]，即无法消歧，需要用户反选的<ol>
+<li>紧急度不高</li>
+</ol>
+</li>
+<li>~~维度查找不到的情况~~</li>
+<li>rank不为空时，需要 limit进行限制，否则给予回复<ol>
+<li>limit=50 待定，需要告知用户默认值多少</li>
+</ol>
+</li>
+<li>拿到【算法侧+工程侧】所有结果，综合生成 describe描述文本</li>
+<li>最终前段是以‘图’还是‘表’的形式进行展示？需确认</li>
+<li>指标魔方查询失败情况-分类讨论</li>
+</ol>
+<blockquote>
+<p>"probeFlag": 1</p>
+<p>"talkOtherStr":"反馈错误信息"
+</p>
+</blockquote>
+<pre><code>- xx指标不支持按【yy维度】查看数据，可尝试按照【其他支持维度】查看
+- 财报指标仅支持按季度/年度查看
+- 为您找到以下相似指标，请提交确认
+</code></pre>
+<h3 id="2_1">2、多轮对话管理</h3>
+<p>加入 DST 模块对多轮对话中的上下文及关键信息进行记忆（取代 summary）</p>
+<ol>
+<li>追问：用户查询描述存在关键信息缺失时，系统应追问补全信息；如“杭州的GTV”，缺乏日期信息，应追问“请问需要什么时间的数据呢？”</li>
+<li>若用户修改条件的，槽位值需替换；</li>
+<li>若用户新增条件的，需补充新槽位；</li>
+<li>若用户指标是模糊查询，有多个相似指标时，为用户返回相似指标列表供用户选择；</li>
+</ol>
+<p>多轮的根本难题在于，如何把关键信息保留并在合适的时间取出并使用。目前的大家可能用的比较多的是直接拼接历史对话，这点并非不好，凭借大模型的能力确实能做到很高程度的多轮对话，但实际上，我们还是可以用很多思路（来自：<a href="https://hub.baai.ac.cn/view/30859">提升大模型系统体验的一些思路</a>）:</p>
+<ul>
+<li>简单的，可能并不需要考虑模型回复的内容，只需要拼接用户query.</li>
+<li>单独构造dm模块，结合ner做槽位继承。</li>
+<li>参考科研界的一些做法，做更加抽象的矩阵dm，然后配合大模型计算。</li>
+</ul>
+<h3 id="3-schema">3、槽位识别 + Schema映射（实体链接）</h3>
+<p>目标是实现“<strong>问题与数据库的映射</strong>”，即问题与数据库之间需要形成很好的对齐或映射关系，需要找出问题中的槽位，~~以及依赖的表格和具体的列~~</p>
+<p>~~~~</p>
+<h4 id="_9">➢ 槽位识别</h4>
+<p>需通过多轮对话了解用户真实找数诉求并为其匹配准确指标（<strong>指标类型、时间段范围、约束范围，展现形式</strong>等）</p>
+<ul>
+<li><a href="https://doc.weixin.qq.com/doc/w3_AI8AEwaqANQ8Uezpu3AQRCTVWI1vD?scode=AJMA1Qc4AAwURMgVsDAI8AEwaqANQ">槽位模块格式定义和规范</a></li>
+<li><a href="https://doc.weixin.qq.com/doc/w3_ANoAhgYWANIPvX13HU9SmGBXjxWpm?scode=AJMA1Qc4AAwsXUqEFnANoAhgYWANI">关键词提取模块输出规范</a></li>
+</ul>
+<p>需要预测 5 部分关键信息：</p>
+<ul>
+<li>挑选的列(sel)                                &lt;---------&gt;          指标</li>
+<li>列上的聚合函数(agg)                      &lt;---------&gt;          Min、Max、Count</li>
+<li>筛选的条件(conds)                         &lt;---------&gt;          约束</li>
+<li>条件间的关系(cond_conn_op)          &lt;---------&gt;          in/not in/like/&lt;&gt;=</li>
+<li>
+<p>关键词操作                                    &lt;---------&gt;          GroupBy、OrderBy</p>
+<ul>
+<li>排序是问题中指定的排序实体，需要拼上desc或者asc，没有指定则默认desc。</li>
+<li>分组条件为问题中可以提取到的聚合实体，可以通过”<mark>按照XX聚合</mark>“指明要按照某一维度进行聚合，或者通过“<mark>各XX</mark>“来指定，如“各城市”、“各品牌”；或者指出了“<mark>分别</mark>”“<mark>分XX</mark>”，需要将属于同一实体类型的关键词放到分组中。</li>
+</ul>
+</li>
+</ul>
+<p>目前取数模块已支持：</p>
+<ol>
+<li>指标查询（部分）</li>
+<li>关键词操作（Group、Order）</li>
+<li>条件间关系（与）</li>
+<li>条件筛选（in/=）</li>
+</ol>
+<p>后续支持计划：</p>
+<ul>
+<li>覆盖更多指标查询</li>
+<li>维度查询</li>
+<li>关键词操作（Group、Order）</li>
+<li>聚合操作（如Min、Max、Count等）</li>
+<li>条件间关系（与或非）</li>
+<li>条件筛选（in/not in/&lt;&gt;=）</li>
+<li>逻辑运算（加减乘除等）</li>
+</ul>
+<blockquote>
+<p>【新房看板智能小助手 附件: 槽位提取 prompt.txt（附件未随站发布）】
+</p>
+</blockquote>
+<p>具体的槽位Prompt示例：附件: 关键词 slot提取 prompt.txt（附件未随站发布）</p>
+<ul>
+<li>**需要结合 **<strong>KG 中的「业务关键词」和「fewshot case（包括指标和约束）」进行提取</strong></li>
+</ul>
+<pre><code class="language-plain">instruction1:
+    角色扮演：关键词匹配和提取专家
+    任务描述：把用户问题转化为json格式的关键词信息...
+    通用case
+相关 example：
+    通过 API 查找的相似问题相关的case（query2sim）
+业务关键词：
+  通过 API 查找的相似指标（query2index）
+attention:
+    补充规则：格式约束、特殊情况下如何处理等
+query
+instruction2:
+    &quot;\n请根据上述格式要求及注意事项，输出提取出的信息：&quot;
+</code></pre>
+<p>fine-tuing 知识注入，用于微调的基座大模型：GLM2/Baichuan2/belle + LoRA</p>
+<pre><code class="language-plain">question + 槽位json
+</code></pre>
+<p>输出结果最终格式：</p>
+<pre><code class="language-json">[
+    {
+        '指标':['指标信息'],  # 用户想查询的核心信息
+        '时间':'时间信息', # 时间相关的信息
+        '约束':['约束1','约束2'], #问题中有关限制条件的关键词，约束前面会根据业务关键词KV形式进行提取，比如 城市:北京；品牌:链家，如果业务关键词信息里面没有的模型可能提取不出来
+        '排序':'排序条件,desc或asc,limit数量', # 指定了按照什么排序，或类似最大GTV城市
+        '组合':'实体类别或query中提到的枚举值名称', # 按XX分组/聚合；各XX；XX和XX分别
+        '表':'用户表达的表描述或者表名称'，
+        '意图':'取数' # 这里取summary模型的结果透传,
+        '任务类型':'单任务单指标' # 后面加入单独的模型判断或者summary模型给出
+    },
+    {
+        其他指标信息
+    }
+]
+</code></pre>
+<h4 id="_10">➢ <a href="https://wiki.lianjia.com/pages/viewpage.action?pageId=1193631105">时间实体映射</a></h4>
+<p>由于时间的表达方式较为自由，所以单独拎出来处理；</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>常用时间</strong></th>
+<th style="text-align: left;"><strong>时间实体（需更新）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">小时</td>
+<td style="text-align: left;">0h</td>
+</tr>
+<tr>
+<td style="text-align: left;">天</td>
+<td style="text-align: left;">0d</td>
+</tr>
+<tr>
+<td style="text-align: left;">月</td>
+<td style="text-align: left;">0m</td>
+</tr>
+<tr>
+<td style="text-align: left;">周</td>
+<td style="text-align: left;">0w</td>
+</tr>
+<tr>
+<td style="text-align: left;">季度</td>
+<td style="text-align: left;">0q</td>
+</tr>
+<tr>
+<td style="text-align: left;">年</td>
+<td style="text-align: left;">0y</td>
+</tr>
+</tbody>
+</table></div>
+<p>时间转换prompt：附件: 时间转换 prompt.txt（附件未随站发布）</p>
+<pre><code class="language-plain">有一个json组成的list，json中有一个key为时间，请将时间的value值由文字描述转化为规定的时间格式，例如：
+    输入：[{'指标': 'GTV', '时间': '昨天', '约束': ['北京','链家']}]
+    输出：[{'指标': 'GTV', '时间': '-1d', '约束': ['北京','链家']}]
+    输入：[{'指标': '成交量', '时间': '本周', '约束': []}]
+    输出：[{'指标': '成交量', '时间': 'between 0ws and 0d, '约束': []}]
+    输入：[{'指标': '经纪人数', '时间': '最新', '约束': ['杭州'，'苏州']}]
+    输出：[{'指标': '经纪人数', '时间': '-1d', '约束': ['杭州']}]
+    输入：[{'指标': '门店数', '时间': '截止到上月', '约束': ['链家']}，{'指标': '经纪人数', '时间': '截止到上月', '约束': ['链家']}]
+    输出：[{'指标': '门店数', '时间': '-1me', '约束': ['链家']}，{'指标': '经纪人数', '时间': '-1me', '约束': ['链家']}]
+有关时间转换的例子：
+    今天 格式化为 '0d'
+    昨天 格式化为 '-1d'
+    6天前 格式化为 '-6d'
+    上个月第一天 格式化为 '-1ms'
+    上个月最后一天 格式化为 '-1me'
+    上个月 格式化为 'between -1ms and -1me'
+    本月 格式化为 'between 0ms and 0d'
+    上个季度第一天 格式化为 '-1qs'
+    本季度第一天 格式化为 '0qs'
+    去年最后一天 格式化为 '-1ye'
+    去年到现在 格式化为 'between -1ys and 0d'
+    今年Q1 格式化为 'between 0yq1s and 0yq1e'
+    去年Q2 格式化为 'between -1yq2s and -1yq2e'
+明确时间点的时间转化的例子：
+    2023年8月1日到现在 格式化为 between 20230801 and 0d
+注意：
+    - 只修改时间对应的value，其他符合和格式不要改变；
+    - 可能是一个时间点或者一个时间区间，时间点的格式为'-nX'的形式，时间区间的格式可以为 “between -nX and -mX” 或者 “&gt; -nX” 或者 “&lt; -nX”；
+    - 时间范围如本周、本月；时间点如今天、昨天，上个月月末；还有一类渐近时间，如近30天，近两周，近两个月，近两年，这类渐近时间转化为天来计算，如近两周转化成近14天，近1年转化为近365天；
+    - 天维度的用d，周维度用w，月维度用m，季度维度用q，年维度用y，起始用s，结束用e，如一个月的开始，用ms，一个月的结束用me，然后用数字表示几个单位，0表示当前时间单位，-1表示上一个时间单位;
+    - 默认情况下‘最近’指的是今天0d。
+输入信息为：{{slot}}
+输出为：
+</code></pre>
+<h4 id="_11">➢ 排歧</h4>
+<p>用户查询存在歧义时，系统应做排歧处理（<mark>实体链接！</mark>）</p>
+<ul>
+<li>指标排歧：如用户查询门店数，可能多张表里都存在门店数，系统需判别用户查的是哪个门店（这里可能会用到<a href="https://www.yuque.com/ningshixian/pz10h0/qwk9xk#93ebf668">字符串相似度匹配</a>，返回多个候选？）；<ul>
+<li>若用户指标是模糊查询，有多个相似指标时，为用户返回相似指标列表供用户选择？</li>
+</ul>
+</li>
+<li>日期排歧：近两个月的GTV， 是两个月的GTV求和，还是分别看本月和上月的GTV；</li>
+<li>维度排歧：苏州的GTV，是看业绩城市苏州、还是地理城市苏州？</li>
+</ul>
+<pre><code class="language-plain">#指标召回
+- 对于输入的每个indicator，函数会先请求ES获取候选的指标。此外，还合并了Embedding和ES的召回结果，以提供更全面的「候选指标」
+- 对于每个候选指标，函数会根据与输入指标的匹配程度将其添加到相应的list中
+    - 1 指标名全匹配
+  - 2 指标别名全匹配
+  - 3 指标包含（维度+指标）
+  - 4 指标名+维度包含 第二轮
+  - 5 所有字包含
+  - 6 至少匹配 2 个字
+- 根据匹配程度的优先程度选择合适的指标，并辅以编辑距离进一步筛选。
+    - 例如，如果indicator_1有符合条件的指标，那么就选择这个。
+  - 如果没有，那么就看indicator_2，以此类推。
+
+#指标消歧
+- 对于每一个指标槽位(slot)，结合其维度约束，从候选指标中获取对应的维度信息和列信息。
+- 对于每一个候选的指标，
+    - 如果其匹配的维度等于约束维度的数量就被认为是全匹配的；
+  - 如果有未匹配的约束维度但是全部包含在指标名中，则被认为是部分匹配的
+- 优先考虑全匹配的指标，如果全匹配的指标有多个，依据其匹配类型进一步选择；如果没有全匹配的指标，就选择部分匹配的；最后才会选择匹配维度最多的指标。
+</code></pre>
+<h4 id="table">➢ Table表匹配</h4>
+<p>~~核心步骤：根据query和表信息的相似度召回候选表~~</p>
+<ol>
+<li>~~知识库召回：根据query和表信息（表中文描述+核心列字段的中文描述） 计算embedding相似度，取topK个跟query最相似的表~~</li>
+<li>~~正则规则匹配：根据槽位提取中的指标比如GTV跟表信息正则匹配/字符串最大匹配 ~~</li>
+<li>~~其他：根据query和表信息 的 文本TF-IDF召回相似表~~</li>
+</ol>
+<p>Table 表匹配步骤可省略，<a href="https://index-odin.ke.com/home/group?project_id=0">指标魔方</a>提供了指标体系，可直接查询指标</p>
+<ul>
+<li>在指标魔方-指标查询模块，可以通过输入 指标ID、指标名称、指标简称、关键词、指标说明 信息以查询指标。此外，<u>还提供多种筛选条件对指标列表进行筛选</u>，可通过筛选指标的 认证状态、指标等级、指标所属项目、业务/职能标签、项目/场景标签、指标负责人、指标DPM等字段精确查询检索结果。</li>
+<li><a href="https://wiki.lianjia.com/pages/viewpage.action?pageId=1155464142">《指标魔方常见Q&amp;A》</a></li>
+<li>申请指标魔方权限，请参考：<a href="https://wiki.lianjia.com/pages/createpage.action?spaceKey=ODIN&amp;title=%E6%8C%87%E6%A0%87%E9%AD%94%E6%96%B9%E9%A1%B9%E7%9B%AE%E7%94%B3%E8%AF%B7&amp;linkCreation=true&amp;fromPageId=1155464142">指标魔方项目申请</a></li>
+<li>若无奥丁项目需先申请项目组，请参考：<a href="https://wiki.lianjia.com/pages/viewpage.action?pageId=597438569">申请总部项目</a></li>
+</ul>
+<h4 id="table_1">~~➢ Table表消歧~~</h4>
+<p>~~根据槽位时间&amp;关键词 check 过滤~~</p>
+<h3 id="4sql">4、SQL 生成</h3>
+<p>结合「<mark>用户 query + 表DDL信息 + schema_links</mark>」，通过Prompt提示词交给 LLM 进行预理解，结合对结果的约束和简单的例子，生成 SQL 所需的 Query Structure；同时根据这段SQL生成一段简短易理解的解释性文字，作为Comment字段。（暂利用槽位+规则生成）</p>
+<blockquote>
+<p>需要把用户的问题再按模型的理解描述一遍（最好把维度名也带出来，<u>方便用户确认</u>）
+</p>
+</blockquote>
+<p>添加具体的Prompt：附件: sql生成 prompt.txt（附件未随站发布）</p>
+<pre><code class="language-json">&gt; prompt = &quot;&quot;&quot;
+&gt;         现在你是一个数据分析师,SQL大神,请根据用户提供的表的信息，以及用户的需求，写出效率最高的SQL,
+&gt;         表信息如下：
+&gt;             表名：students;
+&gt;             字段：id,name,age,location
+&gt;         用户需求:统计一下姓名年龄大于23,姓名包含andy且在beijing,的的学生个数。
+&gt;         并且要求输出的SQL以#开头,以#结尾，样例如下：
+&gt;                 #SELECT * FROM table#
+&gt;                 #SELECT COUNT(*) FROM table#
+&gt;         注意不需要分析过程，直接给出SQL语句
+&gt;        &quot;&quot;&quot;
+
+
+&gt; inputttext =&quot;&quot;&quot;&lt;human&gt;:
+&gt;      {}
+&gt; &lt;aibot&gt;:
+&gt; &quot;&quot;&quot;.format(prompt)
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1697701946968-2850179d-4daa-496e-bb76-069f9c834836.png" /></p>
+<h3 id="5">5、结果渲染</h3>
+<p>根据数据结构可以分为：</p>
+<ol>
+<li>单一数据纯文本，大多数情况是指一个字段一行数据的汇总值；</li>
+<li>多行多字段表格类型，按照某一维度进行的数据汇总值或者明细数据；</li>
+</ol>
+<p>展示多样性：</p>
+<ul>
+<li>可以借助 LLM 决定数值还是图表</li>
+</ul>
+<h2 id="badcase">badcase 分析</h2>
+<blockquote>
+<p><a href="https://doc.weixin.qq.com/sheet/e3_AI8AEwaqANQQ0u3JMl1SGu707WdKd?scode=AJMA1Qc4AAweFX9DHYAQ0ABQb2AFA&amp;tab=d0jdyo">反馈case评估打标（内部）</a>
+</p>
+</blockquote>
+<p>1017 目前30个问题还有17个未解决，多数是集中在 slot这边（12/17≈70%）；</p>
+<p>一.多轮：1</p>
+<p>二.槽位：12</p>
+<ul>
+<li>约束：2（“全国”）</li>
+<li>分组：4（分品牌、各品牌、各省区、各业绩城市）</li>
+<li>时间：3（“截止昨天今年的 xxx”、日期中间态定义问题）</li>
+<li>样本：1</li>
+<li>指标：2</li>
+</ul>
+<p>三.消歧：3（没找到“北上”、找错“净增A店”）</p>
+<p>四.定义：1</p></article>
+<nav class="pn"><span>← 上一篇：<a href="r-z-2C3wQXetxETM.html">汽车领域KBQA初步探索</a></span><span><a href="IxMOgTDxt5egMaHy.html">下一篇：cota 对话系统-标注式策略学习</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

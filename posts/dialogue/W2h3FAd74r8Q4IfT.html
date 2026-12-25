@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>对话系统のNLG · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 对话系统基础</p>
+<h1 class="title">对话系统のNLG</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-09-16<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>对话系统基础</p>
+<article class="article"><blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/49197552">https://zhuanlan.zhihu.com/p/49197552</a>
+</p>
+</blockquote>
+<p>自然语言生成(NLG)在很多NLP领域或任务都有涉及，比如摘要生成、VQA(视觉问答) 、翻译、写诗词、写作文、写新闻、NBA等赛事报道、对话系统等。不同任务下的NLG也不一样，今天我们简单来聊聊对话系统中的NLG。</p>
+<h2 id="1">1. 简介</h2>
+<p>对话系统按功能来划分的话，分为闲聊型、任务型、知识问答型和推荐型。在不同类型的聊天系统中，NLG也不尽相同。</p>
+<ol>
+<li>闲聊型对话中的NLG就是根据上下文进行意图识别、情感分析等，然后生成开放性回复；</li>
+<li>任务型对话中的NLG就是在NLU(领域分类和意图识别、槽填充)、DST、DPL的基础上，根据学习到的策略来生成对话回复，一般回复包括澄清需求、引导用户、询问、确认、对话结束语等。如果不太明白每个阶段的具体流程，可以看看我之前发的文章“任务型对话系统公式建模&amp;&amp;实例说明”。</li>
+<li>知识问答型对话中的NLG就是根据问句类型识别与分类、信息检索或文本匹配而生成用户需要的知识（知识、实体、片段等），这类回复相比单纯的信息检索一般用户体验会更好，因为一般信息检索还需要用户根据搜索结果自己找所需信息。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296064713-4a8c6115-0b56-4325-9e0e-245c742bc3a3.png" /></p>
+<ol start="4">
+<li>推荐型对话系统中的NLG就是根据用户的爱好来进行兴趣匹配以及候选推荐内容排序，然后生成给用户推荐的内容。</li>
+</ol>
+<h2 id="2-nlg">2. 聊天系统中的NLG技术</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296064643-a8feb8dc-d085-4266-87c4-6143335c7991.png" /></p>
+<p>2.1. 传统方法：基于模版的NLG、基于树的NLG。</p>
+<p>需要定义一堆模板和规则，然后映射到自然语言。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296064252-2fa3134e-0492-4104-91b3-85a672f68eaf.png" /></p>
+<p>2.2. Plan-Based NLG<strong>(</strong><a href="https://link.zhihu.com/?target=http%3A//citeseerx.ist.psu.edu/viewdoc/download%3Fdoi%3D10.1.1.132.8130%26rep%3Drep1%26type%3Dpdf">Walker et al., 2002</a><strong>)</strong></p>
+<p>把NLG拆分为三部分：Sentence Plan Generator（Stent et al., 2009）、Sentence Plan Reranker和Surface Realizer（<a href="https://zhuanlan.zhihu.com/p/49197552/h%3C/u%3Et%3Cu%3Etps://ieeexp%3C/u%3Elore.ieee.org/document/7078559/">Cuayahuitl et al., 2014</a><u>），同时做NLG时应用了句法树。</u></p>
+<p>Sentence Planning阶段生成Sentence Planning Tree (SPT) ，每个node是对话的act。</p>
+<p>Surface realizer阶段把SPT转换成最终要生成的句子，转换过程是所有的子节点都安了句法树合并成父节点。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296064635-c42ae73e-cd26-4680-83d1-5534fe83549e.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296064459-44631e2e-85ae-4e80-b430-4243b92efff5.png" /></p>
+<p>2.3. <strong>Class-Based LM（</strong><a href="https://link.zhihu.com/?target=http%3A//www.speech.cs.cmu.edu/Communicator/papers/nlg-ANLP-NAACL2000.pdf">Oh and Rudnicky, NAACL 2000</a><strong>）</strong></p>
+<p>这是一种基于class的语言模型做NLG，需要确定一些class，然后分别算每个class的概率，最终取最大概率的class。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296065991-868aab6b-4bd7-4287-a547-1a3ccc876c20.png" />  </p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296065975-f496d2d2-e5d3-4d8a-b821-df0418581974.png" /></p>
+<p>2.4. <strong>Phrase-Based(</strong><a href="https://link.zhihu.com/?target=https%3A//pdfs.semanticscholar.org/f9d3/754a2807dad4594b383104060fd1552350f7.pdf">Mairesse et al, 2010</a><u>)</u></p>
+<p>这种方法其实也使用了语言模型，优点算更高效、准确率也更高，缺点是需要很多semantic alignment和semantic stack。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296066523-3bdcc70a-a789-44c4-b3e0-64e6a268e43c.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296067589-fb6743cd-0364-48d8-b2f5-2aa1262fb7b7.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296067675-e3148dff-74ce-4960-871f-1b152f2f8158.png" /></p>
+<p>2.5. <strong>Corpus based（</strong><a href="https://link.zhihu.com/?target=http%3A//www.aclweb.org/anthology/J14-4003">Mairesse and Young 2014</a><strong>）</strong></p>
+<p>句子生成的过程为：unordered mandatory Stack set-&gt; ordered mandatory Stack sets -&gt; full stack sequence -&gt; sentences。这种方法的优点是极大的减少了人的工作以及可能带来的错误，缺点是需要预先定义一些特征集合。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296067664-c91820ad-394e-4582-b3d8-fe26397bd255.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296067866-9aa6319a-715f-45e0-a32d-32b52aae092f.png" /></p>
+<p>2.6. <strong>RNN-Based LM（</strong><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1508.01755">Wen et al., SIGDIAL 2015</a><strong>）</strong></p>
+<p><strong>首先说一句题外话，可能很多人不了解sigdial这个会议，其实这个会议在dialogue领域真的是很不错的一个会议，也有很多高质量paper。这种方法结合了神经网络和语言模型，减少了很多人工，也可以对任意长的句子句子建模。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296068183-c5487085-b3a9-41c5-8eac-aeea89368a58.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296069267-499389f8-1fa8-4578-bee2-7831270f46a2.png" /></p>
+<p>2.7. <strong>Semantic Conditioned LSTM（</strong><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1508.01745">Wen et al., EMNLP 2015</a><strong>）</strong></p>
+<p>这篇paper在使用lstm时加入了semantic，整个网络包括原始的标准lstm和dialogue act cell。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296069456-271c0d39-7c08-478f-8858-cd67264ea4f8.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296069663-7691fb55-e7ff-48c0-96a9-75f33fb36a92.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296069838-f0dd12f2-839b-422c-ab3d-7b2d76978747.png" /></p>
+<p>2.8. <strong>Structural NLG（</strong><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1606.05491">Dušek and Jurčíček, ACL 2016</a><strong>）</strong></p>
+<p><strong>这种方法也用了句法树+神经网络，e</strong>ncode trees as sequences，然后用seq2seq来做句子生成。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296070188-ab681637-de20-4b22-8445-b33368149c7f.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296071170-3300d123-bdfb-4604-b178-613f389c0cad.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296071668-3031cc45-b74a-46df-9d75-ec9fcef56d25.png" /></p>
+<p>2.9. <strong>Contextual NLG（</strong><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1608.07076">Dušek and Jurčíček, 2016</a><strong>）</strong></p>
+<p><strong>这也是一篇sigdial的paper。这个方法其实也是seq2seq模型，好处是生成的回复会考虑上下文，比较适合多轮对话。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296072018-d3520d2e-64e4-46db-8c05-ca1c4d209a58.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296072420-d9c23219-06c1-48d8-873d-6bb920b8d90b.png" /></p>
+<p><strong>2.10.</strong> <strong>Controlled Text Generation（</strong><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1703.00955">Hu et al., 2017</a><strong>）</strong></p>
+<p><strong>这个方法是基于GAN的NLG。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296072573-d226848e-040e-48f2-9951-57f4dc29f11e.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296073107-dc106472-06b5-415d-9f39-2c9094e21dc6.png" /></p>
+<hr />
+<p><strong>2.11.Transfer learning for NLG（</strong><a href="https://link.zhihu.com/?target=https%3A//pdfs.semanticscholar.org/8823/bb92dff07ad72e41db4ed9fe67709571de68.pdf">Wen et al., 2013</a>.，<a href="https://link.zhihu.com/?target=https%3A//www.sciencedirect.com/science/article/pii/S0885230814001211">Shi et al., 2015</a><u>，</u><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/1603.01232">Wen et al., NAACL 2016</a><strong>）</strong></p>
+<p><strong>用迁移学习做NLG，可以解决目标领域数据不足的问题，也可以跨语言、个性化等。主要有三种打法：基于模型的迁移学习，底层网络在不同领域都一样，在上层根据不同领域做fine-tuning；基于参数的迁移学习，暂时这方面工作没发现太多，有知道的欢迎告知；基于</strong>Instance的迁移学习，在源领域训练一个sc-lstm 模型，然后在目标领域做fine-tune，通过将源领域实例与仅出现在目标领域中的新slot-values相适应来构建合成数据。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296073298-d47c11f6-9ac5-4194-a5fc-a33fbff30247.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296074348-4f3933a8-12ae-4574-b171-f5aa1e46be67.png" />  </p>
+<h2 id="3nlg">3.这几种NLG技术的对比</h2>
+<p><strong>以上简单介绍了11种对话系统中的NLG技术，下面简单总结下它们的优势和劣势。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296074426-486e2cca-d9e1-4c96-bf55-690a205493e1.png" /></p>
+<h2 id="4nlg">4.NLG技术的评估</h2>
+<p>任何一项技术想要取得进步，那么他的评测方法是至关重要的（就相当于目标函数之于机器学习算法），所以我列出一些关于NLG的评估。遗憾的是，目前NLG的评估我感觉并不成熟，这也是制约NLG发展的一个重要原因，如果谁能想出更好的评估方法或整理出一个业内公认的高质量数据集，那么一定会在NLG领域有一席之地，引用量也会蹭蹭的涨。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1663296075150-a653a7bc-228b-47fa-adc9-37d9b893540e.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="PfbScMsBHnIEu1nq.html">对话管理（DM）</a></span><span><a href="m8G45mZRrw2HZ0Z3.html">下一篇：类别表征：LVQ 监督聚类</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

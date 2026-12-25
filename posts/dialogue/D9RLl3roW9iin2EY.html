@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>haystack 2.0 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">haystack 2.0</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-07-03<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h2 id="haystack"><mark>什么是 Haystack？</mark></h2>
+<p><a href="https://github.com/deepset-ai/haystack">Haystack</a> 是由德国公司deepset开发的<strong><mark>模块化 AI 编排框架</mark></strong>，用于快速构建<mark>真实世界、复合、代理的 LLM 应用程序</mark>。</p>
+<p>它<strong>的核心架构围绕组件和管道</strong>，<mark>内置了多种组件（</mark>数据类、组件、文档存储、生成器、检索器、工具和代理<mark>）</mark>，可以轻松搭建 RAG、问答系统、语义搜索 或对话代理等应用。</p>
+<h3 id="haystack_1"><a href="https://github.com/deepset-ai/haystack">Haystack</a> 学习资料</h3>
+<ul>
+<li><mark>For more info on Haystack, </mark><mark>Read our</mark><strong><mark> </mark></strong><a href="https://docs.haystack.deepset.ai/docs/intro"><strong><mark>Documentation</mark></strong></a><strong><mark> </mark>****<mark>🔥</mark></strong></li>
+<li>Learn Resource</li>
+<li><strong><mark>DataCamp Course: </mark></strong><a href="https://app.datacamp.com/learn/courses/building-ai-agents-with-haystack"><strong><mark>Building AI Agents with Haystack</mark></strong></a></li>
+<li>DeepLearning.AI course：<a href="https://www.deeplearning.ai/short-courses/building-ai-applications-with-haystack/">Building AI Applications with Haystack</a></li>
+<li>📚 Start learning Haystack with our <a href="https://haystack.deepset.ai/tutorials">Tutorials</a> | <a href="%20https://colab.research.google.com/github/deepset-ai/haystack-tutorials/">Colab code</a></li>
+<li>🧑‍🍳 大量的notebooks实践案例 → <a href="https://haystack.deepset.ai/cookbook"><strong>Cookbook</strong></a></li>
+<li>🧪 试用 Haystack 的新实验功能 →  <a href="https://github.com/deepset-ai/haystack-experimental">haystack-experimental</a></li>
+<li><a href="https://haystack.deepset.ai/integrations"><strong>Integrations</strong></a></li>
+<li>Haystack 生态系统集成了许多附加技术，例如LLM提供商（如OpenAIGenerator）、向量数据库（如 Milvus）、评估框架（如 DeepEval / Ragas）、工具（MCP / Serpex）、预处理器（HanLP）以及丰富的社区贡献组件。<strong>个个是宝藏！藏了好多实用的组件！需要仔细找！</strong></li>
+<li><a href="https://github.com/deepset-ai/haystack-demos">haystack-demos</a>（很久没更新过了）</li>
+<li>📱 使用 Haystack 实现的各种可完全运行的**有趣的应用程序。**如：<a href="https://github.com/deepset-ai/haystack-demos/blob/main/healthcare">Healthcare</a>、<a href="https://github.com/anakin87/autoquizzer">AutoQuizzer</a>、<a href="https://github.com/TuanaCelik/hackernews-summaries">Hacker News Post Summaries</a>、<a href="https://github.com/silvanocerza/search-all-the-docs">Search All Docs 🔎</a>.......</li>
+</ul>
+<h2 id="components">Components 组件</h2>
+<p>Haystack 提供了各种组件，用于执行检索、生成或文档存储等特定任务。这些组件是 Python 类，包含可调用方法，这些<code><mark>run()</mark></code>方法使用参数初始化并执行。 </p>
+<p>组件 API 简化了创建自定义组件的过程，包括第三方 API 和数据库的组件。 </p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1752033420501-462dde77-070b-412c-ad16-5ace9f012d20.png" /></p>
+<h3 id="generators">Generators</h3>
+<p>生成器负责根据收到的提示生成文本响应。在后端，这些生成器利用 LLM 提供商提供的 API，并根据特定需求进行定制。生成器有两种类型：聊天和非聊天：</p>
+<ol>
+<li><strong>聊天生成器：</strong>这些是为对话环境设计的，通过与一系列消息交互来实现聊天完成。如</li>
+</ol>
+<ul>
+<li><a href="https://docs.haystack.deepset.ai/docs/huggingfacelocalchatgenerator">HuggingFaceLocalChatGenerator</a>、<a href="https://docs.haystack.deepset.ai/docs/openaichatgenerator">OpenAIChatGenerator</a>、<a href="https://docs.haystack.deepset.ai/docs/openairesponseschatgenerator">OpenAIResponsesChatGenerator</a></li>
+</ul>
+<ol start="2">
+<li><strong>非聊天生成器：</strong>用于更简单的文本生成任务，例如翻译或摘要。如</li>
+</ol>
+<ul>
+<li><a href="https://docs.haystack.deepset.ai/docs/huggingfacelocalgenerator">HuggingFaceLocalGenerator</a>、<a href="https://docs.haystack.deepset.ai/docs/openaigenerator">OpenAIGenerator</a></li>
+</ul>
+<h3 id="retrievers">Retrievers</h3>
+<blockquote>
+<p><a href="https://docs.haystack.deepset.ai/docs/retrievers">https://docs.haystack.deepset.ai/docs/retrievers</a></p>
+</blockquote>
+<p>检索器会遍历 Document Store 中的所有文档，选择与用户查询匹配的文档，并将其传递给下一个组件。</p>
+<p>根据查询和文档之间相似度的计算方式，检索器可以分为稀疏关键词型、密集嵌入型和稀疏嵌入型。</p>
+<ul>
+<li>Dense Embedding-Based Retrievers</li>
+<li>Dense Retrievers need an <a href="https://docs.haystack.deepset.ai/docs/embedders">Embedder</a> first to turn the documents and the query into vectors. Then, they calculate the vector similarity of the query and each document in the Document Store to fetch the most relevant documents.</li>
+<li>Sparse Keyword-Based Retrievers</li>
+<li>稀疏关键词检索器使用 BM25 算法或类似算法，在文档和查询之间查找共享的关键词。</li>
+<li>Sparse Embedding-Based Retrievers</li>
+<li>这一类别包括 SPLADE 等方法。这些技术结合了基于关键词和密集嵌入检索器的优点，使用特定的嵌入模型。</li>
+</ul>
+<p>另外，还有Advanced Retriever，有两大常见策略可以实现这一点：结合稀疏和密集检索器（混合检索）以及使用两个具有不同模型的密集检索器（多嵌入检索）。</p>
+<ul>
+<li>Hybrid Retrieval：<a href="https://haystack.deepset.ai/tutorials/33_hybrid_retrieval">Tutorial: Creating a Hybrid Retrieval Pipeline</a></li>
+<li>Multi-Query Retrieval：多查询检索通过将单个用户查询扩展为多个语义相似的查询来提高召回率。每个查询变体可以捕捉用户意图的不同方面，并匹配使用不同术语的文档。如<a href="https://docs.haystack.deepset.ai/docs/multiquerytextretriever">MultiQueryTextRetriever</a>、<a href="https://docs.haystack.deepset.ai/docs/multiqueryembeddingretriever">MultiQueryEmbeddingRetriever</a></li>
+</ul>
+<h3 id="data-classes">Data classes</h3>
+<p>Haystack 使用数据类来帮助组件以简单和模块化的方式相互通信。通过这种方式，数据可以顺畅地流经 Haystack 管道。</p>
+<p>Haystack数据类提供：（可以查阅我们的 <a href="https://docs.haystack.deepset.ai/reference/data-classes-api">Data Classes</a> API 参考以获取详细参数）</p>
+<ul>
+<li><code><mark>Answer</mark></code> 类作为 Haystack 内生成的响应的基类，包含答案数据、原始查询和附加元数据。<code><mark>ExtractedAnswer</mark></code> 是 <code><mark>Answer</mark></code> 的子类，专门处理从文档中派生的答案，提供更详细的属性。<code><mark>GeneratedAnswer</mark></code> 扩展 <code><mark>Answer</mark></code> 类以适应从多个文档生成的答案。</li>
+</ul>
+<pre><code class="language-python">@dataclass
+class Answer:
+    data: Any
+    query: str
+    meta: Dict[str, Any]
+    ...
+</code></pre>
+<ul>
+<li><code><mark>ChatMessage</mark></code> 是表示 LLM 消息的核心抽象。它包含角色、元数据和多种类型的内容，包括文本、工具调用和工具调用结果。</li>
+<li>要创建 <code><mark>ChatMessage</mark></code> 实例，使用 <code><mark>from_user</mark></code>、 <code><mark>from_system</mark></code>、 <code><mark>from_assistant</mark></code> 和 <code><mark>from_tool</mark></code> 类方法。</li>
+<li>通过 <code><mark>text</mark></code>、 <code><mark>texts</mark></code>、 <code><mark>image</mark></code>、 <code><mark>images</mark></code>、 <code><mark>tool_call</mark></code>、 <code><mark>tool_calls</mark></code>、 <code><mark>tool_call_result</mark></code>、 <code><mark>tool_call_results</mark></code>、 <code><mark>reasoning</mark></code> 和 <code><mark>reasonings</mark></code>属性来检查 <code><mark>ChatMessage</mark></code> 的内容。</li>
+<li><code><mark>Document</mark></code> 代表 Haystack 中的中心数据抽象，能够存储文本、表格和二进制数据。</li>
+</ul>
+<pre><code class="language-python">@dataclass
+class Document(metaclass=_BackwardCompatible):
+    id: str = field(default=&quot;&quot;)
+    content: Optional[str] = field(default=None)
+    blob: Optional[ByteStream] = field(default=None)
+    meta: Dict[str, Any] = field(default_factory=dict)
+    score: Optional[float] = field(default=None)
+    embedding: Optional[List[float]] = field(default=None)
+    sparse_embedding: Optional[SparseEmbedding] = field(default=None)
+</code></pre>
+<ul>
+<li><code><mark>Tool</mark></code> 是一个数据类，用于 LLM 的 Call For.</li>
+</ul>
+<pre><code class="language-python">@dataclass
+class Tool:
+    name: str
+    description: str
+    parameters: Dict[str, Any]
+    function: Callable
+    outputs_to_string: dict[str, Any] | None = None
+    inputs_from_state: dict[str, str] | None = None
+    outputs_to_state: dict[str, dict[str, Any]] | None = None
+</code></pre>
+<h3 id="document-stores">Document stores</h3>
+<p><a href="https://docs.haystack.deepset.ai/docs/document-store">Document Store</a> 不是组件，没有 <code><mark>run()</mark></code> 方法，可以被视为一个数据库，它存储你的数据并在查询时提供给DocumentWriter、Retriever等组件</p>
+<p>它支持如下 5 类的向量数据库：</p>
+<ul>
+<li>**In-memory **向量库：快速、精简的小数据集（<a href="https://docs.haystack.deepset.ai/docs/inmemorydocumentstore">InMemory</a>）</li>
+<li>纯向量数据库：存储大量高维数据（<a href="https://docs.haystack.deepset.ai/docs/chromadocumentstore">Chroma</a> / <a href="https://docs.haystack.deepset.ai/docs/qdrant-document-store">Qdrant</a> / <a href="https://docs.haystack.deepset.ai/docs/weaviatedocumentstore">Weaviate</a> / <a href="https://haystack.deepset.ai/integrations/milvus-document-store">Milvus</a>）</li>
+<li>支持向量的 SQL 数据库：通过插件或扩展添加了向量功能的知名关系型数据库（<a href="https://docs.haystack.deepset.ai/docs/pgvectordocumentstore">Pgvector</a>）</li>
+<li>支持向量的 NoSQL 数据库：结合向量与结构化数据，不受传统关系模型的限制（<a href="https://docs.haystack.deepset.ai/docs/astradocumentstore">Astra</a> / <a href="https://haystack.deepset.ai/integrations/neo4j-document-store">Neo4j</a>）</li>
+<li>全文搜索数据库（<a href="https://docs.haystack.deepset.ai/docs/elasticsearch-document-store">Elasticsearch</a> / <a href="https://docs.haystack.deepset.ai/docs/opensearch-document-store">OpenSearch</a>）</li>
+</ul>
+<p>Document Stores 类的设计遵循统一的接口协议：<code>filter_documents</code>、<code><mark>write_documents</mark></code>、<code>count_documents</code>、<code><mark>delete_documents</mark></code><mark>、</mark>.....</p>
+<h3 id="pipelines">Pipelines 管道</h3>
+<p><a href="https://docs.haystack.deepset.ai/docs/pipelines">pipelines</a> 将各种组件、Document Stores 和 integrations 组合成管道，以创建强大且可定制的系统。</p>
+<p>Haystack 中的管道是有向多图（directed multigraphs），由不同的 Haystack 组件和集成构成。它们为你提供了自由组合这些组件的方式。这意味着管道不必是连续的信息流。凭借 Haystack 管道的灵活性，你可以实现并行流程、独立组件、循环以及其他类型的连接。以下是一些创建它们的示例：</p>
+<ul>
+<li><a href="https://haystack.deepset.ai/tutorials/40_building_chat_application_with_function_calling">Tutorial: Building a Chat Agent with Function Calling</a></li>
+<li><a href="https://haystack.deepset.ai/tutorials/36_building_fallbacks_with_conditional_routing">Tutorial: Building an Agentic RAG with Fallback to Websearch</a></li>
+<li><a href="https://haystack.deepset.ai/tutorials/28_structured_output_with_loop">Tutorial: Generating Structured Output with Loop-Based Auto-Correction</a></li>
+<li><a href="https://haystack.deepset.ai/cookbook/tools_support">Cookbook: Define &amp; Run Tools</a></li>
+<li><a href="https://haystack.deepset.ai/cookbook/conversational_rag_using_memory">Cookbook: Conversational RAG using Memory</a></li>
+<li><a href="https://haystack.deepset.ai/cookbook/newsletter-agent">Cookbook: Newsletter Sending Agent with Experimental Haystack Tools</a></li>
+</ul>
+<h3 id="agents">Agents</h3>
+<blockquote>
+<ul>
+<li>Agent核心实现：<a href="https://github.com/deepset-ai/haystack/blob/main/haystack/components/agents/agent.py">haystack/components/agents/agent.py</a></li>
+<li>工具调用器：<a href="https://github.com/deepset-ai/haystack/blob/main/haystack/components/tools/tool_invoker.py">haystack/components/tools/tool_invoker.py</a></li>
+<li>状态管理：<a href="https://github.com/deepset-ai/haystack/blob/main/haystack/components/agents/state/state.py">haystack/components/agents/state/state.py</a></li>
+</ul>
+</blockquote>
+<p>Haystack的 <a href="https://docs.haystack.deepset.ai/reference/agents-api#module-statestate">Agent</a> 组件通过协调 LLM 和工具调用器（ToolInvoker）实现复杂任务处理，它可以执行外部工具，管理和更新状态，——直到满足可配置的 <code><mark>exit_conditions</mark></code> 停止执行。</p>
+<p>初始化 <code><mark>Agent</mark></code>，你需要向它提供</p>
+<ol>
+<li>支持工具调用的 <code>[Chat Generators](https://docs.haystack.deepset.ai/docs/generators)</code> 实例</li>
+<li><code><a href="https://docs.haystack.deepset.ai/docs/tool">Tool</a></code>对象列表，或使用 <a href="https://docs.haystack.deepset.ai/docs/componenttool">ComponentTool</a> 将 Agent 封装为可调用的工具</li>
+<li>还可以额外配置：
+   * <code>system_prompt</code>: 系统提示词
+   * <code>exit_conditions</code>: 导致智能体返回（结束运行）的条件列表。
+   * <code>state_schema</code>: 工具所使用的运行时状态（Schema）。
+   * <code>max_agent_steps</code>: 如果智能体超过此步数，它将停止并返回当前状态。
+   * <code>raise_on_tool_invocation_failure</code>: 当工具调用失败时，智能体是否应抛出异常？</li>
+</ol>
+<p>Agent 返回一个包含以下内容的字典：</p>
+<ul>
+<li><code><mark>messages</mark></code> : 完整的对话历史记录，</li>
+<li>基于 <code><mark>state_schema</mark></code> 动态生成的其他键。</li>
+</ul>
+<p><strong>Tutorials</strong>:  </p>
+<ul>
+<li><a href="https://haystack.deepset.ai/tutorials/43_building_a_tool_calling_agent">Build a Tool-Calling Agent 构建一个工具调用代理</a></li>
+<li><a href="https://haystack.deepset.ai/tutorials/45_creating_a_multi_agent_system">Creating a Multi-Agent System 创建一个多代理系统</a></li>
+</ul>
+<h4 id="key-components">Key Components</h4>
+<p>AI Agent 的核心构成要素为：</p>
+<ol>
+<li><strong>LLM as the Brain：负责</strong>理解上下文，分解复杂问题，制定逐步行动计划</li>
+<li><strong>Tools for Interaction：</strong>连接外部工具、API 和数据库以收集信息并采取行动。</li>
+<li><strong>Memory for Context</strong>：短期记忆帮助追踪对话，而长期记忆存储知识以供未来交互使用。</li>
+</ol>
+<p>对应到 Haystack Agent 中的核心组件，分别是：</p>
+<ul>
+<li><a href="https://docs.haystack.deepset.ai/docs/generators">Chat Generators</a>：用于生成工具调用（包含工具名称和参数）或使用 LLM 生成响应，</li>
+<li><a href="https://docs.haystack.deepset.ai/docs/tool">Tool</a>：用于将 component / python 函数 包装为可调用的工具。</li>
+<li><a href="https://docs.haystack.deepset.ai/docs/toolinvoker">ToolInvoker</a>：<code><mark>ToolInvoker</mark></code> 组件用于执行由 LLM 生成的工具调用。它解析 LLM 的工具调用响应，并从管道中调用相应的工具及其正确参数。</li>
+<li><a href="https://github.com/deepset-ai/haystack/blob/main/haystack/components/agents/state/state.py">State</a> 是一个用于在 Agent 和 Tool 执行期间存储共享信息的容器。它提供了一种结构化的方式来在执行过程中存储消息，在工具之间共享数据，以及在整个 Agent 工作流程中存储中间结果。</li>
+</ul>
+<h4 id="state">全局共享状态 State</h4>
+<p>State 提供集中式存储，让工具之间共享信息；</p>
+<pre><code class="language-python">from haystack.components.agents.state import State
+from haystack.components.agents.state.state_utils import merge_lists, replace_values
+
+schema = {
+    &quot;documents&quot;: {&quot;type&quot;: list, &quot;handler&quot;: merge_lists},  # 只有 list 类型的数据合并，其他都是覆盖更新
+    &quot;user_name&quot;: {&quot;type&quot;: str},   # Uses replace_values by default
+    &quot;count&quot;: {&quot;type&quot;: int}         # Uses replace_values by default
+}
+state = State(schema=schema)
+
+## The messages field is available
+print(&quot;messages&quot; in state.schema)  # True
+print(state.schema[&quot;messages&quot;][&quot;type&quot;])  # list[ChatMessage]
+
+## Lists are merged by default
+state.set(&quot;documents&quot;, [1, 2])
+state.set(&quot;documents&quot;, [{&quot;title&quot;: &quot;Doc 1&quot;, &quot;content&quot;: &quot;Content 1&quot;}])
+print(state.get(&quot;documents&quot;))  # Output: [1, 2, 3, 4]
+
+## Other values are replaced
+state.set(&quot;user_name&quot;, &quot;Alice&quot;)
+state.set(&quot;user_name&quot;, &quot;Bob&quot;)
+print(state.get(&quot;user_name&quot;))  # Output: &quot;Bob&quot;
+</code></pre>
+<p><mark>Tools and State</mark>，工具可以自动从状态中读取值并将其用作参数。 工具通过两种机制与状态交互：</p>
+<ul>
+<li>Reading from State:  <code><mark>inputs_from_state</mark></code> 参数将状态键映射到工具参数名称。</li>
+<li>Writing to State:  <code><mark>outputs_to_state</mark></code> 参数定义了从工具输出到状态键的映射。</li>
+</ul>
+<p><mark>Using State with Agents</mark>，在创建代理时定义一个state schema。代理会自动在其执行过程中管理状态。</p>
+<pre><code class="language-python">from haystack.components.agents import Agent
+from haystack.components.generators.chat import OpenAIChatGenerator
+from haystack.dataclasses import ChatMessage
+from haystack.tools import Tool
+
+# ====================== Using State with Agents =================== #
+
+## Define a simple calculation tool
+def calculate(expression: str) -&gt; dict:
+    &quot;&quot;&quot;Evaluate a mathematical expression.&quot;&quot;&quot;
+    result = eval(expression, {&quot;__builtins__&quot;: {}})
+    return {&quot;func_result&quot;: result}
+
+## Create a tool that writes to state
+calculator_tool = Tool(
+    name=&quot;calculator&quot;,
+    description=&quot;Evaluate basic math expressions&quot;,
+    parameters={
+        &quot;type&quot;: &quot;object&quot;,
+        &quot;properties&quot;: {&quot;expression&quot;: {&quot;type&quot;: &quot;string&quot;}},
+        &quot;required&quot;: [&quot;expression&quot;]
+    },
+    function=calculate,
+    inputs_from_state={&quot;input&quot;: &quot;expression&quot;}, 
+    outputs_to_state={&quot;calc_result&quot;: {&quot;source&quot;: &quot;func_result&quot;}}
+)
+
+## Create agent with state schema
+agent = Agent(
+    chat_generator=OpenAIChatGenerator(),
+    tools=[calculator_tool],
+    state_schema={
+        &quot;input&quot;: {&quot;type&quot;: str},
+        &quot;calc_result&quot;: {&quot;type&quot;: int}
+    }
+)
+
+## Run the agent
+result = agent.run(
+    messages=[ChatMessage.from_user(&quot;Calculate 15 + 27&quot;)],
+    user_name=&quot;Alice&quot;  # All additional kwargs passed to Agent at runtime are put into State
+)
+
+## Access the state from results
+calc_result = result[&quot;calc_result&quot;]
+print(calc_result)  # Output: 42
+
+## Access messages from execution
+for message in result[&quot;messages&quot;]:
+    print(f&quot;{message.role}: {message.text}&quot;)
+</code></pre>
+<h4 id="toolinvoker">ToolInvoker 如何实现？</h4>
+<p><code><a href="https://docs.haystack.deepset.ai/docs/toolinvoker">ToolInvoker</a></code>负责 解析和处理包含工具调用的 <code><mark>ChatMessage</mark></code>，并协调工具执行流程。充当 LLM 与 Tool 之间的桥梁。</p>
+<p>ToolInvoker 的<strong>四个实现步骤</strong>：</p>
+<ol>
+<li>工具注册：将“工具名称”映射到具体的“工具实例”或“函数引用”，同时附带每个<code><a href="https://docs.haystack.deepset.ai/docs/tool">Tool</a></code>的 schema（如name、description、parameters、function......）</li>
+<li>工具路由：接收 LLM 输出的工具名称，在注册表中快速查找对应的工具对象。如果找不到，则进行错误拦截。</li>
+<li>参数解析和验证：将 LLM 的 JSON 字符串 反序列化为 python 数据类型（如 int, dict, object），并使用Pydantic验证参数是否符合工具定义的 Schema。如果参数缺失或类型错误，抛异常 <code>raise_on_failure=True</code> or 回传错误 <code>raise_on_failure=False</code></li>
+<li>统一执行：所有的工具类都实现一个统一的接口 <code><strong>run(args)</strong></code>，参数传入具体函数并运行，最后捕获结果或异常。</li>
+</ol>
+<pre><code class="language-python">from haystack.dataclasses import ChatMessage, ToolCall
+from haystack.components.tools import ToolInvoker
+from haystack.tools import Tool
+
+## Tool definition
+def dummy_weather_function(city: str):
+    return f&quot;The weather in {city} is 20 degrees.&quot;
+
+parameters = {&quot;type&quot;: &quot;object&quot;,
+            &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;}},
+            &quot;required&quot;: [&quot;city&quot;]}
+
+tool = Tool(name=&quot;weather_tool&quot;,
+            description=&quot;A tool to get the weather&quot;,
+            function=dummy_weather_function,
+            parameters=parameters)
+
+# 手动生成一条包含工具调用的 ChatMessage
+tool_call = ToolCall(
+    tool_name=&quot;weather_tool&quot;,
+    arguments={&quot;city&quot;: &quot;Berlin&quot;}
+)
+message = ChatMessage.from_assistant(tool_calls=[tool_call])
+
+invoker = ToolInvoker(tools=[tool], raise_on_failure=False)
+result = invoker.run(messages=[llm_message], state=...)
+print(result)
+</code></pre>
+<h4 id="agent-pipeline">Agent &lt;-&gt; Pipeline如何协作?</h4>
+<p>:::color3
+[Pipeline] &lt;-- Component</p>
+<p>↑↓</p>
+<p>[Agent] &lt;-- Tool</p>
+<p>:::</p>
+<ul>
+<li><a href="https://colab.research.google.com/github/deepset-ai/haystack-cookbook/blob/main/notebooks/agent_with_human_in_the_loop.ipynb">https://colab.research.google.com/github/deepset-ai/haystack-cookbook/blob/main/notebooks/agent_with_human_in_the_loop.ipynb</a></li>
+</ul>
+<h2 id="_1">参考</h2>
+<p>AI 开发框架之 Haystack - 飞书 🌟</p>
+<p><a href="https://zhuanlan.zhihu.com/p/11934799493">RAG全讲解+混合检索解决方案+haystack2.0框架应用</a> 引入 HanLP 来支持中文 BM25 检索</p>
+<p><a href="https://zhuanlan.zhihu.com/p/12231008375">（补充）RAG全讲解+混合检索解决方案+haystack2.0框架应用</a></p>
+<p><a href="https://www.cnblogs.com/Unalome-3301/p/18817555">【项目实训1】Haystack技术架构分析报告 - Unalome - 博客园</a></p>
+<p><a href="https://www.cnblogs.com/Unalome-3301/p/18829825">【项目实训2】Haystack框架部署与初步使用记录 - Unalome - 博客园</a> 测试基础 RAG 问答</p>
+<p><a href="https://www.cnblogs.com/Unalome-3301/p/18829826">【项目实训3】RAG多维优化工程 - Unalome - 博客园</a> 引入jieba分词提升Haystack-RAG中文检索精度</p>
+<p><a href="https://www.cnblogs.com/Unalome-3301/p/18855048#2-sse%E6%B5%81%E5%BC%8F%E4%BC%A0%E8%BE%93%E5%AE%9E%E7%8E%B0">【项目实训5】自建前端配置与测试 - Unalome</a> FastAPI + StreamingResponse + AsyncGenerator</p>
+<p><a href="https://www.cnblogs.com/Unalome-3301/p/18919379">【项目实训7】分块、嵌入与检索优化工程 - Unalome - 博客园</a> 主要针对 RAG</p></article>
+<nav class="pn"><span>← 上一篇：<a href="WhxUogqMsua6SudF.html">WeKnora：ima的内核</a></span><span><a href="471lPud-7bfvTHvO.html">下一篇：LangChain</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
