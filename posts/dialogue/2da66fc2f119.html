@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>模型部署 Infinity · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 文本匹配&amp;Embedding</p>
+<h1 class="title">模型部署 Infinity</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-03-04<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>文本匹配&amp;Embedding</p>
+<article class="article"><h2 id="_1">背景介绍</h2>
+<p><a href="https://github.com/michaelfeil/infinity">https://github.com/michaelfeil/infinity</a></p>
+<p><mark>Infinity是一个高吞吐量、低延迟的REST </mark><mark>API</mark><mark>，专为</mark><mark>Embedding / Rerank</mark><mark>服务设计，支持多种</mark><code><mark>sentence-transformer</mark></code><mark>模型</mark><mark>以及</mark><strong><mark>定制化微调</mark></strong><mark>后的本地模型</mark><mark>。</mark></p>
+<p>它不仅支持 GPU 加速，还提供了与 OpenAI 完全兼容的接口。</p>
+<pre><code class="language-plain">pip install infinity-emb[all]
+</code></pre>
+<p>核心性能特性</p>
+<ul>
+<li><strong>低延迟：</strong>推理服务器基于 PyTorch、optimum（ONNX/TensorRT）和 CTranslate2 构建，使用 FlashAttention 充分发挥您的 NVIDIA CUDA、AMD ROCM、CPU、AWS INF2 或 APPLE MPS 加速器的性能。</li>
+<li><strong>高吞吐量 (动态批处理)</strong>：Infinity 会将 0.1s 内收到的多个并发请求（例如 A 请求 2 条文本，B 请求 3 条）合并为一个 5 条文本的大 Batch 送入 GPU，极大提升了吞吐量。</li>
+<li><strong>Model Warmup</strong>：启动时会自动进行预热，避免首条请求延迟过高。</li>
+<li><strong>多模型支持</strong>：兼容主流sentence-transformer模型，灵活应对不同场景</li>
+<li><strong>REST API设计</strong>：简单易用的接口，降低集成门槛</li>
+</ul>
+<h2 id="_2">安装</h2>
+<pre><code class="language-bash"># 安装支持所有加速后端的版本
+# pip install infinity-emb[all]
+pip install infinity-emb
+
+# 使用下面的命令查看有哪些选项：
+infinity_emb v2 --help
+</code></pre>
+<p>以下是 <strong>Infinity</strong> 的三种常用部署与调用方式：</p>
+<hr />
+<h2 id="_3">三种部署方式</h2>
+<h3 id="1">1. 命令行快速启动</h3>
+<p>如果你已经在本地安装了 Python 环境，可以直接使用 CLI 命令加载你的<strong>定制模型文件夹</strong>。</p>
+<pre><code class="language-bash"># 启动服务：--model-id 指向你本地存储 SBERT 模型的文件夹路径
+infinity_emb v2 --model-id model/id1 \
+                --model-id model/id2 \
+                --port 8000 \
+                --device cuda \
+                --batch-size 32
+                # --api-key admin1234  # 带鉴权
+</code></pre>
+<h3 id="2-docker">2. Docker 部署 (推荐生产使用)</h3>
+<p>使用 Docker 可以通过容器化管理显存和环境依赖，非常适合微服务架构。</p>
+<p>确保您挂载了您的加速器（即安装 <code><mark>nvidia-docker</mark></code> 并使用 <code><mark>--gpus all</mark></code> 激活）。</p>
+<pre><code class="language-bash">port=7997
+model1=michaelfeil/bge-small-en-v1.5
+model2=mixedbread-ai/mxbai-rerank-xsmall-v1
+volume=/tmp/models:/models
+
+docker run -it --gpus all \
+ -v $volume:/models \   # # 将宿主机上的本地模型目录挂载到容器内
+ -p $port:$port \
+ michaelf34/infinity:latest v2 \
+ --model-id $model1 \
+ --model-id $model2 \
+ --port $port
+</code></pre>
+<h3 id="3-python-api">3. Python API</h3>
+<p>通过 Python API 使用 infinity 的接口。这能给你最大的灵活性。Python API 基于 <code><mark>asyncio</mark></code> 构建，并具有 <code><mark>await/async</mark></code> 功能，以允许并发处理请求。有两种主要方式：</p>
+<ul>
+<li>如果你需要<strong>对外提供服务</strong>：使用 <code>create_server</code> + <code>uvicorn</code>。</li>
+<li>如果你是在<strong>编写自己的 AI 应用逻辑</strong>：使用 <code>AsyncEmbeddingEngine</code>。</li>
+</ul>
+<p><mark>1. 启动微服务实例 (</mark><code><mark>create_server</mark></code><mark>)</mark></p>
+<p>如果你想在 Python 脚本中启动一个与 CLI 效果相同的 FastAPI 服务器，可以使用 <code>create_server</code>。这在需要动态配置参数或在特定的 Python 工作流中启动服务时非常有用。</p>
+<pre><code class="language-python">import uvicorn
+from infinity_emb import create_server
+
+# 定义启动配置
+# model_name_or_path 可以是你本地的 SentenceTransformer 文件夹路径
+app = create_server(
+    model_name_or_path=&quot;./path/to/your/custom_model&quot;,
+    port=8000,
+    engine=&quot;torch&quot;,       # 可选: 'torch', 'ctranslate2', 'optimum'
+    device=&quot;cuda&quot;,        # 或 'cpu'
+    batch_size=32,
+    api_format=&quot;openai&quot;   # 保持与 OpenAI 兼容
+)
+
+if __name__ == &quot;__main__&quot;:
+    # 使用 uvicorn 运行返回的 FastAPI 实例
+    uvicorn.run(app, host=&quot;0.0.0.0&quot;, port=8000)
+</code></pre>
+<p><mark>2. 嵌入式异步引擎 (</mark><code><mark>AsyncEmbeddingEngine</mark></code><mark>)</mark></p>
+<p>如果你不需要对外暴露网络接口，而是想在自己的 Python 异步程序（如异步爬虫、自研 RAG 系统）中<strong>高性能</strong>地调用向量化功能，这是最佳方案。它比直接用 <code>model.encode</code> 快得多，因为它提供了<strong>异步批处理</strong>。</p>
+<pre><code class="language-python">import asyncio
+from infinity_emb import AsyncEngineArray, EngineArgs, AsyncEmbeddingEngine
+
+sentences = [&quot;Embed this is sentence via Infinity.&quot;, &quot;Paris is in France.&quot;]
+array = AsyncEngineArray.from_args([
+    EngineArgs(model_name_or_path = &quot;BAAI/bge-small-en-v1.5&quot;, engine=&quot;torch&quot;, embedding_dtype=&quot;float32&quot;, dtype=&quot;auto&quot;)
+])
+
+async def embed_text(engine: AsyncEmbeddingEngine): 
+    async with engine: 
+        embeddings, usage = await engine.embed(sentences=sentences)
+        print(f&quot;向量维度: {len(embeddings[0])}&quot;)
+        print(f&quot;Token 消耗: {usage}&quot;)
+    # or handle the async start / stop yourself.
+    await engine.astart()
+    embeddings, usage = await engine.embed(sentences=sentences)
+    await engine.astop()
+
+if __name__ == &quot;__main__&quot;:
+    asyncio.run(main())
+</code></pre>
+<h2 id="_4">客户端调用示例</h2>
+<p><a href="https://michaelfeil.eu/infinity/0.0.69/swagger_ui/">https://michaelfeil.eu/infinity/0.0.69/swagger_ui/</a></p>
+<h3 id="rest-api">REST API</h3>
+<pre><code class="language-python">import requests
+
+# Embeddings
+response = requests.post(
+    url=&quot;http://localhost:8000/embeddings&quot;,
+    json={
+        &quot;model&quot;:&quot;default&quot;,
+        &quot;input&quot;:[&quot;Two cute cats.&quot;]
+    }
+)
+print(response.json()['data'][0]['embedding'])
+
+# Rerank
+response = requests.post(
+    url=&quot;http://localhost:8000/rerank&quot;,
+    json={
+        &quot;model&quot;:&quot;default&quot;,
+        &quot;query&quot;:&quot;Where is Munich?&quot;,
+        &quot;documents&quot;:[&quot;Munich is in Germany.&quot;, &quot;The sky is blue.&quot;]
+    })
+response.json()['results']
+# &quot;results&quot;: [
+#     {
+#       &quot;relevance_score&quot;: 0,
+#       &quot;index&quot;: 0,
+#       &quot;document&quot;: &quot;string&quot;
+#     }
+#   ]
+</code></pre>
+<h3 id="openai-sdk">OpenAI SDK</h3>
+<pre><code class="language-python">from openai import OpenAI # pip install openai==1.51.0
+client = OpenAI(
+    base_url=&quot;http://localhost:8000/&quot;,
+    # api_key='admin1234'
+)
+
+def get_embedding(text, model=&quot;text-embedding-3-small&quot;):
+    ada_embedding = client.embeddings.create(
+        model=model,
+        input=[text],
+        encoding_format=&quot;base64&quot;, # base64: optional high performance setting
+        extra_body={&quot;modality&quot;: &quot;text&quot;}
+    )
+    return ada_embedding.data[0].embedding
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="157858e9e689.html">Milvus 介绍</a></span><span><a href="MjpyuJ4ple--oRxa.html">下一篇：重新理解 RAG 2026</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

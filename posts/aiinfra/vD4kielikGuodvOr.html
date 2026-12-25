@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>推理优化のKV Cache · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / AI Infra / 推理优化</p>
+<h1 class="title">推理优化のKV Cache</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-12<span class="dot">|</span><b>模块：</b>AI Infra<span class="dot">|</span><b>分组：</b>推理优化</p>
+<article class="article"><p>Decode 阶段和 <strong>KV Cache</strong> 基本是绑定在一起的：Prefill 会先把整段 Prompt 各层 Attention 产生的 <strong>K、V 缓存下来</strong>；进入 Decode 后，每生成一个新 token，只需要计算这个 token 自己的 <strong>Q、K、V</strong>，其中 Q 去和 KV Cache 里所有历史 K 做 Attention，再用权重聚合历史 V，得到当前输出；随后把这个新 token 的 K、V 继续追加进 KV Cache，供下一步复用。这样就避免了每生成一个 token 都把之前所有 token 的 K/V 重新计算一遍，把重复计算大幅降下来。</p>
+<h2 id="_1">第一性原理：模型为什么需要缓存</h2>
+<ul>
+<li>大模型是「一个字一个字往外蹦」的</li>
+</ul>
+<p>当前主流大模型都是自回归（auto-regressive）生成：每次只预测下一个 token，把它接到已有文本后面，再预测再下一个。问题在于，Transformer 的注意力机制要求——预测每一个新 token，都要「回看」前面所有 token。</p>
+<p>如果什么都不缓存，那就是一场灾难：生成第 100 个字时，要把前 99 个字重新计算一遍注意力；生成第 1000 个字时，把前 999 个字再算一遍……计算量随长度平方级膨胀。</p>
+<ul>
+<li>KV Cache：把「回看」的中间结果存下来</li>
+</ul>
+<p>关键洞察是：历史 token 的 Key/Value 一旦算出来就不再变了。因此，<u>KV Cache 直接把过去已经算好的 K/V 缓存在显存中</u>，后续每一步只计算当前 Token 的 Q/K/V，并用当前 Q 去和缓存的历史 K/V 做 Attention，从而避免了大量<strong><mark>冗余计算</mark></strong>，把单步 Decode 的 Attention 计算从近似<span class="math-inline">\(O(n^2)\)</span>降到<span class="math-inline">\(O(n)\)</span>。</p>
+<blockquote>
+<p>一句话：缓存历史 token 的 <code><mark>K</mark></code> 和 <code><mark>V</mark></code>，次生成新 token 时直接复用，极大地减少了生成过程中的冗余计算，显著提高了模型的推理（生成）效率。</p>
+</blockquote>
+<p>:::info
+缓存历史 Token 的 <span class="math-inline">\(K,V\)</span>：</p>
+<p><span class="math-inline">\(K\_{\text{cache}}=\[K_1,K_2,\dots,K_t]\)</span></p>
+<p><span class="math-inline">\(V\_{\text{cache}}=\[V_1,V_2,\dots,V_t]\)</span></p>
+<p>只需要针对新 Token 计算：</p>
+<p><span class="math-inline">\(q\_{t+1}=x\_{t+1}W_Q \ k\_{t+1}=x\_{t+1}W_K \ v\_{t+1}=x\_{t+1}W_V\)</span></p>
+<p>然后追加到 Cache：</p>
+<p><span class="math-inline">\(K\_{\text{cache}}\leftarrow\[K\_{\text{cache}},k\_{t+1}] \V\_{\text{cache}}\leftarrow\[V\_{\text{cache}},v\_{t+1}]\)</span></p>
+<p>Attention 变成：</p>
+<p><span class="math-inline">\(\text{Attention} = \text{softmax} \left( \frac{q\_{t+1}K\_{\text{cache}}^T}{\sqrt d} \right) V\_{\text{cache}}\)</span></p>
+<p>其中：</p>
+<p><span class="math-inline">\(q\_{t+1}\in\mathbb R^{1\times d}, \quad K/V\_{\text{cache}}\in\mathbb R^{t\times d}\)</span></p>
+<p>:::</p>
+<p><strong><u><mark>所谓Decode冗余计算（图解）</mark></u></strong></p>
+<p>在实际的 NTP 逐词生成阶段，因为之前的 tokens 在各次迭代中都是相同的，所以对于该特定 tokens 的输出表征在随后的所有迭代中也都是相同的，这就意味着存在冗余计算。我们通过下面的图示来更好的理解冗余计算：<a href="https://zhuanlan.zhihu.com/p/689870031">知乎 1</a>、<a href="https://zhuanlan.zhihu.com/p/717581669">知乎 2</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745895914745-25cb1d4c-5d4d-4adc-8f8c-e76a28f75955.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745895926550-e8c5c8ae-03bf-4e72-b98e-f192e24028b5.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745895960393-3e934fdd-7797-48e0-ae26-a1353cf22074.png" /></p>
+<h2 id="q-cache">为什么不需要 Q Cache？</h2>
+<p>在自回归 Decode 阶段，每一步只需要为“当前新生成的 Token”计算一个新的 Query <span class="math-inline">\(Q_t\)</span>，并用它去和所有历史 Token 的 Key 做匹配，因此历史 Query 在后续步骤中不会再被使用，缓存下来没有意义；而历史 Key/Value 会被未来每一个新 Token 的 Query 反复访问，所以必须缓存。也就是说，Attention 在第 $ t <span class="math-inline">\(步实际计算的是\)</span> (Q_t K_{1:t}^T) <span class="math-inline">\(和对应的\)</span> (V_{1:t}) <span class="math-inline">\(：\)</span> Q_t <span class="math-inline">\(是一次性消费品，\)</span> K/V $才是会被持续复用的历史状态，因此需要 KV Cache，而不需要 Q Cache。</p>
+<ul>
+<li><strong>Q 的动态性</strong>：每个新 token 的 <code><mark>Q</mark></code> 是<strong>动态生成</strong>的，仅用于当前步的查询，无法被后续步骤复用，临时计算后立即释放。如生成第 <code><mark>t</mark></code> 个 token 时，<code><mark>Q</mark></code> 由当前 token 的隐状态计算得到；生成第 <code><mark>t+1</mark></code> 个 token 时，新的 <code><mark>Q</mark></code> 与前一步无关。</li>
+<li><strong>Q 的单次性</strong>：在自注意力中，<code><mark>Q</mark></code> 仅参与当前 token 的注意力计算，无需跨步传递。</li>
+</ul>
+<p>这解释了 <strong>KV cache</strong> 这个名字：K/V 继续供后续位置读取；Q 随新位置重新产生。</p>
+<h2 id="_2">省下重复计算，但增加了显存开销？</h2>
+<p>KV Cache 的内存消耗在推理过程中是动态增长的，随着<mark>总序列长度 L 成正比增长</mark></p>
+<p>可以按维度数一遍：多少条序列、多少层、每层保留多少位置、多少个 KV heads、每个 head 多宽、每个元素占多少 bytes。</p>
+<p>假设 K/V 分开存储、宽度相同、各层结构一致，乘起来就是：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789492937811-701b22cc-4f99-4b38-9af6-174adb15acd7.png" /></p>
+<p>给这份文档安排一个假设配置：24 层、1 条序列、8 个 KV heads、head width 为 64，每个元素占 2 bytes。</p>
+<ul>
+<li>保留 4,096 个位置：KV tensor 共 192 MiB。</li>
+<li>保留 8,192 个位置：增加到 384 MiB。</li>
+</ul>
+<p>随着KV Cache（越来越大），我们最终花费在加载数据上的时间要多于实际运算的时间，这显然会导致 GPU 的计算能力得不到充分利用。换句话说，我们的 GPU 利用率很低，因此成本效益比也很低。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/gif/8420697/1789493339623-5058716a-76ff-46e8-99f7-05e1d15678b0.gif" /></p>
+<h2 id="kv-cache">KV Cache 代码实现</h2>
+<p>:::color1
+KV Cache 的本质是在每一层缓存历史 token 的 Key 和 Value，在 decode 阶段仅对新 token 计算 Q/K/V，并与缓存拼接，从而避免重复计算，实现从 O(n²) 到 O(n) 的推理加速。<a href="https://github.com/ningshixian/llm_from_scratch/blob/main/A3_inference/kvcache_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99_%E8%A3%B8%E4%BB%A3%E7%A0%81.py">github</a></p>
+<p>:::</p>
+<pre><code class="language-python"># ============================================================
+# 1️⃣ MHA + KV Cache（最基础版本，先背这个）
+# ============================================================
+class MHAWithKVCache(nn.Module):
+    def __init__(self, d_model: int, num_heads: int):
+        super().__init__()
+        self.num_heads = num_heads
+        self.d_k = d_model // num_heads
+        self.W_q = nn.Linear(d_model, d_model)
+        self.W_k = nn.Linear(d_model, d_model)
+        self.W_v = nn.Linear(d_model, d_model)
+        self.W_o = nn.Linear(d_model, d_model)
+        # 缓存不进 state_dict，不参与训练
+        self.register_buffer(&quot;k_cache&quot;, None, persistent=False)
+        self.register_buffer(&quot;v_cache&quot;, None, persistent=False)
+
+    def forward(self, x):
+        B, T, _ = x.shape
+
+        # ① 投影 + 拆头: (B, T, d) -&gt; (B, H, T, d_k)
+        q = self.W_q(x).view(B, T, self.num_heads, self.d_k).transpose(1, 2)
+        k = self.W_k(x).view(B, T, self.num_heads, self.d_k).transpose(1, 2)
+        v = self.W_v(x).view(B, T, self.num_heads, self.d_k).transpose(1, 2)
+
+        # ② 拼缓存（decode 核心：只算新 token 的 Q，K/V 用 历史+当前）
+        if self.k_cache is not None:
+            k = torch.cat([self.k_cache, k], dim=2)   # (B, H, S, d_k)
+            v = torch.cat([self.v_cache, v], dim=2)
+        self.k_cache, self.v_cache = k, v
+
+        # ③ 注意力分数: (B, H, T, S)
+        scores = q @ k.transpose(-2, -1) / math.sqrt(self.d_k)
+
+        # ④ causal mask：只有 prefill (T&gt;1) 需要；decode (T=1) 天然可见全部历史
+        if T &gt; 1:
+            S = k.shape[2]
+            mask = torch.tril(torch.ones(T, S, dtype=torch.bool, device=x.device))
+            # 通用写法（应对 prefill 之后还有 chunked prefill）：
+            # mask = q_pos[:, None] &gt;= k_pos[None, :]
+            scores = scores.masked_fill(~mask, float(&quot;-inf&quot;))
+
+        attn = F.softmax(scores, dim=-1) @ v          # (B, H, T, d_k)
+        out = attn.transpose(1, 2).contiguous().view(B, T, -1)  # 合并 heads
+        return self.W_o(out)
+
+    def reset_cache(self):
+        self.k_cache = self.v_cache = None
+
+
+# ============================================================
+# 2️⃣ 增量生成：prefill 一次 + decode 逐 token
+# ============================================================
+@torch.no_grad()
+def generate(model, x, max_new_tokens):
+    &quot;&quot;&quot;x: (B, T_prompt)。prefill 填满缓存，之后每次只喂 1 个 token。&quot;&quot;&quot;
+    model.reset_cache()
+    out = model(x)                      # prefill：整段 prompt 一次算完，缓存 K/V
+    for _ in range(max_new_tokens):
+        next_tok = out[:, -1:].argmax(-1, keepdim=True)   # (B, 1)
+        x = torch.cat([x, next_tok], dim=1)
+        out = model(next_tok)           # decode：只喂新 token，K/V 从缓存取
+    return x
+</code></pre>
+<p>进阶：</p>
+<ul>
+<li><a href="https://github.com/ningshixian/llm_from_scratch/blob/main/A3_inference/kvcache_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99_%E8%A3%B8%E4%BB%A3%E7%A0%81.py">GQA + KV Cache</a>：K/V 只有 G 个头，缓存量 = MHA 的 G/H（<strong>常考！</strong>）</li>
+<li><a href="https://github.com/ningshixian/llm_from_scratch/blob/main/A3_inference/kvcache_%E9%9D%A2%E8%AF%95%E6%89%8B%E5%86%99_%E8%A3%B8%E4%BB%A3%E7%A0%81.py">MLA + KV Cache</a>：不缓存 K/V，只缓存低秩 latent c (latent_dim &lt;&lt; d_model)</li>
+</ul>
+<h2 id="_3">小结</h2>
+<p>KV Cache 是 Transformer 在<strong>自回归推理的 Decode 阶段</strong>用于<u>加速 Attention </u>的缓存机制：将历史 Token 已计算出的 <strong>Key/Value 缓存在显存中</strong>，生成新 Token 时只需计算当前 Token 的 Q/K/V，并让新的 Q 与缓存的历史 K/V 做 Attention，从而避免对历史 Token 重复计算，使逐步生成的整体计算复杂度从约 <strong>O(n²) 降至 O(n)</strong>，显著提升推理速度；其本质是**以空间换时间**，代价是随着序列长度和并发量增加会占用大量显存，并可能带来 Memory IO/带宽瓶颈。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="PxpvxeUKhtsF7wYh.html">4-高性能推理与服务（Inference Infra）</a></span><span><a href="VioprG6J78HbV1at.html">下一篇：推理优化の模型压缩与量化</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

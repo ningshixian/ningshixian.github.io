@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>OpenAI AgentKit · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / 框架调研</p>
+<h1 class="title">OpenAI AgentKit</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-11<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>框架调研</p>
+<article class="article"><p><strong>文章</strong> <a href="https://www.cursor-ide.com/blog/agent-builder-openai">OpenAI Agent Builder完整指南：AgentKit从入门到精通（2025）</a></p>
+<p><em>**ChatKit 文档 -&gt; **</em><a href="https://platform.openai.com/docs/guides/chatkit#2-set-up-chatkit-in-your-product"><strong><em>如何集成使用 ChatKit</em></strong></a></p>
+<p><strong>代码仓库：</strong></p>
+<ul>
+<li><a href="https://github.com/openai/chatkit-python">chatkit-python Github</a> （<a href="https://github.com/openai/chatkit-python">Chatkit Python SDK 官方文档</a>）</li>
+<li><a href="https://github.com/openai/openai-chatkit-advanced-samples">openai-chatkit-advanced-samples</a> Starter app to build with OpenAI <u>ChatKit SDK</u></li>
+<li><a href="https://github.com/openai/openai-chatkit-starter-app">openai-chatkit-starter-app</a> Starter app to build with OpenAI <u>ChatKit + Agent Builder</u></li>
+<li><a href="https://github.com/openai/openai-knowledge-retrieval">openai-knowledge-retrieval</a> Config-first RAG starter kit that pairs OpenAI File Search, Chatkit, and Evals with a pluggable ingestion, retrieval, and evaluation toolkit.</li>
+</ul>
+<hr />
+<p><strong>2025年10月6日，OpenAI发布AgentKit，包括Agent Builder、ChatKit等4大工具。</strong>核心是把以往分散在"编排、工具集成、评测、前端嵌入"的链路打包到一个统一平台：你可以在画布上搭建节点式流程（可代码/可视化双轨），接上工具与连接器，跑集成评测（Evals），再用嵌入式 UI 快速出产品形态。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762847039521-9158c30f-30d5-401d-ab6b-118572e7e4e8.png" /></p>
+<h2 id="agentkit">AgentKit四大核心组件</h2>
+<p>AgentKit的四大组件不是孤立工具，而是协同工作的完整生态。以下详细解析每个工具的能力边界和最佳实践。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>组件</strong></th>
+<th><strong>功能</strong></th>
+<th><strong>适用场景</strong></th>
+<th><strong>是否独立使用</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Agent Builder</strong></td>
+<td>可视化工作流设计，拖拽节点连接逻辑</td>
+<td>复杂业务流程自动化</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>ChatKit</strong></td>
+<td>可嵌入的聊天界面组件</td>
+<td>快速集成对话功能</td>
+<td>✓</td>
+</tr>
+<tr>
+<td><strong>Evals for Agents</strong></td>
+<td>自动化评估和优化工具</td>
+<td>持续改进Agent性能</td>
+<td>✗ 需配合Agent使用</td>
+</tr>
+<tr>
+<td><strong>Connector Registry</strong></td>
+<td>统一数据源管理面板</td>
+<td>连接企业数据系统</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="agent-builder">Agent Builder：可视化工作流设计器</h3>
+<blockquote>
+<p>访问<a href="https://platform.openai.com/agent-builder">Agent Builder平台</a>，使用预置模板构建第一个Agent</p>
+</blockquote>
+<p>Agent Builder是AgentKit的核心，提供类似Canva的拖拽式界面，让开发者无需编写复杂编排代码即可设计AI代理逻辑。</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li><strong>节点系统</strong>：包括决策节点、API调用节点、数据转换节点、条件分支节点</li>
+<li><strong>工具连接</strong>：支持连接外部API、数据库、第三方服务</li>
+<li><strong>Guardrails配置</strong>：设置安全限制、输出过滤、合规性检查</li>
+<li><strong>版本管理</strong>：完整的版本历史和一键回滚功能</li>
+<li><strong>预览运行</strong>：实时测试工作流，快速迭代</li>
+</ul>
+<p><strong>适用场景</strong>：</p>
+<ul>
+<li>客户服务自动化：多轮对话 + 工单系统集成</li>
+<li>数据分析流程：数据提取 + 处理 + 报告生成</li>
+<li>内容审核：规则引擎 + 人工审核 + 自动发布</li>
+</ul>
+<h3 id="2-chatkit">2. ChatKit：品牌化聊天界面</h3>
+<p>ChatKit是一个可嵌入的聊天界面工具包，让开发者快速将Agent集成到自己的应用中，无需从零开发UI。</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li><strong>品牌定制</strong>：自定义颜色、Logo、字体风格</li>
+<li><strong>多种嵌入方式</strong>：iframe、React组件、Web Components</li>
+<li><strong>对话历史管理</strong>：自动保存和检索历史对话</li>
+<li><strong>流式响应</strong>：支持实时流式输出，提升用户体验</li>
+<li><strong>多语言支持</strong>：内置国际化框架</li>
+</ul>
+<p><strong>技术实现</strong>：ChatKit作为独立组件，可以连接到Agent Builder创建的工作流，也可以直接连接OpenAI API。</p>
+<h3 id="3-evals-for-agents">3. Evals for Agents：智能评估系统</h3>
+<p>Evals是AgentKit区别于传统工具的关键，它提供自动化评估能力，持续优化Agent性能。</p>
+<p><strong>核心功能</strong>：</p>
+<ul>
+<li><strong>逐步追踪</strong>：记录Agent每个决策步骤，评分每个环节</li>
+<li><strong>数据集支持</strong>：创建测试数据集，评估单个组件性能</li>
+<li><strong>自动优化</strong>：基于评估结果自动调整prompt和参数</li>
+<li><strong>A/B测试</strong>：对比不同版本性能，选择最优方案</li>
+<li><strong>性能监控</strong>：实时监控准确率、响应时间、成本指标</li>
+</ul>
+<p><strong>最佳实践</strong>：</p>
+<ol>
+<li>创建至少50个测试用例覆盖核心场景</li>
+<li>设置关键指标阈值（如准确率&gt;95%）</li>
+<li>每次更新后运行完整评估</li>
+<li>定期审查低分案例，针对性改进</li>
+</ol>
+<h3 id="4-connector-registry">4. Connector Registry：统一数据源管理</h3>
+<p>Connector Registry提供预置和自定义连接器，简化企业数据集成。</p>
+<p><strong>预置连接器</strong>（官方支持）：</p>
+<ul>
+<li>文件存储：Dropbox、Google Drive、SharePoint</li>
+<li>协作工具：Microsoft Teams、Slack、Notion</li>
+<li>CRM系统：Salesforce、HubSpot</li>
+<li>数据库：PostgreSQL、MySQL、MongoDB</li>
+</ul>
+<p><strong>自定义连接器</strong>：</p>
+<ul>
+<li>支持RESTful API连接</li>
+<li>OAuth 2.0认证流程</li>
+<li>Webhook双向通信</li>
+<li>数据转换和映射规则</li>
+</ul>
+<p><strong>企业级特性</strong>：</p>
+<ul>
+<li>统一权限管理：在单一控制面板管理所有数据源权限</li>
+<li>数据加密：传输和存储全程加密</li>
+<li>审计日志：完整记录数据访问历史</li>
+<li>合规性支持：符合GDPR、CCPA等法规要求</li>
+</ul>
+<h2 id="agentkit-vs-n8nzapiermake">AgentKit vs 传统自动化工具（n8n/Zapier/Make）</h2>
+<p>传统自动化工具如n8n、Zapier、Make基于规则引擎，而AgentKit是AI-native平台。这一本质差异决定了各自的适用场景。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>对比维度</strong></th>
+<th><strong>n8n/Zapier/Make</strong></th>
+<th><strong>AgentKit</strong></th>
+<th><strong>核心差异</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心原理</strong></td>
+<td>规则引擎：if-then逻辑</td>
+<td>LLM推理：理解意图和上下文</td>
+<td>AgentKit可处理模糊需求</td>
+</tr>
+<tr>
+<td><strong>适用任务</strong></td>
+<td>结构化、可预测流程</td>
+<td>非结构化、需要判断的任务</td>
+<td>AgentKit适合复杂决策</td>
+</tr>
+<tr>
+<td><strong>配置方式</strong></td>
+<td>预设触发器和动作</td>
+<td>自然语言+可视化编排</td>
+<td>AgentKit学习曲线更平缓</td>
+</tr>
+<tr>
+<td><strong>灵活性</strong></td>
+<td>需提前定义所有分支</td>
+<td>LLM自适应处理异常情况</td>
+<td>AgentKit更健壮</td>
+</tr>
+<tr>
+<td><strong>数据处理</strong></td>
+<td>简单映射和转换</td>
+<td>深度理解、提取、总结</td>
+<td>AgentKit可处理非结构化数据</td>
+</tr>
+<tr>
+<td><strong>成本</strong></td>
+<td>按任务数计费 ($15-30/月起)</td>
+<td>按API调用量计费</td>
+<td>见第7章详细分析</td>
+</tr>
+<tr>
+<td><strong>学习曲线</strong></td>
+<td>需理解每个应用的API</td>
+<td>会提问题即可</td>
+<td>AgentKit更易上手</td>
+</tr>
+<tr>
+<td><strong>可扩展性</strong></td>
+<td>受预设节点限制</td>
+<td>通过Prompt扩展能力</td>
+<td>AgentKit更灵活</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10ai-agent">10步构建你的第一个AI Agent</h2>
+<p>基于官方文档和实践经验，以下是从零开始构建第一个AI Agent的完整流程。本教程以"客户支持自动化Agent"为例，演示核心步骤。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762847592388-c471b30a-a899-4ac7-9e19-c1cd7dbe32de.png" /></p>
+<h3 id="_1">准备工作</h3>
+<ol>
+<li>OpenAI账户（需ChatGPT Plus或API访问权限）</li>
+<li><strong>访问</strong><a href="https://platform.openai.com/agent-builder"><strong>Agent Builder平台</strong></a><strong>，创建代理工作流，获得一个工作流 ID。</strong></li>
+</ol>
+<p><strong>中国用户注意</strong>：如果直接访问受限，建议使用稳定的<a href="https://www.cursor-ide.com/blog/openai-api-transit-guide-2025">API中转服务</a>，延迟通常可降低至20-50ms。</p>
+<h3 id="step-1">Step 1：选择模板或空白画布</h3>
+<p>登录Agent Builder后，你有两个选择：</p>
+<ul>
+<li><strong>预置模板</strong>：包括客服、数据分析、内容生成等场景模板</li>
+<li><strong>空白画布</strong>：完全自定义工作流</li>
+</ul>
+<p><strong>建议</strong>：首次使用选择"客户支持模板"，理解基本结构后再尝试空白画布。</p>
+<h3 id="step-2">Step 2：设计对话流程</h3>
+<p>在可视化画布上拖拽节点：</p>
+<ol>
+<li><strong>起始节点</strong>："用户输入" → 接收客户问题</li>
+<li><strong>分类节点</strong>："意图识别" → 判断问题类型（技术支持/账单查询/退款申请）</li>
+<li><strong>条件分支</strong>：根据意图路由到不同处理逻辑</li>
+<li><strong>API调用节点</strong>：查询订单系统、知识库、工单系统</li>
+<li><strong>响应生成节点</strong>：组合数据生成回复</li>
+<li><strong>结束节点</strong>：返回结果或转人工</li>
+</ol>
+<p><strong>关键配置</strong>：</p>
+<ul>
+<li>为每个节点设置超时时间（建议5-10秒）</li>
+<li>配置失败重试策略（最多3次）</li>
+<li>添加日志记录便于调试</li>
+</ul>
+<h3 id="step-3">Step 3：连接数据源</h3>
+<p>使用Connector Registry连接必要的企业系统：</p>
+<ol>
+<li>点击"Add Connector" → 选择"Custom API"</li>
+<li>输入API端点：<code><mark>https://your-company.com/api/orders</mark></code></li>
+<li>配置认证：选择API Key或OAuth 2.0</li>
+<li>测试连接：发送示例请求验证可用性</li>
+<li>映射数据字段：定义返回数据如何映射到Agent变量</li>
+</ol>
+<p><strong>安全提示</strong>：避免在Agent中硬编码API密钥，使用环境变量或密钥管理服务。</p>
+<h3 id="step-4guardrails">Step 4：配置Guardrails（安全护栏）</h3>
+<p>Guardrails确保Agent不会执行危险操作或返回不当内容：</p>
+<p><strong>必须配置的护栏</strong>：</p>
+<ul>
+<li><strong>输出过滤</strong>：屏蔽敏感信息（信用卡号、密码）</li>
+<li><strong>操作限制</strong>：禁止未经授权的数据修改</li>
+<li><strong>内容审查</strong>：过滤不当言论</li>
+<li><strong>速率限制</strong>：防止滥用</li>
+</ul>
+<p><strong>配置示例</strong>：</p>
+<pre><code class="language-plain">- 禁止返回包含16位数字串（可能是卡号）
+- 禁止执行DELETE或DROP操作
+- 单个用户每分钟最多10次请求
+</code></pre>
+<h3 id="step-5prompt">Step 5：设置Prompt优化</h3>
+<p>Agent的"智能"很大程度取决于Prompt质量。在Agent Builder中：</p>
+<ol>
+<li>为每个关键节点编写System Prompt</li>
+<li>提供Few-shot示例（3-5个）</li>
+<li>定义明确的输出格式（JSON Schema）</li>
+<li>添加错误处理指令</li>
+</ol>
+<p><strong>客服Agent的System Prompt示例</strong>：</p>
+<pre><code class="language-plain">你是专业的客户支持助手，负责处理订单和账单查询。
+规则：
+1. 始终保持礼貌和专业
+2. 如果信息不足，主动询问订单号或账户邮箱
+3. 遇到复杂问题（如退款）转人工处理
+4. 输出格式：{ &quot;response&quot;: &quot;回复内容&quot;, &quot;action&quot;: &quot;next_step&quot;, &quot;confidence&quot;: 0.95 }
+</code></pre>
+<h3 id="step-6">Step 6：运行预览测试</h3>
+<p>Agent Builder提供实时预览功能：</p>
+<ol>
+<li>点击"Preview"按钮</li>
+<li>输入测试问题："我的订单#12345什么时候发货？"</li>
+<li>观察执行流程：每个节点的输入输出、耗时、状态</li>
+<li>检查最终响应是否符合预期</li>
+</ol>
+<p><strong>调试技巧</strong>：</p>
+<ul>
+<li>使用"Step-by-step"模式逐节点执行</li>
+<li>查看"Logs"面板获取详细错误信息</li>
+<li>对比不同输入的执行路径</li>
+</ul>
+<h3 id="step-7evals">Step 7：配置Evals评估</h3>
+<p>在正式部署前，使用Evals验证Agent质量：</p>
+<ol>
+<li>创建测试数据集：至少50个真实用户问题</li>
+<li>定义评估指标：
+   * 准确率：回答是否正确
+   * 完整性：是否遗漏关键信息
+   * 响应时间：是否在可接受范围（&lt;5秒）
+   * 用户满意度：模拟评分</li>
+<li>运行自动评估：</li>
+</ol>
+<pre><code class="language-plain">- 准确率：92%（目标&amp;gt;90%）
+- 平均响应时间：2.3秒
+- 需人工转接率：8%
+</code></pre>
+<ol start="4">
+<li>分析低分案例，针对性优化Prompt或流程</li>
+</ol>
+<h3 id="step-8">Step 8：版本管理和发布</h3>
+<p>Agent Builder内置版本控制：</p>
+<ol>
+<li>点击"Save Version" → 输入版本说明："v1.0 - 初始客服Agent"</li>
+<li>设置为"Production"版本</li>
+<li>获取API端点：<code><mark>https://api.openai.com/v1/agents/your-agent-id/run</mark></code></li>
+<li>生成API密钥用于生产环境调用</li>
+</ol>
+<p><strong>建议的版本策略</strong>：</p>
+<ul>
+<li>开发版（dev）：用于测试新功能</li>
+<li>预发布版（staging）：小范围用户测试</li>
+<li>生产版（production）：正式服务</li>
+</ul>
+<h3 id="step-9set-up-chatkit-in-your-product">Step 9：<strong>Set up ChatKit in your product</strong></h3>
+<p>我们看一下这个 <em>**ChatKit 文档 -&gt; **</em><a href="https://platform.openai.com/docs/guides/chatkit#2-set-up-chatkit-in-your-product"><strong><em>如何集成使用 ChatKit</em></strong></a>，需要创建一个 ChatKit 会话并创建一个后端端点，传入您的工作流 ID，交换客户端密钥，添加脚本以在您的网站上嵌入 ChatKit。</p>
+<ol>
+<li><strong>准备工作</strong></li>
+</ol>
+<pre><code class="language-shell">mkdir agentkit-demo
+cd agentkit-demo
+python -m venv venv  # 创建虚拟环境
+source venv/bin/activate  # macOS/Linux
+# 或
+venv\Scripts\activate  # Windows
+</code></pre>
+<ol start="2">
+<li><strong>配置 Agent</strong></li>
+</ol>
+<pre><code class="language-shell">pip install -U openai-agents httpx pydantic fastapi uvicorn
+pip install openai-chatkit
+</code></pre>
+<pre><code class="language-python"># .env
+OPENAI_API_KEY=sk-lz-xxxxx  # 你的 API Key
+OPENAI_BASE_URL=https://api.laozhang.ai/v1  # laozhang.ai 端点
+</code></pre>
+<pre><code class="language-python">import os
+from openai_agents import Agent, Tool
+from dotenv import load_dotenv
+
+# 加载环境变量
+load_dotenv()
+
+# 定义一个简单的工具函数
+def save_note(content: str) -&gt; str:
+    &quot;&quot;&quot;保存笔记到文件&quot;&quot;&quot;
+    with open(&quot;notes.txt&quot;, &quot;a&quot;, encoding=&quot;utf-8&quot;) as f:
+        f.write(f&quot;{content}\n&quot;)
+    return f&quot;笔记已保存：{content}&quot;
+
+# 创建 Agent
+agent = Agent(
+    model=&quot;gpt-4&quot;,
+    name=&quot;MyFirstAgent&quot;,
+    instructions=&quot;&quot;&quot;你是一个笔记助手。
+当用户需要记录信息时，使用 save_note 工具保存。
+保持简洁友好的回复风格。&quot;&quot;&quot;,
+    tools=[Tool(function=save_note)]
+)
+
+# 测试运行
+if __name__ == &quot;__main__&quot;:
+    print(&quot;AgentKit 笔记助手已启动！\n&quot;)
+
+    # 示例对话
+    response = agent.run(&quot;请帮我记录：今天学习了 AgentKit&quot;)
+    print(f&quot;Agent: {response}\n&quot;)
+
+    # 查看文件
+    with open(&quot;notes.txt&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+        print(&quot;保存的笔记：&quot;)
+        print(f.read())
+</code></pre>
+<pre><code class="language-python">python main.py
+</code></pre>
+<ol start="3">
+<li><strong>ChatKit 集成</strong></li>
+</ol>
+<pre><code class="language-python">from fastapi import FastAPI
+from chatkit import create_chat_ui
+
+app = FastAPI()
+
+# 创建聊天界面
+chat_ui = create_chat_ui(
+    agent=agent,
+    title=&quot;客服助手&quot;,
+    theme=&quot;light&quot;
+)
+
+app.mount(&quot;/chat&quot;, chat_ui)
+
+# 运行：uvicorn main:app --reload
+</code></pre>
+<ol start="4">
+<li>性能评估</li>
+</ol>
+<pre><code class="language-python">from openai_agents import Agent, Evaluation
+
+# 创建评估
+evaluation = Evaluation(
+    name=&quot;代码审查质量&quot;,
+    dataset=[
+        {&quot;input&quot;: &quot;审查这段代码...&quot;, &quot;expected&quot;: &quot;建议使用...&quot;},
+        {&quot;input&quot;: &quot;优化这个函数...&quot;, &quot;expected&quot;: &quot;可以改为...&quot;}
+    ]
+)
+
+# 运行评估
+results = evaluation.run(agent)
+
+# 查看结果
+print(f&quot;准确率: {results.accuracy}&quot;)
+print(f&quot;平均响应时间: {results.avg_latency}ms&quot;)
+print(f&quot;成本: ${results.total_cost}&quot;)
+</code></pre>
+<ol start="5">
+<li>Guardrails（安全防护层）</li>
+</ol>
+<pre><code class="language-python">from openai_agents import Agent
+from guardrails import PIIMask, JailbreakDetector
+
+agent = Agent(
+    model=&quot;gpt-3.5-turbo&quot;,  # 简单任务
+    name=&quot;SecureAgent&quot;,
+    guardrails=[
+        PIIMask(fields=[&quot;email&quot;, &quot;phone&quot;, &quot;ssn&quot;]),
+        JailbreakDetector(threshold=0.8)
+    ]
+)
+
+# 自动保护敏感信息
+response = agent.run(&quot;我的邮箱是 user@example.com&quot;)
+# 输出: &quot;我的邮箱是 [MASKED_EMAIL]&quot;
+</code></pre>
+<h3 id="step-10">Step 10：监控和持续优化</h3>
+<p>部署后持续监控Agent表现：</p>
+<p><strong>关键监控指标</strong>：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>指标</strong></th>
+<th><strong>目标值</strong></th>
+<th><strong>监控方式</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>响应成功率</td>
+<td>&gt;99%</td>
+<td>Agent Builder Dashboard</td>
+</tr>
+<tr>
+<td>平均响应时间</td>
+<td>&lt;3秒</td>
+<td>内置性能监控</td>
+</tr>
+<tr>
+<td>用户满意度</td>
+<td>&gt;4.5/5</td>
+<td>对话后评分</td>
+</tr>
+<tr>
+<td>人工转接率</td>
+<td>&lt;10%</td>
+<td>Evals自动统计</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>优化循环</strong>：</p>
+<ol>
+<li>每周审查低分对话</li>
+<li>识别常见失败模式</li>
+<li>更新Prompt或流程</li>
+<li>运行Evals验证改进</li>
+<li>发布新版本</li>
+</ol>
+<p><strong>常见问题排查</strong>：遇到API限流或超时问题，参考<a href="https://www.cursor-ide.com/blog/openai-api-429-fix">API限流问题解决方案</a>。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="GiIJqpiBWALc7n7L.html">Haystack Agent 实践</a></span><span><a href="-NrMhMa8o9y1Hv9u.html">下一篇：Agent 实践经验&amp;应用场景</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

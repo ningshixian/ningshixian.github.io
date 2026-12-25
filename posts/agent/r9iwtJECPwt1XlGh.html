@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>smolAgents 实践 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / Agent System / 框架调研</p>
+<h1 class="title">smolAgents 实践</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-05-13<span class="dot">|</span><b>模块：</b>Agent System<span class="dot">|</span><b>分组：</b>框架调研</p>
+<article class="article"><h2 id="huggingface-smolagents">HuggingFace smolagents</h2>
+<p>HuggingFace于2024年12月31日发布了一款全新的AI代理框架SmolAgents，这是一个极简但功能强大的AI Agents库，可以让开发者用最少的代码快速构建智能代理系统。https://huggingface.co/learn/agents-course/unit1/what-are-agents</p>
+<blockquote>
+<p><em>An Agent is a system that leverages an AI model to interact with its environment in order to achieve a user-defined objective. It combines reasoning, planning, and the execution of actions (often via external tools) to fulfill tasks.</em></p>
+</blockquote>
+<h2 id="thought-action-observation-cycle">Thought-Action-Observation Cycle</h2>
+<p>Agents work in a continuous cycle of: thinking (Thought) → acting (Act) and observing (Observe).</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1744162545051-c2185c0b-6e11-4f40-9e99-7cd48bc51bcb.gif" /></p>
+<h2 id="smolagents-agent">使用 smolagents 创建第一个Agent</h2>
+<blockquote>
+<p>https://huggingface.co/learn/agents-course/unit1/tutorial</p>
+<p>https://huggingface.co/spaces/ningshixian/First_agent_template</p>
+</blockquote>
+<p>In short, <code>smolagents</code> is a library that focuses on codeAgent, a kind of agent that performs “Actions” through code blocks, and then “Observes” results by executing the code.</p>
+<ol>
+<li>It uses <code><a href="https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct"><u>Qwen/Qwen2.5-Coder-32B-Instruct</u></a></code> as the LLM engine</li>
+<li>smolagents 提供了一些默认工具<code>default_tools</code>，也可利用<code>load_tool</code><em>Import tool from Hub</em>，亦或通过<code>@tool</code>自定义工具函数</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1744162545110-ae88eaa7-dc13-45b0-ad00-2403f79f72bd.png" /></p>
+<h2 id="smolagents">smolagents 核心优势</h2>
+<p><code>smolagents</code> 强调简单直接、以代码为中心的设计，尽量减少抽象。</p>
+<ul>
+<li>安全的Python解释器和E2B沙箱环境</li>
+<li>原生支持工具调用功能</li>
+<li>支持多种LLM模型集成（<a href="https://zhida.zhihu.com/search?content_id=252305653\&amp;content_type=Article\&amp;match_order=1\&amp;q=ollama\&amp;zhida_source=entity">ollama</a>、ChatGPT、Claude等）</li>
+<li>支持搜索引擎等实用工具集成</li>
+<li>支持自定义工具开发</li>
+<li>通过CodeAgent类实现直观高效的代码形式工具调用，也支持使用 ToolCallingAgent 执行基于 JSON 的工具调用</li>
+<li>支持Python代码直接执行工具函数</li>
+<li>可通过<a href="https://zhida.zhihu.com/search?content_id=252305653\&amp;content_type=Article\&amp;match_order=1\&amp;q=Hugging+Face\&amp;zhida_source=entity">Hugging Face</a> Hub轻松共享和加载工具</li>
+</ul>
+<h2 id="smolagentsagent">使用<a href="https://github.com/huggingface/smolagents">smolagents</a>构建Agent</h2>
+<p>https://huggingface.co/spaces/ningshixian/nsx_agent</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1744162545192-0252d0bc-a328-421a-9ae6-a5149639a4e9.png" /></p>
+<h3 id="codeagent">CodeAgent 工作原理</h3>
+<p>CodeAgent 使用的 ReAct 模式，包括迭代推理和代码执行。</p>
+<p><code>additional_authorized_imports</code> 导入 python 其他三方包</p>
+<p>It cycles through writing internal thoughts, generating Python code, executing the code, and logging the results until it arrives at a final answer</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1744162545111-c4561955-e4d1-497d-ba09-ab9e403fe711.png" /></p>
+<p><strong>ToolCallingAgent</strong> outputs JSON instructions specifying tool calls and arguments, which get parsed and executed</p>
+<pre><code class="language-python">from smolagents import ToolCallingAgent, DuckDuckGoSearchTool
+from smolagents import InferenceClientModel, OpenAIServerModel
+# from smolagents import HfApiModel  # smolagents库旧版本中的类名
+
+model = OpenAIServerModel(
+    model_id=model_id,
+    api_key=api_key, 
+    api_base=api_base
+)
+
+agent = ToolCallingAgent(tools=[DuckDuckGoSearchTool()], model=model)
+agent.run(&quot;Search for the best music recommendations for a party at the Wayne's mansion.&quot;)
+</code></pre>
+<h3 id="inference-llm">Inference LLM 选型</h3>
+<pre><code class="language-plain">available_inferences = [&quot;hf_api&quot;, &quot;hf_api_provider&quot;, &quot;transformers&quot;, &quot;ollama&quot;, &quot;litellm&quot;, &quot;openai&quot;]
+chosen_inference = &quot;hf_api&quot;
+# Hugging Face's [Inference API]，默认是`&quot;Qwen/Qwen2.5-Coder-32B-Instruct&quot;`
+</code></pre>
+<h3 id="tools">Tools</h3>
+<p>In <code>smolagents</code>, 有两种自定义 tools 的方式:</p>
+<ol>
+<li>Using the <code><strong>@tool</strong></code> decorator for simple function-based tools</li>
+<li>Creating a subclass of <code><strong>Tool</strong></code> for more complex functionality</li>
+</ol>
+<p>此外，也可以直接 <strong>Importing a Hugging Face Space as a Tool</strong></p>
+<pre><code class="language-plain">from smolagents import Tool
+#Loaded as API: https://black-forest-labs-flux-1-schnell.hf.space
+image_generation_tool = Tool.from_space(
+    &quot;black-forest-labs/FLUX.1-schnell&quot;,
+    name=&quot;image_generator&quot;,
+    description=&quot;Generate an image from a prompt&quot;
+)
+</code></pre>
+<p><strong>The <strong><a href="https://huggingface.co/docs/smolagents/guided_tour?build-a-tool=Decorate+a+function+with+%40tool#default-toolbox"><strong><u>default toolbox</u></strong></a></strong> includes:</strong></p>
+<p>https://github.com/huggingface/smolagents/blob/main/src/smolagents/default_tools.py</p>
+<ul>
+<li>PythonInterpreterTool：在安全环境中运行 LLM 生成的 Python 代码</li>
+<li>FinalAnswerTool：输出最终答案</li>
+<li>UserInputTool：Asks for user's input on a specific question</li>
+<li>DuckDuckGoSearchTool：使用 DuckDuckGo 执行网络搜索。</li>
+<li>GoogleSearchTool：使用 谷歌 执行网络搜索，返回 top 结果</li>
+<li>VisitWebpageTool：访问制定 URL 网页，并将其内容读取为 markdown 字符串。使用它来浏览网页</li>
+<li>SpeechToTextTool: 基于 Whisper-Turbo 将音频转录为文本。</li>
+</ul>
+<h3 id="agentic-rag"><a href="https://huggingface.co/learn/agents-course/unit2/smolagents/retrieval_agents">Agentic RAG</a></h3>
+<p>传统的 RAG 的两个主要限制：</p>
+<ol>
+<li>只能使用单一知识源</li>
+<li>一次性检索，不支持多步骤迭代搜索</li>
+<li>缺乏推理和验证能力，没有来自 LLM 的任何反馈循环；</li>
+<li>检索的上下文一旦提供，无法更改和扩展</li>
+</ol>
+<p>Agentic RAG 允许系统自主制定搜索查询、评价检索到的结果并执行多个检索步骤以获得更加定制化和全面的输出来解决这些问题。优势在于，</p>
+<ol>
+<li>在提供最终答案之前，多步检索代理可以执行多次搜索，使用初始结果去提示后续查询，以收集更多有用的信息；</li>
+<li>可以根据查询类型和上下文在可用工具之间进行选择</li>
+<li>能够访问多样化的信息源（如网络搜索和本地文档）</li>
+<li>结果验证：在将检索到的内容纳入响应之前，可以对其进行相关性和准确性分析</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1744162545568-4bba0e20-49ca-4ef0-becf-b16e38d75f24.png" /></p>
+<h4 id="retrieval-agent">Retrieval Agent</h4>
+<p>单 Agent 架构</p>
+<ul>
+<li>作为简单的路由</li>
+<li>可以处理多个知识源</li>
+<li>能够使用各种外部工具</li>
+</ul>
+<pre><code class="language-python">from langchain_community.retrievers import BM25Retriever
+from smolagents import InferenceClientModel, OpenAIServerModel
+# from smolagents import HfApiModel  # smolagents库旧版本中的类名
+
+model = OpenAIServerModel(
+    model_id=model_id,
+    api_key=api_key, 
+    api_base=api_base
+)
+
+class RetrieverTool(Tool):
+    name = &quot;&quot;
+    description = &quot;Uses semantic search to retrieve relevant document.&quot;
+    inputs = {
+        &quot;query&quot;: {
+            &quot;type&quot;: &quot;string&quot;,
+            &quot;description&quot;: &quot;The query to perform. This should be a query related to xxx.&quot;,
+        }
+    }
+    output_type = &quot;string&quot;
+
+    def __init__(self, docs, **kwargs):
+        super().__init__(**kwargs)
+        self.retriever = BM25Retriever.from_documents(
+            docs, k=5  # Retrieve the top 5 documents
+        )
+
+    def forward(self, query: str) -&gt; str:
+        assert isinstance(query, str), &quot;Your search query must be a string&quot;
+
+        docs = self.retriever.invoke(
+            query,
+        )
+        return ...
+
+retriever = RetrieverTool(docs_processed)
+agent = CodeAgent(tools=[retriever], model=model)
+response = agent.run()
+</code></pre>
+<h4 id="multi-agent">Multi-Agent</h4>
+<p>包含一个主控 Agent 和多个专门的检索 Agent</p>
+<ul>
+<li>用于浏览互联网的Web 代理。</li>
+<li>从知识库中获取信息的检索代理。</li>
+<li>用于生成视觉效果的图像生成代理。</li>
+</ul>
+<pre><code class="language-python">model = InferenceClientModel(model_id=&quot;Qwen/Qwen2.5-Coder-32B-Instruct&quot;, provider=&quot;hf-inference&quot;)
+model2 = InferenceClientModel(&quot;deepseek-ai/DeepSeek-R1&quot;, provider=&quot;together&quot;, max_tokens=8096)
+
+web_agent = CodeAgent(
+    model=model,
+    tools=[
+        GoogleSearchTool(provider=&quot;serper&quot;),
+        VisitWebpageTool(),
+        calculate_cargo_travel_time,
+    ],
+    name=&quot;web_agent&quot;,
+    description=&quot;Browses the web to find information&quot;,
+    verbosity_level=0,
+    max_steps=10,
+)
+
+manager_agent = CodeAgent(
+    model=model2,
+    tools=[calculate_cargo_travel_time],
+    managed_agents=[web_agent],
+    additional_authorized_imports=[
+        &quot;geopandas&quot;,
+        &quot;plotly&quot;,
+        &quot;shapely&quot;,
+        &quot;json&quot;,
+        &quot;pandas&quot;,
+        &quot;numpy&quot;,
+    ],
+    planning_interval=5,
+    verbosity_level=2,
+    final_answer_checks=[check_reasoning_and_plot],
+    max_steps=15,
+)
+manager_agent.visualize()
+manager_agent.run()
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="tFp6uOLLRhzgAUW1.html">LangChain ChatBot Agent实践经验</a></span><span><a href="GiIJqpiBWALc7n7L.html">下一篇：Haystack Agent 实践</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

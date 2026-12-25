@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>手搓 Inference engine · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / AI Infra / 推理引擎</p>
+<h1 class="title">手搓 Inference engine</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-12-04<span class="dot">|</span><b>模块：</b>AI Infra<span class="dot">|</span><b>分组：</b>推理引擎</p>
+<article class="article"><ul>
+<li>完整介绍，包含每个步骤的代码、更多图表和所有优化的说明： <a href="https://t.co/xGfmZFZsk4">https://easonhuang.dev/blog/llm_inference_engine</a> </li>
+<li>仓库（每步一个标签）： <a href="https://t.co/rwaQhx7gyf">https://github.com/GuyOnWifi/scheduler</a></li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1796387947320-6710195f-eae7-4b90-864b-64925a5241dc.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1796387961126-d5f5c47d-0091-47d9-91a7-82ce91adf2ef.png" /></p>
+<p>用过 vLLM 或 SGLang 的人，多半会觉得大模型推理引擎是个深不见底的黑盒。几万行底层代码加上各路定制算子，听起来就像只有顶尖基础设施团队才玩得转的重工业。  </p>
+<p>工程师 Eason Huang 偏不信邪。他找来一张普通的 RTX 3060 显卡，挑了 Qwen3-0.6B，打算从零手搓一套推理引擎，每做一项优化就打一个 git 标签，看看速度到底藏在哪些地方。  </p>
+<p>第一版朴素循环慢得没法看，每吐一个新词都要把历史文本重新过一遍 28 层网络。加上 KV Cache 缓存算过的键值后，单步解码从 83.6 毫秒降到 11.2 毫秒，勉强跑出 150 tok/s 的吞吐。  </p>
+<p>但这远远不够。静态批处理会让整批请求死等最慢那一个，首字延迟中位数拖到了 2.24 秒。换成连续批处理，谁算完立刻换新人补位，首字延迟瞬间砸到 57 毫秒，再用分块预填充把新请求插队造成的卡顿削平。  </p>
+<p>理顺队列之后，终于轮到圈内名气最大的 FlashAttention 登场。配合不规则张量省掉无用填充，引擎再也不用把庞大的注意力矩阵搬进显存来回折腾，吞吐一路从 222 跳到 577 tok/s。  </p>
+<p>按一般直觉，换上顶级注意力算子，提速的大头应该吃完了。结果下一笔提交画风突变：他压根没动计算核心，照着操作系统虚拟内存的思路，写了套分页显存管理（Paged KV Cache）。  </p>
+<p>以前每个请求不管长短，进来就锁死一整块 2048 token 的显存，同时最多跑 8 个并发。改成按 16 token 一页按需分配后，同一张 3060 能同时塞进的请求暴涨，吞吐直接翻倍，冲到 1315 tok/s。  </p>
+<p>顺手加上共享前缀缓存，多轮对话的重复提示词直接复用。可奇怪的事又发生了：GPU 算得飞快，整体速度却卡住了——此时 CPU 逐个发射算子的排队时间，已经比 GPU 真正算完的时间还长。  </p>
+<p>于是他把优化重心挪回 CPU。先用 CUDA Graphs 把整套解码动作录成一条指令一键重放，再做重叠调度，让 CPU 在 GPU 算当前步时提前排好下一步。单词耗时压到 6.1 毫秒，吞吐摸到 1451 tok/s。  </p>
+<p>最后一次提交简单得有点反差：他只加了一行 torch.compile 把零碎算子融合成更少的显存往返，再顺手调大单步预算和页表池。  </p>
+<p>十步优化全部合拢。他把这张消费级显卡的压测成绩单，摆在了工业级标杆旁边。  </p>
+<p>这套一个人从零写出的引擎，最大吞吐最终停在 2143 tok/s，比最初翻了 14 倍多，首字延迟中位数压到 24 毫秒。同一张 3060 上，vLLM 跑出 2176，SGLang 跑出 2187。  </p>
+<p>当然，这只是单卡 0.6B 小模型的测试，而且他的基准程序是进程内直调，省掉了 vLLM 和 SGLang 走 HTTP 服务和分词的那几毫秒开销。但即便算上这点顺风，个人从零手搓的代码能摸到顶级引擎约 98% 的吞吐上限，依然足够惊人。  </p>
+<p>拆开那层厚重的工业外壳，撑起现代大模型推理速度的全部秘密，原来就藏在这十步清清楚楚的工程递进里。</p></article>
+<nav class="pn"><span></span><span><a href="ER_gYXe.html">下一篇：6-集群调度与稳定性工程</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

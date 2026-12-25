@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>推理优化の并行解码加速 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / AI Infra / 推理优化</p>
+<h1 class="title">推理优化の并行解码加速</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-11-13<span class="dot">|</span><b>模块：</b>AI Infra<span class="dot">|</span><b>分组：</b>推理优化</p>
+<article class="article"><p>大语言模型（LLM）的文字生成往往是一个“逐字蹦出”的过程。在工业落地中，高昂的推理时延（Latency）成为了制约用户体验与商业化成本的最大瓶颈。本文将从 LLM 的基本生成逻辑出发，深入解析打破自回归串行限制的核心技术——投机解码（Speculative Decoding）及其衍生演进方案。</p>
+<blockquote>
+<p>「LLM 解码」基础知识：解码策略有哪些？</p>
+</blockquote>
+<h2 id="llm-decode">为什么 LLM Decode 很慢？</h2>
+<p>LLM 的工作范式是<strong>自回归生成（Autoregressive Generation）</strong>。每个 token 的产生都经历两个固定步骤：</p>
+<ol>
+<li><strong>预测（Prediction）：</strong> 模型通过前向传播，计算当前上下文下词汇表中所有下一个 token 的概率分布。</li>
+<li><strong>选择（Selection / 解码策略）：</strong> 从概率分布中挑选出一个 token：
+   * <strong>确定性解码：</strong> 如贪心搜索（Greedy Search）、束搜索（Beam Search），输入固定时输出严格一致。
+   * <strong>随机性采样：</strong> 如 Top-k、Top-p (Nucleus) 采样，引入可控随机性以保证输出的多样性与灵活性。</li>
+</ol>
+<p><strong>性能瓶颈（Memory-bound）：</strong> 自回归意味着“串行”。生成 100 个 token，模型就必须执行 100 次前向传播。在此过程中，庞大的参数权重需要反复从显存（HBM）读取到计算核心（SRAM）中。<strong>计算单元绝大部分时间都在等待数据搬运</strong>，算力利用率极低。</p>
+<h2 id="speculative-decoding"><strong>投机解码（Speculative Decoding）</strong></h2>
+<blockquote>
+<p><a href="https://arxiv.org/abs/2211.17192">Fast Inference from Transformers via Speculative Decoding</a> Google Research</p>
+<p><a href="https://arxiv.org/abs/2302.01318">Accelerating Large Language Model Decoding with Speculative Sampling</a> DeepMind</p>
+<p>实现代码：<a href="https://github.com/feifeibear/LLMSpeculativeSampling">https://github.com/feifeibear/LLMSpeculativeSampling</a></p>
+</blockquote>
+<p>投机解码的核心思想是 “先推测，后验证”（Draft-then-Verify）。</p>
+<p>它打破了“一次前向传播只能产出一个 token”的限制，先用便宜的方法提前推测多个 token，再由目标大模型进行<strong>一次并行矩阵验证</strong>，从而大幅减少显存访存次数和总解码轮数。降低 LLM的推理延迟。</p>
+<pre><code class="language-python">Draft Model
+   ↓
+T1 T2 T3 T4
+   ↓
+Target Model 一次验证
+   ↓
+Accept T1 T2 T3 ...
+</code></pre>
+<p><strong>动机</strong></p>
+<ul>
+<li>大模型(Target model)逐个token生成太耗时，每一轮都要做数据访存</li>
+<li>小模型（Draft Model）相较大模型精度较差但分布较为一致，可以通过蒸馏(Krnowledge Distillation)来得到相似的分布输出</li>
+<li>小模型（Draft Model） next token 生成耗时少，大模型只需负责验证(Verify)也是通过一定的规则去Accept 小模型的生成，</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376445760-7ce38df1-5f8a-4c5c-abfa-76905ad1f737.png" /></p>
+<p><strong>投机采样的流程大致如下：</strong></p>
+<ol>
+<li>准备一个小而快的<code>Draft Model</code>，以及一个大而慢的 <code>Target Model</code></li>
+<li><strong>Draft</strong>：小模型对prompt自回归生成多个 Token，记录所有的logits。</li>
+<li><strong>Verify</strong>：将「prompt + 生成的n个token」一次性送入 Target Model，像 Prefill 一样并行计算，得到这些 Token 的logits。</li>
+<li>**Accept / Reject：**比较 Draft Model 和 Target Model 的logits，接受规则$ P(\text{accept})=
+   \min\left(1,\frac{p(x)}{q(x)}\right) <span class="math-inline">\(；如果从第\)</span> k <span class="math-inline">\(个token才发现不一致，则保留第\)</span> 1…k-1 $个token，大模型从经过修正的分布中重新采样，重复2</li>
+</ol>
+<p><strong>为什么能实现无损加速？</strong></p>
+<ul>
+<li>内存并行性收益： 大模型验证 N 个 token 所需的计算时间，与生成 1 个 token 几乎相同（主要开销在显存读写而非算力瓶颈）。</li>
+<li>数学上无损输出： 通过拒绝采样（Rejection Sampling）机制，投机解码在理论上能够严格还原原始大模型的概率分布输出，不牺牲文本质量。</li>
+</ul>
+<p>**效果如何：**投机解码在实现对target LLM推理加速的同时，不损失LLM的解码质量。</p>
+<p>↓↓↓</p>
+<p><strong>Speculative Decoding算法原理图解</strong></p>
+<ol>
+<li>Small LLM Token-by-Token Generation</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376462923-6aba4b6f-7660-4c9d-b130-58b5cfcc28c0.png" /></p>
+<ol start="2">
+<li>Target LLM Generate</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376480622-bbee7bc8-83d0-4ffe-8164-2d5b9ca38f8e.png" /></p>
+<ol start="3">
+<li>Rejection Sample Accept（前面两轮都accept）</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376511506-61025228-ff34-41f7-9796-564212a53a5f.png" /></p>
+<ol start="4">
+<li>rejected sample Rejected（拒绝后使用以下规则重采样）</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376529541-1d460874-c7c1-4c80-a782-2e5a0976e710.png" /></p>
+<ol start="5">
+<li>Last Sample</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745376551196-02c02f9e-3e98-4dd5-a172-a4f3dc04bf6e.png" /></p>
+<h2 id="draft-model">Draft Model 从何而来？投机解码的三大流派</h2>
+<p>实现投机解码的关键在于：<strong>由谁来负责低成本的推测？</strong> 业内主要发展出以下三类实现方案：</p>
+<h3 id="aindependent-drafting">方案 A：独立小模型草稿（Independent Drafting）</h3>
+<ul>
+<li><strong>代表作：</strong> Google/DeepMind 的早期投机采样工作。</li>
+<li><strong>机制：</strong> 配备一个同系列的小模型（Draft Model，如用 OPT-125M 辅助 OPT-70B，或 T5-Small 辅助 T5-XXL）。小模型自回归跑 <span class="math-inline">\(N\)</span> 步，将候选序列打包给大模型一次性校验。</li>
+<li><strong>优化：</strong> 可以对小模型进行<strong>知识蒸馏（Distillation）</strong>，使其输出分布更贴近目标大模型，提高验证接受率（Acceptance Rate）。</li>
+<li><strong>优缺点：</strong> 实现直观，但需要额外维护一套小模型的部署与显存占用。</li>
+</ul>
+<h3 id="bself-drafting-medusa">方案 B：自草稿多头预测（Self-Drafting: Medusa）</h3>
+<ul>
+<li><strong>代表方案：</strong><a href="https://github.com/FasterDecoding/Medusa"><strong>Medusa</strong></a><strong>（美杜莎）</strong></li>
+<li><strong>核心动机：</strong> 抛弃外部小模型，直接在目标 LLM 的最后一层 Decoder 上新增若干个轻量级预测头（Medusa Heads）。</li>
+<li>原始 LM Head 预测第 <span class="math-inline">\(i\)</span> 个 token；</li>
+<li>Head 1、Head 2 分别预测第 <span class="math-inline">\(i+1\)</span>、<span class="math-inline">\(i+2\)</span> 个 token。</li>
+<li><strong>Tree Attention 树状注意力：</strong></li>
+<li>每个 Head 取 Top-K 结果组合成多条候选路径（如 <span class="math-inline">\(2 \times 3 = 6\)</span> 条）。</li>
+<li>为了避免重复跑多次模型，Medusa 设计了定制化的 <strong>Attention Mask 树状拓扑</strong>，将所有候选节点拼接在一次前向传播中完成并行评估，直接基于后验概率截取最长可接受路径。</li>
+<li><strong>演进发展：</strong></li>
+<li><strong>EAGLE</strong>** / EAGLE-2：** 在特征层（Feature Level）进行自回归回归预测，大幅提升了草稿质量与接受率。</li>
+<li><strong>MTP****（Multi-Token Prediction）：</strong> 如 DeepSeek-V3 等前沿模型在预训练期直接原生引入多 token 预测头，推理时天然支持多头投机解码。</li>
+</ul>
+<h3 id="clookahead-decoding">方案 C：免草稿的并行迭代（Lookahead Decoding）</h3>
+<ul>
+<li>**核心亮点：**<strong>无需 Draft Model、无需修改模型架构、零额外显存占用。</strong></li>
+<li><strong>原理（雅可比迭代与 n-gram 缓存）：</strong></li>
+<li>传统的自回归是高斯-赛德尔（Gauss-Seidel）式的串行过程；Lookahead Decoding 引入<strong>雅可比迭代法（Jacobi Iteration）</strong>，把自回归解码转化为求解非线性方程组。</li>
+<li>模型在生成时保留历史文本中频繁复现的 <strong>n-grams</strong>，并并行将这些片段作为“未来可能出现”的猜测分支进行前向校验。</li>
+<li>如果猜测命中，则一次推进多个 token；即便完全未命中，算法也会退化为标准的贪心解码，<strong>无副作用、零精度损失</strong>。</li>
+<li><strong>优势：</strong> 能够直接以即插即用的方式无缝兼容 HuggingFace 等标准推理库，在常见对话场景下可获得 1.5x ~ 2.3x 的端到端加速。</li>
+</ul>
+<h2 id="-">前向解码-详解</h2>
+<blockquote>
+<p>_详细介绍：https://lmsys.org/blog/2023-11-21-lookahead-decoding/ _</p>
+<p>GitHub：github.com/hao-ai-lab/LookaheadDecoding</p>
+</blockquote>
+<p>简单来说，这是一种并行解码算法，名叫“Lookahead Decoding” （前向解码）</p>
+<p>Lookahead decoding就像是给大语言模型装上了涡轮增压器，可以让模型同时处理多个令牌，在生成文字时速度更快，模型生成文本的速度可以提高1.5到2.3倍。</p>
+<p>这对于需要快速回应的应用，比如在线聊天机器人或者语音助手，特别有用。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="LLaMA-2-Chat 7B Lookahead decoding解码加速演示。 蓝色字体是在解码步骤中并行生成的标记" src="https://cdn.nlark.com/yuque/0/2024/gif/8420697/1704677170612-a4783b6c-e8fd-4d70-b2ac-a582c7909185.gif" /></p>
+<p>它主要<strong>利用雅可比（Jacobi）迭代法首次打破自回归解码中的顺序依赖性 （众所周知，当下大模型基本都是基于自回归的Transformer）</strong>。前向解码 让模型生成n-gram，然后在无需草稿模型的情况下递归匹配这些n-gram。这种技术被称为Jacobi解码，可能是对贪婪解码的潜在改进。<u>Jacobi解码的工作原理是在生成词元的每一点上生成n个词元，对整个序列进行“猜测”。然后，将其与先前的猜测相验证，如果两者匹配，就接受该猜测。</u>这可以在没有副作用的情况下减少时延，因为在最坏的情况下，它会变成贪婪解码。</p>
+<blockquote>
+<p>新增几个head并行预测i+k个token，作为 guess tokens，条件独立</p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 3: Illustration of applying Jacobi iteration method for parallel LLM decoding." src="https://cdn.nlark.com/yuque/0/2024/gif/8420697/1704677170989-8e605eb1-4684-4dd0-8233-8694f6255cd6.gif" /></p>
+<p>前向解码通过<u>保留解码过程中生成的</u><u>n-gram</u>，并尝试将它们用作猜测，进一步改进了这一技术。鉴于已生成的文本与将要生成的文本之间存在很高的相关性，这也有可能以极低的成本，显著改进时延。考虑到这项技术2 个月前才发布，在实际场景中有待评测性能表现。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 4: Illustration of lookahead decoding with 2-gram." src="https://cdn.nlark.com/yuque/0/2024/gif/8420697/1704677171108-66228756-7d24-431d-b6f7-d37c82c312dc.gif" /></p>
+<p><strong>lookahead decoding 小结：</strong></p>
+<ol>
+<li>并行解码：Lookahead decoding通过并行处理n-grams来加速解码过程，与传统的逐步生成单个令牌的方法相比，大幅提高了效率。它可以同时处理多个字，而不是像以前那样一个接一个。</li>
+<li>雅可比迭代法：该算法采用雅可比迭代法来处理解码过程中的非线性方程组，这种方法有助于提高并行处理的效率。</li>
+<li>与某些其他加速技术不同，Lookahead decoding不依赖于草稿模型或额外的数据存储，简化了实现过程。不需要额外的复杂设置或存储空间。</li>
+<li>与HuggingFace兼容：Lookahead decoding的实现与HuggingFace的transformers库兼容，使得用户可以轻松地在现有的模型中应用这种新技术。</li>
+</ol>
+<h2 id="_1">总结与展望</h2>
+<p>投机解码与并行解码的出现，标志着大模型推理优化从单一的<strong>硬件层算子加速（如 FlashAttention、量化）跨越到了算法架构与系统协同优化</strong>的新阶段。</p>
+<ul>
+<li><strong>确定性与高吞吐需求场景</strong>（如代码生成、长文本提取）：Medusa 与 MTP 配合 Tree Attention 能带来极佳的加速比；</li>
+<li><strong>显存敏感与轻量级部署场景</strong>（如单卡边缘设备、本地开源模型运行）：免草稿的 Lookahead Decoding 提供了最高性价比的“涡轮增压”方案。</li>
+</ul>
+<p>随着以 DeepSeek-V3 等为代表的原生支持 Multi-Token Prediction 模型的普及，<strong>“推测+验证”正逐渐成为下一代大语言模型推理架构的标配基础设施。</strong></p></article>
+<nav class="pn"><span>← 上一篇：<a href="VioprG6J78HbV1at.html">推理优化の模型压缩与量化</a></span><span><a href="9ijf6tUgkCi_wB8c.html">下一篇：推理优化の请求调度</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

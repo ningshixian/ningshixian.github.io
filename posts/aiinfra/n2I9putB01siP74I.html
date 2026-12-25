@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>推理优化の分离式推理架构 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / AI Infra / 推理优化</p>
+<h1 class="title">推理优化の分离式推理架构</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-09-15<span class="dot">|</span><b>模块：</b>AI Infra<span class="dot">|</span><b>分组：</b>推理优化</p>
+<article class="article"><p>当模型参数迈入 <strong>400B+ 乃至万亿级 MoE</strong> 时代，或者线上集群面临极高并发与超长上下文（Long Context）冲击时，单卡乃至单机 8 卡的算力与显存早已捉襟见肘，推理系统不可避免地走向跨机多节点部署。</p>
+<p>在超大规模集群中，传统的“单体混部（Colocated）”架构——即同一组 GPU 既负责处理输入提示词、又负责逐字生成输出——会暴露出严重的资源错配与算力空转问题。为了榨干每一张 GPU 的算力与带宽，现代大模型推理系统正全面向分离式架构（Disaggregated Architecture）演进。</p>
+<blockquote>
+<p><strong>符号约定</strong>：本章用 <strong>P</strong> 表示 Prefill（预填充）阶段，用 <strong>D</strong> 表示 Decode（解码）阶段。<strong>PD 分离</strong>把这两个阶段交给不同的计算资源执行；更进一步，<strong>AF 分离</strong>把 Transformer 每一层的注意力（Attention）与前馈网络（FFN，包括 MoE 专家网络）交给不同的资源执行。</p>
+</blockquote>
+<hr />
+<h2 id="_1">传统推理架构撞上性能墙？</h2>
+<p>在传统的推理框架（如早期 vLLM、TGI）中，Prefill 和 Decode 是在同一批 GPU 上混着跑的（引入了 Continuous Batching（连续批处理）和 Chunked Prefill（分块预填充）），这会导致严重的<strong>资源竞争与干扰</strong>：</p>
+<ol>
+<li><strong>Prefill 阻塞/抢占 Decode</strong>：一个超长 Prompt 的 P 请求涌入，会瞬间打满 GPU 的 Tensor Core，导致同卡上正在进行的数十个 D 请求停顿，引发严重的 TPOT 抖动（尾延迟飙升，用户感知明显跳帧）。</li>
+<li><strong>并行策略与硬件选型的“强行妥协”</strong>：P 阶段希望低延迟（少卡或高算力卡），D 阶段希望高吞吐（大显存装更多 KV Cache、大 Batch 凑齐矩阵乘效率）。传统混部架构（Prefill-Decode Interference）迫使两者共享同一套 TP/PP/EP 并行配置和同构硬件，最终谁都跑不到最优 Goodput（有效吞吐）。</li>
+</ol>
+<p>Prefill 可以在一次调用中处理许多新 token，较大的矩阵计算往往能更充分地复用权重。在 decode 阶段，每个请求每步通常只处理一个新 token，需要反复读取权重与上下文状态。两者混合执行时，较长的 prefill 可能推迟已有请求的下一个输出；过度优先 decode 又会延长新请求的等待。</p>
+<hr />
+<h2 id="pd-prefill-decode-disaggregation">一、PD 分离架构（Prefill-Decode Disaggregation）</h2>
+<p><mark>PD 分离的核心思想非常直观：</mark><strong><mark>在物理节点层面将计算密集型的 P 实例与访存密集型的 D 实例彻底隔离，实现独立部署、独立扩缩容与独立并行优化。</mark></strong></p>
+<pre><code class="language-python">                                  [ 全局路由与调度器 ]
+                                           │
+                                           ▼
+        ┌───────────────────────────────────────────────────────────────────┐
+        │  P 节点池 (Compute-Bound)                 D 节点池 (Memory-Bound)  │
+        │  ┌───────────────────┐   KV 传输引擎     ┌───────────────────┐    │
+        │  │  Prefill Instance │ ───────────────▶ │  Decode Instance  │    │
+        │  │ (高算力 / 优 TTFT) │  RDMA / NVLink   │ (大显存 / 优 TPOT) │    │
+        │  └───────────────────┘  零拷贝毫秒级推送  └───────────────────┘    │
+        └───────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="pd">PD 分离怎么实现？</h3>
+<p>PD 分离把两个阶段放入不同的服务池，使它们拥有独立的队列、批处理和资源配比。具体工作流程如下：</p>
+<ol>
+<li><strong>Prefill 节点接收请求</strong>：专门负责计算用户 Prompt，生成第一个 token，并计算出完整的初始 <strong>KV Cache</strong>。</li>
+<li><strong>传输 KV Cache</strong>：Prefill 节点通过高速网络（如 RDMA / InfiniBand / PCIe）将生成的 KV Cache 和请求状态发送给 <strong>Decode 节点</strong>。</li>
+<li><strong>Decode 节点接力生成</strong>：Decode 节点拿到 KV Cache 后，专注进行自回归的逐字生成，直到输出结束，返回给用户。</li>
+</ol>
+<h3 id="_2">架构核心收益</h3>
+<ul>
+<li><strong>彻底消除阶段干扰</strong>：P 节点的突发长文本计算再也不会拖慢 D 节点的吐字速度，TTFT 与 TPOT 实现双指标解耦，SLA 保障能力大幅提升。</li>
+<li><strong>独立的扩缩容与并行策略</strong>：业务场景中“长输入短输出（如 RAG、文档总结）”与“短输入长输出（如代码生成、推理模型 CoT）”的算力消耗比例完全不同。PD 分离允许根据实时负载动态调整 <strong>P:D 节点配比</strong>；同时，P 实例可采用较小的 TP 追求低延迟，D 实例可采用更大的 EP（专家并行）与大 Batch 追求高吞吐。</li>
+<li><strong>异构硬件降本增效</strong>：P 节点可以选用高算力旗舰卡（如 H100/H200/B200），而 D 节点可以选用大显存、高带宽但性价比更高的硬件（如 H20 或显存扩展型节点），显著降低每百万 Token 的推理成本。</li>
+</ul>
+<h3 id="kv">核心挑战与破局：毫秒级 KV 传输引擎</h3>
+<p>PD 分离引入了一个新的系统开销：<strong>P 节点算完的 KV Cache 必须快速传输到 D 节点</strong>。对于 400B+ 模型和 32K/128K 长上下文，单个请求的 KV Cache 体积可达数 GB，如果走传统的 TCP/IP 协议栈并经过 CPU 内存中转，传输延迟会彻底抵消分离带来的收益。</p>
+<p>:::info
+<mark>PD 分离最大的瓶颈在于 </mark><strong><mark>KV Cache 跨节点传输的网络开销</mark></strong><mark>。</mark></p>
+<p>:::</p>
+<p>因此，现代 PD 分离架构高度依赖高性能 <strong>KV 传输引擎</strong>（代表技术如 <strong>Mooncake (Kimi)</strong>、<strong>NVIDIA NIXL、vLLM/SGLang PD 分离</strong>）：</p>
+<ul>
+<li><strong>底层互联协议</strong>：直接基于 <strong>RDMA（InfiniBand / RoCEv2）</strong>、<strong>GPUDirect RDMA</strong> 以及机内/超节点内的 <strong>NVLink</strong> 进行通信。</li>
+<li><strong>零拷贝点对点（Zero-Copy P2P）传输</strong>：绕过操作系统内核与 CPU 内存拷贝，直接将 P 节点显存（HBM）中的 KV Block 写入 D 节点预分配好的显存块中，实现<strong>毫秒级</strong>跨机推送。</li>
+<li><strong>逐层流水线掩盖（Layer-wise Streaming）</strong>：不必等 P 节点把所有层全部算完再发，而是每算完一层 Transformer 的 KV Cache，就通过异步通信流立即推送给 D 节点，将网络传输时间与后续层的计算时间重叠（Overlap）。</li>
+<li><strong>多级 KV 缓存池化</strong>：结合集群闲置的 CPU DRAM 与 NVMe SSD 构建分布式 KV Cache 池（如 Mooncake 的 KVCache-Centric 架构），实现跨节点的 Prefix Caching 复用，直接跳过重复前缀的 P 阶段计算。</li>
+</ul>
+<h3 id="_3">主流框架的实践对比</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>代表框架</strong></th>
+<th><strong>核心技术特色</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DistServe</strong></td>
+<td>PD 分离的奠基性工作；提出以 Goodput 为核心的优化目标，支持 P/D 独立搜索最优并行策略与资源配比。</td>
+</tr>
+<tr>
+<td><strong>Mooncake</strong></td>
+<td>提出 <strong>KVCache-Centric</strong> 架构；自研 <strong>Mooncake Transfer Engine</strong>，将集群闲置 DRAM/SSD 池化为全局 KV 缓存，支持高并发长文本场景下的早期过载拒绝（Early Rejection）。</td>
+</tr>
+<tr>
+<td><strong>NVIDIA Dynamo</strong></td>
+<td>面向大规模分布式推理的开源编排框架；深度集成 <strong>NIXL</strong>（NVIDIA Inference Xfer Library）传输库、KV 感知路由（KV-Aware Routing）以及动态 GPU 资源调度器。</td>
+</tr>
+<tr>
+<td><strong>vLLM / SGLang</strong></td>
+<td>两大主流推理引擎均已原生支持 PD 分离（如 SGLang 深度整合 Mooncake Transfer Engine，vLLM 提供标准化的 <code>KVConnector</code><br/> 接口对接 NIXL / Mooncake），成为开源落地的事实标准。</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="af-attention-ffn-disaggregation">二、AF 分离架构（Attention-FFN Disaggregation）</h2>
+<p>PD 分离解决了“时间维度（不同推理阶段）”的资源冲突，但在 <strong>400B+ 乃至万亿级稀疏 MoE 模型</strong>上，即便只看 D 阶段（解码阶段）内部，<strong>单层 Transformer 的两个核心模块之间依然存在剧烈的算存撕裂</strong>。这就催生了更前沿的 <strong>AF 分离架构</strong>。</p>
+<h3 id="1-pd-moe">1. 为什么 PD 分离还不够？MoE 时代的层内算存矛盾</h3>
+<p>在一个典型的 MoE Transformer 层中，包含 <strong>Attention 模块</strong>与 <strong>FFN（稀疏专家）模块</strong>：</p>
+<ul>
+<li><strong>Attention 层（极度显存敏感）</strong>：在 D 阶段，Attention 需要遍历每个请求的历史 KV Cache。随着 Batch Size 和上下文长度增加，KV Cache 显存占用线性暴涨，而计算量却很小（访存密集型）。</li>
+<li><strong>FFN / MoE 专家层（极度算力与 Batch 敏感）</strong>：MoE 模型通常包含数十甚至数百个专家，每个 Token 只激活其中极少数（如 Top-2 或 Top-8）。为了把每个专家的矩阵乘法（Grouped GEMM）算力打满、避免退化成访存受限的向量乘，<strong>FFN 层迫切需要极高的全局 Batch Size</strong>，让每个专家都能分到足够多的 Token。</li>
+</ul>
+<p><strong>核心矛盾就此产生</strong>：如果把 Attention 和 FFN 放在同一组 GPU 上，为了喂饱 MoE 专家，必须把 Batch Size 调得极大；但极大的 Batch Size 会瞬间撑爆 Attention 层的 KV Cache 显存。为了不 OOM，系统只能被迫调小 Batch Size，导致昂贵的 GPU 在执行 FFN 时大量算力闲置。</p>
+<h3 id="2-af">2. AF 分离的核心架构与执行流</h3>
+<p>在空间/算子维度上实施 AF 分离（两组独立的硬件集群），<mark>将庞大的 KV Cache 存储卸载到高性价比的 A 节点池，同时把稀疏专家的矩阵运算高度聚合到高算力的 F 节点池中。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1795175876147-39138e10-66e3-422e-9803-a9deeecf65da.png" /></p>
+<ul>
+<li><strong>算力与显存的精准匹配</strong>：可以将多个 A 节点（承载海量并发请求与庞大的 KV Cache）产生的激活值，汇聚发送给一组高算力 F 节点。这样，A 节点无需为庞大的专家权重和算力买单，F 节点则能始终运行在极高 Batch Size 的算力甜点区（Compute-bound）。</li>
+<li><strong>极致的异构部署潜力</strong>：A 节点完全可以使用显存大、内存带宽高但 FP8/BF16 峰值算力一般的低成本加速卡；F 节点则集中部署顶级高算力卡（如 B200/H100），实现集群 TCO（总拥有成本）的最优解。</li>
+</ul>
+<h3 id="3-af">3. AF 分离的工程难点：高频通信与流水线掩盖</h3>
+<p>相比 PD 分离“每个请求仅传输一次大体积 KV Cache”，AF 分离的通信模式发生了质变：<strong>每一层 Transformer 都要经历一次 A → F 和一次 F → A 的跨节点通信</strong>。</p>
+<ul>
+<li><strong>通信数据量小，但极其敏感于延迟</strong>：传递的是当前步的激活值（Hidden States），单次数据量远小于 KV Cache，但由于一个大模型有 60~100+ 层，每生成一个 Token 就要往返上百次，任何微小的网络抖动都会被放大上百倍。</li>
+<li><strong>破局关键：Micro-batch 乒乓流水线（Ping-Pong Pipelining）</strong>：将全局请求切分为多个微批次（如 Micro-batch 1 和 Micro-batch 2）。当 F 节点正在计算 Batch 1 的专家网络时，网络正在传输 Batch 2 的激活值，同时 A 节点正在计算 Batch 3 的注意力——通过多流异步并发，把跨节点的通信延迟彻底隐藏在计算耗时背后。此外，依托超节点（如 NVLink 域内全互联或超低延迟 RoCE/IB 网络）也是 AF 分离走向生产落地的关键前提。</li>
+</ul>
+<h2 id="_4">演进趋势：从单一分离走向“混合分离 + 超节点池化”</h2>
+<p>PD 分离与 AF 分离并非互斥关系，而是可以正交叠加的架构积木。在超大规模万亿 MoE 集群中，一种极具潜力的终极形态正在浮现：<strong><mark>外层采用 PD 分离</mark></strong>，让高计算密度的 P 节点独立消化长 Prompt 并通过 NIXL/Mooncake 推送 KV Cache；<strong><mark>在 D 节点池内部进一步实施 AF 分离</mark></strong>，将庞大的 KV Cache 存储卸载到高性价比的 A 节点池，同时把稀疏专家的矩阵运算高度聚合到高算力的 F 节点池中。随着机柜级超节点（如 NVL72 及各类高速全互联集群）将跨卡通信带宽推向 TB/s 级别，物理节点的边界正被彻底打破，大模型推理系统也正从“单机算子优化”迈入“集群级数据流与异构资源池化”的新阶段。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1795176087464-45118d9f-db05-4aa9-aa4a-9fc2154419fc.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="9ijf6tUgkCi_wB8c.html">推理优化の请求调度</a></span><span><a href="jAr34Sw0l-Kr1P_-.html">下一篇：3-分布式训练系统</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

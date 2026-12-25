@@ -1,0 +1,1307 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>LangChain · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">LangChain</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-04-14<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h2 id="reference">Reference</h2>
+<p>reference 写在前面，推荐大家感兴趣的自己去看：</p>
+<ul>
+<li><a href="https://python.langchain.com/docs/get_started/introduction">langchain-docs</a> 和 <a href="https://github.com/langchain-ai/langchain">langchain-Github</a>（langchain 的 docs 其实很多东西没写 中文翻译版：<a href="https://liaokong.gitbook.io/llm-kai-fa-jiao-cheng/">点这</a>）</li>
+<li><a href="https://learn.deeplearning.ai/langchain/lesson/1/introduction">deeplearning-langchain</a>（一些 langchain 使用介绍，B 站有「宝玉 xp」翻译的版本：<a href="https://space.bilibili.com/589397373/channel/collectiondetail?sid=1445896">点这</a>）</li>
+<li><a href="https://deepwisdom.feishu.cn/wiki/wikcnhYysy7aaewetJ2sUlZMbeh">metaGPT团队 对 langchain 的精读</a>（他们对 langchain 的框架和代码做了些解读和批判）</li>
+<li><a href="https://arxiv.org/pdf/2210.03629.pdf">ReAct 论文</a>（langchain 中的 agent 应该就是来源这篇论文）</li>
+<li>文档地址：<a href="https://python.langchain.com/en/latest/">https://python.langchain.com/en/latest/</a></li>
+<li>一篇 LangChain 的学习笔记《<a href="https://shelled-fold-618.notion.site/LangChain-254420c6b0cd46299f49e2ab7c787bfd">从 LangChain 中学到了什么</a>》</li>
+</ul>
+<h2 id="_1">介绍</h2>
+<p>现有大模型的一些切实痛点：</p>
+<ol>
+<li><mark>数据滞后</mark>，现在训练的数据是到 2021 年 9 月。</li>
+<li><mark>token 数量限制</mark>，如果让它对一个 300 页的 pdf 进行总结，直接使用则无能为力。</li>
+<li><mark>不能进行联网</mark>，获取不到最新的内容。</li>
+<li><mark>不能与其他数据源链接</mark>。</li>
+</ol>
+<p><u>Langchain 作为一个大语言模型应用开发框架</u>，可以将 LLM 模型、向量数据库、交互层 Prompt、外部知识、外部工具整合到一起，进而可以自由构建 LLM 应用。</p>
+<ul>
+<li>LangChain 的 <a href="https://github.com/langchain-ai/langchain">GitHub</a> 社区非常活跃，你可以在这里找到大量的教程和最佳实践</li>
+<li>LangChain 也提供了详尽的 <a href="https://python.langchain.com/docs/get_started">API 文档</a>，这是你在遇到问题时的重要参考。</li>
+</ul>
+<h2 id="_2">安装</h2>
+<pre><code class="language-powershell"># 最小化依赖
+pip install langchain
+
+# 支持主流大语言模型
+pip install langchain[llms]
+
+# 支持所有能力，注意，占用很大磁盘空间且较为缓慢
+pip install langchain[all]
+</code></pre>
+<h2 id="_3">各模块详解</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1692543175187-1fa0430f-d29c-49da-9391-fa93dc8417e9.png" /></p>
+<p>接下来我们看一下LangChain中的一些模块：</p>
+<p>如上图，LangChain 包含六部分组成，分别为：Models、Prompts、Indexes、Memory、Chains、Agents。</p>
+<ul>
+<li>Models 模块提供了 LLM 的调用接口；</li>
+<li>Prompts 允许你可以根据用户输入动态地更改提示。</li>
+<li>Indexes 模块对文档进行结构化，以便 LLM 能够更好的与之交互。该组件主要包括：Document Loaders（文档加载器）、Text Splitters（文本拆分器）、VectorStores（向量存储器）以及 Retrievers（检索器）。</li>
+<li>Memory 模块提供了几种方法来控制上下文传递给LLM的长度，以解决长度限制问题：ConversationBufferWindowMemory (回传最后N轮对话)、ConversationTokenBufferMemory (自动截断对话到最大 token 数)、ConversationSummaryBufferMemory (总结对话到最大 token 数)</li>
+<li>Chain 模块实现了串联链、串并联链和路由链等链接调用方式，以灵活处理用户输入</li>
+<li>Agent 模块实现了 ReAct 论文中的思想，让 LLM 自己选择下一步行动；但目前需要限制LLM的思考次数，避免循环造成费用问题</li>
+</ul>
+<h3 id="1models">1、Models</h3>
+<p>LangChain 为许多不同的 LLM 提供了通用接口，可以直接通过 API 工作，但也可以运行本地模型。</p>
+<ul>
+<li><strong>LLMs</strong>：将文本字符串作为输入，并返回文本字符串作为输出，LangChain 继承了非常多的大语言模型；</li>
+<li><strong>Chat Models：</strong>Chat 模型的接口是基于消息而不是原始文本，目前支持的消息类型有 AIMessage、HumanMessage、SystemMessage 和 ChatMessage</li>
+<li><strong>Text Embedding Models：</strong>这个更多的是用于文档、文本或者大量数据的总结、问答场景，一般是和向量库一起使用，实现向量匹配。其实就是把文本等内容转成多维数组，可以后续进行相似性的计算和检索。他相比 fine-tuning 最大的优势就是，不用进行训练，并且可以实时添加新的内容，而不用加一次新的内容就训练一次，并且各方面成本要比 fine-tuning 低很多。</li>
+</ul>
+<h4 id="llms">LLMs</h4>
+<p>LLMs 是 LangChain 的基础组成部分。它本质上是一个大型语言模型的包装器，可以通过该接口与各种大模型进行交互。LLMs 类的功能如下：</p>
+<ul>
+<li>支持多种模型接口，如 <a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/openai.html">OpenAI</a>、<a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/huggingface_hub.html">Hugging Face Hub</a>、<a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/anthropic_example.html">Anthropic</a>、<a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/azure_openai_example.html">Azure OpenAI</a>、<a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/gpt4all.html">GPT4All</a>、<a href="https://python.langchain.com/en/latest/modules/models/llms/integrations/llamacpp.html">Llama-cpp</a>...</li>
+<li>Fake LLM，用于测试</li>
+<li>缓存的支持，比如 in-mem（内存）、SQLite、Redis、SQL</li>
+<li>用量记录</li>
+<li>支持流模式（就是一个字一个字的返回，类似打字效果）</li>
+</ul>
+<details class="lake-collapse"><summary id="u649a5278"><span class="ne-text">langchain.llms 使用示例</span></summary><pre data-language="python" id="DcWr3" class="ne-codeblock language-python"><code>import os
+os.environ[&quot;OPENAI_API_KEY&quot;] = '你的Open API Key'
+from langchain.llms import OpenAI
+llm = OpenAI(model_name=&quot;text-davinci-003&quot;, n=2, best_of=2)
+llm(&quot;Tell me a joke&quot;)
+
+llm_result = llm.generate(\["Tell me a joke", "Tell me a poem"])
+llm_result.llm_output   # 返回 tokens 使用量</code></pre></details>
+
+<p>在使用 OpenAI 的文本生成模型时，你可以通过一些参数来控制输出的内容和样式。这里我总结为了一些常见的参数。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706270197685-9115e622-3890-4a3f-a7dc-acbb42ceffaa.png" /></p>
+<details class="lake-collapse"><summary id="u4cf70b23"><span class="ne-text" style="color: var(--pst-color-muted)">How to cache LLM calls</span></summary><pre data-language="python" id="vkq28" class="ne-codeblock language-python"><code>from langchain.llms import OpenAI
+import langchain
+from langchain.cache import InMemoryCache,SQLiteCache,RedisCache
+
+langchain.llm_cache = InMemoryCache()
+llm = OpenAI(model_name="text-davinci-002", n=2, best_of=2)
+llm("Tell me a joke")   # time: 1.1 s
+llm("Tell me a joke")   # time: 175 µs
+
+from redis import Redis
+from langchain.cache import RedisCache
+langchain.llm_cache = RedisCache(redis\_=Redis())
+llm("Tell me a joke")   # time: 825 ms
+llm("Tell me a joke")   # time: 2.67 ms
+
+# 基于语义相似性缓存结果
+
+import gptcache
+from gptcache.processor.pre import get_prompt
+from gptcache.manager.factory import get_data_manager
+from langchain.cache import GPTCache
+from gptcache.manager import get_data_manager, CacheBase, VectorBase
+from gptcache import Cache
+from gptcache.embedding import Onnx
+from gptcache.similarity_evaluation.distance import SearchDistanceEvaluation
+
+# Avoid multiple caches using the same file, causing different llm model caches to affect each other
+
+i = 0
+file_prefix = "data_map"
+llm_cache = Cache()
+
+def init_gptcache_map(cache_obj: gptcache.Cache):
+global i
+cache_path = f'{file_prefix}\_{i}.txt'
+onnx = Onnx()
+cache_base = CacheBase('sqlite')
+vector_base = VectorBase('faiss', dimension=onnx.dimension)
+data_manager = get_data_manager(cache_base, vector_base, max_size=10, clean_size=2)
+cache_obj.init(
+pre_embedding_func=get_prompt,
+embedding_func=onnx.to_embeddings,
+data_manager=data_manager,
+similarity_evaluation=SearchDistanceEvaluation(),
+)
+i += 1
+
+langchain.llm_cache = GPTCache(init_gptcache_map)
+llm("Tell me a joke")   # time: 2.49 s
+llm("Tell me a joke")   # time: 136 ms
+
+# This is not an exact match, but semantically within distance so it hits!
+
+llm("Tell me joke")     # time: 135 ms</code></pre></details>
+
+<details class="lake-collapse"><summary id="u56bebd99"><span class="ne-text" style="color: rgb(50, 50, 50)">在磁盘上写入和读取 LLM 配置</span></summary><pre data-language="python" id="STiq6" class="ne-codeblock language-python"><code>llm.save(&quot;llm.json&quot;)
+llm = load_llm(&quot;llm.json&quot;)
+
+# {
+
+# "model_name": "text-davinci-003",
+
+# "temperature": 0.7,
+
+# "max_tokens": 256,
+
+# "top_p": 1.0,
+
+# "frequency_penalty": 0.0,
+
+# "presence_penalty": 0.0,
+
+# "n": 1,
+
+# "best_of": 1,
+
+# "request_timeout": null,
+
+# "\_type": "openai"
+
+# }</code></pre></details>
+
+<details class="lake-collapse"><summary id="ubaba97df"><span class="ne-text">如何流式传输 LLM 和聊天模型响应</span></summary><pre data-language="python" id="COmI2" class="ne-codeblock language-python"><code>from langchain.llms import OpenAI, Anthropic
+from langchain.chat_models import ChatOpenAI
+from langchain.callbacks.base import CallbackManager
+from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
+from langchain.schema import HumanMessage
+
+llm = OpenAI(streaming=True, callback_manager=CallbackManager(\[StreamingStdOutCallbackHandler()]), verbose=True, temperature=0)
+resp = llm("请给我解释 Langchain 是什么")
+
+chat = ChatOpenAI(streaming=True, callback_manager=CallbackManager(\[StreamingStdOutCallbackHandler()]), verbose=True, temperature=0)
+resp = chat(\[HumanMessage(content="请给我解释 Langchain 是什么")])
+
+# Anthropic的claude模型
+
+llm = Anthropic(streaming=True, callback_manager=CallbackManager(\[StreamingStdOutCallbackHandler()]), verbose=True, temperature=0)
+llm("Write me a song about sparkling water.")</code></pre></details>
+<p><strong>注意：LangChain自定义模型的流式输出（暂不支持）</strong></p>
+<p><a href="https://www.yangyanxing.com/article/use-langchain-custom-stream.html">https://www.yangyanxing.com/article/use-langchain-custom-stream.html</a></p>
+<h4 id="chat-models">Chat Models</h4>
+<details class="lake-collapse"><summary id="ube9cbe78"><span class="ne-text">langchain.chat_models 使用示例</span></summary><pre data-language="python" id="GOjMY" class="ne-codeblock language-python"><code>import os
+os.environ[&quot;OPENAI_API_KEY&quot;] = '你的Open API Key'
+from langchain.chat_models import ChatOpenAI
+from langchain import PromptTemplate, LLMChain
+from langchain.prompts.chat import (
+    ChatPromptTemplate,
+    SystemMessagePromptTemplate,
+    AIMessagePromptTemplate,
+    HumanMessagePromptTemplate,
+)
+from langchain.schema import (
+    AIMessage,
+    HumanMessage,
+    SystemMessage
+)
+
+chat = ChatOpenAI(
+model="gpt-4",
+temperature=0.8,
+max_tokens=60
+)
+messages = \[
+SystemMessage(content="你是一个很棒的智能助手"),
+HumanMessage(content="请给我的花店起个名")
+]
+response = chat(messages)
+print(response)
+
+# 支持多条消息作为输入
+
+batch_messages = \[
+\[
+SystemMessage(content="You are a helpful assistant that translates English to French."),
+HumanMessage(content="Translate this sentence from English to French. I love programming.")
+],
+\[
+SystemMessage(content="You are a helpful assistant that translates English to French."),
+HumanMessage(content="Translate this sentence from English to French. I love artificial intelligence.")
+],
+]
+result = chat.generate(batch_messages)
+print(result)
+print(result.llm_output)</code></pre></details>
+
+<details class="lake-collapse"><summary id="uff19a5bd"><span class="ne-text">LLM Chain 使用示例</span></summary><pre data-language="python" id="GNeit" class="ne-codeblock language-python"><code>from langchain.chat_models import ChatOpenAI
+from langchain import PromptTemplate, LLMChain
+from langchain.prompts.chat import (
+    ChatPromptTemplate,
+    SystemMessagePromptTemplate,
+    AIMessagePromptTemplate,
+    HumanMessagePromptTemplate,
+)
+from langchain.schema import (
+    AIMessage,
+    HumanMessage,
+    SystemMessage
+)
+
+llm = ChatOpenAI(temperature=0)
+template = """
+Please use the following context to answer questions.
+Context: {context}
+------------------
+
+Question: {question}
+Answer: Let's think step by step."""
+
+system_message_prompt = SystemMessagePromptTemplate.from_template(template)
+example_human = HumanMessagePromptTemplate.from_template("Hi")
+example_ai = AIMessagePromptTemplate.from_template("Argh me mateys")
+human_message_prompt = HumanMessagePromptTemplate.from_template("{text}")
+
+chat_prompt = ChatPromptTemplate.from_messages(\[system_message_prompt, example_human, example_ai, human_message_prompt])
+chat_prompt.format_prompt(context=context, question="")
+chain = LLMChain(llm=llm, prompt=chat_prompt)
+chain.run()</code></pre></details>
+
+<details class="lake-collapse"><summary id="u6f4c356f"><span class="ne-text">如何流式传输</span></summary><pre data-language="python" id="VaC3r" class="ne-codeblock language-python"><code>from langchain.chat_models import ChatOpenAI
+from langchain.schema import HumanMessage
+from langchain.callbacks.base import CallbackManager
+from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
+
+chat = ChatOpenAI(streaming=True, callback_manager=CallbackManager(\[StreamingStdOutCallbackHandler()]), verbose=True, temperature=0)
+resp = chat(\[HumanMessage(content="请给我解释 Langchain 是什么")])</code></pre></details>
+
+<h4 id="huggingface-models">HuggingFace Models</h4>
+<p>使用 HuggingFace 模型之前，需要先设置环境变量</p>
+<pre><code class="language-python">import os
+os.environ['HUGGINGFACEHUB_API_TOKEN']=''
+</code></pre>
+<p>第一种：使用在线的 HuggingFace 模型</p>
+<pre><code class="language-python">from langchain import PromptTemplate, HuggingFaceHub, LLMChain
+
+template = &quot;&quot;&quot;Question: {question}
+Answer: Let's think step by step.&quot;&quot;&quot;
+
+prompt = PromptTemplate(template=template, input_variables=[&quot;question&quot;])
+llm = HuggingFaceHub(repo_id=&quot;google/flan-t5-xl&quot;, model_kwargs={&quot;temperature&quot;:0, &quot;max_length&quot;:64})
+llm_chain = LLMChain(prompt=prompt, llm=llm)
+
+question = &quot;What NFL team won the Super Bowl in the year Justin Beiber was born?&quot;
+print(llm_chain.run(question))
+</code></pre>
+<p>第二种：将 HuggingFace 模型直接拉到本地使用</p>
+<pre><code class="language-python">from langchain.llms import HuggingFacePipeline
+from transformers import AutoTokenizer, AutoModelForCausalLM, pipeline, AutoModelForSeq2SeqLM
+
+model_id = 'google/flan-t5-large'
+tokenizer = AutoTokenizer.from_pretrained(model_id)
+model = AutoModelForSeq2SeqLM.from_pretrained(model_id, load_in_8bit=True)
+
+pipe = pipeline(
+    &quot;text2text-generation&quot;,
+    model=model, 
+    tokenizer=tokenizer, 
+    max_length=100
+)
+
+local_llm = HuggingFacePipeline(pipeline=pipe)
+print(local_llm('What is the capital of France? '))
+
+
+llm_chain = LLMChain(prompt=prompt,  llm=local_llm)
+question = &quot;What is the capital of England?&quot;
+print(llm_chain.run(question))
+</code></pre>
+<p>第三种：自定义 CustomLLM，比如<mark>Qwen-1_8B-Chat-Int4 </mark>模型</p>
+<pre><code class="language-python">from typing import Any, List, Mapping, Optional
+
+from langchain_core.callbacks.manager import CallbackManagerForLLMRun
+from langchain_core.language_models.llms import LLM
+
+
+# 编写自定义LLM包装器
+class CustomLLM(LLM):
+    n: int
+    tokenizer : AutoTokenizer = None
+    model: AutoModelForCausalLM = None
+
+    def __init__(self, model_path :str):
+        # model_path: Qwen 模型路径
+        # 从本地初始化模型
+        super().__init__()
+        print(&quot;正在从本地加载模型...&quot;)
+        self.tokenizer = AutoTokenizer.from_pretrained(model_dir, trust_remote_code=True)
+        self.model = AutoModelForCausalLM.from_pretrained(
+            model_dir,
+            device_map=&quot;auto&quot;, 
+            trust_remote_code=True,
+            # bf16=True,  # 打开bf16精度，A100、H100、RTX3060、RTX3070等显卡建议启用以节省显存
+            # fp16=True,  # 打开fp16精度，V100、P100、T4等显卡建议启用以节省显存
+            # use_cache_quantization=True,
+            # use_cache_kernel=True,
+            # use_flash_attn=True
+        ).eval()
+        # 可指定不同的生成长度、top_p等相关超参
+        self.model.generation_config = GenerationConfig.from_pretrained(model_dir, trust_remote_code=True)
+
+        print(&quot;完成本地模型的加载&quot;)
+
+    @property
+    def _llm_type(self) -&gt; str:
+        return &quot;customLLM&quot;
+
+    def _call(
+        self,
+        prompt: str,
+        stop: Optional[List[str]] = None,
+        run_manager: Optional[CallbackManagerForLLMRun] = None,
+        **kwargs: Any,
+    ) -&gt; str:
+        # 可以调用搭建好的LLM API服务
+        # 也可以通过AutoModelForCausalLM实例化
+        response, history = self.model.chat(self.tokenizer, prompt , history=[])
+        return response
+
+    @property
+    def _identifying_params(self) -&gt; Mapping[str, Any]:
+        &quot;&quot;&quot;Get the identifying parameters.&quot;&quot;&quot;
+        return {&quot;n&quot;: self.n}
+
+llm = CustomLLM()
+</code></pre>
+<h4 id="text-embedding-models">Text Embedding Models</h4>
+<p>Embedding 类能够帮助我们实现基于知识库的问答和semantic search，相比 fine-tuning 最大的优势就是，不用进行训练，并且可以实时添加新的内容，而不用加一次新的内容就训练一次，并且各方面成本要比 fine-tuning 低很多。</p>
+<p>LangChain 中的基础 Embedding 类是设计用于与嵌入交互的类，它提供了两个方法：<mark>embed_documents</mark>和<mark>embed_query</mark>。最大的区别在于这两种方法具有不同的接口：一种处理多个文档，而另一种处理单个文档。</p>
+<p>文本嵌入模型集成了如下的源：</p>
+<ul>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/azureopenai.html">AzureOpenAI</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/cohere.html">Cohere</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/fake.html">Fake Embeddings</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/huggingfacehub.html">Hugging Face Hub</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/instruct_embeddings.html">InstructEmbeddings</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/llamacpp.html">Llama-cpp</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/openai.html">OpenAI</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/sagemaker-endpoint.html">SageMaker Endpoint Embeddings</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/self-hosted.html">Self Hosted Embeddings</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/sentence_transformers.html">Sentence Transformers Embeddings</a></li>
+<li><a href="https://www.langchain.com.cn/modules/models/text_embedding/examples/tensorflowhub.html">TensorflowHub</a></li>
+</ul>
+<pre><code class="language-python">from langchain.embeddings.huggingface import HuggingFaceEmbeddings
+from langchain.embeddings.huggingface import SentenceTransformerEmbeddings
+
+embeddings = HuggingFaceEmbeddings(model_name='moka-ai/m3e-small')
+embeddings = HuggingFaceEmbeddings(model_name=&quot;all-MiniLM-L6-v2&quot;)
+# Equivalent to SentenceTransformerEmbeddings(model_name=&quot;all-MiniLM-L6-v2&quot;)
+
+text = &quot;This is a test document.&quot; 
+query_result = embeddings.embed_query(text) 
+doc_result = embeddings.embed_documents([text])
+</code></pre>
+<pre><code class="language-python">from langchain_community.embeddings import HuggingFaceBgeEmbeddings
+# 加载开源词向量模型
+bge_embeddings = HuggingFaceBgeEmbeddings(
+    model_name=&quot;BAAI/bge-large-zh-v1.5&quot;, 
+    model_kwargs={&quot;device&quot;: &quot;cuda&quot;}, 
+    encode_kwargs={&quot;normalize_embeddings&quot;: True}
+)
+</code></pre>
+<pre><code class="language-python">import os
+os.environ[&quot;http_proxy&quot;] = &quot;http://127.0.0.1:7890&quot;
+os.environ[&quot;https_proxy&quot;] = &quot;http://127.0.0.1:7890&quot;
+os.environ[&quot;HUGGINGFACEHUB_API_TOKEN&quot;] = os.getenv(&quot;HUGGINGFACEHUB_API_TOKEN&quot;)
+
+&quot;&quot;&quot;
+LangChain 也支持 HuggingFace 开源社区中的其它模型。
+需要选择 Text-Generation、Text-Text Generation 和 Question-Answer 这一类的文本生成式模型。
+&quot;&quot;&quot;
+
+from langchain import HuggingFaceHub
+llm = HuggingFaceHub(model_id=&quot;bigscience/bloom-1b7&quot;)
+
+resp = llm.predict(&quot;请给我的花店起个名&quot;)
+print(resp)
+</code></pre>
+<pre><code class="language-python">from langchain_community.embeddings.dashscope import DashScopeEmbeddings
+# 阿里云灵积（DashScope）API服务
+embeddings = DashScopeEmbeddings(
+    model=&quot;text-embedding-v1&quot;,
+)
+</code></pre>
+<pre><code class="language-python">from langchain_community.embeddings.modelscope_hub import ModelScopeEmbeddings
+model_id = &quot;damo/nlp_corom_sentence-embedding_english-base&quot;
+embeddings = ModelScopeEmbeddings(model_id=model_id)
+</code></pre>
+<pre><code class="language-python">!pip install llama-cpp-python
+from langchain.embeddings import LlamaCppEmbeddings
+llama = LlamaCppEmbeddings(model_path=&quot;/path/to/model/ggml-model-q4_0.bin&quot;)
+text = &quot;This is a test document.&quot;
+query_result = llama.embed_query(text)
+doc_result = llama.embed_documents([text])
+</code></pre>
+<pre><code class="language-python">from langchain.embeddings import OpenAIEmbeddings
+embeddings = OpenAIEmbeddings()
+text = &quot;This is a test document.&quot;
+query_result = embeddings.embed_query(text)
+doc_result = embeddings.embed_documents([text])
+</code></pre>
+<h3 id="2prompts">2、Prompts</h3>
+<h4 id="prompt-templates">Prompt Templates</h4>
+<p>“提示”是指模型的输入。LangChain 提供了 PromptTemplates，允许你可以根据用户输入动态地更改提示。当用户需要输入多个类似的 prompt 时，生成一个 prompt 模板是一个很好的解决方案，可以节省用户的时间和精力。</p>
+<p>下面是一个示例，将 LLM 作为一个给新开商店命名的顾问，用户只需告诉 LLM 商店的主要特点，它将返回 10 个新开商店的名字。</p>
+<pre><code class="language-python">from langchain.llms import OpenAI
+
+# 定义生成商店的方法
+def generate_store_names(store_features):
+    prompt_template = &quot;我正在开一家新的商店，它的主要特点是{}。请帮我想出10个商店的名字。&quot;
+    prompt = prompt_template.format(store_features)
+
+    llm = OpenAI()
+    response = llm.generate(prompt, max_tokens=10, temperature=0.8)
+
+    store_names = [gen[0].text.strip() for gen in response.generations]
+    return store_names
+
+store_features = &quot;时尚、创意、独特&quot;
+
+store_names = generate_store_names(store_features)
+print(store_names)
+</code></pre>
+<p>这样，用户只需告诉 LLM 商店的主要特点，就可以获得 10 个新开商店的名字，而无需重复输入类似的 prompt 内容。另外LangChainHub包含了许多可以通过 LangChain 直接加载的 Prompt Templates。顺便我们也可以通过学习他们的 Prompt 设计来给我们以启发。</p>
+<h4 id="few-shot-example">Few-shot example</h4>
+<p>Few-shot examples 是一组可用于帮助语言模型生成更好响应的示例。</p>
+<p>要生成具有 few-shot examples 的 prompt，可以使用 FewShotPromptTemplate。该类接受一个 PromptTemplate 和一组 few-shot examples。然后，它使用这些 few-shot examples 格式化 prompt 模板。</p>
+<h3 id="3indexes">3、Indexes</h3>
+<p>索引是指对文档进行结构化的方法，以便 LLM 能够更好的与之交互。该组件主要包括：Document Loaders（文档加载器）、Text Splitters（文本拆分器）、VectorStores（向量存储器）以及 Retrievers（检索器）。</p>
+<h4 id="document-loaders">Document Loaders</h4>
+<p>指定源进行加载数据的。将特定格式的数据，转换为文本。如 <u>CSV、File Directory、HTML、JSON、Markdown、PDF、PowerPoint、Notebook</u>。另外使用相关接口处理本地知识，或者在线知识。如 <a href="https://python.langchain.com/en/latest/modules/indexes/document_loaders/examples/evernote.html">EverNote</a>、Alibaba Cloud MaxCompute、wikipedia、BiliBili、GitHub、GitBook 等等。</p>
+<p>更多的加载器可以看看<a href="https://python.langchain.com/en/latest/modules/indexes/document_loaders.html">链接</a>。</p>
+<h4 id="text-spltters">Text Spltters</h4>
+<p>由于模型对输入的字符长度有限制，我们在碰到很长的文本时，需要把文本分割成多个小的文本片段。</p>
+<p>文本分割最简单的方式是按照字符长度进行分割，但是这会带来很多问题，比如说如果文本是一段代码，一个函数被分割到两段之后就成了没有意义的字符，所以整体的原则是把语义相关的文本片段放在一起。</p>
+<p>LangChain 中最基本的文本分割器是 CharacterTextSplitter ，它按照指定的分隔符（默认“<code>separator="\n\n"</code>”）进行分割，并且考虑文本片段的最大长度。</p>
+<p>除了 CharacterTextSplitter 以外，LangChain 还支持多个高级文本分割器，如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1692544137982-30d0ecd6-8334-4654-aedc-9d33104992e0.png" /></p>
+<pre><code class="language-python"># This is a long document we can split up.
+with open('../../../state_of_the_union.txt') as f:
+    state_of_the_union = f.read()
+from langchain.text_splitter import CharacterTextSplitter
+text_splitter = CharacterTextSplitter(        
+    separator = &quot;\n\n&quot;,
+    chunk_size = 1000,
+    chunk_overlap  = 200,
+    length_function = len,
+)
+metadatas = [{&quot;document&quot;: 1}, {&quot;document&quot;: 2}]
+documents = text_splitter.create_documents([state_of_the_union, state_of_the_union], metadatas=metadatas)
+print(texts[0])
+</code></pre>
+<pre><code class="language-python"># This is a long document we can split up.
+with open('../../../state_of_the_union.txt') as f:
+    state_of_the_union = f.read()
+from langchain.text_splitter import TokenTextSplitter
+text_splitter = TokenTextSplitter(chunk_size=10, chunk_overlap=0)
+texts = text_splitter.split_text(state_of_the_union)
+print(texts[0])
+</code></pre>
+<h4 id="vectorstores">Vectorstores</h4>
+<p>存储提取的文本向量，包括 Faiss、Milvus、Pinecone、Chroma 等。如下是 LangChain 集成的向量数据库</p>
+<ul>
+<li>qdrant对常用的向量数据库的测试报告：<a href="https://qdrant.tech/benchmarks/">https://qdrant.tech/benchmarks/</a></li>
+<li><a href="https://www.yuque.com/ningshixian/pz10h0/saa0yx">向量检索库总结·语雀</a></li>
+<li>更多支持的向量数据库使用方法，可转至<a href="https://python.langchain.com/en/latest/modules/indexes/vectorstores.html">链接</a>。</li>
+</ul>
+<pre><code class="language-python"># pip install chromadb
+# 选择我们想要使用的嵌入。
+from langchain.embeddings import OpenAIEmbeddings
+embedding = OpenAIEmbeddings()
+# 文本向量化 → 存储VectorDB
+vectordb = Chroma.from_documents(
+    documents=documents,
+    embedding=embedding,
+    persist_directory=&quot;./vector_store&quot;  # 允许我们将persist_directory目录保存到磁盘上
+)
+vectordb.persist()  # 持久化向量数据库，以便我们在未来的课程中使用。
+
+# 加载索引
+from langchain.vectorstores import Chroma
+vectordb = Chroma(
+    persist_directory=&quot;./vector_store&quot;, 
+    embedding_function=embedding
+)
+# 向量相似度计算
+query = &quot;未入职同事可以出差吗&quot;
+docs = vectordb.similarity_search(query, k=5)
+docs = vectordb.similarity_search_with_score(query)
+docs = vectordb.max_marginal_relevance_search(question,k=3) # mmr算法
+docs = vectordb.similarity_search(
+    question, k=3,
+    filter={&quot;source&quot;:&quot;docs/cs229_lectures/MachineLearning-Lecture03.pdf&quot;}
+)   # 过滤元数据
+for d in docs:
+    print(d.metadata)
+
+# 在检索器接口中公开该索引
+# 向量存储检索器, search_type 参数解释如下:
+# 1. 默认情况下，使用相似性搜索，在其中选择与问题向量最相似的文本块向量。
+# 2. (search_type=“mmr”) 使用最大边际相关性搜索，其中优化相似性以查询所选文档之间的多样性。
+# 3. (search_type=&quot;similarity_score_threshold&quot;, search_kwargs={&quot;score_threshold&quot;: .5}) 可以设置一个相似性分数阈值
+# 4. search_kwargs={&quot;k&quot;: 2}，指定召回topk
+retriever = vectordb.as_retriever(search_type=&quot;mmr&quot;)
+docs = retriever.get_relevant_documents(query)[0]
+print(docs.page_content)
+
+retriever = vectordb.as_retriever(
+    search_type=&quot;similarity_score_threshold&quot;,
+    search_kwargs={&quot;score_threshold&quot;: ts, &quot;k&quot;: k},
+)
+</code></pre>
+<pre><code class="language-python">vs_path = &quot;./vector_store&quot;
+if vs_path and os.path.isdir(vs_path):
+    vector_store = FAISS.load_local(vs_path, embeddings)
+    vector_store.add_documents(docs)
+else:
+    if not vs_path:
+        vs_path = f&quot;&quot;&quot;{VS_ROOT_PATH}{os.path.splitext(file)[0]}_FAISS_{datetime.datetime.now().strftime(&quot;%Y%m%d_%H%M%S&quot;)}&quot;&quot;&quot;
+    vector_store = FAISS.from_documents(docs, embeddings)
+
+vector_store.save_local(vs_path)
+docs = vector_store.similarity_search(query)
+docs_and_scores = vector_store.similarity_search_with_score(query)
+</code></pre>
+<pre><code class="language-python">vector_db = Milvus.from_documents(
+    docs,
+    embeddings,
+    connection_args={&quot;host&quot;: &quot;127.0.0.1&quot;, &quot;port&quot;: &quot;19530&quot;},
+)
+docs = vector_db.similarity_search(query)
+docs[0]
+</code></pre>
+<pre><code class="language-python">from langchain.vectorstores.pgvector import PGVector
+import os
+CONNECTION_STRING = PGVector.connection_string_from_db_params(
+    driver=os.environ.get(&quot;PGVECTOR_DRIVER&quot;, &quot;psycopg2&quot;),
+    host=os.environ.get(&quot;PGVECTOR_HOST&quot;, &quot;localhost&quot;),
+    port=int(os.environ.get(&quot;PGVECTOR_PORT&quot;, &quot;5432&quot;)),
+    database=os.environ.get(&quot;PGVECTOR_DATABASE&quot;, &quot;postgres&quot;),
+    user=os.environ.get(&quot;PGVECTOR_USER&quot;, &quot;postgres&quot;),
+    password=os.environ.get(&quot;PGVECTOR_PASSWORD&quot;, &quot;postgres&quot;),
+)
+db = PGVector.from_documents(
+    embedding=embeddings,
+    documents=docs,
+    collection_name=&quot;state_of_the_union&quot;,
+    connection_string=CONNECTION_STRING,
+)
+
+query = &quot;What did the president say about Ketanji Brown Jackson&quot;
+docs_with_score: List[Tuple[Document, float]] = db.similarity_search_with_score(query)
+for doc, score in docs_with_score:
+    print(&quot;-&quot; * 80)
+    print(&quot;Score: &quot;, score)
+    print(doc.page_content)
+    print(&quot;-&quot; * 80)
+</code></pre>
+<pre><code class="language-python">import pinecone 
+
+# Connecting to Pinecone
+pinecone.deinit()
+pinecone.init(
+    api_key=&quot;YOUR_API_KEY&quot;,  # find at app.pinecone.io
+    environment=&quot;YOUR_ENV&quot;  # next to api key in console
+)
+
+# similarity_search
+docsearch = Pinecone.from_documents(docs, embeddings, index_name=&quot;langchain-demo&quot;)
+docs = docsearch.similarity_search(query)
+print(docs[0].page_content)
+
+# Create a Pinecone Service
+pinecone_service = pinecone.Service()
+
+# Create an Embedding Model
+from langchain.embeddings.openai import OpenAIEmbeddings
+embeddings = OpenAIEmbeddings()
+
+# Create a Vectorstore
+from langchain.vectorstores import Chroma
+vectorstore = Chroma(embeddings, pinecone_service)
+
+# Upload documents to Pinecone Vectorstore
+from langchain.vectorstores import Chroma
+docsearch = Chroma.from_documents(texts, embeddings, collection_name=&quot;collection_name&quot;)
+</code></pre>
+<h4 id="retrievers">Retrievers</h4>
+<p>检索器接口是一个通用接口，可以轻松地将文档与语言模型结合起来。此接口公开了一个 get_relevant_documents 方法，该方法接受一个查询（一个字符串）并返回一个文档列表。</p>
+<p>一般来说，用的都是 <a href="https://python.langchain.com/en/latest/modules/indexes/retrievers/examples/vectorstore-retriever.html">VectorStore Retriever</a>。顾名思义，此检索器由 VectorStore 大力支持。一旦你构造了一个 VectorStore，构造一个检索器就很容易了。</p>
+<p>向量存储检索器, <mark>search_type</mark> 参数解释如下:</p>
+<ol>
+<li>默认情况下，使用相似性搜索，在其中选择与问题向量最相似的文本块向量。</li>
+<li>(search_type=“mmr”) 使用最大边际相关性搜索，其中优化相似性以查询所选文档之间的多样性。</li>
+<li>(search_type="similarity_score_threshold", search_kwargs={"score_threshold": .5}) 可以设置一个相似性分数阈值</li>
+<li>search_kwargs={"k": 2}，指定召回topk</li>
+</ol>
+<pre><code class="language-python"># # pip install faiss-cpu
+from langchain.chains import RetrievalQA
+from langchain.llms import OpenAI
+from langchain.document_loaders import DirectoryLoader
+# 加载文件夹中的所有txt类型的文件，并转成 document 对象
+loader = DirectoryLoader('./data/', glob='**/*.txt')
+documents = loader.load()
+# 接下来，我们将文档拆分成块。
+from langchain.text_splitter import CharacterTextSplitter
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+texts = text_splitter.split_documents(documents)
+# 然后我们将选择我们想要使用的嵌入。
+from langchain.embeddings import OpenAIEmbeddings
+embeddings = OpenAIEmbeddings()
+from langchain.vectorstores import FAISS
+db = FAISS.from_documents(texts, embeddings)
+query = &quot;未入职同事可以出差吗&quot;
+docs = db.similarity_search(query)
+docs_and_scores = db.similarity_search_with_score(query)
+print(docs)
+
+retriever = db.as_retriever()   # 最大边际相关性搜索 mmr
+# retriever = db.as_retriever(search_kwargs={&quot;k&quot;: 1})   # 搜索关键字
+docs = retriever.get_relevant_documents(&quot;未入职同事可以出差吗&quot;)
+print(len(docs))
+
+# db.save_local(&quot;faiss_index&quot;)
+# new_db = FAISS.load_local(&quot;faiss_index&quot;, embeddings)
+# docs = new_db.similarity_search(query)
+# docs[0]
+</code></pre>
+<h3 id="4chains">4、Chains</h3>
+<p>理解一下，就是<mark>组合调用他框架里面所有组件</mark>（components）的一个功能，那框架里面的组件都有哪些：LLM、prompt、各种tools（time、math、embedding、vector database······）etc.</p>
+<p>主要有下面几个方法：🌿</p>
+<ul>
+<li><strong>SimpleSequentialChain</strong>，我叫他「串联链」，简单来说就是，你可以调用这个方法在用户 input 之后，依次用 1、2、3、4······个 prompt（或其他组件）处理他的信息，获得最终结果；</li>
+<li><strong>SequentialChain</strong>，我叫他「串/并联链」，就是在串联的基础上，1、2、3、4·······个 prompt（或其他组件）中的任意组件可以并联起来处理，然后集合起来获得最终结果；（那么问题来了，为什么还需要SimpleSequentialChain这个方法？）</li>
+<li><strong>MultiPromptChain</strong>，「路由链」（他在使用的时候，上面还要用一个Router Chain的方法，我技术小白，反正是看得有点乱😂），简单来说就是加了个路由prompt，用他来接受用户 input，然后让他来路由到指定的解决问题的 chain 上面去；</li>
+</ul>
+<h4 id="llmchain">LLMChain</h4>
+<p>LLMChain 是一个简单的链，它接受用户输入，使用 PromptTemplate 对其进行格式化，然后将格式化的响应传递给 LLM。</p>
+<pre><code class="language-python">from langchain import PromptTemplate, OpenAI, LLMChain
+
+prompt_template = &quot;What is a good name for a company that makes {product}?&quot;
+
+llm = OpenAI(temperature=0)
+llm_chain = LLMChain(
+    llm=llm,
+    prompt=PromptTemplate.from_template(prompt_template)
+)
+llm_chain(&quot;colorful socks&quot;)
+</code></pre>
+<h4 id="simplesequentialchain">SimpleSequentialChain</h4>
+<p>顺序链的最简单形式，其中每个步骤都有一个单一的输入/输出，并且一个步骤的输出是下一步的输入。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1692544576005-b8170ef1-5426-450f-8b1c-2d9c4fb3bc43.png" /></p>
+<p>如下就是将两个 LLMChain 进行组合成顺序链进行调用的案例</p>
+<pre><code class="language-python">from langchain.llms import OpenAI
+from langchain.chains import LLMChain
+from langchain.prompts import PromptTemplate
+from langchain.chains import SimpleSequentialChain
+
+# 定义第一个chain
+llm = OpenAI(temperature=.7)
+template = &quot;&quot;&quot;You are a playwright. Given the title of play, it is your job to write a synopsis for that title.
+
+Title: {title}
+Playwright: This is a synopsis for the above play:&quot;&quot;&quot;
+prompt_template = PromptTemplate(input_variables=[&quot;title&quot;], template=template)
+synopsis_chain = LLMChain(llm=llm, prompt=prompt_template)
+
+# 定义第二个chain
+
+llm = OpenAI(temperature=.7)
+template = &quot;&quot;&quot;You are a play critic from the New York Times. Given the synopsis of play, it is your job to write a review for that play.
+
+Play Synopsis:
+{synopsis}
+Review from a New York Times play critic of the above play:&quot;&quot;&quot;
+prompt_template = PromptTemplate(input_variables=[&quot;synopsis&quot;], template=template)
+review_chain = LLMChain(llm=llm, prompt=prompt_template)
+
+# 通过简单顺序链组合两个LLMChain
+overall_chain = SimpleSequentialChain(chains=[synopsis_chain, review_chain], verbose=True)
+
+# 执行顺序链
+review = overall_chain.run(&quot;Tragedy at sunset on the beach&quot;)
+</code></pre>
+<h4 id="sequentialchain">SequentialChain</h4>
+<p>相比 SimpleSequentialChain 只允许有单个输入输出，它是一种更通用的顺序链形式，允许多个输入/输出。</p>
+<h4 id="transformchain">TransformChain</h4>
+<p>转换链允许我们创建一个自定义的转换函数来处理输入，将处理后的结果用作下一个链的输入。如下示例我们将创建一个转换函数，它接受超长文本，将文本过滤为仅前 3 段，然后将其传递到 LLMChain 中以总结这些内容</p>
+<h4 id="load_qa_chain">load_qa_chain</h4>
+<p>Load question answering chain.</p>
+<pre><code class="language-python">def load_qa_chain(
+    llm: BaseLanguageModel,
+    chain_type: str = &quot;stuff&quot;,
+    verbose: Optional[bool] = None,
+    callback_manager: Optional[BaseCallbackManager] = None,
+    **kwargs: Any,
+) -&gt; BaseCombineDocumentsChain:
+</code></pre>
+<pre><code class="language-python">from langchain.embeddings.openai import OpenAIEmbeddings
+from langchain.text_splitter import CharacterTextSplitter
+from langchain.vectorstores import Chroma
+from langchain.docstore.document import Document
+from langchain.prompts import PromptTemplate
+from langchain.indexes.vectorstore import VectorstoreIndexCreator
+
+with open(&quot;../../state_of_the_union.txt&quot;) as f:
+    state_of_the_union = f.read()
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+texts = text_splitter.split_text(state_of_the_union)
+
+embeddings = OpenAIEmbeddings()
+docsearch = Chroma.from_texts(texts, embeddings, metadatas=[{&quot;source&quot;: str(i)} for i in range(len(texts))]).as_retriever()
+# retriever=docsearch.as_retriever()
+
+query = &quot;What did the president say about Justice Breyer&quot;
+docs = docsearch.get_relevant_documents(query)
+
+from langchain.chains.question_answering import load_qa_chain
+from langchain.llms import OpenAI
+
+chain = load_qa_chain(OpenAI(temperature=0), chain_type=&quot;stuff&quot;)
+query = &quot;What did the president say about Justice Breyer&quot;
+chain.run(input_documents=docs, question=query)
+</code></pre>
+<h4 id="retrievalqa">RetrievalQA</h4>
+<p>Chain for question-answering against an index.</p>
+<p>下面的示例展示了对文档的问答。文档问答包括四个步骤：</p>
+<ol>
+<li>创建索引</li>
+<li>从该索引创建一个检索器</li>
+<li>创建问答链</li>
+<li>问问题！</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706696388863-8dee8af5-be2f-48f9-b758-54205bac5dba.png" /></p>
+<pre><code class="language-python"># pip install chromadb
+from langchain.chains import RetrievalQA
+from langchain.chains import RetrievalQAWithSourcesChain
+from langchain.llms import OpenAI
+from langchain.document_loaders import DirectoryLoader
+
+# 加载文件夹中的所有txt类型的文件，并转成 document 对象
+loader = DirectoryLoader('./data/', glob='**/*.txt')
+documents = loader.load()
+
+# 接下来，我们将文档拆分成块。
+from langchain.text_splitter import CharacterTextSplitter
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+texts = text_splitter.split_documents(documents)
+
+# 然后我们将选择我们想要使用的嵌入。
+from langchain.embeddings import OpenAIEmbeddings
+embeddings = OpenAIEmbeddings()
+# 我们现在创建 vectorstore 用作索引，并进行持久化
+from langchain.vectorstores import Chroma
+# vector_store = Chroma.from_documents(texts, embeddings, persist_directory=&quot;./vector_store&quot;)
+# vector_store.persist()
+vector_store = Chroma(persist_directory=&quot;./vector_store&quot;, embedding_function=embeddings)
+
+# 这就是创建索引。然后，我们在检索器接口中公开该索引。
+retriever = vector_store.as_retriever()
+
+# Build prompt
+template = &quot;&quot;&quot;使用以下上下文来回答最后的问题。
+如果你不知道答案，就说你不知道，不要试图编造答案。
+最多用三句话。回答要尽可能简明扼要。在回答的最后一定要说“谢谢你的提问!〞
+{context}
+问题: {question}
+有用的回答: &quot;&quot;&quot;
+
+QA_CHAIN_PROMPT = PromptTemplate.from_template(template)
+
+# 创建一个链并用它来回答问题！
+qa_chain = RetrievalQA.from_chain_type(
+    llm=OpenAI(), 
+    chain_type=&quot;stuff&quot;, 
+    retriever=retriever,
+    return_source_documents=True,
+    chain_type_kwargs={&quot;prompt&quot;: QA_CHAIN_PROMPT}
+)
+
+print(qa_chain.input_keys, qa_chain.output_keys)
+question = &quot;出差申请单修改&quot;
+result = qa_chain({&quot;query&quot;: question})
+print(result[&quot;result&quot;])
+print(result[&quot;source_documents&quot;])
+</code></pre>
+<h4 id="conversationalretrievalchain">ConversationalRetrievalChain</h4>
+<blockquote>
+<p><a href="https://blog.csdn.net/u013066244/article/details/131623141">https://blog.csdn.net/u013066244/article/details/131623141</a></p>
+</blockquote>
+<p>对话式问答<mark>ConversationalRetrievalChain</mark>是建立在<mark>RetrievalQAChain</mark>的基础之上，提供了聊天历史记录的功能。<u>对话式检索链的工作原理：</u>它首先将聊天记录（显式传入或从提供的内存中检索）和问题组合成一个独立的问题，然后从检索器中查找相关文档，最后将这些文档和问题传递到问答链以返回一个响应。</p>
+<ul>
+<li>聊天记录我们可以使用memory来记录；在ConversationalRetrievalChain.from_llm(memory=<mark>ConversationBufferMemory</mark>)方法中指定；也可以在执行时候指定：<mark>qa({"question": query, "chat_history": chat_history})</mark>。</li>
+<li>针对问题、答案，可以使用不同的模型；用便宜的模型来提炼问题，用昂贵的模型回答问题；提炼问题是在ConversationalRetrievalChain.from_llm()方法中指定参数：<mark>condense_question_llm</mark>。</li>
+<li>如果向量存储支持距离搜索，可以在from_llm()方法中使用<mark>vectordbkwargs</mark>来指定阈值。</li>
+<li>可以将不同类型的文档链与<mark> ConversationalRetrievalChain</mark> 链结合使用，如 <mark>question_generator=LLMChain(llm=llm, prompt=CONDENSE_QUESTION_PROMPT)</mark></li>
+<li>想要获取历史记录，可以使用<mark>get_chat_history</mark>函数；</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706703608482-155fcce6-8806-4202-9a50-529743228580.png" /></p>
+<p>对话式检索链使用示例：</p>
+<pre><code class="language-python"># condense 通过对每句话进行句子表述上的补全，
+# 让每句话都是独立且完整的表述，保证了能进行可靠的向量搜索
+qa = ConversationalRetrievalChain.from_llm(
+    llm=llm, 
+    retriever=vectordb.as_retriever(
+            search_type=&quot;similarity_score_threshold&quot;, 
+            search_kwargs={&quot;score_threshold&quot;: .5, &quot;k&quot;: 4}, 
+    memory=memory,
+    # rephrase_question=False, # 是否将新生成的问题传递给combine_docs_chain
+    # condense_question_prompt=condense_question_prompt,  # 压缩 → 生成新问题
+    # condense_question_llm=self.llm,   # 指定小模型压缩问题
+    # combine_docs_chain_kwargs={&quot;prompt&quot;: qa_prompt},  #  RAG → 生成答案
+    get_chat_history=lambda h : h,
+    return_source_documents=True,   # 返回源文档
+    return_generated_question=True, # 返回生成的新问题
+    # response_if_no_docs_found=&quot;暂未查询到该问题的答案....&quot;,
+    verbose=True,
+)
+
+query = &quot;这本书包含哪些内容？&quot;
+result = qa({&quot;question&quot;: query})
+print(result)
+
+# 不是用 memory 的情况，手动传入chat_history
+chat_history = [(query, result[&quot;answer&quot;])]
+query = &quot;如何转正?&quot;
+result = qa({&quot;question&quot;: query, &quot;chat_history&quot;: chat_history})
+print(result[&quot;answer&quot;])
+</code></pre>
+<p>如果不想进行问句重写这个步骤（condense），可以参考<a href="https://github.com/langchain-ai/langchain/issues/6879">#6879</a></p>
+<pre><code class="language-python">from langchain import LLMChain, PromptTemplate
+from langchain.llms import OpenAI
+
+class NoOpLLMChain(LLMChain):
+    &quot;&quot;&quot;No-op LLM chain.&quot;&quot;&quot;
+
+    def __init__(self):
+        &quot;&quot;&quot;Initialize.&quot;&quot;&quot;
+        super().__init__(llm=OpenAI(), prompt=PromptTemplate(template=&quot;&quot;, input_variables=[]))
+
+    async def arun(self, question: str, *args, **kwargs) -&gt; str:
+        return question
+
+question_generator = LLMChain(llm=self.llm, prompt=condense_question_prompt)
+doc_chain = load_qa_chain(self.llm, chain_type=&quot;stuff&quot;, prompt=qa_prompt)
+
+qa = ConversationalRetrievalChain(
+    retriever=vectorstore_retriever, 
+    combine_docs_chain=doc_chain, 
+    question_generator=NoOpLLMChain(), 
+    callback_manager=manager, 
+    memory=memory, 
+    get_chat_history=get_chat_history
+)
+</code></pre>
+<h4 id="vectordbqa">VectorDBQA</h4>
+<p>Chain for question-answering against a vector database.</p>
+<pre><code class="language-python">vector_store = Chroma.from_documents(split_docs, embeddings)
+qa = VectorDBQA.from_chain_type(llm=OpenAI(), chain_type=&quot;stuff&quot;, vectorstore=vector_store,return_source_documents=True)
+# 进行问答
+res = qa({&quot;query&quot;: &quot;未入职同事可以出差吗&quot;})
+print(res)
+</code></pre>
+<h4 id="sqldatabasechain">SQLDatabaseChain</h4>
+<p>如何使用SQLDatabaseChain来回答数据库中的问题。</p>
+<p>在底层，LangChain 使用 <code>SQLAlchemy</code> 连接到 SQL 数据库。因此，<code>SQLDatabaseChain</code>可以与 SQLAlchemy 支持的任何 SQL 方言一起使用，例如 MS SQL、<strong>MySQL</strong>、MariaDB、PostgreSQL、Oracle SQL 和 SQLite。有关连接到数据库的要求的更多信息，请参阅 SQLAlchemy 文档。例如，与 MySQL 的连接需要适当的连接器，例如 PyMySQL。MySQL 连接的 URI 可能类似于：</p>
+<p><code>mysql+pymysql://user:pass@some_mysql_db_address/db_name</code></p>
+<pre><code class="language-python">from langchain import SQLDatabase 
+db = SQLDatabase.from_uri(
+    &quot;mysql+pymysql://user:pass@some_mysql_db_address:3306/db_name&quot;,
+    include_tables=['table1', 'table2'],
+    sample_rows_in_table_info=2
+) 
+print(db.table_info)
+</code></pre>
+<p><strong>注意：</strong>对于数据敏感的项目，可以return_direct=True在SQLDatabaseChain初始化时指定直接返回SQL查询的输出，不做任何额外的格式化。这可以防止 LLM 查看数据库中的任何内容。但是请注意，默认情况下，LLM 仍然可以访问数据库方案（即方言、表和键名）。</p>
+<pre><code class="language-python">from langchain import OpenAI, SQLDatabaseChain 
+llm = OpenAI(temperature=0) 
+
+db_chain = SQLDatabaseChain(llm=llm, database=db, verbose=True)
+db_chain.run(&quot;获取 flow=LXHITDH 且跟发票相关的知识&quot;) 
+
+
+# 自定义提示
+from langchain.prompts.prompt import PromptTemplate
+_DEFAULT_TEMP = &quot;&quot;&quot;Given an input question, first create a syntactically correct {dialect} query to run, then look at the results of the query and return the answer.
+Use the following format:
+
+Question: &quot;Question here&quot;
+SQLQuery: &quot;SQL Query to run&quot;
+SQLResult: &quot;Result of the SQLQuery&quot;
+Answer: &quot;Final answer here&quot;
+
+Only use the following tables:
+
+{table_info}
+
+If someone asks for the table foobar, they really mean the employee table.
+
+Question: {input}&quot;&quot;&quot;
+PROMPT = PromptTemplate(
+    input_variables=[&quot;input&quot;, &quot;table_info&quot;, &quot;dialect&quot;], template=_DEFAULT_TEMP)
+
+# 返回中间步骤
+# top_k 返回最大结果数，相当于 limit
+db_chain = SQLDatabaseChain(llm=llm, database=db, prompt=PROMPT, verbose=True, return_intermediate_steps=True, top_k=3)
+result = db_chain(&quot;获取跟发票相关的知识&quot;)
+result[&quot;intermediate_steps&quot;]
+</code></pre>
+<h3 id="5memory">5、Memory</h3>
+<p>LangChain 提供了多种方法，来控制上下文传递给LLM的长度，以解决长度限制问题：</p>
+<h4 id="conversationbuffermemory"><a href="https://www.langchain.com.cn/modules/memory/types/buffer">ConversationBufferMemory()</a></h4>
+<h4 id="conversationbufferwindowmemoryk1"><a href="https://www.langchain.com.cn/modules/memory/types/buffer_window">ConversationBufferWindowMemory(k=1)</a>🌿</h4>
+<p>这个方法，修改其中的 K 值 n，选择将最近 n 轮对话+用户 input 回传 LLM 的 API；</p>
+<h4 id="conversationtokenbuffermemoryllmllm-max_token_limit50"><a href="https://www.langchain.com.cn/modules/memory/types/token_buffer">ConversationTokenBufferMemory(llm=llm, max_token_limit=50)</a>🌿</h4>
+<p>这个方法，修改max_token_limit 值，将自动将聊天记录从最新的往前按照 token 数截断+用户 input 回传 LLM 的 API；</p>
+<h4 id="conversationentitymemory"><a href="https://github.com/langchain-ai/langchain/blob/master/libs/langchain/langchain/memory/kg.py"><strong>ConversationEntityMemory</strong></a></h4>
+<p>实体链接,辅助机器人记忆和联想</p>
+<h4 id="conversation-knowledge-graph-memory"><a href="https://www.langchain.com.cn/modules/memory/types/kg">Conversation Knowledge Graph Memory（对话知识图谱内存）</a></h4>
+<p>将对话实体和事件图谱化,实现知识级记忆</p>
+<h4 id="conversationsummarymemory"><a href="https://www.langchain.com.cn/modules/memory/types/summary">ConversationSummaryMemory()</a></h4>
+<p>每轮对话后更新一次摘要</p>
+<h4 id="conversationsummarybuffermemoryllmllm-max_token_limit100"><a href="https://www.langchain.com.cn/modules/memory/types/summary_buffer">ConversationSummaryBufferMemory(llm=llm, max_token_limit=100)</a>🌿</h4>
+<p>这个方法，修改max_token_limit 值，他会在自动将聊天记录用 LLM 总结成一句不超过 token 值的内容+用户 input 回传 LLM 的 API；</p>
+<p>对比前者，该方法可配置生成摘要的间隔,降低计算消耗</p>
+<p>Summary 看上去是一个好的方法，但让 LLM 总结势必会遗漏掉一些信息，这里就有一个问题：</p>
+<ul>
+<li>什么信息在你的应用场景是不重要的，可以遗漏</li>
+<li>什么信息在你的应用场景非常重要，不能遗漏</li>
+</ul>
+<p>或许在明确应用场景后，可以优化 prompt 把这部分内容补上。</p>
+<h3 id="6agents">6、Agents</h3>
+<p>简单说下这个，因为这个其实也没有东西，就是 ReAct 的内容配合框架里面的组件。（强烈建议大家也看一下 ReAct 的内容）</p>
+<ul>
+<li>其实 Agent 之前一直被翻译成 「代理」，我困惑了好长一段时间，这个东西到底是什么😂 后来一步步了解，又看了 ReAct 的论文之后理解了。（如果你同样对 Agent 有疑惑，再来一遍，看一下 ReAct ）现在这个翻译合理了一些：「智能体」；</li>
+<li>Agent 到底是啥，按照我当前的理解简单来说就是，agent 就是一个能够独立思考并解决你问题的事物。AI Agent，就是一个能够独立思考并解决你问题的 AI。ReAct 中提到提升准确率的关键一步就是让 LLM 自己思考下一步要做什么，思考清楚之后再进行下一步指令；</li>
+<li>LangChain 中提供了一个限制，限制 agent 执行思考的次数，有效的因为目前模型不够好 or 其他原因进入循环，一晚上跑破产的概率😭。</li>
+</ul>
+<pre><code class="language-python"># Create RetrievalQA Chain
+from langchain.chains import RetrievalQA
+retrieval_qa = RetrievalQA.from_chain_type(llm=llm, chain_type=&quot;stuff&quot;, retriever=docsearch.as_retriever())
+
+# Create an Agent
+from langchain.agents import initialize_agent, Tool
+tools = [
+    Tool(
+        name=&quot;Example QA System&quot;,
+        func=retrieval_qa.run,
+        description=&quot;Example description of the tool.&quot;
+    ),
+]
+agent = initialize_agent(tools, llm, agent=&quot;zero-shot-react-description&quot;, verbose=True)
+
+# Use Agent
+agent.run(&quot;Ask a question related to the documents&quot;)
+</code></pre>
+<pre><code class="language-python">from langchain.agents import load_tools
+from langchain.agents import initialize_agent
+from langchain.agents import AgentType
+from langchain.llms import OpenAI
+
+llm = OpenAI(temperature=0)
+
+tools = load_tools([&quot;serpapi&quot;, &quot;llm-math&quot;], llm=llm)
+
+agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)
+
+agent.run(&quot;Who is Leo DiCaprio's girlfriend? What is her current age raised to the 0.43 power?&quot;)
+</code></pre>
+<pre><code class="language-python">from langchain.agents import Tool, initialize_agent
+from langchain.memory import ConversationBufferMemory
+from langchain.chat_models import ChatOpenAI
+from langchain.utilities import SerpAPIWrapper, LLMMathChain
+
+# 初始化搜索链和计算链
+search = SerpAPIWrapper()
+llm_math_chain = LLMMathChain(llm=llm, verbose=True)
+
+# 创建一个功能列表，指明这个 agent 里面都有哪些可用工具，agent 执行过程可以看必知概念里的 Agent 那张图
+tools = [
+    Tool(
+        name = &quot;Search&quot;,
+        func=search.run,
+        description=&quot;useful for when you need to answer questions about current events or the current state of the world.&quot;
+    ),
+    Tool(
+        name=&quot;Calculator&quot;,
+        func=llm_math_chain.run,
+        description=&quot;useful for when you need to answer questions about math&quot;
+    )
+]
+
+memory = ConversationBufferMemory(memory_key=&quot;chat_history&quot;, return_messages=True)
+llm = ChatOpenAI(temperature=0)
+
+# 初始化 agent
+agent = initialize_agent(tools, llm, agent=&quot;chat-conversational-react-description&quot;, verbose=True, memory=memory)
+
+# 执行 agent
+agent.run(&quot;Who is Leo DiCaprio's girlfriend? What is her current age raised to the 0.43 power?&quot;)
+</code></pre>
+<h4 id="tools">Tools</h4>
+<p>工具是代理可以用来与世界交互的功能。这些工具可以是通用实用程序（例如搜索）、其他链，比如：</p>
+<ul>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/bash.html">Bash</a> 在终端中执行命令。输入应该是有效的命令，输出将是运行该命令的任何输出。</li>
+<li><a href="https://apify.com/">Apify</a> 一个用于网络抓取和数据提取的云平台</li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/bing_search.html">Bing Search</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/google_search.html">Google Search</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/human_tools.html">Human as a tool</a> 人类是 AGI，当 AI 代理感到困惑时会进行询问</li>
+<li>LLM-MATH 对于您需要回答数学问题时有用。</li>
+<li>Open-Meteo-Api 对于您想从OpenMeteo API获取天气信息时很有用。</li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/python.html"><strong>Python REPL</strong></a>** **<strong>使用它来执行 python 命令。输入应该是有效的 python 命令</strong></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/requests.html"><strong>Requests</strong></a>** **<strong>当您需要从站点获取特定内容时使用它。输入应该是一个特定的 url，输出将是该页面上的所有文本。</strong></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/serpapi.html"><strong>SerpAPI</strong></a>** **<strong>一个搜索引擎。当您需要回答有关时事的问题时很有用。输入应该是搜索查询。</strong></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/wikipedia.html">Wikipedia API</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/wolfram_alpha.html">Wolfram Alpha</a> 当您需要回答有关数学、科学、技术、文化、社会和日常生活的问题时很有用。输入应该是搜索查询。</li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/tools/examples/zapier.html">Zapier Natural Language Actions API</a> 可以通过自然语言 API 接口访问 Zapier 平台上的 5k+ 应用程序和 20k+ 操作</li>
+</ul>
+<pre><code class="language-python">from langchain.agents import tool
+
+@tool
+def search_api(query: str) -&gt; str:
+    &quot;&quot;&quot;Searches the API for the query.&quot;&quot;&quot;
+    return &quot;Results&quot;
+</code></pre>
+<pre><code class="language-python">from langchain.agents import load_tools
+tools = load_tools([&quot;serpapi&quot;, &quot;llm-math&quot;], llm=llm)
+tools[0].name = &quot;Google Search&quot;
+agent = initialize_agent(tools, llm, agent=&quot;zero-shot-react-description&quot;, verbose=True)
+</code></pre>
+<pre><code class="language-python">tools = [
+    Tool(
+        name=&quot;Music Search&quot;,
+        func=lambda x: &quot;'All I Want For Christmas Is You' by Mariah Carey.&quot;,
+        description=&quot;A Music search engine. Use this more than the normal search if the question is about Music, like 'who is the singer of yesterday?' or 'what is the most popular song in 2022?'&quot;,
+    )
+]
+</code></pre>
+<pre><code class="language-python">from langchain.agents import initialize_agent, Tool
+from langchain.agents import AgentType
+from langchain.agents import tool
+from langchain.tools import BaseTool
+from langchain.llms import OpenAI
+from langchain import LLMMathChain, SerpAPIWrapper
+
+llm = OpenAI(temperature=0)
+
+# 初始化搜索链和计算链
+search = SerpAPIWrapper()
+llm_math_chain = LLMMathChain(llm=llm, verbose=True)
+
+# Creating custom tools with the tool decorator:
+@tool
+def search_api(query: str) -&gt; str:
+    &quot;&quot;&quot;Searches the API for the query.&quot;&quot;&quot;
+    return &quot;Results&quot;
+
+
+# 创建一个功能列表，指明这个 agent 里面都有哪些可用工具，agent 执行过程可以看必知概念里的 Agent 那张图
+tools = [
+    Tool(
+        name = &quot;Search&quot;,
+        func=search.run,
+        description=&quot;useful for when you need to answer questions about current events&quot;
+    ),
+    Tool(
+        name=&quot;Calculator&quot;,
+        func=llm_math_chain.run,
+        description=&quot;useful for when you need to answer questions about math&quot;
+    )
+]
+
+# 初始化 agent
+agent = initialize_agent(tools, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION, verbose=True)
+
+# 执行 agent
+agent.run(&quot;Who is Leo DiCaprio's girlfriend? What is her current age raised to the 0.43 power?&quot;)
+
+</code></pre>
+<h4 id="custom-agent">Custom Agent🌿</h4>
+<ul>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_agent.html">Custom Agent</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_llm_agent.html">Custom LLM Agent</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_llm_chat_agent.html">Custom LLM Agent (with a ChatModel)</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_mrkl_agent.html">Custom MRKL Agent</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_multi_action_agent.html">Custom MultiAction Agent</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/custom_agent_with_tool_retrieval.html">Custom Agent with Tool Retrieval</a></li>
+</ul>
+<p>We also have documentation for an in-depth dive into each agent type.</p>
+<ul>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/chat_conversation_agent.html">Conversation Agent (for Chat Models)</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/conversational_agent.html">Conversation Agent</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/mrkl.html">MRKL</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/mrkl_chat.html">MRKL Chat</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/react.html">ReAct</a></li>
+<li><a href="https://python.langchain.com/en/latest/modules/agents/agents/examples/self_ask_with_search.html">Self Ask With Search</a></li>
+</ul>
+<h4 id="toolkits">Toolkits</h4>
+<p>带有工具包的代理</p>
+<pre><code class="language-python">from langchain.agents import create_csv_agent
+from langchain.llms import OpenAI
+agent = create_csv_agent(OpenAI(temperature=0), 'titanic.csv', verbose=True)
+agent.run(&quot;how many rows are there?&quot;)
+</code></pre>
+<pre><code class="language-python">from langchain.agents.agent_toolkits import create_python_agent
+from langchain.tools.python.tool import PythonREPLTool
+from langchain.python import PythonREPL
+from langchain.llms.openai import OpenAI
+agent_executor = create_python_agent(
+    llm=OpenAI(temperature=0, max_tokens=1000),
+    tool=PythonREPLTool(),
+    verbose=True
+)
+agent_executor.run(&quot;What is the 10th fibonacci number?&quot;)
+agent_executor.run(&quot;&quot;&quot;Understand, write a single neuron neural network in PyTorch.
+Take synthetic data for y=2x. Train for 1000 epochs and print every 100 epochs.
+Return prediction for x = 5&quot;&quot;&quot;)
+</code></pre>
+<pre><code class="language-python">from langchain.agents import create_sql_agent
+from langchain.agents.agent_toolkits import SQLDatabaseToolkit
+from langchain.sql_database import SQLDatabase
+from langchain.llms.openai import OpenAI
+from langchain.agents import AgentExecutor
+db = SQLDatabase.from_uri(&quot;sqlite:///../../../../notebooks/Chinook.db&quot;)
+toolkit = SQLDatabaseToolkit(db=db)
+
+# pip install langchain==0.0.136
+agent_executor = create_sql_agent(
+    llm=OpenAI(temperature=0),
+    toolkit=toolkit,
+    verbose=True
+)
+agent_executor.run(&quot;Describe the playlisttrack table&quot;)
+</code></pre>
+<pre><code class="language-python">from langchain.embeddings.openai import OpenAIEmbeddings
+from langchain.vectorstores import Chroma
+from langchain.text_splitter import CharacterTextSplitter
+from langchain import OpenAI, VectorDBQA
+llm = OpenAI(temperature=0)
+from langchain.document_loaders import TextLoader
+loader = TextLoader('../../../state_of_the_union.txt')
+documents = loader.load()
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+texts = text_splitter.split_documents(documents)
+
+embeddings = OpenAIEmbeddings()
+state_of_union_store = Chroma.from_documents(texts, embeddings, collection_name=&quot;state-of-union&quot;)
+
+from langchain.document_loaders import WebBaseLoader
+loader = WebBaseLoader(&quot;https://beta.ruff.rs/docs/faq/&quot;)
+docs = loader.load()
+ruff_texts = text_splitter.split_documents(docs)
+ruff_store = Chroma.from_documents(ruff_texts, embeddings, collection_name=&quot;ruff&quot;)
+
+from langchain.agents.agent_toolkits import (
+    create_vectorstore_agent,
+    VectorStoreToolkit,
+    VectorStoreInfo,
+)
+vectorstore_info = VectorStoreInfo(
+    name=&quot;state_of_union_address&quot;,
+    description=&quot;the most recent state of the Union adress&quot;,
+    vectorstore=state_of_union_store
+)
+toolkit = VectorStoreToolkit(vectorstore_info=vectorstore_info)
+agent_executor = create_vectorstore_agent(
+    llm=llm,
+    toolkit=toolkit,
+    verbose=True
+)
+agent_executor.run(&quot;What did biden say about ketanji brown jackson is the state of the union address?&quot;)
+
+</code></pre>
+<h2 id="langchain">LangChain 实战</h2>
+<blockquote>
+<p><a href="https://mp.weixin.qq.com/s/gHHt2EhDffQljYqSCLu2hw">精华笔记：吴恩达 x LangChain 《使用LangChain构建与数据对话的聊天机器人》（上）</a></p>
+<p><a href="https://python.langchain.com/docs/use_cases">https://python.langchain.com/docs/use_cases</a></p>
+<p><a href="https://python.langchain.com/docs/expression_language/cookbook/">https://python.langchain.com/docs/expression_language/cookbook/</a></p>
+</blockquote>
+<h3 id="_4">易速鲜花聊天客服机器人的开发</h3>
+<p><a href="https://time.geekbang.org/column/article/719462">https://time.geekbang.org/column/article/719462</a>（极客时间课程）</p>
+<p><a href="https://time.geekbang.org/column/article/699436">https://time.geekbang.org/column/article/699436</a>（极客时间课程）</p>
+<p>第一步：通过 LangChain 的 ConversationChain，实现一个最基本的聊天对话工具。</p>
+<p>第二步：通过 LangChain 中的记忆功能，让这个聊天机器人能够记住用户之前所说的话。</p>
+<p>第三步：通过 LangChain 中的检索功能，整合易速鲜花的内部文档资料，让聊天机器人不仅能够基于自己的知识，还可以基于易速鲜花的业务流程，给出专业的回答。</p>
+<p>第四步（可选）：通过 LangChain 中的数据库查询功能，让用户可以输入订单号来查询订单状态，或者看看有没有存货等等。</p>
+<p>第五步：在网络上部署及发布这个聊天机器人，供企业内部员工和易速鲜花用户使用。</p>
+<p>在上面的 5 个步骤中，我们使用到了很多 LangChain 技术，包括提示工程、模型、链、代理、RAG、数据库检索等。</p>
+<h3 id="langchain_1">基于LangChain的检索知识库问答</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/question_answering/">https://python.langchain.com/docs/use_cases/question_answering/</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1693736871256-ecb023ac-9244-4702-b9f9-9ee48fdaac91.png" /></p>
+<h3 id="langchainsql">基于LangChain的数据库SQL问答</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/sql/">https://python.langchain.com/docs/use_cases/sql/</a></p>
+<p>与 SQLAlchemy 支持的任何 SQL 方言（例如 MySQL、PostgreSQL、Oracle SQL、Databricks、SQLite）兼容，并支持以下用例：</p>
+<ul>
+<li>生成将基于自然语言问题运行的查询，</li>
+<li>创建可以根据数据库数据回答问题的聊天机器人，</li>
+<li>根据用户想要分析的见解构建自定义仪表板，</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706171506114-78a8d35f-9de0-4eb3-a1aa-d7c91945cfe7.png" /></p>
+<h3 id="langchain-agent">基于LangChain的工具 Agent 示例</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/tool_use/">https://python.langchain.com/docs/use_cases/tool_use/</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706171624475-bdab7cdf-e051-4224-8a8a-4ffa0159584f.png" /></p>
+<h3 id="langchain_2">基于LangChain的结构化信息抽取</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/extraction">https://python.langchain.com/docs/use_cases/extraction</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706171854562-c996c93b-12d0-4e11-9016-8f91ad9e3a7c.png" /></p>
+<h3 id="langchain_3">基于LangChain的摘要总结</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/summarization">https://python.langchain.com/docs/use_cases/summarization</a></p>
+<h3 id="langchain_4">基于LangChain的代码理解</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/code_understanding">https://python.langchain.com/docs/use_cases/code_understanding</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706171921580-33c60195-2a52-449b-a9ae-aa0dbbc10df7.png" /></p>
+<h3 id="langchainneo4j">基于LangChain的Neo4j图查询</h3>
+<p><a href="https://python.langchain.com/docs/use_cases/graph/graph_cypher_qa">https://python.langchain.com/docs/use_cases/graph/graph_cypher_qa</a></p>
+<p>使用 LLM 为图形数据库提供自然语言界面，您可以使用 Cypher 查询语言进行查询。</p>
+<p><a href="https://hub.baai.ac.cn/view/31682">使用Neo4j和LangChain集成非结构化和图知识增强QA</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706172959647-561cb204-7e82-41d3-9118-fb76e4b06949.png" /></p>
+<h3 id="langchain_5">基于 LangChain 构建的开源应用</h3>
+<p><a href="https://blog.csdn.net/qq_56591814/article/details/131346819">基于 LangChain 的优秀项目资源库</a></p>
+<p><a href="https://github.com/thomas-yanxin/LangChain-ChatGLM-Webui">基于 LangChain 和 ChatGLM-6B 等系列 LLM 的针对本地知识库的自动问答</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="D9RLl3roW9iin2EY.html">haystack 2.0</a></span><span><a href="XMnt-Ccjbne_2wL4.html">下一篇：Chatbot 开源项目汇总</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>1-硬件架构与性能分析 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / AI Infra / 系统工程</p>
+<h1 class="title">1-硬件架构与性能分析</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-29<span class="dot">|</span><b>模块：</b>AI Infra<span class="dot">|</span><b>分组：</b>系统工程</p>
+<article class="article"><h2 id="_1">本章速览</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>只记这一件</th>
+<th>一句话结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>先算下界，再谈优化</td>
+<td>容量/计算/访存/延迟 四类数字给出时间下界，MFU/MBU 量差距</td>
+</tr>
+<tr>
+<td>2</td>
+<td>算术强度决定瓶颈侧</td>
+<td><span class="math-inline">\(I\&lt;I^\*\)</span> 带宽受限，<span class="math-inline">\(I&gt;I^\*\)</span> 算力受限，batch 增大 <span class="math-inline">\(I\)</span> 上升并饱和</td>
+</tr>
+<tr>
+<td>3</td>
+<td>搬移比计算贵得多</td>
+<td>decode 一步权重读取占能耗约 90%，复用首先是能耗问题</td>
+</tr>
+<tr>
+<td>4</td>
+<td>HBM 堆数决定上限</td>
+<td>容量与带宽都由堆数 × 每堆规格决定，堆数定了上限就定了</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Profiling 先分解再动手</td>
+<td>利用率乘法分解 + MFU 六项损失，归因错层则优化必错向</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="10">1.0 方法论：从约束推导设计</h2>
+<p><strong>一句话：先列计算、存储、通信、依赖四本账，对照硬件算下界，下界已超预算的方案直接否决。</strong></p>
+<ul>
+<li>四类数字：保存量 <span class="math-inline">\(M\)</span>、运算量 <span class="math-inline">\(F\)</span>、读写量 <span class="math-inline">\(R\)</span>、延迟；<span class="math-inline">\(M\)</span> 与 <span class="math-inline">\(R\)</span> 分开算，一份数据可存一次读多次</li>
+<li>时间下界（<span class="math-inline">\(\Pi\)</span>、<span class="math-inline">\(\beta\)</span> 取峰值，软件不可能更快）：</li>
+</ul>
+<p><span class="math-inline">\(M\le M\_{\mathrm{cap}},\qquad T\_{\mathrm{compute}}=\frac{F}{\Pi},\qquad T\_{\mathrm{memory}}=\frac{R}{\beta}\)</span></p>
+<p><span class="math-inline">\(\mathrm{MFU}=\frac{F}{\Pi T},\qquad \mathrm{MBU}=\frac{R}{\beta T}\)</span></p>
+<ul>
+<li>Amdahl 定律：比例 <span class="math-inline">\(f\)</span> 的部分加速 <span class="math-inline">\(s\)</span> 倍，先算占比再谈优化</li>
+</ul>
+<p><span class="math-inline">\(\mathrm{Speedup}=\frac{1}{(1-f)+f/s}\le\frac{1}{1-f}\)</span></p>
+<ul>
+<li>资源速查：</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>资源</th>
+<th style="text-align: right;">RTX 4090</th>
+<th style="text-align: right;">A100 80GB SXM</th>
+<th style="text-align: right;">H100 SXM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显存容量</td>
+<td style="text-align: right;">24 GB</td>
+<td style="text-align: right;">80 GB</td>
+<td style="text-align: right;">80 GB</td>
+</tr>
+<tr>
+<td>显存带宽</td>
+<td style="text-align: right;">1.008 TB/s</td>
+<td style="text-align: right;">2.039 TB/s</td>
+<td style="text-align: right;">3.35 TB/s</td>
+</tr>
+<tr>
+<td>BF16 矩阵峰值</td>
+<td style="text-align: right;">165.2 TFLOP/s</td>
+<td style="text-align: right;">312 TFLOP/s</td>
+<td style="text-align: right;">989.4 TFLOP/s</td>
+</tr>
+<tr>
+<td>按带宽读 1 GB</td>
+<td style="text-align: right;">0.99 ms</td>
+<td style="text-align: right;">0.49 ms</td>
+<td style="text-align: right;">0.30 ms</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>速查 · 容量账：通式 <span class="math-inline">\(M_W+M\_{\mathrm{state}}+M\_{\mathrm{work}}\le M\_{\mathrm{cap}}\)</span>。70B 模型 BF16 权重约 141.11 GB 超单卡；8-bit 量化后约 73.73 GB，加 KV 2.68 GB 与 2 GiB 工作区共约 78.56 GB，恰入 H100 的 80 GB。只算权重是最常见的漏项。</p>
+</blockquote>
+<h2 id="11-gpu">1.1 GPU 微架构与存储层次</h2>
+<p><strong>一句话：核心变量是复用——数据离计算多远、能复用几次，决定了计算单元等不等得到数据。</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>NVIDIA GPU</th>
+<th>昇腾 DaVinci</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>矩阵计算</td>
+<td>SM 内 Tensor Core 处理 tile</td>
+<td>Cube 处理矩阵 tile，Vector/Scalar 做逐元素、归约与控制</td>
+</tr>
+<tr>
+<td>片上搬移</td>
+<td>L1/L2 多由硬件管理，高性能路径需显式 shared memory / TMA</td>
+<td>MTE/NDDMA 按描述符在 Global Memory、L1/UB、L0 间搬移</td>
+</tr>
+<tr>
+<td>部分和</td>
+<td>寄存器、shared memory</td>
+<td>L0C 保存 Cube 部分和</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>形状效率：矩阵指令按固定块 <span class="math-inline">\(m_t\times n_t\times k_t\)</span> 执行，不足补零</li>
+</ul>
+<p><span class="math-inline">\(\eta\_{\mathrm{shape}}=\frac{MNK}{\lceil M/m_t\rceil m_t,\lceil N/n_t\rceil n_t,\lceil K/k_t\rceil k_t}\)</span></p>
+<ul>
+<li>小 batch、尾块、MoE 专家行数波动都会因补齐直接吃算力</li>
+<li>面积零和：TPU v1 缓冲约占 37%、计算约占 30%、控制约占 2%——复用不足时乘加器只能等数据；比较方案算总时间，不比局部峰值</li>
+</ul>
+<h2 id="12">1.2 能耗与封装</h2>
+<p><strong>一句话：功率是硬预算，搬移能耗远高于计算能耗，HBM 堆数与功率封顶共同决定可持续性能。</strong></p>
+<ul>
+<li>动态功耗（<span class="math-inline">\(C\)</span> 为等效电容，<span class="math-inline">\(\alpha\)</span> 为翻转比例）：</li>
+</ul>
+<p><span class="math-inline">\(P\_{\mathrm{dyn}}\approx \alpha C V^2 f\)</span></p>
+<ul>
+<li>能耗层次（每 byte，不同工艺/年份，量级比较用）：</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">层次</th>
+<th style="text-align: left;">每 byte 能耗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">KB 级局部 SRAM</td>
+<td style="text-align: left;">1.25 pJ</td>
+</tr>
+<tr>
+<td style="text-align: left;">MB 级片上 SRAM</td>
+<td style="text-align: left;">12.5 pJ</td>
+</tr>
+<tr>
+<td style="text-align: left;">NVLink-C2C 链路</td>
+<td style="text-align: left;">10.4 pJ</td>
+</tr>
+<tr>
+<td style="text-align: left;">HBM2</td>
+<td style="text-align: left;">31.76 pJ</td>
+</tr>
+<tr>
+<td style="text-align: left;">LPDDR DRAM</td>
+<td style="text-align: left;">160 pJ</td>
+</tr>
+<tr>
+<td style="text-align: left;">16 位浮点乘加</td>
+<td style="text-align: left;">0.75 pJ/FLOP</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-mermaid">flowchart LR
+    C[&quot;矩阵单元（计算）&quot;] --&gt; L1[&quot;KB 级局部 SRAM&lt;br/&gt;1.25 pJ/B&quot;]
+    L1 --&gt; L2[&quot;MB 级片上 SRAM&lt;br/&gt;12.5 pJ/B&quot;]
+    L2 --&gt; HBM[&quot;HBM&lt;br/&gt;31.76 pJ/B（HBM2 口径）&quot;]
+    HBM --&gt; LP[&quot;LPDDR DRAM&lt;br/&gt;160 pJ/B&quot;]
+    HBM -.-&gt;|&quot;NVLink-C2C 链路 10.4 pJ/B&quot;| C2[&quot;相邻芯片&quot;]
+</code></pre>
+<blockquote>
+<p>速查 · decode 能耗：Qwen3-8B 单请求 8K 上下文一步约 0.534 J，权重读取约 0.481 J 占 90%，计算仅约 0.015 J。降能耗只有两条路：从更近层次取数，或让同一份字节服务更多 token；<span class="math-inline">\(B=32\)</span> 时每 token 约 0.068 J，约为单请求的八分之一。</p>
+</blockquote>
+<h3 id="hbm">HBM：堆数决定容量与带宽</h3>
+<p><strong>一句话：每堆 1,024 根数据引脚，堆数 × 每堆容量 = 总容量，堆数 × 每堆带宽 = 总带宽。</strong></p>
+<p><span class="math-inline">\(R\_{\mathrm{stack}}=\frac{1024,r}{8},\qquad C\_{\mathrm{stack}}=\text{层数}\times\text{每层容量}\)</span></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th style="text-align: right;">容量</th>
+<th style="text-align: right;">带宽</th>
+<th style="text-align: right;">堆数</th>
+<th style="text-align: right;">每堆容量</th>
+<th style="text-align: right;">引脚速率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100 SXM5</td>
+<td style="text-align: right;">80 GB</td>
+<td style="text-align: right;">3,350 GB/s</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">16 GB</td>
+<td style="text-align: right;">5.24 Gbit/s</td>
+</tr>
+<tr>
+<td>H200 SXM</td>
+<td style="text-align: right;">141 GB</td>
+<td style="text-align: right;">4,800 GB/s</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">24 GB</td>
+<td style="text-align: right;">6.25 Gbit/s</td>
+</tr>
+<tr>
+<td>B200（HGX）</td>
+<td style="text-align: right;">180 GB</td>
+<td style="text-align: right;">8,000 GB/s</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">24 GB</td>
+<td style="text-align: right;">7.81 Gbit/s</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>功率封顶：H100 SXM TDP 700 W，满带宽内存约 106 W，每 FLOP 预算 <span class="math-inline">\(b=\dfrac{\mathrm{TDP}-P\_{\mathrm{mem}}}{F\_{\mathrm{peak}}}\approx 0.60\ \mathrm{pJ/FLOP}\)</span>；实际 <span class="math-inline">\(e&gt;b\)</span> 必降频，封顶时以持续算力为分母</li>
+<li>光罩上限：单 die 有面积上限（H100 为 814 mm²），Blackwell 用两颗 die 以 10 TB/s NV-HBI 连成一颗芯片</li>
+</ul>
+<h2 id="13-roofline">1.3 Roofline 模型与算术强度</h2>
+<p><strong>一句话：Roofline 只做一件事——判断工作点在带宽侧还是算力侧，再决定优化投哪边。</strong></p>
+<ul>
+<li>算术强度：<span class="math-inline">\(I=F/V\)</span>，<span class="math-inline">\(F\)</span> 为运算量，<span class="math-inline">\(V\)</span> 为访存量</li>
+<li>Q 投影（<span class="math-inline">\(K=N=4096\)</span>）：<span class="math-inline">\(M=1\)</span> 时 <span class="math-inline">\(I\approx1\)</span> FLOP/byte，<span class="math-inline">\(M=256\)</span> 时 <span class="math-inline">\(I\approx228\)</span> FLOPs/byte，行数增 256 倍访问只增约八分之一</li>
+</ul>
+<p><span class="math-inline">\(I(M)=\frac{2KN}{2KN/M+2(K+N)}\ \xrightarrow\[M\to\infty]{}\ 2048\ \mathrm{FLOPs/byte}\)</span></p>
+<ul>
+<li>Roofline 上界与转折点（<span class="math-inline">\(P\)</span> 为矩阵峰值，<span class="math-inline">\(R\)</span> 为片外带宽）：</li>
+</ul>
+<p><span class="math-inline">\(P\_{\mathrm{attainable}}\le\min(P,\ RI),\qquad I^\*=P/R\)</span></p>
+<ul>
+<li><span class="math-inline">\(I\&lt;I^\*\)</span>：带宽受限，用 MBU 衡量；<span class="math-inline">\(I&gt;I^\*\)</span>：算力受限，用 MFU 衡量</li>
+<li>RTX 4090 口径：<span class="math-inline">\(I^*\approx164\)</span> FLOP/byte，Q 投影转折行数 <span class="math-inline">\(M^*=\dfrac{I^*d}{d-2I^*}\approx178.1\)</span>（<span class="math-inline">\(d=4096\)</span>），从 179 行起计算主导；累加精度口径选错会翻转结论</li>
+</ul>
+<pre><code class="language-mermaid">xychart-beta
+    title &quot;Roofline：P_attainable 不超过 min(P, R*I)&quot;
+    x-axis &quot;算术强度 I（FLOP/byte）&quot; [1, 10, 50, 100, 164, 256, 512, 1024]
+    y-axis &quot;可达吞吐（TFLOP/s）&quot; 0 --&gt; 180
+    line [1.0, 10.1, 50.4, 100.8, 165.2, 165.2, 165.2, 165.2]
+</code></pre>
+<h3 id="_2">卡型对照：按阶段选卡</h3>
+<p><strong>一句话：prefill 强度高、算力受限，decode 反复读权重与 KV、带宽受限，两类卡强弱恰好相反。</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>卡</th>
+<th style="text-align: right;">BF16 稠密算力</th>
+<th style="text-align: right;">显存带宽</th>
+<th style="text-align: right;">显存容量</th>
+<th>适合阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A100 80GB SXM</td>
+<td style="text-align: right;">312 TFLOP/s</td>
+<td style="text-align: right;">2039 GB/s</td>
+<td style="text-align: right;">80 GB</td>
+<td>prefill（算力强）</td>
+</tr>
+<tr>
+<td>H20 SXM5</td>
+<td style="text-align: right;">148 TFLOP/s</td>
+<td style="text-align: right;">4096 GB/s</td>
+<td style="text-align: right;">96 GB</td>
+<td>decode（带宽强）</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>速查：按下界与 50% 效率校准，A100 做 8K prefill 约 0.856 s/请求、decode 约 580 token/s；H20 分别约 1.81 s 与约 1166 token/s——第 4 章 PD 分离异构配比的依据。局限：只给下界，两阶段串行时总时间为两段之和。</p>
+</blockquote>
+<h2 id="14">1.4 互联与通信</h2>
+<p><strong>一句话：切分决定通信量，拓扑决定每字节代价，先查 topo 再排并行。</strong></p>
+<ul>
+<li>两层互联：<strong>scale-up</strong> 是超节点内互联（如 GB200 NVL72 的 72 个 GPU 同一 NVLink 域），<strong>scale-out</strong> 是超节点间经网卡与交换网络相连，还要计拥塞、背压与就绪延迟</li>
+<li>环形 AllReduce：<span class="math-inline">\(p\)</span> 个参与者、数据量 <span class="math-inline">\(V\)</span>，每参与者收发约 <span class="math-inline">\(2(p-1)V/p\)</span>，大 <span class="math-inline">\(p\)</span> 趋近 <span class="math-inline">\(2V\)</span>、与规模近似无关，带宽最优；树形轮次对数级、延迟优但带宽利用率低</li>
+<li>NCCL：机内以 Ring 为主、数据分 chunk 并行打满带宽，LL128 在 NVLink 下可达约 93.75% 有效带宽</li>
+<li>资源竞争：集合通信 kernel 同样占用 SM 与显存带宽，未重叠的通信直接挤占计算</li>
+<li>拓扑感知：<code>nvidia-smi topo -m</code> 查路径，NV18 远优于 SYS（PCIe 跨 NUMA）；TP 等通信密集组优先落在 NVLink 域内，分配贴合 NUMA，多机用 InfiniBand 或 RoCE</li>
+</ul>
+<h2 id="15-profiling">1.5 Profiling 方法论</h2>
+<p><strong>一句话：下界只告诉你差多少，分解才告诉你差在哪——每项差距必须对应一个可动的杠杆。</strong></p>
+<ul>
+<li>利用率乘法分解（<span class="math-inline">\(S_r\)</span> 为理想速率所需时间，<span class="math-inline">\(A_r\)</span> 为实际工作时间，<span class="math-inline">\(T\)</span> 为总时间）：</li>
+</ul>
+<p><span class="math-inline">\(\frac{S_r}{T}=\frac{S_r}{A_r}\times\frac{A_r}{T}\)</span></p>
+<ul>
+<li>同为 40% 可能是「只忙 40%、忙时满速」（缺数据）或「忙 80%、速率减半」（粒度问题），不分解则无从下手</li>
+<li>锚点：vLLM 跑 Qwen3-8B、batch 1 decode 中位数 25.83 ms，带宽下界约 9.12 ms，MBU 约 35.3%，多出约 16.7 ms 主要是 eager 逐 kernel 启动开销；batch 64 后等效带宽升到峰值约 65%——batch 1 先减固定开销</li>
+<li>MFU 损失六分解：无法与计算重叠的通信、流水线气泡、受内存带宽限制的参数更新与状态转换、重计算、掉队者、checkpoint 保存；前四项多为必须计入的工作，后两项与未重叠通信含可压缩开销</li>
+<li>三种耗时分开计：CPU 提交、加速器执行（CUDA event）、到结果可用（含排队与复制）</li>
+<li>显存排查同理：先分清进程与分配器两层、确认观测范围，再区分碎片与泄露（FSDP 临时大张量找不到连续块是碎片，开 <code>expandable_segments</code> 解决）</li>
+</ul>
+<h2 id="_3">速查卡</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>公式</th>
+<th>含义</th>
+<th>什么时候用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="math-inline">\(T\_{\mathrm{compute}}=F/\Pi,\ T\_{\mathrm{memory}}=R/\beta\)</span></td>
+<td>计算与访存时间下界</td>
+<td>任何方案的初筛估算</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{MFU}=F/(\Pi T),\ \mathrm{MBU}=R/(\beta T)\)</span></td>
+<td>与峰值的距离</td>
+<td>判断离极限多远</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\mathrm{Speedup}=1/((1-f)+f/s)\le1/(1-f)\)</span></td>
+<td>Amdahl 上限</td>
+<td>决定优化投放顺序</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(P\_{\mathrm{dyn}}\approx\alpha C V^2 f\)</span></td>
+<td>动态功耗</td>
+<td>估功率与降频风险</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(R\_{\mathrm{stack}}=1024r/8\)</span></td>
+<td>单堆 HBM 带宽</td>
+<td>由堆数反推容量与带宽</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(I=F/V,\ I^\*=P/R\)</span></td>
+<td>算术强度与转折点</td>
+<td>判断带宽侧还是算力侧</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(P\_{\mathrm{attainable}}\le\min(P,RI)\)</span></td>
+<td>Roofline 上界</td>
+<td>估算子可达吞吐</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(\eta\_{\mathrm{shape}}=MNK/(\lceil M/m_t\rceil m_t\lceil N/n_t\rceil n_t\lceil K/k_t\rceil k_t)\)</span></td>
+<td>形状补齐效率</td>
+<td>小 batch、尾块、MoE 估算</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(2(p-1)V/p\to2V\)</span></td>
+<td>环形 AllReduce 收发量</td>
+<td>估集合通信量</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(S_r/T=(S_r/A_r)\times(A_r/T)\)</span></td>
+<td>利用率乘法分解</td>
+<td>Profiling 归因第一步</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5">自检 5 问</h2>
+<ul>
+<li>[ ] 给一个新算子，能否先算 <span class="math-inline">\(I\)</span> 并说出它在转折点哪一侧？</li>
+<li>[ ] 估部署容量时，是否把权重、状态、工作区三项都算了？</li>
+<li>[ ] 看到利用率 40%，能否用乘法分解说出两种完全不同的成因？</li>
+<li>[ ] 能否由 HBM 堆数反推一张卡的容量与带宽量级？</li>
+<li>[ ] MFU 损失六项能否逐项说出，并指出哪几项是可压缩开销？</li>
+</ul>
+<h2 id="_4">本章小结</h2>
+<p>先算账再优化：四类数字给下界，Amdahl 定投放顺序。算术强度随 batch 饱和，决定瓶颈在带宽侧还是算力侧。能耗上搬移占 decode 九成，HBM 堆数定上限，功率封顶使峰值不可持续。互联分 scale-up / scale-out 两层算，通信与计算争资源。Profiling 的本质是分解：归因错层，优化必错向。</p>
+<h2 id="_5">参考文献</h2>
+<ul>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/01-%E5%88%9D%E8%AF%86%20AI%20Infra.html">bojieli《深入理解 AI Infra》第 1 章 初识 AI Infra</a>（方法论、资源速查表、70B 容量账；已抓取全文）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/04-%E5%8A%A0%E9%80%9F%E5%99%A8%E6%9E%B6%E6%9E%84.html">bojieli《深入理解 AI Infra》第 4 章 加速器架构</a>（微架构、能耗与封装、Roofline；已抓取全文）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/06-%E8%B6%85%E8%8A%82%E7%82%B9.html">bojieli《深入理解 AI Infra》第 6 章 超节点</a>（§6.4–6.5，集合通信与拓扑；已抓取要点）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/07-%E6%95%B0%E6%8D%AE%E4%B8%AD%E5%BF%83%E7%BD%91%E7%BB%9C.html">bojieli《深入理解 AI Infra》第 7 章 数据中心网络</a>（§7.4–7.6，拥塞与背压；已抓取要点）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/09-%E5%88%86%E5%B8%83%E5%BC%8F%E6%8E%A8%E7%90%86.html">bojieli《深入理解 AI Infra》第 9 章 分布式推理</a>（§9.2.3，卡型对照；跨章引用）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/10-%E8%AE%AD%E7%BB%83%E7%B3%BB%E7%BB%9F.html">bojieli《深入理解 AI Infra》第 10 章 训练系统</a>（§10.1.3，MFU 分解；跨章引用）</li>
+<li><a href="https://bojieli.github.io/ai-infra-book/manuscripts/05-%E7%AE%97%E5%AD%90%E4%B8%8E%E8%BF%90%E8%A1%8C%E6%97%B6.html">bojieli《深入理解 AI Infra》第 5 章 算子与运行时</a>（§5.1.4，计时位置；跨章引用）</li>
+<li>Awesome-ML-SYS-Tutorial：NCCL 与 NVIDIA TOPO（已抓取全文）</li>
+<li>Awesome-ML-SYS-Tutorial：Torch Memory Snapshot 分析 VLM RL 显存泄露（已抓取全文）</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="ER_gYXe.html">6-集群调度与稳定性工程</a></span><span><a href="dREJviyThjUl0YWP.html">下一篇：2-算子开发与编译优化</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

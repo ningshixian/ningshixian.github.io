@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>蒸馏 Reranker（Qwen3-Reranker-8B→BGE-reranker-v2-m3） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 文本匹配&amp;Embedding</p>
+<h1 class="title">蒸馏 Reranker（Qwen3-Reranker-8B→BGE-reranker-v2-m3）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-03-18<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>文本匹配&amp;Embedding</p>
+<article class="article"><p>原文：<a href="https://zhuanlan.zhihu.com/p/1928223248396551046">https://zhuanlan.zhihu.com/p/1928223248396551046</a></p>
+<p>BGE-reranker-v2-m3 是一个很好用的重排序模型，在RAG（检索增强生成）中用于进一步优化检索出的文档。但是也存在一个痛点：用大模型合成、甚至人工标注 <code>(query, positive, negative)</code> 三元组数据用于训练微调，过程麻烦且成本较高。</p>
+<p>最近，阿里云发布了Qwen3-reranker系列SOTA重排序模型。本文将分享一个低成本的优化方案：利用系列中最强的 <strong>Qwen3-Reranker-8B</strong>（教师模型），将其知识蒸馏到 <strong>0.6B 的 BGE-reranker-v2-m3</strong>（学生模型）上。实验结果表明，通过该方法，学生模型在 <code><mark>stackoverflowdupquestions-reranking</mark></code> 数据集上的 MRR@10 指标提升幅度达到 19.96%。</p>
+<blockquote>
+<p>项目代码已开源在 GitHub：</p>
+<p><a href="https://github.com/kanhaoning/RAG-Optimization-Practices">https://github.com/kanhaoning/RAG-Optimization-Practices</a></p>
+</blockquote>
+<h3 id="_1">一、核心工具与方法</h3>
+<h3 id="11">1.1 核心工具</h3>
+<ul>
+<li><strong>教师模型</strong>: <code><mark>Qwen/Qwen3-Reranker-8B</mark></code> (8B参数)</li>
+<li><strong>学生模型</strong>: <code><mark>BAAI/bge-reranker-v2-m3</mark></code> (0.6B参数)</li>
+<li><strong>训练/评测框架</strong>: <code><mark>sentence-transformers</mark></code></li>
+<li><strong>数据集</strong>: <code><mark>MTEB/stackoverflowdupquestions-reranking</mark></code></li>
+<li><strong>推理加速框架</strong>: <code><mark>vLLM</mark></code></li>
+</ul>
+<h3 id="12-marginmse">1.2 训练方法：MarginMSE知识蒸馏</h3>
+<p>训练的目标是让学生模型学会模仿教师模型对不同样本打分的<strong>差异</strong>，而不是直接学习教师模型打出来的分数。具体来说，就是让学生模型对于（查询，更相关文档）和（查询，不相关文档）这两个组合的相关性分数之差，尽可能地接近教师模型给出的分数差。</p>
+<p>使用的损失函数是 <strong>MarginMSE</strong>，公式如下：</p>
+<p>其中：</p>
+<ul>
+<li>Q 是查询（Query）。</li>
+<li>P+ 是相关性更高的文档（Positive Passage）。</li>
+<li>P- 是相关性更低的文档（Negative Passage）。</li>
+<li>Mt 和 Ms 分别是教师（teacher）模型和学生（student）模型计算的logit分数。</li>
+<li>MSE 是均方误差（Mean Squared Error）。</li>
+</ul>
+<p>这种方法不要求学生模型完全复现教师模型的分数，只要求它学会区分“好”与“更好”的差异，这使学生模型可以学习与自身打分差异较大的教师模型的同时而在保留自身打分的特性。相比于SFT，知识蒸馏不需要人工标注，尤其适合在有大量垂直领域的原始数据，但是没有高质量的标注的场景。</p>
+<h3 id="_2">二、环境准备</h3>
+<p>首先，确保你已安装所有必要的库。</p>
+<p>我在实验中使用的主要库版本如下：</p>
+<pre><code class="language-plain">Package                 Version
+----------------------- ------------------------
+torch                   2.6.0
+sentence-transformers   5.0.0
+transformers            4.53.1
+vllm                    0.8.4
+</code></pre>
+<p>如果尚未安装，可以使用 <code><mark>pip</mark></code> 命令安装。</p>
+<pre><code class="language-bash">pip install torch sentence-transformers==5.0.0 transformers==4.53.1 vllm==0.8.4
+# modelscope 用于方便地下载国内模型
+pip install modelscope
+</code></pre>
+<h3 id="_3">三、复现步骤</h3>
+<p>整个流程分为四步：<strong>生成教师分数 -&gt; 构建训练数据 -&gt; 训练学生模型 -&gt; 性能评测</strong>。我已经将每一步都封装成了脚本，你只需要按顺序执行即可。</p>
+<h3 id="1">步骤 1：下载模型与数据集</h3>
+<p>首先，我们需要把教师模型、学生模型和数据集准备好。</p>
+<p><strong>1. 下载 BGE-reranker-v2-m3 (学生模型)</strong></p>
+<pre><code class="language-python">from modelscope import snapshot_download
+model_dir = snapshot_download('BAAI/bge-reranker-v2-m3', cache_dir='/path/to/your/models')
+</code></pre>
+<p><strong>2. 下载 Qwen3-Reranker-8B (教师模型)</strong></p>
+<pre><code class="language-python">from modelscope import snapshot_download
+model_dir = snapshot_download('Qwen/Qwen3-Reranker-8B', cache_dir='/path/to/your/models')
+</code></pre>
+<p><strong>3. 下载 Stack Overflow 数据集</strong> 访问 <a href="https://link.zhihu.com/?target=https%3A//www.modelscope.cn/datasets/MTEB/stackoverflowdupquestions-reranking/files">MTEB/stackoverflowdupquestions-reranking</a>，手动下载 <code><mark>train.jsonl.gz</mark></code> 和 <code><mark>test.jsonl.gz</mark></code>，然后解压。</p>
+<pre><code class="language-bash">gunzip train.jsonl.gz
+gunzip test.jsonl.gz
+</code></pre>
+<p>将解压后的 <code><mark>train.jsonl</mark></code> 和 <code><mark>test.jsonl</mark></code> 文件放到你的项目目录下。</p>
+<h3 id="2-logits">步骤 2：生成教师模型 Logits 分数</h3>
+<p>这一步，我们的目标是用更强大的教师模型 <code><mark>Qwen3-Reranker-8B</mark></code> 为数据集中的每一个 <code><mark>(query, passage)</mark></code> 对计算一个logit分数。由于数据集很大（训练集有约60万个query-passage pair），直接用 <code><mark>transformers</mark></code> 跑会非常慢。为了大幅提高效率，我们采用 <code><mark>vLLM</mark></code> 框架进行推理加速。</p>
+<p><strong>执行脚本:</strong></p>
+<pre><code class="language-bash">bash generate_logits.sh
+</code></pre>
+<p>这个脚本会调用 <code><mark>generate_logits.py</mark></code>。在运行前，请<strong>修改脚本内的**** <strong><code></strong><mark>--model_path</mark></strong></code>，使其指向你下载好的 <code><mark>Qwen3-Reranker-8B</mark></code> 模型路径。</p>
+<h3 id="_4">实现原理</h3>
+<p>Qwen3-Reranker 将“重排序”任务转化为了一个“生成”任务。输入判断查询（Query）和文档（Document）是否相关的提示词后，预测下一个词是 "yes" 还是 "no"，以此来判断文档与查询的相关性。</p>
+<p>官方给出的相关性分数计算公式是基于Softmax的概率：</p>
+<p>这个公式将模型的输出转换为一个 <code><mark>0</mark></code> 到 <code><mark>1</mark></code> 之间的概率值。</p>
+<p>在知识蒸馏（knowledge distillation）的场景中，我们需要 Qwen3-Reranker 这种 decoder-only 架构模型提供类似于 cross-encoder 架构中的等效 logit 值。为此，需要对原始的概率得分进行反 sigmoid 变换，即：</p>
+<p>最终，用于知识蒸馏的 logit 值可以通过以下公式获得：</p>
+<p>其中，P(yes) 和 P(no) 分别表示模型生成“yes”和“no”的条件概率。得益于 vLLM 提供的接口，我们可以高效地获取每个 token 的对数概率值。接下来我们将基于 vLLM 框架实现上述核心逻辑代码。</p>
+<h3 id="_5">代码实现</h3>
+<p><strong>1. 构造Qwen3-Reranker模型输入</strong></p>
+<p>我们首先需要按照 Qwen3-Reranker 指定的模板，将 <code><mark>(query, passage)</mark></code> 对格式化为一段提示词。</p>
+<pre><code class="language-python"># 文件: generate_logits.py
+
+def format_and_tokenize_inputs(
+    tokenizer: AutoTokenizer,
+    queries: List[str],
+    docs: List[str],
+    instruction: str,
+    max_length: int
+) -&gt; List[TokensPrompt]:
+    &quot;&quot;&quot;使用 apply_chat_template 格式化并 tokenize 输入 (逻辑不变)&quot;&quot;&quot;
+    messages = []
+    for query, doc in zip(queries, docs):
+        message = [
+            {&quot;role&quot;: &quot;system&quot;, &quot;content&quot;: &quot;Judge whether the Document meets the requirements based on the Query and the Instruct provided. Note that the answer can only be \&quot;yes\&quot; or \&quot;no\&quot;.&quot;},
+            {&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: f&quot;&lt;Instruct&gt;: {instruction}\n&lt;Query&gt;: {query}\n&lt;Document&gt;: {doc}&quot;}
+        ]
+        messages.append(message)
+
+    # 固定的模板后缀
+    suffix = &quot;&lt;|im_end|&gt;\n&lt;|im_start|&gt;assistant\n&lt;think&gt;\n\n&lt;/think&gt;\n\n&quot;
+    suffix_tokens = tokenizer.encode(suffix, add_special_tokens=False)
+
+    templated_messages = tokenizer.apply_chat_template(
+        messages,
+        tokenize=True,
+        add_generation_prompt=False,
+        enable_thinking=False
+    )
+
+    processed_messages = [ele[:max_length] + suffix_tokens for ele in templated_messages]
+    final_messages = [TokensPrompt(prompt_token_ids=ele) for ele in processed_messages]
+    return final_messages
+</code></pre>
+<p><strong>2. 计算 Logit 分数</strong></p>
+<p>接收 vLLM 的推理结果，并从中提取 "yes" 和 "no" 的对数概率（logprobs），最后计算它们的差值。</p>
+<pre><code class="language-python"># 文件: generate_logits.py
+
+def compute_scores_vllm(
+    model: LLM,
+    tokenizer: AutoTokenizer,
+    sampling_params: SamplingParams,
+    batch_queries: List[str],
+    batch_docs: List[str],
+    instruction: str,
+    max_length: int
+) -&gt; List[float]:
+    &quot;&quot;&quot;计算分数的函数&quot;&quot;&quot;
+    # 获取 'yes' 和 'no' 两个词对应的 token ID
+    true_token = tokenizer(&quot;yes&quot;, add_special_tokens=False).input_ids[0]
+    false_token = tokenizer(&quot;no&quot;, add_special_tokens=False).input_ids[0]
+
+    # 1. 格式化输入
+    tokenized_batch = format_and_tokenize_inputs(tokenizer, batch_queries, batch_docs, instruction, max_length)
+    # 2. 使用 vLLM 并行推理
+    outputs = model.generate(tokenized_batch, sampling_params=sampling_params, use_tqdm=False)
+
+    scores = []
+    for output in outputs:
+        # 3. 从推理结果中提取 logprobs
+        # 我们只关心生成的第一个 token，所以取 logprobs[-1]
+        final_logprobs = output.outputs[0].logprobs[-1]
+
+        # 4. 获取 'yes' 和 'no' 的对数概率，如果某个词不存在于 top logprobs 中，给一个很小的默认值
+        true_logprob = final_logprobs.get(true_token, -10.0)
+        if not isinstance(true_logprob, float): # vLLM 可能返回 Logprob 对象
+            true_logprob = true_logprob.logprob
+
+        false_logprob = final_logprobs.get(false_token, -10.0)
+        if not isinstance(false_logprob, float):
+            false_logprob = false_logprob.logprob
+
+        # 5. 核心：计算yes和no的对数概率差值作为Logit
+        logit_diff = true_logprob - false_logprob
+        scores.append(logit_diff)
+
+    return scores
+</code></pre>
+<h3 id="_6">脚本与产出</h3>
+<p><code><mark>generate_logits.sh</mark></code> 脚本负责调用上述 Python 代码，并传入必要的参数，如模型路径、输入文件名和批处理大小。</p>
+<pre><code class="language-bash"># generate_logits.sh 内容
+#!/bin/bash
+
+# 使用 vLLM + Qwen3-Reranker-8B 生成训练/测试数据的 logits 分数
+python generate_logits.py \
+  --model_path your_path_to/Qwen3-Reranker-8B \
+  --input_files train.jsonl test.jsonl \
+  --output_suffix _distill_qwen3_8b_vLLMlogit \
+  --batch_size 8 \
+  --max_model_len 8192 \
+  --gpu_memory_utilization 0.9 \
+  --task_instruction &quot;Given a web search query, retrieve relevant passages that answer the query&quot;
+</code></pre>
+<p>脚本运行成功后，将生成两个新的jsonl文件，分别对应构建训练集、测试集所需的logit分数：</p>
+<ul>
+<li><code><mark>train_distill_qwen3_8b_vLLMlogit.jsonl</mark></code></li>
+<li><code><mark>test_distill_qwen3_8b_vLLMlogit.jsonl</mark></code></li>
+</ul>
+<p>每一行是一个<code><mark>(query, passage, score)</mark></code>pair，以下是一个具体例子：</p>
+<pre><code class="language-plain">{&quot;query&quot;: &quot;String isNullOrEmpty in Java?&quot;, &quot;passage&quot;: &quot;Java equivalent of c# String.IsNullOrEmpty() and String.IsNullOrWhiteSpace()&quot;, &quot;score&quot;: 0.875}
+</code></pre>
+<h3 id="3">步骤 3：构建训练样本</h3>
+<p>接下来，我们需要将上一步生成的Logit分数文件，转换为 MarginMSE 损失函数需要的三元组格式 <code><mark>(query, positive, negative, score_diff)</mark></code>。</p>
+<p><strong>执行脚本:</strong></p>
+<pre><code class="language-bash">bash create_triplets.sh
+</code></pre>
+<p>该脚本会调用 <code><mark>create_triplets.py</mark></code>，它会为每个 query 下的高分 passage（正例）匹配若干个低分 passage（负例），并计算它们的分数差。这一步是由Gemini生成的采样方法，不一定是最优解。</p>
+<p><strong>产出:</strong> 此步骤会生成最终的训练和评估文件：</p>
+<ul>
+<li><code><mark>train_distill_qwen3_8b_vLLMlogit_margin_sampled.jsonl</mark></code></li>
+<li><code><mark>test_distill_qwen3_8b_vLLMlogit_margin_sampled.jsonl</mark></code></li>
+</ul>
+<p>以下是一条数据的具体例子：</p>
+<pre><code class="language-plain">{&quot;query&quot;: &quot;String isNullOrEmpty in Java?&quot;, &quot;positive&quot;: &quot;Java equivalent of c# String.IsNullOrEmpty() and String.IsNullOrWhiteSpace()&quot;, &quot;negative&quot;: &quot;isLocalHost(String hostNameOrIpAddress) in Java&quot;, &quot;score&quot;: 6.231092929840088}
+</code></pre>
+<h3 id="4">步骤 4：训练学生模型</h3>
+<p>现在我们开始训练（蒸馏）学生模型 <code><mark>bge-reranker-v2-m3</mark></code> 。</p>
+<p><strong>执行脚本:</strong></p>
+<pre><code class="language-bash">bash train.sh
+</code></pre>
+<p>此脚本会调用 <code><mark>train.py</mark></code>，使用 <code><mark>sentence-transformers</mark></code> 框架。其核心逻辑非常简洁，主要分为三步：</p>
+<p><strong>1. 初始化 CrossEncoder 模型</strong> 首先，我们加载预训练的学生模型 <code><mark>bge-reranker-v2-m3</mark></code>。因为我们要做的是一个回归任务（预测分数差），所以 <code><mark>num_labels</mark></code> 设置为1。</p>
+<pre><code class="language-python"># 文件: train.py
+
+# 对于回归/蒸馏任务，num_labels 设置为 1
+model = CrossEncoder(
+    model_args.model_name_or_path,
+    num_labels=1,
+    max_length=model_args.max_length,
+)
+</code></pre>
+<p><strong>2. 定义知识蒸馏的损失函数</strong> 这是最关键的一步。我们直接调用 <code><mark>sentence-transformers</mark></code> 提供的 <code><mark>MarginMSELoss</mark></code>，它会自动处理 <code><mark>(query, positive, negative, score_diff)</mark></code> 格式的数据，并实现我们在文章开头介绍的损失函数公式。</p>
+<pre><code class="language-python"># 文件: train.py
+
+from sentence_transformers.cross_encoder.losses import MarginMSELoss
+
+# MarginMSELoss 用于知识蒸馏，它处理 (query, positive, negative) 三元组
+loss = MarginMSELoss(model)
+</code></pre>
+<p><strong>3. 初始化并运行 Trainer</strong> 最后，我们将模型、数据集和损失函数交给 <code><mark>CrossEncoderTrainer</mark></code>，它会处理所有底层的训练循环、评估和模型保存等工作。</p>
+<pre><code class="language-python"># 文件: train.py
+
+trainer = CrossEncoderTrainer(
+    model=model,
+    args=training_args,
+    train_dataset=train_dataset,
+    eval_dataset=eval_dataset,
+    loss=loss,
+)
+
+# 开始训练
+trainer.train()
+</code></pre>
+<p><strong>关键参数说明:</strong></p>
+<ul>
+<li><code><mark>--model_name_or_path</mark></code>: 确保指向原始的 <code><mark>bge-reranker-v2-m3</mark></code> 模型。</li>
+<li><code><mark>--per_device_train_batch_size</mark></code>: 根据你的 GPU 显存大小调整。</li>
+<li><code><mark>--nproc_per_node</mark></code>: 使用的 GPU 数量。</li>
+</ul>
+<p>训练过程日志会显示 <code><mark>eval_loss</mark></code>，我们可以依据此指标来保存最佳模型。</p>
+<h3 id="5">步骤 5：性能评测与对比</h3>
+<p>训练完成后，我们评测一下效果</p>
+<p><strong>执行脚本:</strong></p>
+<pre><code class="language-bash">bash evaluate.sh
+</code></pre>
+<p>该脚本会调用 <code><mark>evaluation.py</mark></code>，分别评估<strong>蒸馏前</strong>和<strong>蒸馏后</strong>的模型在测试集上的性能，并清晰地展示对比结果。</p>
+<p><strong>关键参数说明:</strong></p>
+<ul>
+<li><code><mark>--model_before_path</mark></code>: 指向原始 <code><mark>bge-reranker-v2-m3</mark></code> 模型。</li>
+<li><code><mark>--model_after_path</mark></code>: 指向 <code><mark>train.sh</mark></code> 训练产出的模型 checkpoint 路径（例如 <code><mark>output/checkpoint-1217</mark></code>）。</li>
+</ul>
+<h3 id="_7">四、结果分析</h3>
+<p>经过蒸馏，<code><mark>bge-reranker-v2-m3</mark></code> 模型在 <code><mark>stackoverflowdupquestions-reranking</mark></code> 测试集上的各项重排指标都获得了<strong>明显提升</strong>。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>指标 (Metric)</strong></th>
+<th style="text-align: left;"><strong>蒸馏前 (Before)</strong></th>
+<th style="text-align: left;"><strong>蒸馏后 (After)</strong></th>
+<th style="text-align: left;"><strong>绝对提升</strong></th>
+<th style="text-align: left;"><strong>相对提升</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">MAP</td>
+<td style="text-align: left;">0.472061</td>
+<td style="text-align: left;">0.565317</td>
+<td style="text-align: left;">+0.093256</td>
+<td style="text-align: left;">+19.76%</td>
+</tr>
+<tr>
+<td style="text-align: left;">MRR@10</td>
+<td style="text-align: left;">0.478234</td>
+<td style="text-align: left;">0.573779</td>
+<td style="text-align: left;">+0.095545</td>
+<td style="text-align: left;">+19.98%</td>
+</tr>
+<tr>
+<td style="text-align: left;">NDCG@10</td>
+<td style="text-align: left;">0.547284</td>
+<td style="text-align: left;">0.639033</td>
+<td style="text-align: left;">+0.091748</td>
+<td style="text-align: left;">+16.76%</td>
+</tr>
+</tbody>
+</table></div>
+<p>从上表可以看出所有核心评估指标（MAP, MRR, NDCG）均有16-20%的增长。这表明在这个场景有效将知识从大模型蒸馏到小模型上（但是整体分数还是较低，可能这个数据集比较有难度）</p>
+<h3 id="_8">五、参考文献</h3>
+<p><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2506.05176v3">Qwen3 Embedding: Advancing Text Embedding and Reranking Through Foundation Models</a></p>
+<p><a href="https://link.zhihu.com/?target=https%3A//arxiv.org/abs/2010.02666v2">Improving Efficient Neural Ranking Models with Cross-Architecture Knowledge Distillation</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="cc000168ed80.html">检索排序探索与实践❤❤❤</a></span><span><a href="d50f0bbf78c0.html">下一篇：常见距离度量方法</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
