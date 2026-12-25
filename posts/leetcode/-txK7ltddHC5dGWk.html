@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>day11-二叉树训练 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -98,16 +182,16 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h1 class="title">day11-二叉树训练</h1>
 <p class="chips"><span class="chip"><b>作者</b>ning</span><span class="chip date"><b>日期</b>2022-03-28</span><span class="chip"><b>模块</b>手撕 LeetCode</span><span class="chip"><b>分组</b>21 天日程</span></p>
 <article class="article"><p><mark>我经常建议先刷二叉树的题目，因为很多经典算法，以及我们之后会讲的回溯算法、动态规划算法，其实都是树的问题，而树的问题有规律，永远逃不开树的递归遍历框架这几行代码：</mark></p>
-<pre><code class="language-python">def traverse(root: Optional[TreeNode]) -&gt; None:
-    # Base case / 终止条件
-    if root is None:
-        return
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">traverse</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="c1"># Base case / 终止条件</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
 
-    # 前序位置：第一次到达当前节点
-    traverse(root.left)
-    # 中序位置：左子树处理完，准备处理右子树
-    traverse(root.right)
-    # 后序位置：左右子树都处理完
+    <span class="c1"># 前序位置：第一次到达当前节点</span>
+    <span class="n">traverse</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="c1"># 中序位置：左子树处理完，准备处理右子树</span>
+    <span class="n">traverse</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+    <span class="c1"># 后序位置：左右子树都处理完</span>
 </code></pre>
 <p>有很多读者说觉得「递归」非常难以理解，说实话，递归解法应该是最简单，最容易理解的才对，行云流水地写递归代码是学好算法的基本功，而二叉树相关的题目就是最练习递归基本功，最练习框架思维的。</p>
 <p>我先花一些篇幅说明二叉树算法的重要性。</p>
@@ -121,31 +205,31 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li>再递归处理右边。</li>
 </ol>
 <p>因此，主要操作发生在两个递归调用之前，类似前序遍历。</p>
-<pre><code class="language-python">def quick_sort(nums: list[int]) -&gt; None:
-    def sort(lo: int, hi: int) -&gt; None:
-        if lo &gt;= hi:
-            return
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">quick_sort</span><span class="p">(</span><span class="n">nums</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">sort</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hi</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="k">return</span>
 
-        # 前序位置：先划分数组
-        p = partition(lo, hi)
+        <span class="c1"># 前序位置：先划分数组</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">partition</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
 
-        # 递归处理左右两部分
-        sort(lo, p - 1)
-        sort(p + 1, hi)
+        <span class="c1"># 递归处理左右两部分</span>
+        <span class="n">sort</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">p</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+        <span class="n">sort</span><span class="p">(</span><span class="n">p</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
 
-    def partition(lo: int, hi: int) -&gt; int:
-        pivot = nums[hi]
-        i = lo
+    <span class="k">def</span><span class="w"> </span><span class="nf">partition</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hi</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+        <span class="n">pivot</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">hi</span><span class="p">]</span>
+        <span class="n">i</span> <span class="o">=</span> <span class="n">lo</span>
 
-        for j in range(lo, hi):
-            if nums[j] &lt;= pivot:
-                nums[i], nums[j] = nums[j], nums[i]
-                i += 1
+        <span class="k">for</span> <span class="n">j</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">pivot</span><span class="p">:</span>
+                <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">]</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">j</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
 
-        nums[i], nums[hi] = nums[hi], nums[i]
-        return i
+        <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">hi</span><span class="p">]</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">hi</span><span class="p">],</span> <span class="n">nums</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">i</span>
 
-    sort(0, len(nums) - 1)
+    <span class="n">sort</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre>
 <p>先构造分界点，然后去左右子数组构造分界点，你看这不就是一个二叉树的前序遍历吗？</p>
 <hr />
@@ -156,40 +240,40 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li>最后合并两个有序部分。</li>
 </ol>
 <p>主要操作发生在两个递归调用之后，因此类似后序遍历。</p>
-<pre><code class="language-python">def merge_sort(nums: list[int]) -&gt; None:
-    temp = [0] * len(nums)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">merge_sort</span><span class="p">(</span><span class="n">nums</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">temp</span> <span class="o">=</span> <span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>
 
-    def sort(lo: int, hi: int) -&gt; None:
-        if lo &gt;= hi:
-            return
-        mid = lo + (hi - lo) // 2
-        sort(lo, mid)
-        sort(mid + 1, hi)
+    <span class="k">def</span><span class="w"> </span><span class="nf">sort</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hi</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">lo</span> <span class="o">&gt;=</span> <span class="n">hi</span><span class="p">:</span>
+            <span class="k">return</span>
+        <span class="n">mid</span> <span class="o">=</span> <span class="n">lo</span> <span class="o">+</span> <span class="p">(</span><span class="n">hi</span> <span class="o">-</span> <span class="n">lo</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+        <span class="n">sort</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">mid</span><span class="p">)</span>
+        <span class="n">sort</span><span class="p">(</span><span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
 
-        # 后序位置：左右部分都排好序以后再合并
-        merge(lo, mid, hi)
+        <span class="c1"># 后序位置：左右部分都排好序以后再合并</span>
+        <span class="n">merge</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">mid</span><span class="p">,</span> <span class="n">hi</span><span class="p">)</span>
 
-    def merge(lo: int, mid: int, hi: int) -&gt; None:
-        temp[lo:hi + 1] = nums[lo:hi + 1]
+    <span class="k">def</span><span class="w"> </span><span class="nf">merge</span><span class="p">(</span><span class="n">lo</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">mid</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">hi</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">temp</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">=</span> <span class="n">nums</span><span class="p">[</span><span class="n">lo</span><span class="p">:</span><span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span>
 
-        i = lo
-        j = mid + 1
+        <span class="n">i</span> <span class="o">=</span> <span class="n">lo</span>
+        <span class="n">j</span> <span class="o">=</span> <span class="n">mid</span> <span class="o">+</span> <span class="mi">1</span>
 
-        for k in range(lo, hi + 1):
-            if i &gt; mid:
-                nums[k] = temp[j]
-                j += 1
-            elif j &gt; hi:
-                nums[k] = temp[i]
-                i += 1
-            elif temp[i] &lt;= temp[j]:
-                nums[k] = temp[i]
-                i += 1
-            else:
-                nums[k] = temp[j]
-                j += 1
+        <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="n">hi</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">i</span> <span class="o">&gt;</span> <span class="n">mid</span><span class="p">:</span>
+                <span class="n">nums</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">j</span> <span class="o">&gt;</span> <span class="n">hi</span><span class="p">:</span>
+                <span class="n">nums</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">elif</span> <span class="n">temp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="n">temp</span><span class="p">[</span><span class="n">j</span><span class="p">]:</span>
+                <span class="n">nums</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+                <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="n">nums</span><span class="p">[</span><span class="n">k</span><span class="p">]</span> <span class="o">=</span> <span class="n">temp</span><span class="p">[</span><span class="n">j</span><span class="p">]</span>
+                <span class="n">j</span> <span class="o">+=</span> <span class="mi">1</span>
 
-    sort(0, len(nums) - 1)
+    <span class="n">sort</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
 </code></pre>
 <p>先对左右子数组排序，然后合并（类似合并有序链表的逻辑），你看这是不是二叉树的后序遍历框架？另外，这不就是传说中的分治算法嘛，不过如此呀。</p>
 <p>如果你一眼就识破这些排序算法的底细，还需要背这些算法代码吗？这不是手到擒来，从框架慢慢扩展就能写出算法了。</p>
@@ -197,15 +281,15 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <h2 id="_2">二、写递归算法的秘诀</h2>
 <p><strong><mark>写递归算法的关键是要明确函数的「定义」是什么，然后相信这个定义，利用这个定义推导最终结果，绝不要跳入递归的细节</mark></strong><mark>。</mark></p>
 <p>怎么理解呢，我们用一个具体的例子来说，比如说让你计算一棵二叉树共有几个节点：</p>
-<pre><code class="language-python">#函数定义：返回以 root 为根的二叉树共有多少个节点。
-def count_nodes(root: Optional[TreeNode]) -&gt; int:
-    if root is None:
-        return 0
+<pre><code class="language-python hl"><span class="c1">#函数定义：返回以 root 为根的二叉树共有多少个节点。</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_nodes</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="mi">0</span>
 
-    #自己加上子树的节点数就是整棵树的节点数
-    left_count = count_nodes(root.left)
-    right_count = count_nodes(root.right)
-    return 1 + left_count + right_count
+    <span class="c1">#自己加上子树的节点数就是整棵树的节点数</span>
+    <span class="n">left_count</span> <span class="o">=</span> <span class="n">count_nodes</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="n">right_count</span> <span class="o">=</span> <span class="n">count_nodes</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+    <span class="k">return</span> <span class="mi">1</span> <span class="o">+</span> <span class="n">left_count</span> <span class="o">+</span> <span class="n">right_count</span>
 </code></pre>
 <p>这个问题非常简单，大家应该都会写这段代码，<code>root</code> 本身就是一个节点，加上左右子树的节点数就是以 <code>root</code> 为根的树的节点总数。</p>
 <p>左右子树的节点数怎么算？其实就是计算根为 <code>root.left</code> 和 <code>root.right</code> 两棵树的节点数呗，按照定义，递归调用 <code>count</code> 函数即可算出来。</p>
@@ -224,46 +308,46 @@ def count_nodes(root: Optional[TreeNode]) -&gt; int:
 <h2 id="_3">三、算法实践</h2>
 <h3 id="226">力扣 226：翻转二叉树</h3>
 <p>我们先从简单的题开始，看看力扣第 226 题「翻转二叉树」，输入一个二叉树根节点 <code>root</code>，让你把整棵树镜像翻转，比如输入的二叉树如下：</p>
-<pre><code class="language-python">4
-/   \
-2     7
-/ \   / \
-1   3 6   9
+<pre><code class="language-python hl"><span class="mi">4</span>
+<span class="o">/</span>   \
+<span class="mi">2</span>     <span class="mi">7</span>
+<span class="o">/</span> \   <span class="o">/</span> \
+<span class="mi">1</span>   <span class="mi">3</span> <span class="mi">6</span>   <span class="mi">9</span>
 </code></pre>
 <p>算法原地翻转二叉树，使得以 <code>root</code> 为根的树变成：</p>
-<pre><code class="language-python">4
-/   \
-7     2
-/ \   / \
-9   6 3   1
+<pre><code class="language-python hl"><span class="mi">4</span>
+<span class="o">/</span>   \
+<span class="mi">7</span>     <span class="mi">2</span>
+<span class="o">/</span> \   <span class="o">/</span> \
+<span class="mi">9</span>   <span class="mi">6</span> <span class="mi">3</span>   <span class="mi">1</span>
 </code></pre>
 <p>通过观察，<strong>我们发现只要把二叉树上的每一个节点的左右子节点进行交换，最后的结果就是完全翻转之后的二叉树</strong>。</p>
 <p><strong>前序遍历写法</strong></p>
-<pre><code class="language-python">def invert_tree(root: Optional[TreeNode]) -&gt; Optional[TreeNode]:
-    if root is None:
-        return None
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
-    # 前序位置：先交换当前节点的左右子树
-    root.left, root.right = root.right, root.left
+    <span class="c1"># 前序位置：先交换当前节点的左右子树</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">left</span>
 
-    # 再递归翻转左右子树
-    invert_tree(root.left)
-    invert_tree(root.right)
+    <span class="c1"># 再递归翻转左右子树</span>
+    <span class="n">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="n">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    return root
+    <span class="k">return</span> <span class="n">root</span>
 </code></pre>
 <p>后序遍历写法</p>
-<pre><code class="language-python">def invert_tree(root: Optional[TreeNode]) -&gt; Optional[TreeNode]:
-    if root is None:
-        return None
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
-    invert_tree(root.left)
-    invert_tree(root.right)
+    <span class="n">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="n">invert_tree</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    # 后序位置：左右子树都已经翻转
-    root.left, root.right = root.right, root.left
+    <span class="c1"># 后序位置：左右子树都已经翻转</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">left</span>
 
-    return root
+    <span class="k">return</span> <span class="n">root</span>
 </code></pre>
 <p>思考：<strong>为什么不能直接放在中序位置</strong></p>
 <blockquote>
@@ -277,48 +361,48 @@ def count_nodes(root: Optional[TreeNode]) -&gt; int:
 <p>而且题目说了，输入是一棵「完美二叉树」，形象地说整棵二叉树是一个正三角形，除了最右侧的节点 <code>next</code> 指针会指向 <code>null</code>，其他节点的右侧一定有相邻的节点。</p>
 <p>这道题怎么做呢？把每一层的节点穿起来，是不是只要把每个节点的左右子节点都穿起来就行了？</p>
 <p>只连接同一个父节点的左右孩子：</p>
-<pre><code class="language-python">def connect(root: Optional[Node]) -&gt; Optional[Node]:
-    if root is None or root.left is None:
-        return root
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">root</span><span class="o">.</span><span class="n">left</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">root</span>
 
-    root.left.next = root.right
+    <span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span>
 
-    connect(root.left)
-    connect(root.right)
+    <span class="n">connect</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="n">connect</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    return root
+    <span class="k">return</span> <span class="n">root</span>
 </code></pre>
 <p>这样其实有很大问题，再看看这张图：</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436127069-2ac61adf-34c7-4ce5-bc61-fad064a668d8.png" /></p>
 <p>节点 5 和节点 6 不属于同一个父节点，那么按照这段代码的逻辑，它俩就没办法被穿起来，这是不符合题意的。</p>
 <p>回想刚才说的，<strong>二叉树的问题难点在于，如何把题目的要求细化成每个节点需要做的事情</strong>，但是如果只依赖一个节点的话，肯定是没办法连接「跨父节点」的两个相邻节点的。</p>
 <p>那么，我们的做法就是增加函数参数，一个节点做不到，我们就给他安排两个节点<code>connect_two_nodes(node1, node2)</code> 把两个相邻节点连接起来，并递归连接它们下面的相邻节点。</p>
-<pre><code class="language-python">def connect(root: Optional[Node]) -&gt; Optional[Node]:
-    if root is None:
-        return None
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">]:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="kc">None</span>
 
-    connect_two_nodes(root.left, root.right)
-    return root
+    <span class="n">connect_two_nodes</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">root</span>
 
 
-def connect_two_nodes(
-    node1: Optional[Node],
-    node2: Optional[Node]
-) -&gt; None:
-    if node1 is None or node2 is None:
-        return
+<span class="k">def</span><span class="w"> </span><span class="nf">connect_two_nodes</span><span class="p">(</span>
+    <span class="n">node1</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">],</span>
+    <span class="n">node2</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">Node</span><span class="p">]</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">node1</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">node2</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
 
-    # 前序位置：连接当前两个相邻节点
-    node1.next = node2
+    <span class="c1"># 前序位置：连接当前两个相邻节点</span>
+    <span class="n">node1</span><span class="o">.</span><span class="n">next</span> <span class="o">=</span> <span class="n">node2</span>
 
-    # 连接node1内部的两个孩子
-    connect_two_nodes(node1.left, node1.right)
+    <span class="c1"># 连接node1内部的两个孩子</span>
+    <span class="n">connect_two_nodes</span><span class="p">(</span><span class="n">node1</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">node1</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    # 连接node2内部的两个孩子
-    connect_two_nodes(node2.left, node2.right)
+    <span class="c1"># 连接node2内部的两个孩子</span>
+    <span class="n">connect_two_nodes</span><span class="p">(</span><span class="n">node2</span><span class="o">.</span><span class="n">left</span><span class="p">,</span> <span class="n">node2</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    # 连接跨父节点的两个孩子
-    connect_two_nodes(node1.right, node2.left)
+    <span class="c1"># 连接跨父节点的两个孩子</span>
+    <span class="n">connect_two_nodes</span><span class="p">(</span><span class="n">node1</span><span class="o">.</span><span class="n">right</span><span class="p">,</span> <span class="n">node2</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
 </code></pre>
 <p>这样，<code>connect_two_nodes</code> 函数不断递归，可以无死角覆盖整棵二叉树，将所有相邻节点都连接起来，也就避免了我们之前出现的问题，这道题就解决了。</p>
 <h3 id="114">力扣 114：将二叉树展开为链表</h3>
@@ -333,29 +417,29 @@ def connect_two_nodes(
 <p>2、将 <code>root</code> 的右子树接到左子树下方，然后将整个左子树作为右子树。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436127880-d1a876b8-6996-45df-813e-fdf9124ea01d.png" /></p>
 <p><strong>后续遍历写法：</strong></p>
-<pre><code class="language-python">def flatten(root: Optional[TreeNode]) -&gt; None:
-    if root is None:
-        return
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="n">root</span><span class="p">:</span> <span class="n">Optional</span><span class="p">[</span><span class="n">TreeNode</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">root</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span>
 
-    # 先把左右子树分别展开
-    flatten(root.left)
-    flatten(root.right)
+    <span class="c1"># 先把左右子树分别展开</span>
+    <span class="n">flatten</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">left</span><span class="p">)</span>
+    <span class="n">flatten</span><span class="p">(</span><span class="n">root</span><span class="o">.</span><span class="n">right</span><span class="p">)</span>
 
-    # 后序位置：此时左右子树已经分别变成链表
-    left = root.left
-    right = root.right
+    <span class="c1"># 后序位置：此时左右子树已经分别变成链表</span>
+    <span class="n">left</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">left</span>
+    <span class="n">right</span> <span class="o">=</span> <span class="n">root</span><span class="o">.</span><span class="n">right</span>
 
-    # 将左链表移动到右边
-    root.left = None
-    root.right = left
+    <span class="c1"># 将左链表移动到右边</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">left</span> <span class="o">=</span> <span class="kc">None</span>
+    <span class="n">root</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">left</span>
 
-    # 找到当前右链表末尾
-    p = root
-    while p.right is not None:
-        p = p.right
+    <span class="c1"># 找到当前右链表末尾</span>
+    <span class="n">p</span> <span class="o">=</span> <span class="n">root</span>
+    <span class="k">while</span> <span class="n">p</span><span class="o">.</span><span class="n">right</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">p</span> <span class="o">=</span> <span class="n">p</span><span class="o">.</span><span class="n">right</span>
 
-    # 将原来的右链表接到末尾
-    p.right = right
+    <span class="c1"># 将原来的右链表接到末尾</span>
+    <span class="n">p</span><span class="o">.</span><span class="n">right</span> <span class="o">=</span> <span class="n">right</span>
 </code></pre>
 <p>你看，这就是递归的魅力，你说 <code>flatten</code> 函数是怎么把左右子树拉平的？说不清楚，但是只要知道 <code>flatten</code> 的定义如此，相信这个定义，让 <code>root</code> 做它该做的事情，然后 <code>flatten</code> 函数就会按照定义工作。另外注意递归框架是后序遍历，因为我们要先拉平左右子树才能进行后续操作。</p>
 <h2 id="_4">四、总结</h2>
@@ -387,7 +471,6 @@ def connect_two_nodes(
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -446,7 +529,6 @@ def connect_two_nodes(
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});

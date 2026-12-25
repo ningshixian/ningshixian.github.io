@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>第一章 文档解析&amp;分块 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -359,23 +443,23 @@ LangExtract 是 Google 推出的一个新的开源 Python 库，旨从非结构�
 </ul>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764226353843-d51bb2ac-70f0-45b3-8043-334c0b5ebefa.png" /></p>
 <p><strong>代码示例：</strong></p>
-<pre><code class="language-python">from typing import List
-import re
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
-# Split the text into units (words, in this case)
-def word_splitter(source_text: str) -&gt; List[str]:
-    source_text = re.sub(&quot;\s+&quot;, &quot; &quot;, source_text)  # Replace multiple whitespces
-    return re.split(&quot;\s&quot;, source_text)  # Split by single whitespace
+<span class="c1"># Split the text into units (words, in this case)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">word_splitter</span><span class="p">(</span><span class="n">source_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">source_text</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="s2">"\s+"</span><span class="p">,</span> <span class="s2">" "</span><span class="p">,</span> <span class="n">source_text</span><span class="p">)</span>  <span class="c1"># Replace multiple whitespces</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"\s"</span><span class="p">,</span> <span class="n">source_text</span><span class="p">)</span>  <span class="c1"># Split by single whitespace</span>
 
-def get_chunks_fixed_size_with_overlap(text: str, chunk_size: int, overlap_fraction: float = 0.2) -&gt; List[str]:
-    text_words = word_splitter(text)
-    overlap_int = int(chunk_size * overlap_fraction)
-    chunks = []
-    for i in range(0, len(text_words), chunk_size):
-        chunk_words = text_words[max(i - overlap_int, 0): i + chunk_size]
-        chunk = &quot; &quot;.join(chunk_words)
-        chunks.append(chunk)
-    return chunks
+<span class="k">def</span><span class="w"> </span><span class="nf">get_chunks_fixed_size_with_overlap</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">chunk_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">overlap_fraction</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.2</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="n">text_words</span> <span class="o">=</span> <span class="n">word_splitter</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+    <span class="n">overlap_int</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">chunk_size</span> <span class="o">*</span> <span class="n">overlap_fraction</span><span class="p">)</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text_words</span><span class="p">),</span> <span class="n">chunk_size</span><span class="p">):</span>
+        <span class="n">chunk_words</span> <span class="o">=</span> <span class="n">text_words</span><span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">i</span> <span class="o">-</span> <span class="n">overlap_int</span><span class="p">,</span> <span class="mi">0</span><span class="p">):</span> <span class="n">i</span> <span class="o">+</span> <span class="n">chunk_size</span><span class="p">]</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="s2">" "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">chunk_words</span><span class="p">)</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">chunks</span>
 </code></pre>
 <h3 id="_5">递归字符分块</h3>
 <ul>
@@ -386,50 +470,50 @@ def get_chunks_fixed_size_with_overlap(text: str, chunk_size: int, overlap_fract
 <p><mark>推荐用在：非结构化文本，比如新闻、博客文章、学术论文。非常适合按内容自然组织方式来分块，结果更自然。</mark></p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1757467805783-a4ed2ac8-ca72-4cdb-b20e-7884debb1a56.gif" /></p>
 <p><strong>代码示例：</strong></p>
-<pre><code class="language-python">from typing import List
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
 
-def recursive_chunking(text: str, max_chunk_size: int = 1000) -&gt; List[str]
-    # Base case: if text is small enough, return as single chunk
-    if len(text) &lt;= max_chunk_size:
-        return [text.strip()] if text.strip() else []
+<span class="k">def</span><span class="w"> </span><span class="nf">recursive_chunking</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">max_chunk_size</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1000</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
+    <span class="c1"># Base case: if text is small enough, return as single chunk</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_chunk_size</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="k">if</span> <span class="n">text</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">else</span> <span class="p">[]</span>
 
-    # Try separators in priority order
-    separators = [&quot;\n\n&quot;, &quot;\n&quot;, &quot;. &quot;, &quot; &quot;]
+    <span class="c1"># Try separators in priority order</span>
+    <span class="n">separators</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">". "</span><span class="p">,</span> <span class="s2">" "</span><span class="p">]</span>
 
-    for separator in separators:
-        if separator in text:
-            parts = text.split(separator)
-            chunks = []
-            current_chunk = &quot;&quot;
+    <span class="k">for</span> <span class="n">separator</span> <span class="ow">in</span> <span class="n">separators</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">separator</span> <span class="ow">in</span> <span class="n">text</span><span class="p">:</span>
+            <span class="n">parts</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="n">separator</span><span class="p">)</span>
+            <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="n">current_chunk</span> <span class="o">=</span> <span class="s2">""</span>
 
-            for part in parts:
-                # Check if adding this part would exceed the limit
-                test_chunk = current_chunk + separator + part if current_chunk else part
+            <span class="k">for</span> <span class="n">part</span> <span class="ow">in</span> <span class="n">parts</span><span class="p">:</span>
+                <span class="c1"># Check if adding this part would exceed the limit</span>
+                <span class="n">test_chunk</span> <span class="o">=</span> <span class="n">current_chunk</span> <span class="o">+</span> <span class="n">separator</span> <span class="o">+</span> <span class="n">part</span> <span class="k">if</span> <span class="n">current_chunk</span> <span class="k">else</span> <span class="n">part</span>
 
-                if len(test_chunk) &lt;= max_chunk_size:
-                    current_chunk = test_chunk
-                else:
-                    # Save current chunk and start new one
-                    if current_chunk:
-                        chunks.append(current_chunk.strip())
-                    current_chunk = part
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">test_chunk</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">max_chunk_size</span><span class="p">:</span>
+                    <span class="n">current_chunk</span> <span class="o">=</span> <span class="n">test_chunk</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="c1"># Save current chunk and start new one</span>
+                    <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>
+                        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_chunk</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+                    <span class="n">current_chunk</span> <span class="o">=</span> <span class="n">part</span>
 
-            # Add the final chunk
-            if current_chunk:
-                chunks.append(current_chunk.strip())
+            <span class="c1"># Add the final chunk</span>
+            <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">current_chunk</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
 
-            # Recursively process any chunks that are still too large
-            final_chunks = []
-            for chunk in chunks:
-                if len(chunk) &gt; max_chunk_size:
-                    final_chunks.extend(recursive_chunking(chunk, max_chunk_size))
-                else:
-                    final_chunks.append(chunk)
+            <span class="c1"># Recursively process any chunks that are still too large</span>
+            <span class="n">final_chunks</span> <span class="o">=</span> <span class="p">[]</span>
+            <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">chunks</span><span class="p">:</span>
+                <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">max_chunk_size</span><span class="p">:</span>
+                    <span class="n">final_chunks</span><span class="o">.</span><span class="n">extend</span><span class="p">(</span><span class="n">recursive_chunking</span><span class="p">(</span><span class="n">chunk</span><span class="p">,</span> <span class="n">max_chunk_size</span><span class="p">))</span>
+                <span class="k">else</span><span class="p">:</span>
+                    <span class="n">final_chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
 
-            return [chunk for chunk in final_chunks if chunk]
+            <span class="k">return</span> <span class="p">[</span><span class="n">chunk</span> <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">final_chunks</span> <span class="k">if</span> <span class="n">chunk</span><span class="p">]</span>
 
-    # Fallback: split by character limit if no separators work
-    return [text[i:i + max_chunk_size] for i in range(0, len(text), max_chunk_size)]
+    <span class="c1"># Fallback: split by character limit if no separators work</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">max_chunk_size</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="n">max_chunk_size</span><span class="p">)]</span>
 </code></pre>
 <h3 id="_6">基于文档结构的分块 🔥</h3>
 <p>使用文档的固有结构，例如按 Markdown 的标题、HTML 的标签或源代码的函数分割。</p>
@@ -443,39 +527,39 @@ def recursive_chunking(text: str, max_chunk_size: int = 1000) -&gt; List[str]
 <p><mark>适合场景：适合所有有明确结构分隔的文档，比如 Markdown、HTML、源代码等。这类文档采用格式分隔 Chunk 是最高效的。</mark></p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1757467805835-5b1b8637-392c-4435-b286-41517c5865a8.gif" /></p>
 <p><strong>代码示例：</strong></p>
-<pre><code class="language-python">from typing import List
-import re
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">List</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
-def markdown_document_chunking(text: str) -&gt; List[str]:
-    # Split by markdown headers (# ## ### etc.)
-    header_pattern = r'^#{1,6}\s+.+$'
-    lines = text.split('\n')
+<span class="k">def</span><span class="w"> </span><span class="nf">markdown_document_chunking</span><span class="p">(</span><span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">List</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+    <span class="c1"># Split by markdown headers (# ## ### etc.)</span>
+    <span class="n">header_pattern</span> <span class="o">=</span> <span class="sa">r</span><span class="s1">'^#{1,6}\s+.+$'</span>
+    <span class="n">lines</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="p">)</span>
 
-    chunks = []
-    current_chunk = []
+    <span class="n">chunks</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[]</span>
 
-    for line in lines:
-        # Check if this line is a header
-        if re.match(header_pattern, line, re.MULTILINE):
-            # Save previous chunk if it has content
-            if current_chunk:
-                chunk_text = '\n'.join(current_chunk).strip()
-                if chunk_text:
-                    chunks.append(chunk_text)
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">:</span>
+        <span class="c1"># Check if this line is a header</span>
+        <span class="k">if</span> <span class="n">re</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">header_pattern</span><span class="p">,</span> <span class="n">line</span><span class="p">,</span> <span class="n">re</span><span class="o">.</span><span class="n">MULTILINE</span><span class="p">):</span>
+            <span class="c1"># Save previous chunk if it has content</span>
+            <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>
+                <span class="n">chunk_text</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">chunk_text</span><span class="p">:</span>
+                    <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk_text</span><span class="p">)</span>
 
-            # Start new chunk with this header
-            current_chunk = [line]
-        else:
-            # Add line to current chunk
-            current_chunk.append(line)
+            <span class="c1"># Start new chunk with this header</span>
+            <span class="n">current_chunk</span> <span class="o">=</span> <span class="p">[</span><span class="n">line</span><span class="p">]</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="c1"># Add line to current chunk</span>
+            <span class="n">current_chunk</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
 
-    # Add final chunk
-    if current_chunk:
-        chunk_text = '\n'.join(current_chunk).strip()
-        if chunk_text:
-            chunks.append(chunk_text)
+    <span class="c1"># Add final chunk</span>
+    <span class="k">if</span> <span class="n">current_chunk</span><span class="p">:</span>
+        <span class="n">chunk_text</span> <span class="o">=</span> <span class="s1">'</span><span class="se">\n</span><span class="s1">'</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">current_chunk</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+        <span class="k">if</span> <span class="n">chunk_text</span><span class="p">:</span>
+            <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chunk_text</span><span class="p">)</span>
 
-    return chunks
+    <span class="k">return</span> <span class="n">chunks</span>
 </code></pre>
 <h2 id="3">3️⃣进阶分块技巧</h2>
 <h3 id="_7">语义切分</h3>
@@ -490,29 +574,28 @@ def markdown_document_chunking(text: str) -&gt; List[str]:
 <li>分析句子之间的语义相似度，判断哪里主题发生了转变；</li>
 <li>在每个语义分界处切分 Chunk。</li>
 </ul>
-<pre><code class="language-python">import os
-## os.environ[&quot;HF_ENDPOINT&quot;] = &quot;https://hf-mirror.com&quot;
-from langchain_experimental.text_splitter import SemanticChunker
-from langchain_community.embeddings import HuggingFaceEmbeddings
-from langchain_community.document_loaders import TextLoader
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="c1">## os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_experimental.text_splitter</span><span class="w"> </span><span class="kn">import</span> <span class="n">SemanticChunker</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.embeddings</span><span class="w"> </span><span class="kn">import</span> <span class="n">HuggingFaceEmbeddings</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">langchain_community.document_loaders</span><span class="w"> </span><span class="kn">import</span> <span class="n">TextLoader</span>
 
-embeddings = HuggingFaceEmbeddings(
-    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;,
-    model_kwargs={'device': 'cpu'},
-    encode_kwargs={'normalize_embeddings': True}
-)
+<span class="n">embeddings</span> <span class="o">=</span> <span class="n">HuggingFaceEmbeddings</span><span class="p">(</span>
+    <span class="n">model_name</span><span class="o">=</span><span class="s2">"BAAI/bge-small-zh-v1.5"</span><span class="p">,</span>
+    <span class="n">model_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'device'</span><span class="p">:</span> <span class="s1">'cpu'</span><span class="p">},</span>
+    <span class="n">encode_kwargs</span><span class="o">=</span><span class="p">{</span><span class="s1">'normalize_embeddings'</span><span class="p">:</span> <span class="kc">True</span><span class="p">}</span>
+<span class="p">)</span>
 
-# 初始化 SemanticChunker
-text_splitter = SemanticChunker(
-    embeddings,
-    breakpoint_threshold_type=&quot;percentile&quot; # 断点识别方法
-)
+<span class="c1"># 初始化 SemanticChunker</span>
+<span class="n">text_splitter</span> <span class="o">=</span> <span class="n">SemanticChunker</span><span class="p">(</span>
+    <span class="n">embeddings</span><span class="p">,</span>
+    <span class="n">breakpoint_threshold_type</span><span class="o">=</span><span class="s2">"percentile"</span> <span class="c1"># 断点识别方法</span>
+<span class="p">)</span>
 
-loader = TextLoader(&quot;../../data/C2/txt/蜂医.txt&quot;)
-documents = loader.load()
+<span class="n">loader</span> <span class="o">=</span> <span class="n">TextLoader</span><span class="p">(</span><span class="s2">"../../data/C2/txt/蜂医.txt"</span><span class="p">)</span>
+<span class="n">documents</span> <span class="o">=</span> <span class="n">loader</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
 
-docs = text_splitter.split_documents(documents)
-
+<span class="n">docs</span> <span class="o">=</span> <span class="n">text_splitter</span><span class="o">.</span><span class="n">split_documents</span><span class="p">(</span><span class="n">documents</span><span class="p">)</span>
 </code></pre>
 <h3 id="llm">基于 LLM 的分块</h3>
 <p>使用大型语言模型智能处理文档并生成语义连贯的分块。</p>
@@ -685,7 +768,6 @@ docs = text_splitter.split_documents(documents)
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -744,7 +826,6 @@ docs = text_splitter.split_documents(documents)
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
