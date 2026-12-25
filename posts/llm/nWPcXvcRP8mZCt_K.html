@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>3.手撕GPT2 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -220,30 +304,30 @@ $</p>
 <li>Embedding层本质是一张可训练的查找表，把每个Token ID映射成一个高维向量（承载语义信息）</li>
 <li>训练过程会让语义相近的词，其向量在空间中逐渐靠拢</li>
 </ul>
-<pre><code class="language-python">import torch
-import torch.nn as nn
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 
-# 词表大小：假设我们的词表一共有30个Token
-vocab_size = 30
+<span class="c1"># 词表大小：假设我们的词表一共有30个Token</span>
+<span class="n">vocab_size</span> <span class="o">=</span> <span class="mi">30</span>
 
-# 向量维度：每个Token用一个8维向量来表示
-# 这个数字是自己设定的超参数，实际大模型里通常是几百到几千维
-embedding_dim = 8
+<span class="c1"># 向量维度：每个Token用一个8维向量来表示</span>
+<span class="c1"># 这个数字是自己设定的超参数，实际大模型里通常是几百到几千维</span>
+<span class="n">embedding_dim</span> <span class="o">=</span> <span class="mi">8</span>
 
-# 创建Embedding层：本质上就是初始化一张 30行 × 8列 的随机数表
-embedding_layer = nn.Embedding(vocab_size, embedding_dim)
+<span class="c1"># 创建Embedding层：本质上就是初始化一张 30行 × 8列 的随机数表</span>
+<span class="n">embedding_layer</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">embedding_dim</span><span class="p">)</span>
 
-# 上一篇分词得到的&quot;猫吃鱼&quot;对应的Token ID
-token_ids = torch.tensor([3, 15, 27])
+<span class="c1"># 上一篇分词得到的"猫吃鱼"对应的Token ID</span>
+<span class="n">token_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">tensor</span><span class="p">([</span><span class="mi">3</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">27</span><span class="p">])</span>
 
-# 查表操作：输入Token ID，返回对应的向量
-vectors = embedding_layer(token_ids)
+<span class="c1"># 查表操作：输入Token ID，返回对应的向量</span>
+<span class="n">vectors</span> <span class="o">=</span> <span class="n">embedding_layer</span><span class="p">(</span><span class="n">token_ids</span><span class="p">)</span>
 
-print(vectors.shape)
-# 输出: torch.Size([3, 8])
-# 含义：3个Token，每个Token被表示成一个8维向量
+<span class="nb">print</span><span class="p">(</span><span class="n">vectors</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
+<span class="c1"># 输出: torch.Size([3, 8])</span>
+<span class="c1"># 含义：3个Token，每个Token被表示成一个8维向量</span>
 
-print(vectors)
+<span class="nb">print</span><span class="p">(</span><span class="n">vectors</span><span class="p">)</span>
 </code></pre>
 <p><strong>Embedding层本身也是模型的一部分参数，它是可以被训练、被优化的</strong>，并不是一个固定不变的查表工具。这也是为什么不同任务、不同训练数据训练出来的Embedding层，即便词表相同，里面的向量数值也完全不同。</p>
 <h3 id="positional-encoding"><mark>Positional Encoding 位置编码</mark></h3>
@@ -255,31 +339,31 @@ print(vectors)
 </ul>
 <p><span class="math-inline">\(X_0 = W\_{wte}[\text{token_ids}] + W\_{wpe}[\text{positions}]\)</span></p>
 <p>PyTorch 代码如下：</p>
-<pre><code class="language-python">class GPTModel(nn.Module):
-    def __init__(self, cfg):
-        super().__init__()
-        self.tok_emb = nn.Embedding(cfg[&quot;vocab_size&quot;], cfg[&quot;emb_dim&quot;])
-        self.pos_emb = nn.Embedding(cfg[&quot;context_length&quot;], cfg[&quot;emb_dim&quot;])
-        self.drop_emb = nn.Dropout(cfg[&quot;drop_rate&quot;])
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">GPTModel</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cfg</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tok_emb</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"vocab_size"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"emb_dim"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos_emb</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"context_length"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"emb_dim"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">drop_emb</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Dropout</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"drop_rate"</span><span class="p">])</span>
 
-        self.trf_blocks = nn.Sequential(
-            *[TransformerBlock(cfg) for _ in range(cfg[&quot;n_layers&quot;])])
+        <span class="bp">self</span><span class="o">.</span><span class="n">trf_blocks</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Sequential</span><span class="p">(</span>
+            <span class="o">*</span><span class="p">[</span><span class="n">TransformerBlock</span><span class="p">(</span><span class="n">cfg</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"n_layers"</span><span class="p">])])</span>
 
-        self.final_norm = LayerNorm(cfg[&quot;emb_dim&quot;])
-        self.out_head = nn.Linear(
-            cfg[&quot;emb_dim&quot;], cfg[&quot;vocab_size&quot;], bias=False
-        )
+        <span class="bp">self</span><span class="o">.</span><span class="n">final_norm</span> <span class="o">=</span> <span class="n">LayerNorm</span><span class="p">(</span><span class="n">cfg</span><span class="p">[</span><span class="s2">"emb_dim"</span><span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out_head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span>
+            <span class="n">cfg</span><span class="p">[</span><span class="s2">"emb_dim"</span><span class="p">],</span> <span class="n">cfg</span><span class="p">[</span><span class="s2">"vocab_size"</span><span class="p">],</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span>
+        <span class="p">)</span>
 
-    def forward(self, in_idx):
-        batch_size, seq_len = in_idx.shape
-        tok_embeds = self.tok_emb(in_idx)
-        pos_embeds = self.pos_emb(torch.arange(seq_len, device=in_idx.device))
-        x = tok_embeds + pos_embeds  # Shape [batch_size, num_tokens, emb_size]
-        x = self.drop_emb(x)
-        x = self.trf_blocks(x)
-        x = self.final_norm(x)
-        logits = self.out_head(x)
-        return logits
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">in_idx</span><span class="p">):</span>
+        <span class="n">batch_size</span><span class="p">,</span> <span class="n">seq_len</span> <span class="o">=</span> <span class="n">in_idx</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">tok_embeds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tok_emb</span><span class="p">(</span><span class="n">in_idx</span><span class="p">)</span>
+        <span class="n">pos_embeds</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_emb</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">seq_len</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">in_idx</span><span class="o">.</span><span class="n">device</span><span class="p">))</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="n">tok_embeds</span> <span class="o">+</span> <span class="n">pos_embeds</span>  <span class="c1"># Shape [batch_size, num_tokens, emb_size]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">drop_emb</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">trf_blocks</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">final_norm</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">out_head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">logits</span>
 </code></pre>
 <h3 id="self-attention">Self-Attention 自注意力（单头）</h3>
 <p>Self-Attention 自注意力让序列中的每个 Token 都能“看到”并聚合前面所有 Token 的上下文信息。</p>
@@ -296,12 +380,12 @@ print(vectors)
 </ol>
 <p><span class="math-inline">\(undefined\)</span></p>
 <p>PyTorch 代码如下：</p>
-<pre><code class="language-python">def attention(query, key, value, mask=None, dropout=None):
-    d_k = query.size(-1)
-    scores = query @ key.transpose(-2, -1)) / d_k ** 0.5
-    attn_weights = scores.softmax(dim=-1)
-    output = attn_weights @ V
-    return output
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">attention</span><span class="p">(</span><span class="n">query</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">,</span> <span class="n">mask</span><span class="o">=</span><span class="kc">None</span><span class="p">,</span> <span class="n">dropout</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">d_k</span> <span class="o">=</span> <span class="n">query</span><span class="o">.</span><span class="n">size</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">scores</span> <span class="o">=</span> <span class="n">query</span> <span class="o">@</span> <span class="n">key</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="n">d_k</span> <span class="o">**</span> <span class="mf">0.5</span>
+    <span class="n">attn_weights</span> <span class="o">=</span> <span class="n">scores</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">attn_weights</span> <span class="o">@</span> <span class="n">V</span>
+    <span class="k">return</span> <span class="n">output</span>
 </code></pre>
 <h3 id="multi-head-attention">Multi-Head Attention 多头注意力</h3>
 <p>所谓的多头注意力，其实就是将原始的输入序列<u>拆分</u>成多组分别进行自注意力处理（最后一维<span class="math-inline">\(D\)</span>），然后再将每一组得到的自注意力结果拼接起来，再通过一个线性层进行处理，得到最终的输出。</p>
@@ -312,41 +396,41 @@ print(vectors)
 </ul>
 <p><strong>PyTorch 最佳实践：</strong></p>
 <p>通过矩阵运算巧妙地实现并行的多头计算：附件: mha多种实现方式.ipynb（附件未随站发布）</p>
-<pre><code class="language-python">class MultiHeadAttention(nn.Module):
-    def __init__(self, d_model: int, n_heads: int, bias: bool = False):
-        super().__init__()
-        assert d_model % n_heads == 0, &quot;d_model 必须能被 n_heads 整除&quot;
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">MultiHeadAttention</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">bias</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="k">assert</span> <span class="n">d_model</span> <span class="o">%</span> <span class="n">n_heads</span> <span class="o">==</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"d_model 必须能被 n_heads 整除"</span>
 
-        self.d_model = d_model
-        self.n_heads = n_heads
-        self.d_k = d_model // n_heads
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_model</span> <span class="o">=</span> <span class="n">d_model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">n_heads</span> <span class="o">=</span> <span class="n">n_heads</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">d_k</span> <span class="o">=</span> <span class="n">d_model</span> <span class="o">//</span> <span class="n">n_heads</span>
 
-        self.qkv_proj = nn.Linear(d_model, 3 * d_model, bias=bias)
-        self.out_proj = nn.Linear(d_model, d_model, bias=bias)
+        <span class="bp">self</span><span class="o">.</span><span class="n">qkv_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="mi">3</span> <span class="o">*</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="n">bias</span><span class="p">)</span>
 
-    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
-        B, T, D = x.shape
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">D</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">shape</span>
 
-        # 1. 投影并分头: (B, T, 3D) -&gt; (B, T, 3, H, d_k) -&gt; 3*(B, H, T, d_k)
-        q, k, v = self.qkv_proj(x).view(B, T, 3, self.n_heads, self.d_k).permute(2, 0, 3, 1, 4)
+        <span class="c1"># 1. 投影并分头: (B, T, 3D) -&gt; (B, T, 3, H, d_k) -&gt; 3*(B, H, T, d_k)</span>
+        <span class="n">q</span><span class="p">,</span> <span class="n">k</span><span class="p">,</span> <span class="n">v</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">qkv_proj</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">n_heads</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">d_k</span><span class="p">)</span><span class="o">.</span><span class="n">permute</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span>
 
-        # 使用KV缓存(用于推理加速)
-        # # 硬件级并行因果注意力（底层自动调用 FlashAttention）
-        # out = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        # out = out.transpose(1, 2).contiguous().view(B, T, D)
+        <span class="c1"># 使用KV缓存(用于推理加速)</span>
+        <span class="c1"># # 硬件级并行因果注意力（底层自动调用 FlashAttention）</span>
+        <span class="c1"># out = F.scaled_dot_product_attention(q, k, v, is_causal=True)</span>
+        <span class="c1"># out = out.transpose(1, 2).contiguous().view(B, T, D)</span>
 
-        # 2. 缩放点积分数: (B, H, T, T)
-        scores = (q @ k.transpose(-2, -1)) / (self.d_k ** 0.5)
+        <span class="c1"># 2. 缩放点积分数: (B, H, T, T)</span>
+        <span class="n">scores</span> <span class="o">=</span> <span class="p">(</span><span class="n">q</span> <span class="o">@</span> <span class="n">k</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="o">-</span><span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">d_k</span> <span class="o">**</span> <span class="mf">0.5</span><span class="p">)</span>
 
-        # 3. 因果掩码 (屏蔽未来 token)
-        mask = torch.ones(T, T, device=x.device, dtype=torch.bool).triu(diagonal=1)
-        scores.masked_fill_(mask, float('-inf'))
+        <span class="c1"># 3. 因果掩码 (屏蔽未来 token)</span>
+        <span class="n">mask</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">x</span><span class="o">.</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">bool</span><span class="p">)</span><span class="o">.</span><span class="n">triu</span><span class="p">(</span><span class="n">diagonal</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">scores</span><span class="o">.</span><span class="n">masked_fill_</span><span class="p">(</span><span class="n">mask</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'-inf'</span><span class="p">))</span>
 
-        # 4. Softmax 与加权求和
-        attn = F.softmax(scores, dim=-1)
-        out = (attn @ v).transpose(1, 2).contiguous().view(B, T, D)
+        <span class="c1"># 4. Softmax 与加权求和</span>
+        <span class="n">attn</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">(</span><span class="n">attn</span> <span class="o">@</span> <span class="n">v</span><span class="p">)</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">contiguous</span><span class="p">()</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">T</span><span class="p">,</span> <span class="n">D</span><span class="p">)</span>
 
-        return self.out_proj(out)
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">out_proj</span><span class="p">(</span><span class="n">out</span><span class="p">)</span>
 </code></pre>
 <h3 id="residual-connection">Residual Connection 残差连接</h3>
 <p>随着网络堆叠到 12 层甚至更深，反向传播时梯度会逐层衰减（梯度消失），且深层特征容易丢失底层原始信息。</p>
@@ -354,16 +438,16 @@ print(vectors)
 <li><strong>数学表达</strong>：<span class="math-inline">\(y = x + \mathcal{F}(x)\)</span></li>
 <li><strong>核心作用</strong>：为梯度搭建一条从输出层直达输入层的“高速公路”（反向传播时 <span class="math-inline">\(\frac{\partial y}{\partial x} = 1 + \frac{\partial \mathcal{F}(x)}{\partial x} \\)</span>），保证深层网络能够稳定训练。</li>
 </ul>
-<pre><code class="language-python">import torch.nn as nn
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 
-class ResidualConnection(nn.Module):
-    def __init__(self, sublayer: nn.Module):
-        super().__init__()
-        self.sublayer = sublayer
+<span class="k">class</span><span class="w"> </span><span class="nc">ResidualConnection</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">sublayer</span><span class="p">:</span> <span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">sublayer</span> <span class="o">=</span> <span class="n">sublayer</span>
 
-    def forward(self, x: torch.Tensor) -&gt; torch.Tensor:
-        # x: [seq_len, d_model]，例如 [3, 8] 对应&quot;猫吃鱼&quot;
-        return x + self.sublayer(x)  # [3, 8]，子层输出直接加在原始x上
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">:</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">torch</span><span class="o">.</span><span class="n">Tensor</span><span class="p">:</span>
+        <span class="c1"># x: [seq_len, d_model]，例如 [3, 8] 对应"猫吃鱼"</span>
+        <span class="k">return</span> <span class="n">x</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">sublayer</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>  <span class="c1"># [3, 8]，子层输出直接加在原始x上</span>
 </code></pre>
 <h3 id="layernorm">LayerNorm 层归一化</h3>
 <p>深层网络中每一层的输出分布会不断偏移（Internal Covariate Shift），导致训练不稳定。</p>
@@ -379,40 +463,39 @@ class ResidualConnection(nn.Module):
 <ul>
 <li><strong>GPT-2 的关键架构改进（Pre-LN）</strong>：初代 Transformer 将 LayerNorm 放在残差加法之后（Post-LN），容易导致训练初期梯度爆炸；<strong>GPT-2 将 LayerNorm 移到了子层输入之前（Pre-LN）</strong>，极大提升了深层模型的收敛稳定性。</li>
 </ul>
-<pre><code class="language-python">import torch
-import torch.nn as nn
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 
-# ---- 手写实现,验证公式 ----
-class MyLayerNorm(nn.Module):
-    def __init__(self, d_model, eps=1e-5):
-        super().__init__()
-        self.gamma = nn.Parameter(torch.ones(d_model))   # [d_model]
-        self.beta = nn.Parameter(torch.zeros(d_model))   # [d_model]
-        self.eps = eps
+<span class="c1"># ---- 手写实现,验证公式 ----</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">MyLayerNorm</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">eps</span><span class="o">=</span><span class="mf">1e-5</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">d_model</span><span class="p">))</span>   <span class="c1"># [d_model]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">beta</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Parameter</span><span class="p">(</span><span class="n">torch</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">d_model</span><span class="p">))</span>   <span class="c1"># [d_model]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">eps</span> <span class="o">=</span> <span class="n">eps</span>
 
-    def forward(self, x):
-        # x: [batch, seq_len, d_model]
-        mean = x.mean(dim=-1, keepdim=True)              # [batch, seq_len, 1]
-        var = x.var(dim=-1, keepdim=True, unbiased=False) # [batch, seq_len, 1]
-        x_norm = (x - mean) / torch.sqrt(var + self.eps)  # [batch, seq_len, d_model]
-        return self.gamma * x_norm + self.beta            # [batch, seq_len, d_model]
-
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># x: [batch, seq_len, d_model]</span>
+        <span class="n">mean</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>              <span class="c1"># [batch, seq_len, 1]</span>
+        <span class="n">var</span> <span class="o">=</span> <span class="n">x</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">unbiased</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="c1"># [batch, seq_len, 1]</span>
+        <span class="n">x_norm</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">-</span> <span class="n">mean</span><span class="p">)</span> <span class="o">/</span> <span class="n">torch</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">var</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">eps</span><span class="p">)</span>  <span class="c1"># [batch, seq_len, d_model]</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">gamma</span> <span class="o">*</span> <span class="n">x_norm</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">beta</span>            <span class="c1"># [batch, seq_len, d_model]</span>
 </code></pre>
 <h3 id="ffn">FFN 前馈网络</h3>
 <p>FFN 负责在每个 Token 内部进行<strong>非线性特征变换与知识存储</strong></p>
 <p>一般是 升维与降维结构（两层 MLP），非线性激活（<a href="../../posts/llm/KG8C5V2QZ1a9lYhP.html">GELU</a>）</p>
-<pre><code class="language-python">class FeedForward(nn.Module):
-    def __init__(self, d_model, d_ff):
-        super().__init__()
-        self.W1 = nn.Linear(d_model, d_ff)   # 升维
-        self.act = nn.GELU()                 # GPT-2 用 GELU，Transformer原论文用 ReLU
-        self.W2 = nn.Linear(d_ff, d_model)   # 降维
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">FeedForward</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">)</span>   <span class="c1"># 升维</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">act</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">GELU</span><span class="p">()</span>                 <span class="c1"># GPT-2 用 GELU，Transformer原论文用 ReLU</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">W2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_ff</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>   <span class="c1"># 降维</span>
 
-    def forward(self, x):
-        x = self.W1(x)     # [3, 4] -&gt; [3, 16]
-        x = self.act(x)    # 形状不变，数值被筛选
-        x = self.W2(x)     # [3, 16] -&gt; [3, 4]
-        return x
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># [3, 4] -&gt; [3, 16]</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">act</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>    <span class="c1"># 形状不变，数值被筛选</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">W2</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>     <span class="c1"># [3, 16] -&gt; [3, 4]</span>
+        <span class="k">return</span> <span class="n">x</span>
 </code></pre>
 <p><strong>GPT-2 为什么选 GELU 而不是 ReLU？</strong></p>
 <p>工程上的经验总结，主要是这两点：</p>
@@ -422,29 +505,29 @@ class MyLayerNorm(nn.Module):
 </ol>
 <h3 id="transformer-block">Transformer Block</h3>
 <p>将前面的组件按 <strong>Pre-LN 架构</strong>组装，即构成一个完整的 GPT-2 Decoder Block：</p>
-<pre><code class="language-python">import torch
-import torch.nn as nn
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
 
-class TransformerBlock(nn.Module):
-    def __init__(self, d_model, n_heads, d_ff):
-        super().__init__()
-        self.ln1 = nn.LayerNorm(d_model)
-        self.attn = MultiHeadAttention(d_model, n_heads)  # EP06
-        self.ln2 = nn.LayerNorm(d_model)
-        self.ffn = FeedForward(d_model, d_ff)             # EP09
+<span class="k">class</span><span class="w"> </span><span class="nc">TransformerBlock</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ln1</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">attn</span> <span class="o">=</span> <span class="n">MultiHeadAttention</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">)</span>  <span class="c1"># EP06</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ln2</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ffn</span> <span class="o">=</span> <span class="n">FeedForward</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">)</span>             <span class="c1"># EP09</span>
 
-    def forward(self, x):
-        # x: [seq_len, d_model]
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">):</span>
+        <span class="c1"># x: [seq_len, d_model]</span>
 
-        # 第一步:Attention + 残差
-        attn_out = self.attn(self.ln1(x) )
-        x1 = x + attn_out
+        <span class="c1"># 第一步:Attention + 残差</span>
+        <span class="n">attn_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">attn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ln1</span><span class="p">(</span><span class="n">x</span><span class="p">)</span> <span class="p">)</span>
+        <span class="n">x1</span> <span class="o">=</span> <span class="n">x</span> <span class="o">+</span> <span class="n">attn_out</span>
 
-        # 第二步:FFN + 残差
-        ffn_out = self.ffn(self.ln2(x1))
-        x2 = x1 + ffn_out
+        <span class="c1"># 第二步:FFN + 残差</span>
+        <span class="n">ffn_out</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ffn</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ln2</span><span class="p">(</span><span class="n">x1</span><span class="p">))</span>
+        <span class="n">x2</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">+</span> <span class="n">ffn_out</span>
 
-        return x2  # [seq_len, d_model], 形状和输入完全一致
+        <span class="k">return</span> <span class="n">x2</span>  <span class="c1"># [seq_len, d_model], 形状和输入完全一致</span>
 </code></pre>
 <h3 id="gpt-2_2">GPT-2 模型结构</h3>
 <p>GPT-2其实就是把 Transformer Block 堆叠N层(small版本是12层)，再加上一个输出层。</p>
@@ -453,154 +536,154 @@ class TransformerBlock(nn.Module):
 <li>输出层 (Output Layer)：将最后一层 Transformer Block 的输出隐藏状态重新映射回词表，预测下一个词的概率分布。</li>
 <li><strong>工程巧思</strong>：GPT-2 的输出层投影矩阵与第 2 期的词嵌入矩阵 <span class="math-inline">\(W\_{wte}\)</span><strong>共享同一份内存权重</strong>（转置后相乘），直接节省了 <span class="math-inline">\(50257 \times 768 \approx 38.6\text{M}\)</span> 个参数。</li>
 </ul>
-<pre><code class="language-python">class GPT(nn.Module):
-    def __init__(self, vocab_size, d_model, n_heads, n_layers, max_seq_len):
-        super().__init__()
-        d_ff = 4 * d_model
-        self.token_emb = nn.Embedding(vocab_size, d_model)   # EP03
-        self.pos_emb = nn.Embedding(max_seq_len, d_model)    # EP04：这里改用可学习的位置嵌入
-        self.blocks = nn.ModuleList([
-            TransformerBlock(d_model, n_heads, d_ff)  # EP11
-            for _ in range(n_layers)
-        ])
-        self.ln_f = nn.LayerNorm(d_model)                    # EP08
-        self.head = nn.Linear(d_model, vocab_size, bias=False)
+<pre><code class="language-python hl"><span class="k">class</span><span class="w"> </span><span class="nc">GPT</span><span class="p">(</span><span class="n">nn</span><span class="o">.</span><span class="n">Module</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">d_model</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">,</span> <span class="n">n_layers</span><span class="p">,</span> <span class="n">max_seq_len</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">()</span>
+        <span class="n">d_ff</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="n">d_model</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">token_emb</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">vocab_size</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>   <span class="c1"># EP03</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos_emb</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Embedding</span><span class="p">(</span><span class="n">max_seq_len</span><span class="p">,</span> <span class="n">d_model</span><span class="p">)</span>    <span class="c1"># EP04：这里改用可学习的位置嵌入</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">ModuleList</span><span class="p">([</span>
+            <span class="n">TransformerBlock</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">n_heads</span><span class="p">,</span> <span class="n">d_ff</span><span class="p">)</span>  <span class="c1"># EP11</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_layers</span><span class="p">)</span>
+        <span class="p">])</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ln_f</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">LayerNorm</span><span class="p">(</span><span class="n">d_model</span><span class="p">)</span>                    <span class="c1"># EP08</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">head</span> <span class="o">=</span> <span class="n">nn</span><span class="o">.</span><span class="n">Linear</span><span class="p">(</span><span class="n">d_model</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">bias</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
-    def forward(self, idx):
-        B, T = idx.shape
-        pos = torch.arange(T, device=idx.device)
-        x = self.token_emb(idx) + self.pos_emb(pos)   # (B, T, d_model)
+    <span class="k">def</span><span class="w"> </span><span class="nf">forward</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">idx</span><span class="p">):</span>
+        <span class="n">B</span><span class="p">,</span> <span class="n">T</span> <span class="o">=</span> <span class="n">idx</span><span class="o">.</span><span class="n">shape</span>
+        <span class="n">pos</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">T</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">idx</span><span class="o">.</span><span class="n">device</span><span class="p">)</span>
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">token_emb</span><span class="p">(</span><span class="n">idx</span><span class="p">)</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_emb</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>   <span class="c1"># (B, T, d_model)</span>
 
-        for block in self.blocks:
-            x = block(x)                                # 一层一层往下传，形状不变
+        <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="p">:</span>
+            <span class="n">x</span> <span class="o">=</span> <span class="n">block</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                                <span class="c1"># 一层一层往下传，形状不变</span>
 
-        x = self.ln_f(x)
-        logits = self.head(x)                           # (B, T, vocab_size)
-        return logits
+        <span class="n">x</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ln_f</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">head</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>                           <span class="c1"># (B, T, vocab_size)</span>
+        <span class="k">return</span> <span class="n">logits</span>
 </code></pre>
 <p>GPT-2 Model (124M)</p>
-<pre><code class="language-python">import torch
-import torch.nn as nn
-import math
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">nn</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
 
-# Configuration for GPT-2 124M
-GPT_CONFIG_124M = {
-    &quot;vocab_size&quot;: 50257,    # Vocabulary size
-    &quot;context_length&quot;: 1024, # Context length
-    &quot;emb_dim&quot;: 768,         # Embedding dimension
-    &quot;n_heads&quot;: 12,          # Number of attention heads
-    &quot;n_layers&quot;: 12,         # Number of layers
-    &quot;drop_rate&quot;: 0.1,       # Dropout rate
-    &quot;qkv_bias&quot;: False       # Query-Key-Value bias
-}
+<span class="c1"># Configuration for GPT-2 124M</span>
+<span class="n">GPT_CONFIG_124M</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"vocab_size"</span><span class="p">:</span> <span class="mi">50257</span><span class="p">,</span>    <span class="c1"># Vocabulary size</span>
+    <span class="s2">"context_length"</span><span class="p">:</span> <span class="mi">1024</span><span class="p">,</span> <span class="c1"># Context length</span>
+    <span class="s2">"emb_dim"</span><span class="p">:</span> <span class="mi">768</span><span class="p">,</span>         <span class="c1"># Embedding dimension</span>
+    <span class="s2">"n_heads"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>          <span class="c1"># Number of attention heads</span>
+    <span class="s2">"n_layers"</span><span class="p">:</span> <span class="mi">12</span><span class="p">,</span>         <span class="c1"># Number of layers</span>
+    <span class="s2">"drop_rate"</span><span class="p">:</span> <span class="mf">0.1</span><span class="p">,</span>       <span class="c1"># Dropout rate</span>
+    <span class="s2">"qkv_bias"</span><span class="p">:</span> <span class="kc">False</span>       <span class="c1"># Query-Key-Value bias</span>
+<span class="p">}</span>
 </code></pre>
 <h3 id="loading-pretrained-weights">Loading Pretrained Weights 加载权重</h3>
 <p>从零构建模型代码后，只需将 OpenAI 官方开源的权重映射进网络即可直接推理。以加载 HuggingFace 的 <code>gpt2</code> 权重为例，难点不在"塞"，而在"对齐"。</p>
 <p>你手写的 GPT 类里,每一层参数的命名方式、每个矩阵的存储方向,都是你自己定的。而 HuggingFace 官方发布的 GPT-2 权重,是按照 OpenAI 原始 TensorFlow 实现的习惯存下来的。两边的"方言"不一样,直接赋值大概率会报 shape 不匹配,或者更隐蔽的——shape 凑巧对上了,但数值全错,模型输出一堆乱码而你还以为自己代码写对了。</p>
 <p>首先，下载权重（<code><mark>transformers</mark></code> 库已经把 GPT-2 的权重转成了 PyTorch 格式）</p>
-<pre><code class="language-python">from transformers import GPT2LMHeadModel
+<pre><code class="language-python hl"><span class="kn">from</span><span class="w"> </span><span class="nn">transformers</span><span class="w"> </span><span class="kn">import</span> <span class="n">GPT2LMHeadModel</span>
 
-hf_model = GPT2LMHeadModel.from_pretrained(&quot;gpt2&quot;)
-hf_state_dict = hf_model.state_dict()
+<span class="n">hf_model</span> <span class="o">=</span> <span class="n">GPT2LMHeadModel</span><span class="o">.</span><span class="n">from_pretrained</span><span class="p">(</span><span class="s2">"gpt2"</span><span class="p">)</span>
+<span class="n">hf_state_dict</span> <span class="o">=</span> <span class="n">hf_model</span><span class="o">.</span><span class="n">state_dict</span><span class="p">()</span>
 
-for name, tensor in list(hf_state_dict.items())[:5]:
-    print(name, tensor.shape)
+<span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">tensor</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="n">hf_state_dict</span><span class="o">.</span><span class="n">items</span><span class="p">())[:</span><span class="mi">5</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">tensor</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 </code></pre>
 <p>核心坑:Conv1D 不是 nn.Linear</p>
 <p>Conv1D 做矩阵乘法时用的是 x @ W,权重 shape 是 [in_features, out_features];而 nn.Linear 做的是 x @ W.T,权重 shape 是 [out_features, in_features]。</p>
 <p><strong>解决办法就一句话:凡是从 <strong><code></strong><mark>c_attn</mark></strong></code><strong>、</strong><code><strong><mark>c_proj</mark></strong></code><strong>(attention 和 FFN 里的那几个)读出来的权重,加载前先转置一次。</strong></p>
-<pre><code class="language-python"># 错误:直接赋值,方向反了
-my_model.attn.qkv_proj.weight.data = hf_state_dict[&quot;transformer.h.0.attn.c_attn.weight&quot;]
+<pre><code class="language-python hl"><span class="c1"># 错误:直接赋值,方向反了</span>
+<span class="n">my_model</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv_proj</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">hf_state_dict</span><span class="p">[</span><span class="s2">"transformer.h.0.attn.c_attn.weight"</span><span class="p">]</span>
 
-# 正确:先转置,再赋值
-my_model.attn.qkv_proj.weight.data = hf_state_dict[&quot;transformer.h.0.attn.c_attn.weight&quot;].T
+<span class="c1"># 正确:先转置,再赋值</span>
+<span class="n">my_model</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv_proj</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">hf_state_dict</span><span class="p">[</span><span class="s2">"transformer.h.0.attn.c_attn.weight"</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
 </code></pre>
 <p>完整加载代码</p>
-<pre><code class="language-python">def load_gpt2_weights(my_model, hf_state_dict, n_layer=12):
-    sd = hf_state_dict
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">load_gpt2_weights</span><span class="p">(</span><span class="n">my_model</span><span class="p">,</span> <span class="n">hf_state_dict</span><span class="p">,</span> <span class="n">n_layer</span><span class="o">=</span><span class="mi">12</span><span class="p">):</span>
+    <span class="n">sd</span> <span class="o">=</span> <span class="n">hf_state_dict</span>
 
-    # embedding 层,原样赋值
-    my_model.token_embedding.weight.data = sd[&quot;transformer.wte.weight&quot;]
-    my_model.position_embedding.weight.data = sd[&quot;transformer.wpe.weight&quot;]
+    <span class="c1"># embedding 层,原样赋值</span>
+    <span class="n">my_model</span><span class="o">.</span><span class="n">token_embedding</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="s2">"transformer.wte.weight"</span><span class="p">]</span>
+    <span class="n">my_model</span><span class="o">.</span><span class="n">position_embedding</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="s2">"transformer.wpe.weight"</span><span class="p">]</span>
 
-    for i in range(n_layer):
-        block = my_model.blocks[i]
-        prefix = f&quot;transformer.h.{i}.&quot;
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_layer</span><span class="p">):</span>
+        <span class="n">block</span> <span class="o">=</span> <span class="n">my_model</span><span class="o">.</span><span class="n">blocks</span><span class="p">[</span><span class="n">i</span><span class="p">]</span>
+        <span class="n">prefix</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"transformer.h.</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">."</span>
 
-        # LayerNorm:原样赋值
-        block.ln1.weight.data = sd[prefix + &quot;ln_1.weight&quot;]
-        block.ln1.bias.data   = sd[prefix + &quot;ln_1.bias&quot;]
-        block.ln2.weight.data = sd[prefix + &quot;ln_2.weight&quot;]
-        block.ln2.bias.data   = sd[prefix + &quot;ln_2.bias&quot;]
+        <span class="c1"># LayerNorm:原样赋值</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ln1</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"ln_1.weight"</span><span class="p">]</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ln1</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"ln_1.bias"</span><span class="p">]</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ln2</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"ln_2.weight"</span><span class="p">]</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ln2</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"ln_2.bias"</span><span class="p">]</span>
 
-        # Attention:c_attn / c_proj 都要转置
-        block.attn.qkv_proj.weight.data = sd[prefix + &quot;attn.c_attn.weight&quot;].T
-        block.attn.qkv_proj.bias.data   = sd[prefix + &quot;attn.c_attn.bias&quot;]
-        block.attn.out_proj.weight.data = sd[prefix + &quot;attn.c_proj.weight&quot;].T
-        block.attn.out_proj.bias.data   = sd[prefix + &quot;attn.c_proj.bias&quot;]
+        <span class="c1"># Attention:c_attn / c_proj 都要转置</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv_proj</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"attn.c_attn.weight"</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">qkv_proj</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"attn.c_attn.bias"</span><span class="p">]</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">out_proj</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"attn.c_proj.weight"</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">attn</span><span class="o">.</span><span class="n">out_proj</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"attn.c_proj.bias"</span><span class="p">]</span>
 
-        # FFN:c_fc / c_proj 都要转置
-        block.ffn.fc1.weight.data = sd[prefix + &quot;mlp.c_fc.weight&quot;].T
-        block.ffn.fc1.bias.data   = sd[prefix + &quot;mlp.c_fc.bias&quot;]
-        block.ffn.fc2.weight.data = sd[prefix + &quot;mlp.c_proj.weight&quot;].T
-        block.ffn.fc2.bias.data   = sd[prefix + &quot;mlp.c_proj.bias&quot;]
+        <span class="c1"># FFN:c_fc / c_proj 都要转置</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ffn</span><span class="o">.</span><span class="n">fc1</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"mlp.c_fc.weight"</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ffn</span><span class="o">.</span><span class="n">fc1</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"mlp.c_fc.bias"</span><span class="p">]</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ffn</span><span class="o">.</span><span class="n">fc2</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"mlp.c_proj.weight"</span><span class="p">]</span><span class="o">.</span><span class="n">T</span>
+        <span class="n">block</span><span class="o">.</span><span class="n">ffn</span><span class="o">.</span><span class="n">fc2</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="n">prefix</span> <span class="o">+</span> <span class="s2">"mlp.c_proj.bias"</span><span class="p">]</span>
 
-    # 最终 LayerNorm
-    my_model.final_ln.weight.data = sd[&quot;transformer.ln_f.weight&quot;]
-    my_model.final_ln.bias.data   = sd[&quot;transformer.ln_f.bias&quot;]
+    <span class="c1"># 最终 LayerNorm</span>
+    <span class="n">my_model</span><span class="o">.</span><span class="n">final_ln</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="s2">"transformer.ln_f.weight"</span><span class="p">]</span>
+    <span class="n">my_model</span><span class="o">.</span><span class="n">final_ln</span><span class="o">.</span><span class="n">bias</span><span class="o">.</span><span class="n">data</span>   <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="s2">"transformer.ln_f.bias"</span><span class="p">]</span>
 
-    # 输出头:GPT-2 的输出头和 token embedding 权重共享(weight tying)
-    my_model.output_head.weight.data = sd[&quot;transformer.wte.weight&quot;]
+    <span class="c1"># 输出头:GPT-2 的输出头和 token embedding 权重共享(weight tying)</span>
+    <span class="n">my_model</span><span class="o">.</span><span class="n">output_head</span><span class="o">.</span><span class="n">weight</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">sd</span><span class="p">[</span><span class="s2">"transformer.wte.weight"</span><span class="p">]</span>
 
-    return my_model
+    <span class="k">return</span> <span class="n">my_model</span>
 </code></pre>
 <h3 id="text-generation">Text Generation 文本生成</h3>
 <blockquote>
 <p>解码与采样策略：解码策略有哪些？</p>
 </blockquote>
 <p>模型加载完毕后，通过自回归循环（Autoregressive Loop）即可源源不断地生成文本：</p>
-<pre><code class="language-python">def generate(model, input_ids, max_new_tokens):
-    for _ in range(max_new_tokens):
-        logits = model(input_ids)                      # 前向传播
-        next_id = logits[:, -1].argmax(dim=-1, keepdim=True)  # [batch, 1]
-        input_ids = torch.cat([input_ids, next_id], dim=1)  # 拼接到序列末尾
-    return input_ids
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">input_ids</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_new_tokens</span><span class="p">):</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span>                      <span class="c1"># 前向传播</span>
+        <span class="n">next_id</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[:,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">keepdim</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>  <span class="c1"># [batch, 1]</span>
+        <span class="n">input_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">next_id</span><span class="p">],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 拼接到序列末尾</span>
+    <span class="k">return</span> <span class="n">input_ids</span>
 </code></pre>
 <p>亦可采样(Sampling):引入随机性</p>
-<pre><code class="language-python">import torch.nn.functional as F
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">torch.nn.functional</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">F</span>
 
-probs = F.softmax(logits[0, -1], dim=-1)   # 转成概率分布
-next_id = torch.multinomial(probs, num_samples=1)  # 按概率随机抽样
+<span class="n">probs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># 转成概率分布</span>
+<span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># 按概率随机抽样</span>
 </code></pre>
 <p>Top-k:只在"靠谱候选"里随机</p>
-<pre><code class="language-python">def top_k_filter(logits, k):
-    values, indices = torch.topk(logits, k)
-    filtered_logits = torch.full_like(logits, float('-inf'))
-    filtered_logits[indices] = values
-    return filtered_logits
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">top_k_filter</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">k</span><span class="p">):</span>
+    <span class="n">values</span><span class="p">,</span> <span class="n">indices</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">topk</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">k</span><span class="p">)</span>
+    <span class="n">filtered_logits</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="nb">float</span><span class="p">(</span><span class="s1">'-inf'</span><span class="p">))</span>
+    <span class="n">filtered_logits</span><span class="p">[</span><span class="n">indices</span><span class="p">]</span> <span class="o">=</span> <span class="n">values</span>
+    <span class="k">return</span> <span class="n">filtered_logits</span>
 
-logits = top_k_filter(logits[0, -1], k=50)
-probs = F.softmax(logits / temperature, dim=-1)
-next_id = torch.multinomial(probs, num_samples=1)
+<span class="n">logits</span> <span class="o">=</span> <span class="n">top_k_filter</span><span class="p">(</span><span class="n">logits</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">],</span> <span class="n">k</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
+<span class="n">probs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span> <span class="o">/</span> <span class="n">temperature</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 </code></pre>
 <p>什么时候该停:EOS Token</p>
-<pre><code class="language-python">def generate(model, input_ids, max_new_tokens, temperature=0.8, top_k=50, eos_token_id=50256):
-    model.eval()
-    for _ in range(max_new_tokens):
-        with torch.no_grad():
-            logits = model(input_ids)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">generate</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">input_ids</span><span class="p">,</span> <span class="n">max_new_tokens</span><span class="p">,</span> <span class="n">temperature</span><span class="o">=</span><span class="mf">0.8</span><span class="p">,</span> <span class="n">top_k</span><span class="o">=</span><span class="mi">50</span><span class="p">,</span> <span class="n">eos_token_id</span><span class="o">=</span><span class="mi">50256</span><span class="p">):</span>
+    <span class="n">model</span><span class="o">.</span><span class="n">eval</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">max_new_tokens</span><span class="p">):</span>
+        <span class="k">with</span> <span class="n">torch</span><span class="o">.</span><span class="n">no_grad</span><span class="p">():</span>
+            <span class="n">logits</span> <span class="o">=</span> <span class="n">model</span><span class="p">(</span><span class="n">input_ids</span><span class="p">)</span>
 
-        logits = logits[0, -1] / temperature
-        logits = top_k_filter(logits, top_k)
-        probs = F.softmax(logits, dim=-1)
-        next_id = torch.multinomial(probs, num_samples=1)
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">logits</span><span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]</span> <span class="o">/</span> <span class="n">temperature</span>
+        <span class="n">logits</span> <span class="o">=</span> <span class="n">top_k_filter</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">top_k</span><span class="p">)</span>
+        <span class="n">probs</span> <span class="o">=</span> <span class="n">F</span><span class="o">.</span><span class="n">softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">next_id</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">multinomial</span><span class="p">(</span><span class="n">probs</span><span class="p">,</span> <span class="n">num_samples</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-        if next_id.item() == eos_token_id:
-            break
+        <span class="k">if</span> <span class="n">next_id</span><span class="o">.</span><span class="n">item</span><span class="p">()</span> <span class="o">==</span> <span class="n">eos_token_id</span><span class="p">:</span>
+            <span class="k">break</span>
 
-        input_ids = torch.cat([input_ids, next_id.unsqueeze(0)], dim=1)
+        <span class="n">input_ids</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cat</span><span class="p">([</span><span class="n">input_ids</span><span class="p">,</span> <span class="n">next_id</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="mi">0</span><span class="p">)],</span> <span class="n">dim</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
 
-    return input_ids
+    <span class="k">return</span> <span class="n">input_ids</span>
 </code></pre>
 <h2 id="_1">后记</h2>
 <p>关于"训练"——也就是怎么让一个随机初始化的模型,从零学会你想要的规律——这是完全不同的另一套机制(损失函数、反向传播、优化器、训练循环),不在这个系列最初划定的范围里。感兴趣的话,这会是之后一个新阶段的内容。</p></article>
@@ -615,7 +698,6 @@ next_id = torch.multinomial(probs, num_samples=1)
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -674,7 +756,6 @@ next_id = torch.multinomial(probs, num_samples=1)
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
