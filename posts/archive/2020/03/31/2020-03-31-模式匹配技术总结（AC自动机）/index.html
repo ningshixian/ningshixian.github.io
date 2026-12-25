@@ -19,17 +19,17 @@
     <meta name="description" content="转载自：经典算法—Aho-Corasick automaton  Aho–Corasick automaton，简称AC自动机，著名的多模匹配算法，由Alfred V. Aho和Margaret J.Corasick于1975年在贝尔实验室发明，主要用于多模式串匹配问题，即给几个关键词（模式串），再给一篇文章，判断关键词是否在文章中出现，或出现的次数。 Aho-Corasick算法，通过将模式串">
 <meta property="og:type" content="article">
 <meta property="og:title" content="模式匹配技术总结（AC自动机）">
-<meta property="og:url" content="http://example.com/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="转载自：经典算法—Aho-Corasick automaton  Aho–Corasick automaton，简称AC自动机，著名的多模匹配算法，由Alfred V. Aho和Margaret J.Corasick于1975年在贝尔实验室发明，主要用于多模式串匹配问题，即给几个关键词（模式串），再给一篇文章，判断关键词是否在文章中出现，或出现的次数。 Aho-Corasick算法，通过将模式串">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/1644547099604-84d6051f-a20b-4c2c-a948-36377a7ce793.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/1644547099604-84d6051f-a20b-4c2c-a948-36377a7ce793.png">
 <meta property="article:published_time" content="2020-03-30T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T11:32:23.645Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="模式匹配">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/1644547099604-84d6051f-a20b-4c2c-a948-36377a7ce793.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2020/03/31/2020-03-31-%E6%A8%A1%E5%BC%8F%E5%8C%B9%E9%85%8D%E6%8A%80%E6%9C%AF%E6%80%BB%E7%BB%93%EF%BC%88AC%E8%87%AA%E5%8A%A8%E6%9C%BA%EF%BC%89/1644547099604-84d6051f-a20b-4c2c-a948-36377a7ce793.png">
   
   
   
@@ -71,7 +71,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -374,7 +374,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>模式匹配技术总结（AC自动机）</div>
-      <div>http://example.com/2020/03/31/2020-03-31-模式匹配技术总结（AC自动机）/</div>
+      <div>https://ningshixian.github.io/posts/archive/2020/03/31/2020-03-31-模式匹配技术总结（AC自动机）/</div>
     </div>
     <div class="license-meta">
       

@@ -19,29 +19,29 @@
     <meta name="description" content="PPO（Proximal Policy Optimization）算法中，状态、动作、价值函数、奖励和策略模型的含义如下：  状态（state）：状态是指环境当前的状态，如：对话历史与之前生成的序列。在强化学习中，智能体需要根据当前状态来做出决策。 动作（action）：动作是指智能体在当前状态下选择的行动，如：生成每一个token，从词表中采样即是一个动作。在强化学习中，智能体需要根据当前状态选">
 <meta property="og:type" content="article">
 <meta property="og:title" content="PPO要点摘录">
-<meta property="og:url" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="PPO（Proximal Policy Optimization）算法中，状态、动作、价值函数、奖励和策略模型的含义如下：  状态（state）：状态是指环境当前的状态，如：对话历史与之前生成的序列。在强化学习中，智能体需要根据当前状态来做出决策。 动作（action）：动作是指智能体在当前状态下选择的行动，如：生成每一个token，从词表中采样即是一个动作。在强化学习中，智能体需要根据当前状态选">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/46d23d87a5c5abf0ca1c48a7d816d46e.svg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/46d23d87a5c5abf0ca1c48a7d816d46e.svg">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/__latex/ec1cc44b87fcbbced12dabd7375d36d3.svg#from=url&amp;id=SwJ8M&amp;originHeight=18&amp;originWidth=16&amp;originalType=binary&amp;ratio=2&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/299758ac4817013ed2822cdfc136f77a.svg">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/56897ebb6501e4a47704b198d7bcf5b9.svg">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678462247057-e3c72c54-7cbc-4ab6-a0da-f50a57ffe335.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/299758ac4817013ed2822cdfc136f77a.svg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/56897ebb6501e4a47704b198d7bcf5b9.svg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678462247057-e3c72c54-7cbc-4ab6-a0da-f50a57ffe335.png">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/0/2023/svg/8420697/1678463145871-d64a91f7-2168-4694-8f90-ad3b099a879a.svg#clientId=u6f13600c-cac6-4&amp;from=paste&amp;id=u2bca4fe6&amp;originHeight=13&amp;originWidth=26&amp;originalType=url&amp;ratio=2&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;taskId=u3fe21edd-a2d2-441f-9acc-87d0a71c77c&amp;title=">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678463814708-26dacbd5-6edf-4056-bdec-5cb2cea3e278.png">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678285382558-74f3aa01-8cff-4c62-9528-a4b64c099e7c.png">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678285679173-c8804740-750d-4df1-8344-982403686226.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678463814708-26dacbd5-6edf-4056-bdec-5cb2cea3e278.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678285382558-74f3aa01-8cff-4c62-9528-a4b64c099e7c.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678285679173-c8804740-750d-4df1-8344-982403686226.png">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/0/2023/png/8420697/1678285693021-0331d447-0af9-4991-8da0-54016205c657.png#averageHue=%23f2f5f4&amp;clientId=uef89bebf-095c-4&amp;from=paste&amp;height=55&amp;id=u1633ed96&amp;name=image.png&amp;originHeight=110&amp;originWidth=804&amp;originalType=binary&amp;ratio=2&amp;rotation=0&amp;showTitle=false&amp;size=61955&amp;status=done&amp;style=none&amp;taskId=u234f4b37-ec52-4e28-a067-40e220a7611&amp;title=&amp;width=402">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678443935731-6516a589-895f-43e6-bcb3-59c661d81ad8.png">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678464277268-b4d8e192-dcc1-4e7f-9544-add909d41690.png">
-<meta property="og:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678464873211-15bbc7ba-8930-4e13-abaf-a106d6df8151.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678443935731-6516a589-895f-43e6-bcb3-59c661d81ad8.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678464277268-b4d8e192-dcc1-4e7f-9544-add909d41690.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/1678464873211-15bbc7ba-8930-4e13-abaf-a106d6df8151.png">
 <meta property="article:published_time" content="2023-03-14T06:59:20.000Z">
 <meta property="article:modified_time" content="2023-04-24T13:39:01.519Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="PPO">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/46d23d87a5c5abf0ca1c48a7d816d46e.svg">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2023/03/14/PPO%20%E8%A6%81%E7%82%B9%E6%91%98%E5%BD%95/46d23d87a5c5abf0ca1c48a7d816d46e.svg">
   
   
   
@@ -83,7 +83,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -399,7 +399,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>PPO要点摘录</div>
-      <div>http://example.com/2023/03/14/PPO 要点摘录/</div>
+      <div>https://ningshixian.github.io/posts/archive/2023/03/14/PPO 要点摘录/</div>
     </div>
     <div class="license-meta">
       

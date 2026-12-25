@@ -19,31 +19,31 @@
     <meta name="description" content="TransformerTransformer抛弃了传统的CNN和RNN，整个网络结构完全是由Attention机制组成。更准确地讲，Transformer由且仅由self-Attenion和Feed Forward Neural Network组成。一个基于Transformer的可训练的神经网络可以通过堆叠Transformer的形式进行搭建，作者的实验是通过搭建编码器和解码器各6层，总共12层">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Transformer详解          ">
-<meta property="og:url" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="TransformerTransformer抛弃了传统的CNN和RNN，整个网络结构完全是由Attention机制组成。更准确地讲，Transformer由且仅由self-Attenion和Feed Forward Neural Network组成。一个基于Transformer的可训练的神经网络可以通过堆叠Transformer的形式进行搭建，作者的实验是通过搭建编码器和解码器各6层，总共12层">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1673943315513-662666c1-47e8-41bf-906c-2c2c0e95765c.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655463549843-5147cd6f-62b2-41c0-976f-4e8a64cbb321.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655623701153-d74c30d4-7df5-4068-8ca7-ad43638b1792.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655614243125-029b80db-6101-47a2-8033-3967c3dce5b4.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1675762746226-139e737c-412a-4f06-9999-10c2438f5b8a.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1675763228866-9827ed28-f907-4f57-9580-eb97847a75c8.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655464747502-7bb4c1cb-a985-4d14-bb41-544fffee76f7.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718832-81217fc5-bb6c-4301-9950-c41773f81a21.webp">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718869-d5a71936-50a9-4ad2-a27e-c81081539e16.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718871-b5ecd220-c3bc-4470-973e-21e6614beb5a.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718860-9820b351-4c44-4ea6-a874-495623593a4a.webp">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718836-b24fba3a-e3fa-4f17-bf1f-e85879b9b700.webp">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719311-0edf5276-28c7-4909-84b7-a94c8e99c270.png">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719370-daea7cf1-60ff-483f-81af-8f60702f9f1a.webp">
-<meta property="og:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719381-1f80b4f1-ff65-4c5e-ba21-08a27bed633d.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1673943315513-662666c1-47e8-41bf-906c-2c2c0e95765c.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655463549843-5147cd6f-62b2-41c0-976f-4e8a64cbb321.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655623701153-d74c30d4-7df5-4068-8ca7-ad43638b1792.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655614243125-029b80db-6101-47a2-8033-3967c3dce5b4.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1675762746226-139e737c-412a-4f06-9999-10c2438f5b8a.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1675763228866-9827ed28-f907-4f57-9580-eb97847a75c8.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1655464747502-7bb4c1cb-a985-4d14-bb41-544fffee76f7.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718832-81217fc5-bb6c-4301-9950-c41773f81a21.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718869-d5a71936-50a9-4ad2-a27e-c81081539e16.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718871-b5ecd220-c3bc-4470-973e-21e6614beb5a.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718860-9820b351-4c44-4ea6-a874-495623593a4a.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178718836-b24fba3a-e3fa-4f17-bf1f-e85879b9b700.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719311-0edf5276-28c7-4909-84b7-a94c8e99c270.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719370-daea7cf1-60ff-483f-81af-8f60702f9f1a.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1678178719381-1f80b4f1-ff65-4c5e-ba21-08a27bed633d.png">
 <meta property="article:published_time" content="2023-02-26T07:58:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T13:41:14.470Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="Transformer">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1673943315513-662666c1-47e8-41bf-906c-2c2c0e95765c.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer%E8%AF%A6%E8%A7%A3/1673943315513-662666c1-47e8-41bf-906c-2c2c0e95765c.png">
   
   
   
@@ -85,7 +85,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -438,7 +438,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>Transformer详解          </div>
-      <div>http://example.com/2023/02/26/2023-02-26-Transformer详解/</div>
+      <div>https://ningshixian.github.io/posts/archive/2023/02/26/2023-02-26-Transformer详解/</div>
     </div>
     <div class="license-meta">
       

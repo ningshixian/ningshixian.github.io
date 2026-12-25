@@ -19,26 +19,26 @@
     <meta name="description" content="在NLP中，我们经常要去比较两个句子的相似度，其标准方法是想办法将句子编码为固定大小的向量（Word2Vec、BERT等），然后用某种几何距离（欧氏距离、cos距离等）作为相似度。这种方案相对来说比较简单，而且检索起来比较快速，一定程度上能满足工程需求。 此外，还可以直接比较两个变长序列的差异性，比如编辑距离，它通过动态规划找出两个字符串之间的最优映射，然后算不匹配程度； 不同距离度量方法的图示">
 <meta property="og:type" content="article">
 <meta property="og:title" content="常见距离度量方法">
-<meta property="og:url" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="在NLP中，我们经常要去比较两个句子的相似度，其标准方法是想办法将句子编码为固定大小的向量（Word2Vec、BERT等），然后用某种几何距离（欧氏距离、cos距离等）作为相似度。这种方案相对来说比较简单，而且检索起来比较快速，一定程度上能满足工程需求。 此外，还可以直接比较两个变长序列的差异性，比如编辑距离，它通过动态规划找出两个字符串之间的最优映射，然后算不匹配程度； 不同距离度量方法的图示">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/distance.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109212242924.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170101529.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170128211.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/distance.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109212242924.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170101529.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170128211.png">
 <meta property="og:image" content="https://ningshixian.github.io/resources/images/textdistance-cosine.jpg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170150578.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109201239933.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170216606.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170228469.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109161752179.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170150578.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109201239933.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170216606.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/640-20230424170228469.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/20161109161752179.png">
 <meta property="article:published_time" content="2021-11-08T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T09:03:00.542Z">
 <meta property="article:author" content="Ning Shixian">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/distance.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%E5%B8%B8%E8%A7%81%E8%B7%9D%E7%A6%BB%E5%BA%A6%E9%87%8F%E6%96%B9%E6%B3%95/distance.png">
   
   
   
@@ -80,7 +80,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -506,7 +506,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>常见距离度量方法</div>
-      <div>http://example.com/2021/11/09/2021-11-09-常见距离度量方法/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-常见距离度量方法/</div>
     </div>
     <div class="license-meta">
       

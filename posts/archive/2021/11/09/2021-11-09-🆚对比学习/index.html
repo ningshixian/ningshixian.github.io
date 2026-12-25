@@ -19,80 +19,80 @@
     <meta name="description" content="1.引言近两年，对比学习（Contrastive Learning）在计算机视觉领域（CV）掀起了一波浪潮，MoCo[1]、SimCLR[2]、BYOL[3]、SimSiam[4]等基于对比学习思想的模型方法层出不穷，作为一种无监督表示学习方法，在CV的一些任务上的表现已经超过了有监督学习。同时，自然语言处理（NLP）领域近来也有了一些跟进的工作，例如ConSERT[5]、SimCSE[6]等模型">
 <meta property="og:type" content="article">
 <meta property="og:title" content="语义匹配前言：对比学习">
-<meta property="og:url" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="1.引言近两年，对比学习（Contrastive Learning）在计算机视觉领域（CV）掀起了一波浪潮，MoCo[1]、SimCLR[2]、BYOL[3]、SimSiam[4]等基于对比学习思想的模型方法层出不穷，作为一种无监督表示学习方法，在CV的一些任务上的表现已经超过了有监督学习。同时，自然语言处理（NLP）领域近来也有了一些跟进的工作，例如ConSERT[5]、SimCSE[6]等模型">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448996786.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685124195.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685199301.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111722982">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111727781">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111731909">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111739561">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685386863.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646805723899-a243ec56-be5e-4b02-af7c-9faef6015e9d.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654686214719.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654703845131.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-1e089e04890db88c8239ae2bbdf78616_1440w.jpg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654743199309.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448865906.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513097461.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650449619418.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448996786.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685124195.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685199301.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111722982">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111727781">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111731909">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111739561">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654685386863.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646805723899-a243ec56-be5e-4b02-af7c-9faef6015e9d.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654686214719.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654703845131.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-1e089e04890db88c8239ae2bbdf78616_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1654743199309.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448865906.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513097461.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650449619418.png">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cboldsymbol%7Bh%7D_i%3Df%28%5Cwidetilde%7Bx%7D_i%29%3DResNet%28%5Cwidetilde%7Bx%7D_i%29+%5C%5C#id=JLMB5&amp;originHeight=40&amp;originWidth=600&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=z_i%3Dg%28h_i%29%3DW%5E%7B%282%29%7D%28%5Csigma%28W%5E%7B%281%29%7D%28h_i%29%29%29+%5C%5C#id=gtjC1&amp;originHeight=44&amp;originWidth=600&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650450111794.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1027447-20210305190712586-1714272228.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111911991">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-8468c5a6b359716e13d8da063a09e5c0_1440w.jpg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111920308">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513555363.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111928619">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-205b29c398f2c40a9bf92940ed851f1b_1440w.jpg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513763697.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650450111794.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1027447-20210305190712586-1714272228.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111911991">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-8468c5a6b359716e13d8da063a09e5c0_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111920308">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513555363.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424111928619">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-205b29c398f2c40a9bf92940ed851f1b_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1659513763697.png">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=L_%7Baug1%7D+%28z_i%2Cq_j+%29%3D-%E2%88%91_kq_j%5Ek%E2%8B%85log%28p_i%5Ek+%29++#id=R4Rr9&amp;originHeight=31&amp;originWidth=263&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=p_i%5Ek%3Dexp%28z_i+c_k%2F%CF%84%29%2F%E2%88%91_%7Bk%5E%22%7Dexp%28z_i+c_%7Bk%5E%22+%7D%2F%CF%84%29+#id=PCjMY&amp;originHeight=31&amp;originWidth=294&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=+L_%7BSwAV%7D%3DL_%7Baug1%7D+%28z_i%2Cq_j+%29%2BL_%7Baug2+%7D%28z_j%2Cq_i+%29#id=os7Zh&amp;originHeight=24&amp;originWidth=290&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-8f156f1561606a94b4edc19ebcb909f3_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-8f156f1561606a94b4edc19ebcb909f3_1440w.jpg">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=L_%7Baug1%7D%3D%E2%80%96v_i-z_j+%E2%80%96_2%5E2%3D2-2%5Ccdot%E2%8C%A9v_i%EF%BC%8Cz_j+%E2%8C%AA%2F%28%E2%80%96v_i+%E2%80%96_2%5Ccdot%E2%80%96z_j+%E2%80%96_2+%29#id=JaFCL&amp;originHeight=29&amp;originWidth=417&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=L_%7Bbyol%7D%3DL_%7Baug1%7D%2BL_%7Baug2%7D#id=EILnN&amp;originHeight=23&amp;originWidth=168&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-a22db42a88ceab75019e40178cac66d7_1440w.jpg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1638951979921-4a8476be-6689-4af0-99b3-79b6bf64b66b.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1638952096918-649a528a-3f53-41aa-ad9f-ac4283692021.webp">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649088043659.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649088521465.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112026125">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112034435">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639019964448-76631a76-df31-4fec-a072-fdadabdc332c.webp">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112044575">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112050370">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649089505762.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/49a779ab260430f5e5d71c3d31385964174369.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649090098784.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649090198794.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112122792">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1645167974927-7b789405-d793-4677-a24f-1aadde8ce515.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639040121672-e3793aa8-8112-4b22-becd-94593d2e62fc.webp">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639040121760-febe9188-16d3-4ba6-bb82-a2fbfb9046de.webp">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646806888736-cbc9c018-198a-418b-8af3-a5ec3ab0ca10.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646806888746-879a6179-8a33-4f47-aa85-f37e8c2638ef.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424478191-0964b5f3-04bd-4971-b393-4bf6fd0e62c9.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424402519-027b0664-3c62-407f-ae04-3d9ca92aff30.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424574497-2ef6c02a-29dd-4aeb-b1d2-1b7e6ef3a7c1.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231836581-90bb711d-de21-4f3a-9c00-d2f48054ea36.svg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231836544-bd2c66c5-787f-4b3c-abf3-8f435c77b7cc.svg">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231837186.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231837214.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637214492254-c34e7473-31aa-45f7-9a0d-b481ff610ade.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637214530701-9fe8cbc7-199c-45b1-8e2d-fba05bfd6479.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/2b818ae4f31d8e9ab7c9ff3a81d3fabd.png">
-<meta property="og:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E4%B8%AA%E4%BA%BA%E5%AE%9E%E8%B7%B5.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/v2-a22db42a88ceab75019e40178cac66d7_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1638951979921-4a8476be-6689-4af0-99b3-79b6bf64b66b.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1638952096918-649a528a-3f53-41aa-ad9f-ac4283692021.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649088043659.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649088521465.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112026125">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112034435">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639019964448-76631a76-df31-4fec-a072-fdadabdc332c.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112044575">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112050370">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649089505762.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/49a779ab260430f5e5d71c3d31385964174369.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649090098784.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1649090198794.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/640-20230424112122792">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1645167974927-7b789405-d793-4677-a24f-1aadde8ce515.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639040121672-e3793aa8-8112-4b22-becd-94593d2e62fc.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1639040121760-febe9188-16d3-4ba6-bb82-a2fbfb9046de.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646806888736-cbc9c018-198a-418b-8af3-a5ec3ab0ca10.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1646806888746-879a6179-8a33-4f47-aa85-f37e8c2638ef.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424478191-0964b5f3-04bd-4971-b393-4bf6fd0e62c9.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424402519-027b0664-3c62-407f-ae04-3d9ca92aff30.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650424574497-2ef6c02a-29dd-4aeb-b1d2-1b7e6ef3a7c1.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231836581-90bb711d-de21-4f3a-9c00-d2f48054ea36.svg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231836544-bd2c66c5-787f-4b3c-abf3-8f435c77b7cc.svg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231837186.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637231837214.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637214492254-c34e7473-31aa-45f7-9a0d-b481ff610ade.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1637214530701-9fe8cbc7-199c-45b1-8e2d-fba05bfd6479.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/2b818ae4f31d8e9ab7c9ff3a81d3fabd.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0%E4%B8%AA%E4%BA%BA%E5%AE%9E%E8%B7%B5.png">
 <meta property="article:published_time" content="2021-11-08T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T08:55:48.228Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="对比学习">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448996786.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-%F0%9F%86%9A%E5%AF%B9%E6%AF%94%E5%AD%A6%E4%B9%A0/1650448996786.png">
   
   
   
@@ -134,7 +134,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -745,7 +745,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>语义匹配前言：对比学习</div>
-      <div>http://example.com/2021/11/09/2021-11-09-🆚对比学习/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/11/09/2021-11-09-🆚对比学习/</div>
     </div>
     <div class="license-meta">
       

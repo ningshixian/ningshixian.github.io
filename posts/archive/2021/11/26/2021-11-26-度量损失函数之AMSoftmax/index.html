@@ -19,7 +19,7 @@
     <meta name="description" content="从最优化的角度来推导出Softmax交叉熵损失函数一般而言，最优化的问题通常需要构造一个目标函数。使用神经网络进行多分类（假设为 $C$ 类)时的目标函数是什么？可以将各个类别的输出独立开来，每个类别占据一个维度。那么如果让一个样本的真值标签（ground-truth label）所对应的分数比其他分数更大，就可以通过比较 $C$ 个分数的大小来判断样本的类别了。 多分类优化目标：  输出C个分数">
 <meta property="og:type" content="article">
 <meta property="og:title" content="度量学习之 AMSoftmax 理解">
-<meta property="og:url" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="从最优化的角度来推导出Softmax交叉熵损失函数一般而言，最优化的问题通常需要构造一个目标函数。使用神经网络进行多分类（假设为 $C$ 类)时的目标函数是什么？可以将各个类别的输出独立开来，每个类别占据一个维度。那么如果让一个样本的真值标签（ground-truth label）所对应的分数比其他分数更大，就可以通过比较 $C$ 个分数的大小来判断样本的类别了。 多分类优化目标：  输出C个分数">
 <meta property="og:locale" content="zh_CN">
@@ -29,13 +29,13 @@
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cmathcal%7BL%7D_%7Blse%7D+%3D+%5Cmax%5Cleft%28+%5Clog%5Cleft%28+%5Csum_%7Bi%3D1%2Ci%5Cneq+y%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D+%5Cright%29+-+z_y%2C+0%5Cright%29#id=BqApN&amp;originHeight=63&amp;originWidth=304&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cfrac%7B%5Cpartial+%5Clog%5Cleft%28+%5Csum_%7Bi%3D1%2Ci%5Cneq+y%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D+%5Cright%29%7D%7B%5Cpartial+z_j%7D+%3D+%5Cfrac%7Be%5E%7Bz_j%7D%7D%7B%5Csum_%7Bi%3D1%2Ci%5Cneq+y%7D%5Ec%7Be%5E%7Bz_i%7D%7D%7D#id=LytbJ&amp;originHeight=71&amp;originWidth=283&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cbegin%7Baligned%7D+%5Cmathcal%7BL%7D_%7Bsoftmax%7D++%26%3D+%5Clog%5Cleft%281+%2B+e%5E%7B%5Clog%5Cleft%28+%5Csum_%7Bi%3D1%2Ci%5Cneq+y%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D+%5Cright%29+-+z_y%7D%5Cright%29%5C%5C+%26%3D+%5Clog%5Cleft%281+%2B+%5Cfrac%7B%5Csum_%7Bi%3D1%2Ci%5Cneq+y%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D%7D%7Be%5E%7Bz_y%7D%7D%5Cright%29%5C%5C+%26%3D+%5Clog%5Cfrac%7B%5Csum_%7Bi%3D1%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D%7D%7Be%5E%7Bz_y%7D%7D%5C%5C+%26%3D+-%5Clog%5Cfrac%7Be%5E%7Bz_y%7D%7D%7B%5Csum_%7Bi%3D1%7D%5E%7BC%7D%7Be%5E%7Bz_i%7D%7D%7D+%5Cend%7Baligned%7D#id=rmp2h&amp;originHeight=223&amp;originWidth=318&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1654705593746-3eed78fd-f45d-4bbc-9e7f-18040f9b168a.png">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1654705999652.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1654705593746-3eed78fd-f45d-4bbc-9e7f-18040f9b168a.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1654705999652.png">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cmathcal%7BL%7D+%3D+-%5Clog%5Cleft%28+%7B%5Cfrac%7Be%5E%7Bs%5Ctilde%7Bz_y%7D%7D%7D%7B%5Csum_%7Bi%3D1%7D%5E%7BC%7De%5E%7Bs%5Ctilde%7Bz_i%7D%7D%7D%7D+%5Cright%29+#id=nWRQv&amp;originHeight=60&amp;originWidth=189&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cmathcal%7BL%7D+%3D+%5Cmax%28+%5Cmax_%7Bi%5Cneq+y%7D%5C%7Bz_i%5C%7D+-+z_y%2C+0%29#id=C7LWo&amp;originHeight=36&amp;originWidth=212&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cmathcal%7BL%7D+%3D+%5Cmax%28+%5Cmax_%7Bi%5Cneq+y%7D%5C%7Bz_i%5C%7D+-+z_y+%2B+m%2C+0%29#id=lwqHt&amp;originHeight=36&amp;originWidth=251&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=%5Cmathcal%7BL%7D+%3D+%5Cmax%28+%5Cmax_%7Bi%5Cneq+y%7D%5C%7Bsz_i%5C%7D+-+sz_y+%2B+sm%2C+0%29#id=wrStj&amp;originHeight=36&amp;originWidth=278&amp;originalType=binary&amp;ratio=1&amp;rotation=0&amp;showTitle=false&amp;status=done&amp;style=none&amp;title=">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E6%8D%9F%E5%A4%B1%E5%87%BD%E6%95%B0%E4%B9%8BAMSoftmax/1.png">
 <meta property="article:published_time" content="2021-11-25T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T11:50:51.351Z">
 <meta property="article:author" content="Ning Shixian">
@@ -83,7 +83,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -395,7 +395,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>度量学习之 AMSoftmax 理解</div>
-      <div>http://example.com/2021/11/26/2021-11-26-度量损失函数之AMSoftmax/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-度量损失函数之AMSoftmax/</div>
     </div>
     <div class="license-meta">
       

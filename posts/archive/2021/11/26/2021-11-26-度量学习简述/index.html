@@ -19,21 +19,21 @@
     <meta name="description" content="一句话总结：metric learning希望使同源的向量相似度尽可能的高，而非同源的向量相似度尽可能的低，即类内相近，类间分离。经典的应用就是人脸识别。通过计算两张图片之间的相似度，使得输入图片被归入到相似度大的图片类别中去。  Metric learning is an approach based directly on a distance metric that aims to esta">
 <meta property="og:type" content="article">
 <meta property="og:title" content="度量学习简述">
-<meta property="og:url" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="一句话总结：metric learning希望使同源的向量相似度尽可能的高，而非同源的向量相似度尽可能的低，即类内相近，类间分离。经典的应用就是人脸识别。通过计算两张图片之间的相似度，使得输入图片被归入到相似度大的图片类别中去。  Metric learning is an approach based directly on a distance metric that aims to esta">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1641351150586-c880fabf-bb3b-45bc-a647-92a1504f864b.png">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1654684539718-99bd9642-d2e1-40a0-b433-11d26e1fa6f0.png">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1639387136839-e9ff995d-cc52-4e78-ad94-569ac724f06b.png">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1673404769396-11499924-ca91-4784-8580-645cd6260e35.png">
-<meta property="og:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1673404749683-add07e24-3a5d-4427-9c1a-6496a4a1d5a8.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1641351150586-c880fabf-bb3b-45bc-a647-92a1504f864b.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1654684539718-99bd9642-d2e1-40a0-b433-11d26e1fa6f0.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1639387136839-e9ff995d-cc52-4e78-ad94-569ac724f06b.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1673404769396-11499924-ca91-4784-8580-645cd6260e35.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1673404749683-add07e24-3a5d-4427-9c1a-6496a4a1d5a8.png">
 <meta property="article:published_time" content="2021-11-25T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T11:47:15.995Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="原创">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1641351150586-c880fabf-bb3b-45bc-a647-92a1504f864b.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-%E5%BA%A6%E9%87%8F%E5%AD%A6%E4%B9%A0%E7%AE%80%E8%BF%B0/1641351150586-c880fabf-bb3b-45bc-a647-92a1504f864b.png">
   
   
   
@@ -75,7 +75,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -338,7 +338,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>度量学习简述</div>
-      <div>http://example.com/2021/11/26/2021-11-26-度量学习简述/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/11/26/2021-11-26-度量学习简述/</div>
     </div>
     <div class="license-meta">
       

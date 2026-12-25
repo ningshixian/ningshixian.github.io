@@ -19,23 +19,23 @@
     <meta name="description" content="文章源自@Vadim Irtlach大佬在kaggle的开源notebook   梯度累积（Gradient Accumulation） 冻结（Freezing） 自动混合精度（Automatic Mixed Precision） 8位优化器（8-bit Optimizers） 梯度检查点（Gradient Checkpointing） Parameter-Efficient Fine-Tuni">
 <meta property="og:type" content="article">
 <meta property="og:title" content="显存优化技术→LLM 训练">
-<meta property="og:url" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="文章源自@Vadim Irtlach大佬在kaggle的开源notebook   梯度累积（Gradient Accumulation） 冻结（Freezing） 自动混合精度（Automatic Mixed Precision） 8位优化器（8-bit Optimizers） 梯度检查点（Gradient Checkpointing） Parameter-Efficient Fine-Tuni">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/7.png">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/1.png">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/1.png">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/3.webp">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/4.webp">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/5.webp">
-<meta property="og:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/6.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/7.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/1.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/1.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/3.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/4.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/5.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/6.webp">
 <meta property="article:published_time" content="2023-05-19T07:24:20.000Z">
 <meta property="article:modified_time" content="2023-05-29T07:23:26.448Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="转载">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/7.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-%E6%98%BE%E5%AD%98%E4%BC%98%E5%8C%96%E6%8A%80%E6%9C%AF%E2%86%92LLM%E8%AE%AD%E7%BB%83/7.png">
   
   
   
@@ -77,7 +77,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -394,7 +394,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>显存优化技术→LLM 训练</div>
-      <div>http://example.com/2023/05/19/2023-05-19-显存优化技术→LLM训练/</div>
+      <div>https://ningshixian.github.io/posts/archive/2023/05/19/2023-05-19-显存优化技术→LLM训练/</div>
     </div>
     <div class="license-meta">
       

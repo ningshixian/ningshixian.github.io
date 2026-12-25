@@ -19,33 +19,33 @@
     <meta name="description" content="槽位提取是NER（Named Entity Recognition）技术在对话系统的应用，要想了解槽位提取的细节，本篇文章会先对NER进行系统介绍，然后再对槽位提取在龙小湖对话系统中的一些应用进行汇报。">
 <meta property="og:type" content="article">
 <meta property="og:title" content="对话系统之槽位提取">
-<meta property="og:url" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="槽位提取是NER（Named Entity Recognition）技术在对话系统的应用，要想了解槽位提取的细节，本篇文章会先对NER进行系统介绍，然后再对槽位提取在龙小湖对话系统中的一些应用进行汇报。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170714211">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/v2-63f77c2c69c5055f1bacc11429afa7a5_1440w.jpg">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170735937">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170740084">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170756424">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170805807">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170811645">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170714211">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/v2-63f77c2c69c5055f1bacc11429afa7a5_1440w.jpg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170735937">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170740084">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170756424">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170805807">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170811645">
 <meta property="og:image" content="https://tva1.sinaimg.cn/large/008i3skNly1guw6jz6h53j61dk0pwdla02.jpg">
 <meta property="og:image" content="https://tva1.sinaimg.cn/large/008i3skNly1guw6kg95zej61e00q4dlj02.jpg">
 <meta property="og:image" content="https://tva1.sinaimg.cn/large/008i3skNly1guw6m1fl6zj61e40q4aep02.jpg">
 <meta property="og:image" content="https://tva1.sinaimg.cn/large/008i3skNly1guw6maoktcj61dy0pwte802.jpg">
 <meta property="og:image" content="https://tva1.sinaimg.cn/large/008i3skNly1guw6nfex6lj61ea0q2wjv02.jpg">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170825693">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170825693">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=Precision%3D\frac{TP}{TP%2BFP}">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=Recall+%3D+\frac{TP}{TP%2BFN}">
 <meta property="og:image" content="https://www.zhihu.com/equation?tex=2\times\frac{Precision\times+Recall}{Precision%2BRecall}">
-<meta property="og:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/image-84d8e197.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/image-84d8e197.png">
 <meta property="article:published_time" content="2021-10-30T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T09:08:44.455Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="槽位提取">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170714211">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-%E5%AF%B9%E8%AF%9D%E7%B3%BB%E7%BB%9F%E4%B9%8B%E6%A7%BD%E4%BD%8D%E6%8F%90%E5%8F%96/640-20230424170714211">
   
   
   
@@ -87,7 +87,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -514,7 +514,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>对话系统之槽位提取</div>
-      <div>http://example.com/2021/10/31/2021-10-31-对话系统之槽位提取/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/10/31/2021-10-31-对话系统之槽位提取/</div>
     </div>
     <div class="license-meta">
       

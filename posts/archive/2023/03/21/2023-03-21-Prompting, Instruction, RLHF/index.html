@@ -19,33 +19,33 @@
     <meta name="description" content="斯坦福大学CS224N——深度学习自然语言处理Lecture 11课件-prompting和RLHF  之前看了李宏毅老师的深度强化学习课程，内容从浅入深，娓娓道来，但是过了两天知识点全忘了（实际是记不住，也有点理解不到位）…..今天偶然间看到了斯坦福大学CS224N《深度学习自然语言处理》的 Prompting, Instruction Finetuning, and RLHF 这一讲的课件，">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Prompting, Instruction, RLHF">
-<meta property="og:url" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="斯坦福大学CS224N——深度学习自然语言处理Lecture 11课件-prompting和RLHF  之前看了李宏毅老师的深度强化学习课程，内容从浅入深，娓娓道来，但是过了两天知识点全忘了（实际是记不住，也有点理解不到位）…..今天偶然间看到了斯坦福大学CS224N《深度学习自然语言处理》的 Prompting, Instruction Finetuning, and RLHF 这一讲的课件，">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974601-c151d4fd-7432-4907-84a0-d80502413ed9.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974667-6198edb0-2369-4a99-a3b1-368722e361f1.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438829492-09a9928e-9afa-454c-bbc7-0f2051664472.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646417-7cb45ab1-1efc-44a2-a3f3-520eaa7d5ac2.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646393-4688b64b-5901-4c6e-bea8-507d859e59de.jpeg">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646493-07a6c2ac-711d-41e7-a761-40a3e3f8bb12.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054817-04a6ad97-fe85-49f1-9c30-9eba78932d16.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438405701-b6f77533-a64e-4a51-ab09-bd4f95ffe509.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678439624364-36e48b75-77b1-42f7-a667-bd4292786d60.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678439770604-cf10da31-df4b-4c0e-9861-2ce7b96e5fac.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678440172927-6e8d8c55-4f4b-455a-a56e-ea3e7cd927e8.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678440207786-02db6f4f-b1e2-4890-9670-19745b79671b.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441143728-4c2f0a80-158b-4acf-b4f1-a50d63a78d88.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441257900-c866583f-f642-4a89-86f5-0d98210927c7.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054792-e41194b8-a84a-48be-8952-e79ba08089c9.webp">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441620646-bc2c218e-d9ae-4c39-8bbf-6246d7b408e8.png">
-<meta property="og:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054830-829b826d-6a06-41fc-8810-30338413e64f.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974601-c151d4fd-7432-4907-84a0-d80502413ed9.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974667-6198edb0-2369-4a99-a3b1-368722e361f1.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438829492-09a9928e-9afa-454c-bbc7-0f2051664472.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646417-7cb45ab1-1efc-44a2-a3f3-520eaa7d5ac2.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646393-4688b64b-5901-4c6e-bea8-507d859e59de.jpeg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1676959646493-07a6c2ac-711d-41e7-a761-40a3e3f8bb12.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054817-04a6ad97-fe85-49f1-9c30-9eba78932d16.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438405701-b6f77533-a64e-4a51-ab09-bd4f95ffe509.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678439624364-36e48b75-77b1-42f7-a667-bd4292786d60.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678439770604-cf10da31-df4b-4c0e-9861-2ce7b96e5fac.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678440172927-6e8d8c55-4f4b-455a-a56e-ea3e7cd927e8.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678440207786-02db6f4f-b1e2-4890-9670-19745b79671b.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441143728-4c2f0a80-158b-4acf-b4f1-a50d63a78d88.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441257900-c866583f-f642-4a89-86f5-0d98210927c7.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054792-e41194b8-a84a-48be-8952-e79ba08089c9.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678441620646-bc2c218e-d9ae-4c39-8bbf-6246d7b408e8.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678438054830-829b826d-6a06-41fc-8810-30338413e64f.webp">
 <meta property="article:published_time" content="2023-03-21T03:27:20.000Z">
 <meta property="article:modified_time" content="2023-04-24T14:26:36.381Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="原创">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974601-c151d4fd-7432-4907-84a0-d80502413ed9.webp">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting,%20Instruction,%20RLHF/1678437974601-c151d4fd-7432-4907-84a0-d80502413ed9.webp">
   
   
   
@@ -87,7 +87,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -420,7 +420,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>Prompting, Instruction, RLHF</div>
-      <div>http://example.com/2023/03/21/2023-03-21-Prompting, Instruction, RLHF/</div>
+      <div>https://ningshixian.github.io/posts/archive/2023/03/21/2023-03-21-Prompting, Instruction, RLHF/</div>
     </div>
     <div class="license-meta">
       

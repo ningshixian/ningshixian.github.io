@@ -19,30 +19,30 @@
     <meta name="description" content="在现实生活中很多机器学习问题有上千维，甚至上万维特征，这不仅影响了训练速度，通常还很难找到比较好的解。这样的问题成为维数灾难（curse of dimensionality） 幸运的是，理论上降低维度是可行的。比如MNIST数据集大部分的像素总是白的，因此可以去掉这些特征；相邻的像素之间是高度相关的，如果变为一个像素，相差也并不大。 需要注意：降低维度肯定会损失一些信息，这可能会让表现稍微变差。因">
 <meta property="og:type" content="article">
 <meta property="og:title" content="降维方法总结">
-<meta property="og:url" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="在现实生活中很多机器学习问题有上千维，甚至上万维特征，这不仅影响了训练速度，通常还很难找到比较好的解。这样的问题成为维数灾难（curse of dimensionality） 幸运的是，理论上降低维度是可行的。比如MNIST数据集大部分的像素总是白的，因此可以去掉这些特征；相邻的像素之间是高度相关的，如果变为一个像素，相差也并不大。 需要注意：降低维度肯定会损失一些信息，这可能会让表现稍微变差。因">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648195969917-17bb0c87-ce35-4463-9441-0b0506e4400e.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196040951-1f0406fa-1043-477c-b9db-50c66c2717a2.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196100345-56959b49-39d0-459e-86ae-5b6de1491436.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648201775329-75435461-081a-4673-a2c2-4487a6aa86cb.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1656001669878-683e2a0e-c607-4265-afb8-cb2faeba385e.jpeg">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1656001674355-b18523b2-2fae-4e84-b44f-3a05287976bc.jpeg">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196475472-a9a91bb5-b28f-4373-88f1-42bbd772740b.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648199755739-a02c9a2d-f521-4b56-b82a-e6e50fbed83a.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196677697-1b2a959e-c9f4-46ef-8ac1-8dcd4db5d35e.webp">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196685367-a789e9a7-f683-47cd-b660-55be81231ca7.webp">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1676455452673-306af021-4987-43c9-b566-3240d2537f30.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648200901363-0109c0c9-94c1-49c3-9564-19478afc91bc.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648200909064-be9f7a41-1a5e-459a-be5f-7b70992c9420.png">
-<meta property="og:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648201508319-732c41bd-bd60-488f-ab66-fc4413e56374.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648195969917-17bb0c87-ce35-4463-9441-0b0506e4400e.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196040951-1f0406fa-1043-477c-b9db-50c66c2717a2.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196100345-56959b49-39d0-459e-86ae-5b6de1491436.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648201775329-75435461-081a-4673-a2c2-4487a6aa86cb.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1656001669878-683e2a0e-c607-4265-afb8-cb2faeba385e.jpeg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1656001674355-b18523b2-2fae-4e84-b44f-3a05287976bc.jpeg">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196475472-a9a91bb5-b28f-4373-88f1-42bbd772740b.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648199755739-a02c9a2d-f521-4b56-b82a-e6e50fbed83a.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196677697-1b2a959e-c9f4-46ef-8ac1-8dcd4db5d35e.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648196685367-a789e9a7-f683-47cd-b660-55be81231ca7.webp">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1676455452673-306af021-4987-43c9-b566-3240d2537f30.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648200901363-0109c0c9-94c1-49c3-9564-19478afc91bc.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648200909064-be9f7a41-1a5e-459a-be5f-7b70992c9420.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648201508319-732c41bd-bd60-488f-ab66-fc4413e56374.png">
 <meta property="article:published_time" content="2021-09-05T16:00:00.000Z">
 <meta property="article:modified_time" content="2023-04-24T10:51:35.706Z">
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="降维">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648195969917-17bb0c87-ce35-4463-9441-0b0506e4400e.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-%E9%99%8D%E7%BB%B4%E6%96%B9%E6%B3%95%E6%80%BB%E7%BB%93/1648195969917-17bb0c87-ce35-4463-9441-0b0506e4400e.png">
   
   
   
@@ -84,7 +84,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -502,7 +502,7 @@
   <div class="license-box my-3">
     <div class="license-title">
       <div>降维方法总结</div>
-      <div>http://example.com/2021/09/06/2021-09-06-降维方法总结/</div>
+      <div>https://ningshixian.github.io/posts/archive/2021/09/06/2021-09-06-降维方法总结/</div>
     </div>
     <div class="license-meta">
       

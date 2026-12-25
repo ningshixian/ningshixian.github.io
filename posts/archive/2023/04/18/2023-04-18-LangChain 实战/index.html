@@ -19,14 +19,14 @@
     <meta name="description" content="参考官方文档、LangChain 的中文入门教程、LangChain CheatSheet、gkamradt&#x2F;langchain-tutorials  介绍众所周知 OpenAI 的 API 无法联网的，所以如果只使用自己的功能实现联网搜索并给出回答、总结 PDF 文档、基于某个 Youtube 视频进行问答等等的功能肯定是无法实现的。所以，我们来介绍一个非常强大的第三方开源库：LangChai">
 <meta property="og:type" content="article">
 <meta property="og:title" content="LangChain 实战">
-<meta property="og:url" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/index.html">
+<meta property="og:url" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/index.html">
 <meta property="og:site_name" content="神的个人博客">
 <meta property="og:description" content="参考官方文档、LangChain 的中文入门教程、LangChain CheatSheet、gkamradt&#x2F;langchain-tutorials  介绍众所周知 OpenAI 的 API 无法联网的，所以如果只使用自己的功能实现联网搜索并给出回答、总结 PDF 文档、基于某个 Youtube 视频进行问答等等的功能肯定是无法实现的。所以，我们来介绍一个非常强大的第三方开源库：LangChai">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681801175911-824f69b5-f3fd-4857-877e-bbb2d996c22c.png">
-<meta property="og:image" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681457282828-768cbe71-f5ba-45a5-b6cc-d0ac93a0e1c0.png">
-<meta property="og:image" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681462020394-312ad3ef-0371-4cd5-a7be-74905a60c6d7.png">
-<meta property="og:image" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681977935059-0e8c9a11-30a8-4301-a146-f51476132f70.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681801175911-824f69b5-f3fd-4857-877e-bbb2d996c22c.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681457282828-768cbe71-f5ba-45a5-b6cc-d0ac93a0e1c0.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681462020394-312ad3ef-0371-4cd5-a7be-74905a60c6d7.png">
+<meta property="og:image" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681977935059-0e8c9a11-30a8-4301-a146-f51476132f70.png">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/0/2023/png/8420697/1681978025915-be9b653b-e4bb-4583-9fe6-1d6e13961610.png">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/0/2023/png/8420697/1681978026763-37ed8eaa-6c23-44b9-99c8-9ee5dc13e26a.png">
 <meta property="og:image" content="https://cdn.nlark.com/yuque/0/2023/png/8420697/1681978269926-7b6bd947-5c4d-4b98-a6fa-675961bae56b.png">
@@ -36,7 +36,7 @@
 <meta property="article:author" content="Ning Shixian">
 <meta property="article:tag" content="LangChain">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="http://example.com/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681801175911-824f69b5-f3fd-4857-877e-bbb2d996c22c.png">
+<meta name="twitter:image" content="https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain%20%E5%AE%9E%E6%88%98/1681801175911-824f69b5-f3fd-4857-877e-bbb2d996c22c.png">
   
   
   
@@ -78,7 +78,7 @@
   <script id="fluid-configs">
     var Fluid = window.Fluid || {};
     Fluid.ctx = Object.assign({}, Fluid.ctx)
-    var CONFIG = {"hostname":"example.com","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
+    var CONFIG = {"hostname":"ningshixian.github.io","root":"/","version":"1.9.4","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/assets/legacy/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":null,"gtag":null,"tencent":{"sid":null,"cid":null},"woyaola":null,"cnzz":null,"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false}},"search_path":""};
 
     if (CONFIG.web_analytics.follow_dnt) {
       var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
@@ -715,7 +715,7 @@ agent.run('请用中文总结最后一封"******@qq.com"发给我的邮件。并
   <div class="license-box my-3">
     <div class="license-title">
       <div>LangChain 实战</div>
-      <div>http://example.com/2023/04/18/2023-04-18-LangChain 实战/</div>
+      <div>https://ningshixian.github.io/posts/archive/2023/04/18/2023-04-18-LangChain 实战/</div>
     </div>
     <div class="license-meta">
       
