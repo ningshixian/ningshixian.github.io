@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/styles/github-dark.min.css"/>
 <style>
 :root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -87,7 +86,92 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
   #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
 }
 @media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
-</style></head><body>
+pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+.article pre .hll { background-color: #6e7681 }
+.article pre { background: #0d1117; color: #E6EDF3 }
+.article pre .c { color: #8B949E; font-style: italic } /* Comment */
+.article pre .err { color: #F85149 } /* Error */
+.article pre .esc { color: #E6EDF3 } /* Escape */
+.article pre .g { color: #E6EDF3 } /* Generic */
+.article pre .k { color: #FF7B72 } /* Keyword */
+.article pre .l { color: #A5D6FF } /* Literal */
+.article pre .n { color: #E6EDF3 } /* Name */
+.article pre .o { color: #FF7B72; font-weight: bold } /* Operator */
+.article pre .x { color: #E6EDF3 } /* Other */
+.article pre .p { color: #E6EDF3 } /* Punctuation */
+.article pre .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+.article pre .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+.article pre .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+.article pre .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+.article pre .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+.article pre .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+.article pre .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+.article pre .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+.article pre .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.article pre .gr { color: #FFA198 } /* Generic.Error */
+.article pre .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+.article pre .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+.article pre .go { color: #8B949E } /* Generic.Output */
+.article pre .gp { color: #8B949E } /* Generic.Prompt */
+.article pre .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+.article pre .gu { color: #79C0FF } /* Generic.Subheading */
+.article pre .gt { color: #FF7B72 } /* Generic.Traceback */
+.article pre .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+.article pre .kc { color: #79C0FF } /* Keyword.Constant */
+.article pre .kd { color: #FF7B72 } /* Keyword.Declaration */
+.article pre .kn { color: #FF7B72 } /* Keyword.Namespace */
+.article pre .kp { color: #79C0FF } /* Keyword.Pseudo */
+.article pre .kr { color: #FF7B72 } /* Keyword.Reserved */
+.article pre .kt { color: #FF7B72 } /* Keyword.Type */
+.article pre .ld { color: #79C0FF } /* Literal.Date */
+.article pre .m { color: #A5D6FF } /* Literal.Number */
+.article pre .s { color: #A5D6FF } /* Literal.String */
+.article pre .na { color: #E6EDF3 } /* Name.Attribute */
+.article pre .nb { color: #E6EDF3 } /* Name.Builtin */
+.article pre .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+.article pre .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+.article pre .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+.article pre .ni { color: #FFA657 } /* Name.Entity */
+.article pre .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+.article pre .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+.article pre .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+.article pre .nn { color: #FF7B72 } /* Name.Namespace */
+.article pre .nx { color: #E6EDF3 } /* Name.Other */
+.article pre .py { color: #79C0FF } /* Name.Property */
+.article pre .nt { color: #7EE787 } /* Name.Tag */
+.article pre .nv { color: #79C0FF } /* Name.Variable */
+.article pre .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+.article pre .pm { color: #E6EDF3 } /* Punctuation.Marker */
+.article pre .w { color: #6E7681 } /* Text.Whitespace */
+.article pre .mb { color: #A5D6FF } /* Literal.Number.Bin */
+.article pre .mf { color: #A5D6FF } /* Literal.Number.Float */
+.article pre .mh { color: #A5D6FF } /* Literal.Number.Hex */
+.article pre .mi { color: #A5D6FF } /* Literal.Number.Integer */
+.article pre .mo { color: #A5D6FF } /* Literal.Number.Oct */
+.article pre .sa { color: #79C0FF } /* Literal.String.Affix */
+.article pre .sb { color: #A5D6FF } /* Literal.String.Backtick */
+.article pre .sc { color: #A5D6FF } /* Literal.String.Char */
+.article pre .dl { color: #79C0FF } /* Literal.String.Delimiter */
+.article pre .sd { color: #A5D6FF } /* Literal.String.Doc */
+.article pre .s2 { color: #A5D6FF } /* Literal.String.Double */
+.article pre .se { color: #79C0FF } /* Literal.String.Escape */
+.article pre .sh { color: #79C0FF } /* Literal.String.Heredoc */
+.article pre .si { color: #A5D6FF } /* Literal.String.Interpol */
+.article pre .sx { color: #A5D6FF } /* Literal.String.Other */
+.article pre .sr { color: #79C0FF } /* Literal.String.Regex */
+.article pre .s1 { color: #A5D6FF } /* Literal.String.Single */
+.article pre .ss { color: #A5D6FF } /* Literal.String.Symbol */
+.article pre .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+.article pre .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+.article pre .vc { color: #79C0FF } /* Name.Variable.Class */
+.article pre .vg { color: #79C0FF } /* Name.Variable.Global */
+.article pre .vi { color: #79C0FF } /* Name.Variable.Instance */
+.article pre .vm { color: #79C0FF } /* Name.Variable.Magic */
+.article pre .il { color: #A5D6FF } /* Literal.Number.Integer.Long */</style></head><body>
 <div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
@@ -105,9 +189,9 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <blockquote>
 <p><mark>VRAM 是 GPU 的快速板载内存。VRAM 是在固定数量的 GPU 上训练较大模型的主要瓶颈。它也是批次大小的瓶颈，会影响训练吞吐量和稳定性。。您可能会看到以下代码：</mark></p>
 </blockquote>
-<pre><code class="language-python">def naive_selective_log_softmax(logits, index):
-    logprobs = logits.log_softmax(dim=-1)  # shape: (batch_size, seq_len, vocab_size)
-    return torch.gather(logprobs, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">naive_selective_log_softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="n">logprobs</span> <span class="o">=</span> <span class="n">logits</span><span class="o">.</span><span class="n">log_softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape: (batch_size, seq_len, vocab_size)</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logprobs</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
 </code></pre>
 <p><mark>例如，假设词汇量为 32768，序列长度为 1024，批处理大小为 16，</mark><code><mark>log_softmax</mark></code><mark>单纯计算就会消耗</mark><strong><mark>2.1GB</mark></strong><mark>的显存！这还不包括存储对数向量所需的 2.1GB 内存。</mark><strong><mark>然而，在很多情况下，我们只需要特定词条的对数概率</mark></strong><mark>——通常是那些实际生成或出现在训练数据中的词条。</mark></p>
 <p><mark>这种优化对于像 PPO 和 GRPO 这样微调语言模型的强化学习算法尤其有价值。这些方法只需要模型输出中实际生成的 token 的对数概率，而不是词汇表中所有可能的 token 的对数概率。此外，对于这些算法的典型实现，</mark><strong><mark>VRAM 的峰值消耗发生在实现这些对数概率的过程中！</mark></strong><mark>因此，优化这个操作可以直接让我们用更大的批量大小进行训练。</mark></p>
@@ -124,72 +208,72 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <li><mark>Subtracting the </mark><code><mark>logsumexp</mark></code><mark> values from our gathered logits to get the final log probabilities</mark></li>
 </ol>
 <p><mark>代码如下：</mark></p>
-<pre><code class="language-python">def selective_log_softmax_take1(logits, index):
-    logsumexp_values = torch.logsumexp(logits, dim=-1)  # shape: (batch_size, seq_len)
-    token_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)  # shape: (batch_size, seq_len)
-    token_logprobs = token_logits - logsumexp_values  # shape: (batch_size, seq_len)
-    return token_logprobs
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">selective_log_softmax_take1</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="n">logsumexp_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">logsumexp</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape: (batch_size, seq_len)</span>
+    <span class="n">token_logits</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># shape: (batch_size, seq_len)</span>
+    <span class="n">token_logprobs</span> <span class="o">=</span> <span class="n">token_logits</span> <span class="o">-</span> <span class="n">logsumexp_values</span>  <span class="c1"># shape: (batch_size, seq_len)</span>
+    <span class="k">return</span> <span class="n">token_logprobs</span>
 </code></pre>
 <p><mark>表面上看，这似乎应该会降低选择性 log-softmax 运算的内存需求——我们现在只输出大小为</mark><code><mark>batch_size * sequence_length</mark></code><mark>的张量，而不是</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark>。然而，有一个问题。在内部，</mark><code><mark>torch.logsumexp()</mark></code><mark>会分配一个大小为</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark> 的张量来对 logits 进行指数运算。因此，不幸的是，我们的峰值内存消耗根本没有减少。</mark></p>
 <p><mark>我们能做些什么来改善这种情况？</mark></p>
 <p><mark>Well，我们可以逐个计算批次中每个序列的 logsumexp 值。这意味着它只在内部</mark><code><mark>torch.logsumexp()</mark></code><mark>实现一个</mark><code><mark>sequence_length * vocab_size</mark></code><mark>张量。</mark></p>
-<pre><code class="language-python">def selective_log_softmax_take2(logits, index):
-    logsumexp_values = torch.stack([torch.logsumexp(l, dim=-1) for l in logits])
-    token_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
-    token_logprobs = token_logits - logsumexp_values
-    return token_logprobs
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">selective_log_softmax_take2</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="n">logsumexp_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">torch</span><span class="o">.</span><span class="n">logsumexp</span><span class="p">(</span><span class="n">l</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">l</span> <span class="ow">in</span> <span class="n">logits</span><span class="p">])</span>
+    <span class="n">token_logits</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="n">token_logprobs</span> <span class="o">=</span> <span class="n">token_logits</span> <span class="o">-</span> <span class="n">logsumexp_values</span>
+    <span class="k">return</span> <span class="n">token_logprobs</span>
 </code></pre>
 <p><mark>这种方法通过仅分配与</mark><code><mark>batch_size * sequence_length</mark></code><mark>和</mark><code><mark>sequence_length * vocab_size</mark></code><mark>而不是</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark>成比例的张量，可以有效减少峰值内存使用量。</mark></p>
 <p><mark>让我们运行一个基准测试来验证我们是否正确。我们还将包含以下消融操作，它只是</mark><code><mark>log_softmax</mark></code><mark>在批次维度上循环计算。</mark></p>
-<pre><code class="language-python">def selective_log_softmax_ablation1(logits, index):
-    token_logprobs = []
-    for logits_row, index_row in zip(logits, index):
-        logprobs_row = logits_row.log_softmax(dim=-1)  # (seq_len, vocab_size)
-        token_logprobs_row = torch.gather(logprobs_row, dim=-1, index=index_row.unsqueeze(-1)).squeeze(-1)
-        token_logprobs.append(token_logprobs_row)
-    return torch.stack(token_logprobs)
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">selective_log_softmax_ablation1</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+    <span class="n">token_logprobs</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">logits_row</span><span class="p">,</span> <span class="n">index_row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+        <span class="n">logprobs_row</span> <span class="o">=</span> <span class="n">logits_row</span><span class="o">.</span><span class="n">log_softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># (seq_len, vocab_size)</span>
+        <span class="n">token_logprobs_row</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logprobs_row</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index_row</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">token_logprobs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token_logprobs_row</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">token_logprobs</span><span class="p">)</span>
 </code></pre>
 <p><mark>以下是基准测试脚本：</mark></p>
-<pre><code class="language-python">import time
-import torch
+<pre><code class="language-python hl"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">torch</span>
 
-def measure_memory_and_time(func, logits, index, n_runs=100):
-    torch.cuda.reset_peak_memory_stats()
-    result = func(logits, index)
-    mem_peak = torch.cuda.max_memory_allocated()
-    start_time = time.perf_counter()
-    for _ in range(n_runs):
-        func(logits, index)
-    avg_time = (time.perf_counter() - start_time) / n_runs
-    return result, avg_time, mem_peak
+<span class="k">def</span><span class="w"> </span><span class="nf">measure_memory_and_time</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">,</span> <span class="n">n_runs</span><span class="o">=</span><span class="mi">100</span><span class="p">):</span>
+    <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">reset_peak_memory_stats</span><span class="p">()</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="n">func</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+    <span class="n">mem_peak</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">max_memory_allocated</span><span class="p">()</span>
+    <span class="n">start_time</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n_runs</span><span class="p">):</span>
+        <span class="n">func</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+    <span class="n">avg_time</span> <span class="o">=</span> <span class="p">(</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span> <span class="o">-</span> <span class="n">start_time</span><span class="p">)</span> <span class="o">/</span> <span class="n">n_runs</span>
+    <span class="k">return</span> <span class="n">result</span><span class="p">,</span> <span class="n">avg_time</span><span class="p">,</span> <span class="n">mem_peak</span>
 
-# Simulated data
-torch.manual_seed(42)
-vocab_size = 32768
-seq_len = 1024
-batch_size = 16
+<span class="c1"># Simulated data</span>
+<span class="n">torch</span><span class="o">.</span><span class="n">manual_seed</span><span class="p">(</span><span class="mi">42</span><span class="p">)</span>
+<span class="n">vocab_size</span> <span class="o">=</span> <span class="mi">32768</span>
+<span class="n">seq_len</span> <span class="o">=</span> <span class="mi">1024</span>
+<span class="n">batch_size</span> <span class="o">=</span> <span class="mi">16</span>
 
-device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
-logits = torch.randn(batch_size, seq_len, vocab_size, device=device, dtype=torch.float32)
-index = torch.randint(0, vocab_size, (batch_size, seq_len), device=device)
-logit_mem = torch.cuda.max_memory_allocated()
+<span class="n">device</span> <span class="o">=</span> <span class="s2">"cuda"</span> <span class="k">if</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">is_available</span><span class="p">()</span> <span class="k">else</span> <span class="s2">"cpu"</span>
+<span class="n">logits</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randn</span><span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">)</span>
+<span class="n">index</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">vocab_size</span><span class="p">,</span> <span class="p">(</span><span class="n">batch_size</span><span class="p">,</span> <span class="n">seq_len</span><span class="p">),</span> <span class="n">device</span><span class="o">=</span><span class="n">device</span><span class="p">)</span>
+<span class="n">logit_mem</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">cuda</span><span class="o">.</span><span class="n">max_memory_allocated</span><span class="p">()</span>
 
-# Run all methods
-naive_result, naive_time, naive_mem = measure_memory_and_time(naive_selective_log_softmax, logits, index)
-take1_result, take1_time, take1_mem = measure_memory_and_time(selective_log_softmax_take1, logits, index)
-take2_result, take2_time, take2_mem = measure_memory_and_time(selective_log_softmax_take2, logits, index)
-ablation1_result, ablation1_time, ablation1_mem = measure_memory_and_time(selective_log_softmax_ablation1, logits, index)
+<span class="c1"># Run all methods</span>
+<span class="n">naive_result</span><span class="p">,</span> <span class="n">naive_time</span><span class="p">,</span> <span class="n">naive_mem</span> <span class="o">=</span> <span class="n">measure_memory_and_time</span><span class="p">(</span><span class="n">naive_selective_log_softmax</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+<span class="n">take1_result</span><span class="p">,</span> <span class="n">take1_time</span><span class="p">,</span> <span class="n">take1_mem</span> <span class="o">=</span> <span class="n">measure_memory_and_time</span><span class="p">(</span><span class="n">selective_log_softmax_take1</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+<span class="n">take2_result</span><span class="p">,</span> <span class="n">take2_time</span><span class="p">,</span> <span class="n">take2_mem</span> <span class="o">=</span> <span class="n">measure_memory_and_time</span><span class="p">(</span><span class="n">selective_log_softmax_take2</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
+<span class="n">ablation1_result</span><span class="p">,</span> <span class="n">ablation1_time</span><span class="p">,</span> <span class="n">ablation1_mem</span> <span class="o">=</span> <span class="n">measure_memory_and_time</span><span class="p">(</span><span class="n">selective_log_softmax_ablation1</span><span class="p">,</span> <span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">)</span>
 
-# Check equivalence
-print(&quot;Logits Dtype:&quot;, logits.dtype)
-print(&quot;Max absolute difference (naive and take1):&quot;, (naive_result - take1_result).abs().max().item())
-print(&quot;Max absolute difference (naive and take2):&quot;, (naive_result - take2_result).abs().max().item())
-print(&quot;Max absolute difference (naive and ablation1):&quot;, (naive_result - ablation1_result).abs().max().item())
-print(&quot;Memory consumed by logits: {:.2f} MB&quot;.format(logit_mem / 1e6))
-print(&quot;Naive method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(naive_time, naive_mem / 1e6))
-print(&quot;Take1 method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(take1_time, take1_mem / 1e6))
-print(&quot;Take2 method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(take2_time, take2_mem / 1e6))
-print(&quot;Ablation1 method time:  {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(ablation1_time, ablation1_mem / 1e6))
+<span class="c1"># Check equivalence</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Logits Dtype:"</span><span class="p">,</span> <span class="n">logits</span><span class="o">.</span><span class="n">dtype</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max absolute difference (naive and take1):"</span><span class="p">,</span> <span class="p">(</span><span class="n">naive_result</span> <span class="o">-</span> <span class="n">take1_result</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max absolute difference (naive and take2):"</span><span class="p">,</span> <span class="p">(</span><span class="n">naive_result</span> <span class="o">-</span> <span class="n">take2_result</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Max absolute difference (naive and ablation1):"</span><span class="p">,</span> <span class="p">(</span><span class="n">naive_result</span> <span class="o">-</span> <span class="n">ablation1_result</span><span class="p">)</span><span class="o">.</span><span class="n">abs</span><span class="p">()</span><span class="o">.</span><span class="n">max</span><span class="p">()</span><span class="o">.</span><span class="n">item</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Memory consumed by logits: </span><span class="si">{:.2f}</span><span class="s2"> MB"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">logit_mem</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Naive method time:      </span><span class="si">{:.6f}</span><span class="s2"> sec, Memory peak: </span><span class="si">{:.2f}</span><span class="s2"> MB"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">naive_time</span><span class="p">,</span> <span class="n">naive_mem</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Take1 method time:      </span><span class="si">{:.6f}</span><span class="s2"> sec, Memory peak: </span><span class="si">{:.2f}</span><span class="s2"> MB"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">take1_time</span><span class="p">,</span> <span class="n">take1_mem</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Take2 method time:      </span><span class="si">{:.6f}</span><span class="s2"> sec, Memory peak: </span><span class="si">{:.2f}</span><span class="s2"> MB"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">take2_time</span><span class="p">,</span> <span class="n">take2_mem</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ablation1 method time:  </span><span class="si">{:.6f}</span><span class="s2"> sec, Memory peak: </span><span class="si">{:.2f}</span><span class="s2"> MB"</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">ablation1_time</span><span class="p">,</span> <span class="n">ablation1_mem</span> <span class="o">/</span> <span class="mf">1e6</span><span class="p">))</span>
 </code></pre>
 <p>运行此基准测试 “内存使用与词汇量的关系。take1 被朴素方法掩盖了，因为它们有相同的内存需求。” 将 logits 存储为 float32 格式来运行此脚本会得到以下输出：</p>
 <pre><code class="language-plain">Logits Dtype: torch.float32
@@ -234,31 +318,31 @@ Ablation1 method time:  0.002016 sec, Memory peak: 1208.22 MB
 <p>因此，在处理全精度（torch.float32和torch.float64）张量时，我们应该使用selective_log_softmax_take2；而在使用降低精度（torch.bfloat16和torch.float16）张量时，应回退到selective_log_softmax_ablation1以保持准确性。</p>
 <h3 id="_3"><em><mark>高效的解决方案</mark></em></h3>
 <p><mark>完整的代码片段如下：</mark></p>
-<pre><code class="language-python">def selective_log_softmax(logits, index):
-    &quot;&quot;&quot;Compute log softmax probabilities for selected tokens.
+<pre><code class="language-python hl"><span class="k">def</span><span class="w"> </span><span class="nf">selective_log_softmax</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Compute log softmax probabilities for selected tokens.</span>
 
-    Args:
-        logits (`torch.Tensor`):
-            Logits tensor of shape `(..., num_classes)`.
-        index (`torch.Tensor`):
-            Index tensor of shape `(...)`, specifying the positions to gather from the log-softmax output.
-    Returns:
-        `torch.Tensor`:
-            Gathered log probabilities with the same shape as `index`.
-    &quot;&quot;&quot;
-    if logits.dtype in [torch.float32, torch.float64]:
-        logsumexp_values = torch.stack([torch.logsumexp(lg, dim=-1) for lg in logits])  # loop to reduce peak mem consumption
-        selected_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
-        token_logprobs = selected_logits - logsumexp_values  # log_softmax(x_i) = x_i - logsumexp(x)
-    else:
-        # logsumexp approach is unstable with bfloat16, fall back to slightly less efficent approach
-        token_logprobs = []
-        for logits_row, index_row in zip(logits, index):  # loop to reduce peak mem consumption
-            logprobs_row = logits_row.log_softmax(dim=-1)
-            token_logprobs_row = torch.gather(logprobs_row, dim=-1, index=index_row.unsqueeze(-1)).squeeze(-1)
-            token_logprobs.append(token_logprobs_row)
-        token_logprobs = torch.stack(token_logprobs)
-    return token_logprobs
+<span class="sd">    Args:</span>
+<span class="sd">        logits (`torch.Tensor`):</span>
+<span class="sd">            Logits tensor of shape `(..., num_classes)`.</span>
+<span class="sd">        index (`torch.Tensor`):</span>
+<span class="sd">            Index tensor of shape `(...)`, specifying the positions to gather from the log-softmax output.</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        `torch.Tensor`:</span>
+<span class="sd">            Gathered log probabilities with the same shape as `index`.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">logits</span><span class="o">.</span><span class="n">dtype</span> <span class="ow">in</span> <span class="p">[</span><span class="n">torch</span><span class="o">.</span><span class="n">float32</span><span class="p">,</span> <span class="n">torch</span><span class="o">.</span><span class="n">float64</span><span class="p">]:</span>
+        <span class="n">logsumexp_values</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">([</span><span class="n">torch</span><span class="o">.</span><span class="n">logsumexp</span><span class="p">(</span><span class="n">lg</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span> <span class="k">for</span> <span class="n">lg</span> <span class="ow">in</span> <span class="n">logits</span><span class="p">])</span>  <span class="c1"># loop to reduce peak mem consumption</span>
+        <span class="n">selected_logits</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+        <span class="n">token_logprobs</span> <span class="o">=</span> <span class="n">selected_logits</span> <span class="o">-</span> <span class="n">logsumexp_values</span>  <span class="c1"># log_softmax(x_i) = x_i - logsumexp(x)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="c1"># logsumexp approach is unstable with bfloat16, fall back to slightly less efficent approach</span>
+        <span class="n">token_logprobs</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">logits_row</span><span class="p">,</span> <span class="n">index_row</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">logits</span><span class="p">,</span> <span class="n">index</span><span class="p">):</span>  <span class="c1"># loop to reduce peak mem consumption</span>
+            <span class="n">logprobs_row</span> <span class="o">=</span> <span class="n">logits_row</span><span class="o">.</span><span class="n">log_softmax</span><span class="p">(</span><span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">token_logprobs_row</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">gather</span><span class="p">(</span><span class="n">logprobs_row</span><span class="p">,</span> <span class="n">dim</span><span class="o">=-</span><span class="mi">1</span><span class="p">,</span> <span class="n">index</span><span class="o">=</span><span class="n">index_row</span><span class="o">.</span><span class="n">unsqueeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">squeeze</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+            <span class="n">token_logprobs</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">token_logprobs_row</span><span class="p">)</span>
+        <span class="n">token_logprobs</span> <span class="o">=</span> <span class="n">torch</span><span class="o">.</span><span class="n">stack</span><span class="p">(</span><span class="n">token_logprobs</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">token_logprobs</span>
 </code></pre>
 <p><mark>我已将此优化贡献给多个流行的开源 RLHF 库，包括</mark><a href="https://github.com/huggingface/trl"><mark>huggingface/TRL</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/huggingface/trl/pull/2773"><mark>PR 1</mark></a><mark>、</mark><a href="https://github.com/huggingface/trl/pull/2799"><mark>PR 2</mark></a><mark> </mark><mark>]、</mark><a href="https://github.com/OpenRLHF/OpenRLHF"><mark>OpenRLHF</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/OpenRLHF/OpenRLHF/pull/718"><mark>PR 3</mark></a><mark> </mark><mark>]、</mark><a href="https://github.com/volcengine/verl"><mark>Verl</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/volcengine/verl/pull/220"><mark>PR 4</mark></a><mark> </mark><mark>] 和</mark><a href="https://github.com/allenai/open-instruct"><mark>allenai/open-instruct</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/allenai/open-instruct/pull/584"><mark>PR 5</mark></a><mark> </mark><mark>]。此实现也被纳入</mark><a href="https://github.com/PrimeIntellect-ai/prime-rl"><mark>PrimeIntellect-ai/prime-rl</mark></a><mark> </mark><mark><a href="https://github.com/PrimeIntellect-ai/prime-rl/blob/a092a54029549d600d32d3b3f123ea3607498604/src/zeroband/training/loss.py#L47"></mark>[<mark>此处]，用于</mark></a><a href="https://storage.googleapis.com/public-technical-paper/INTELLECT_2_Technical_Report.pdf"><mark>INTELLECT-2</mark></a><mark>模型的训练</mark><mark>。</mark></p>
 <p><mark>以下是在 TRL </mark><code><mark>GRPOTrainer</mark></code><mark>中实现选择性 log-softmax 之前和之后 RTX 4090（24GB VRAM）上的实际 GPU 内存使用情况：</mark></p>
@@ -276,7 +360,6 @@ Ablation1 method time:  0.002016 sec, Memory peak: 1208.22 MB
 <div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@highlightjs/cdn-assets@11.9.0/highlight.min.js"></script>
 <script>
 (function(){
   var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
@@ -335,7 +418,6 @@ Ablation1 method time:  0.002016 sec, Memory peak: 1208.22 MB
     barEl.appendChild(lab);barEl.appendChild(btn);
     pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
   });
-  if(window.hljs){hljs.highlightAll();}
   var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
   document.querySelectorAll('.article img').forEach(function(img){
     img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
