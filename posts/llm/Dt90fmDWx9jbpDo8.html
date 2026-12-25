@@ -1,0 +1,924 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>🤗HuggingFace-Transformers手册 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 工具与收藏</p>
+<h1 class="title">🤗HuggingFace-Transformers手册</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2021-11-17<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>工具与收藏</p>
+<article class="article"><h2 id="_1">简介</h2>
+<p>Hugging Face Transformers 是一个开源 Python 库，其提供了数以千计的预训练 transformer 模型，可广泛用于自然语言处理 (NLP) 、计算机视觉、音频等各种任务。它通过对底层 ML 框架 (如 PyTorch、TensorFlow 和 JAX) 进行抽象，简化了 transformer 模型的实现，从而大大降低了 transformer 模型训练或部署的复杂性。</p>
+<h2 id="_2">一、设计结构</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://yuanxiaosc.github.io/2019/12/30/HuggingFace-Transformers%E6%89%8B%E5%86%8C/HuggingFace-Transformers.svg" /></p>
+<ul>
+<li>使用每个模型只需要三个标准类：<strong><mark>configuration，models 和tokenizer</mark></strong> 。</li>
+<li>model用于指定使用transformers库中的哪一种模型及提供的预训练权重，例如model为bert，则相应的网络结构为bert的网络结构；</li>
+<li>configuration是模型具体的结构配置，例如可以配置多头的数量等，这里配置需要注意的地方就是，如果自定义配置不改变核心网络结构的则仍旧可以使用预训练模型权重，如果配置涉及到核心结构的修改，例如前馈网络的隐层神经元的个数，则无法使用预训练模型权重，这个时候transformers会默认你要重新自己预训练一个模型从而随机初始化整个模型的权重，这是是一种半灵活性的设计；</li>
+<li>
+<p>Tokenizer类例如BertTokenizer，存储每个模型的词汇表，并提供用于编码/解码要馈送到模型的令牌嵌入索引列表中的字符串的方法。</p>
+</li>
+<li>
+<p>所有这些类都可以使用通用的 from_pretrained() 函数来实现加载，以简单统一的方式从预训练的实例中初始化。transformers会处理下载、缓存和其它所有加载模型相关的细节。而所有这些模型都统一在<a href="https://huggingface.co/models">Hugging Face Models</a>管理。</p>
+</li>
+<li>
+<p>基于上面的三个类，提供更上层的pipeline和Trainer/TFTrainer，从而用更少的代码实现模型的预测和微调。<a href="https://link.zhihu.com/?target=https%3A//huggingface.co/transformers/main_classes/pipelines.html%23transformers.pipeline">pipeline()</a>用于在给定任务上快速使用模型（及其关联的tokenizer和configuration）和 Trainer或者<a href="https://link.zhihu.com/?target=https%3A//huggingface.co/transformers/main_classes/trainer.html%23transformers.TFTrainer">TF</a>trainer 快速训练或微调给定模型。</p>
+</li>
+<li>
+<p>因此它不是一个基础的神经网络库来一步一步构造Transformer，而是把常见的Transformer模型封装成一个building block，我们可以方便的在PyTorch或者TensorFlow里使用它。</p>
+</li>
+</ul>
+<h2 id="_3">二、安装教程</h2>
+<pre><code class="language-bash"># 安装核心依赖
+pip install transformers==4.42.4  # 固定版本避免兼容性问题
+pip install torch==2.2.0         # PyTorch
+pip install datasets==2.20.0     # 数据集工具
+pip install accelerate==0.32.1   # 加速训练工具
+pip install peft==0.11.1
+</code></pre>
+<p>安装完成后，验证环境：</p>
+<pre><code class="language-python">import transformers
+import torch
+
+def verify_environment():
+    &quot;&quot;&quot;验证环境配置&quot;&quot;&quot;
+    print(f&quot;transformers version: {transformers.__version__}&quot;)
+    print(f&quot;PyTorch version: {torch.__version__}&quot;)
+    print(f&quot;CUDA available: {torch.cuda.is_available()}&quot;)
+    if torch.cuda.is_available():
+        print(f&quot;CUDA device: {torch.cuda.get_device_name(0)}&quot;)
+
+verify_environment()
+</code></pre>
+<p>运行后，系统会输出各库的版本信息以及是否支持 CUDA。如果 CUDA 未启用，请检查你的 GPU 驱动和 CUDA Toolkit 是否正确安装。</p>
+<h2 id="_4">三、主要组件介绍</h2>
+<p>HuggingFace Transformers 是一个模块化库，其核心组件包括：</p>
+<ul>
+<li><strong>AutoTokenizer</strong>：用于文本的分词和编码；</li>
+<li><strong>AutoModel</strong>：加载预训练模型的基础类；</li>
+<li><strong>Trainer 和 TrainingArguments</strong>：用于微调模型的高阶工具；</li>
+<li><strong>Pipeline</strong>：封装了从预处理到推理的完整流程，适合快速开发。</li>
+</ul>
+<h3 id="tokenizer">分词器 Tokenizer</h3>
+<p>:::color2
+分词策略介绍 <a href="https://www.yuque.com/ningshixian/epwt8c/efu1iv3bhor4yhbz?singleDoc#">Tokenizer</a>，目前多数模型使用按子词切分 (Subword)</p>
+<p>:::</p>
+<hr />
+<p>分词器的主要功能包括：</p>
+<ol>
+<li><strong>Tokenize</strong>：将文本分割为词元（tokens）。</li>
+<li><strong>Encode</strong>：将词元映射为模型可识别的 ID。</li>
+<li><strong>Decode</strong>：将 ID 转换回原始文本。</li>
+<li><strong>处理特殊标记</strong>：如 <code>[CLS]</code>、<code>[SEP]</code> 等。</li>
+</ol>
+<hr />
+<p><strong>加载分词器</strong></p>
+<pre><code class="language-python">from transformers import AutoTokenizer
+tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-cased&quot;)
+</code></pre>
+<p>AutoTokenizer 默认参数介绍：</p>
+<ul>
+<li><strong><mark>max_length</mark></strong><mark>：模型输入的最大长度</mark></li>
+<li><strong><mark>padding</mark></strong><mark>：指定具体的 padding 策略</mark></li>
+<li><strong><mark>truncation</mark></strong><mark>：</mark><mark>如果 </mark><code><mark>truncation=True</mark></code><mark>，那么大于模型最大接受长度的序列都会被截断</mark></li>
+<li>padding_side：模型 padding 操作应用在哪一侧。应在 ['right', 'left'] 之间选择，大部分的大模型(LLM)采用左填充(left-padding)</li>
+<li>chat_template：用于格式化聊天消息列表的 Jinja 模板字符串 <a href="https://huggingface.co/docs/transformers/chat_templating">参考</a></li>
+<li>
+<blockquote>
+<p>bos_token、eos_token、sep_token、pad_token、cls_token、mask_token</p>
+</blockquote>
+</li>
+<li>
+<blockquote>
+<p>bos_token_id、eos_token_id、sep_token_id、pad_token_id、cls_token_id、mask_token_id</p>
+</blockquote>
+</li>
+<li>additional_special_tokens：一个元组或一个包含附加特殊标记的列表。在此处添加它们，以确保在解码时将 <code>skip_special_tokens</code>其设置为 True 时跳过它们。如果它们不是词汇表的一部分，则会添加到词汇表的末尾。</li>
+<li><strong>return_tensors</strong>：指定返回的张量格式：设为 <code><mark>pt</mark></code> 则返回 PyTorch 张量；<code><mark>tf</mark></code> 则返回 TensorFlow 张量，<code><mark>np</mark></code> 则返回 NumPy 数组</li>
+</ul>
+<hr />
+<p><strong>保存分词器</strong></p>
+<pre><code class="language-python">tokenizer.save_pretrained(&quot;./models/bert-base-cased/&quot;)
+</code></pre>
+<p>调用 <code><mark>Tokenizer.save_pretrained()</mark></code> 函数会在保存路径下创建三个文件：</p>
+<ul>
+<li><em>special_tokens_map.json</em>：映射文件，里面包含 unknown token 等特殊字符的映射关系；</li>
+<li><em>tokenizer_config.json</em>：分词器配置文件，存储构建分词器需要的参数；</li>
+<li><em>vocab.txt</em>：词表，一行一个 token，行号就是对应的 token ID（从 0 开始）。</li>
+</ul>
+<h4 id="_5">基本用法</h4>
+<pre><code class="language-python">from transformers import AutoTokenizer
+
+def tokenizer_basics():
+    # 加载预训练分词器
+    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
+    print(tokenizer.vocab)
+    print(tokenizer.vocab_size)
+
+    # 原始文本
+    text = &quot;Using a Transformer network is simple&quot;
+
+    # 1. 分词
+    tokens = tokenizer.tokenize(text)
+    print(f&quot;分词结果: {tokens}&quot;)
+    # ['using', 'a', 'transform', '##er', 'network', 'is', 'simple']
+
+    # 2. 转换为 ID
+    token_ids = tokenizer.convert_tokens_to_ids(tokens)
+    print(f&quot;Token IDs: {token_ids}&quot;)
+    #[7993, 170, 13809, 23763, 2443, 1110, 3014]
+
+    # 3. 编码（包括特殊标记）
+    # 101 和 102 分别是 [CLS] 和 [SEP] 对应的 token IDs
+    encoded = tokenizer(text, return_tensors=&quot;pt&quot;)  # .to('cuda')
+    print(f&quot;编码结果: {encoded}&quot;)
+    # {'input_ids': [101, 7993, 170, 13809, 23763, 2443, 1110, 3014, 102], 
+     # 'token_type_ids': [0, 0, 0, 0, 0, 0, 0, 0, 0], 
+     # 'attention_mask': [1, 1, 1, 1, 1, 1, 1, 1, 1]}
+
+    # 4. 解码
+    decoded = tokenizer.decode(encoded[&quot;input_ids&quot;][0])
+    print(f&quot;解码结果: {decoded}&quot;)
+    # [CLS] Using a Transformer network is simple [SEP]
+
+tokenizer_basics()
+</code></pre>
+<p>注意，解码过程不是简单地将 token IDs 映射回 tokens，还需要合并那些被分为多个 token 的单词。</p>
+<h4 id="_6">高级用法</h4>
+<h5 id="_7">批处理与长文本处理</h5>
+<p><strong>：</strong> 在实际应用中，我们常需要对多个文本进行批量处理，或者处理超过模型最大长度的长文本。以下是批处理 (batch) 和长文本处理的示例：</p>
+<pre><code class="language-python">def batch_and_long_text_processing():
+    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
+
+    # 批处理
+    texts = [&quot;这是第一段文本&quot;, &quot;这是第二段文本&quot;]
+    batch_encoding = tokenizer(texts, padding=True, truncation=True, return_tensors=&quot;pt&quot;)
+    print(f&quot;批处理结果: {batch_encoding}&quot;)
+
+    # 长文本处理
+    long_text = &quot;这是一个非常非常长的文本。&quot; * 50
+    truncated = tokenizer(long_text, max_length=128, truncation=True)
+    print(f&quot;截断后的结果: {truncated['input_ids']}&quot;)
+
+batch_and_long_text_processing()
+
+</code></pre>
+<p><strong>Padding 操作解释</strong></p>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/675273498">https://zhuanlan.zhihu.com/p/675273498</a></p>
+</blockquote>
+<p>按批输入多段文本产生的一个直接问题就是：batch 中的文本有长有短，而输入张量必须是严格的二维矩形，维度为 (batch size,sequence length)，即每一段文本编码后的 token IDs 数量必须一样多。\
+所以执行批处理需要 Padding 操作，在短序列的结尾填充特殊的 padding token，使得 batch 中所有的序列都具有相同的长度. </p>
+<p><code>padding=True</code> 操作之后，必须明确告知模型哪些 token 是我们填充的，它们不应该参与编码。这就需要使用到 Attention Mask 了，在前面的例子中相信你已经多次见过它了。</p>
+<p><strong>Attention Mask</strong></p>
+<p>Attention Mask 是一个尺寸与 input IDs 完全相同，且仅由 0 和 1 组成的张量，0 表示对应位置的 token 是填充符，不参与计算。当然，一些特殊的模型结构也会借助 Attention Mask 来遮蔽掉指定的 tokens。</p>
+<h5 id="token">添加新 token</h5>
+<p>添加自定义 token 到原来的词表中，Transformers 库提供了两种方式来添加新 token，分别是：</p>
+<ol>
+<li><a href="https://huggingface.co/docs/transformers/v4.25.1/en/internal/tokenization_utils#transformers.SpecialTokensMixin.add_tokens"><strong>add_tokens()</strong></a>** 添加普通token 到Tokenizer的词汇表中：**参数是新 token 列表，如果 token 不在词表中，就会被添加到词表的最后。</li>
+</ol>
+<pre><code class="language-python">special_token = ['&lt;event&gt;', '&lt;ent_satrt&gt;', &lt;ent_end&gt;]
+tokenizer.add_tokens(special_token)
+</code></pre>
+<p>检查新词汇是否在词表中添加成功</p>
+<pre><code class="language-python">special_token_id = tokenizer.convert_tokens_to_ids(special_token)   # 获取该特殊标记的ID
+print(f&quot;The token ID for '{special_token}' is: {special_token_id}&quot;)
+</code></pre>
+<ol start="2">
+<li><a href="https://huggingface.co/docs/transformers/v4.25.1/en/internal/tokenization_utils#transformers.SpecialTokensMixin.add_special_tokens"><strong>add_special_tokens()</strong></a>** 添加特殊 token：**参数是包含特殊 token 的字典，键值只能从 <code><mark>bos_token</mark></code>, <code><mark>eos_token</mark></code>, <code><mark>unk_token</mark></code>, <code><mark>sep_token</mark></code>, <code><mark>pad_token</mark></code>, <code><mark>cls_token</mark></code>, <code><mark>mask_token</mark></code>, <code><mark>additional_special_tokens</mark></code> 中选择。同样地，如果 token 不在词表中，就会被添加到词表的最后。添加后，还可以通过特殊属性来访问这些 token，例如 <code><mark>tokenizer.cls_token</mark></code> 就指向 cls token。</li>
+</ol>
+<pre><code class="language-python">special_tokens_dict = {&quot;cls_token&quot;: &quot;[MY_CLS]&quot;}
+tokenizer.add_special_tokens(special_tokens_dict)
+</code></pre>
+<blockquote>
+<p><mark>向词表中添加新 token 后，必须重置模型 embedding 矩阵的大小，也就是向矩阵中添加新 token 对应的 embedding，这样模型才可以正常工作，将 token 映射到对应的 embedding。</mark></p>
+</blockquote>
+<p><strong>调整 embedding 矩阵</strong>：通过 <code><mark>resize_token_embeddings()</mark></code> 函数来实现，例如对于前面的例子：</p>
+<pre><code class="language-python">from transformers import AutoTokenizer, AutoModel
+checkpoint = &quot;bert-base-uncased&quot;
+tokenizer = AutoTokenizer.from_pretrained(checkpoint)
+model = AutoModel.from_pretrained(checkpoint)
+
+num_added_toks = tokenizer.add_tokens(['[ENT_START]', '[ENT_END]'], special_tokens=True)
+model.resize_token_embeddings(len(tokenizer))
+</code></pre>
+<p>在默认情况下，新添加 token 的 embedding 是随机初始化的。</p>
+<h3 id="automodel">模型 AutoModel</h3>
+<p><code>AutoModel</code>是一个通用工厂类，允许你根据给定的模型名称或路径<strong>自动加载或下载</strong>相应的预训练模型。</p>
+<p><strong>在大部分情况下，我们都应该使用 <strong><code></strong><mark>AutoModel</mark></strong></code>** 来加载模型。**这样如果我们想要使用另一个模型（比如把 BERT 换成 RoBERTa），只需修改 checkpoint，其他代码可以保持不变。</p>
+<p><strong>基本使用</strong></p>
+<p>所有存储在 HuggingFace <a href="https://huggingface.co/models">Model Hub</a> 上的模型都可以通过 <code><mark>Model.from_pretrained()</mark></code> 来加载权重，参数可以像上面一样是 checkpoint 的名称，也可以是本地路径（预先下载的模型目录），例如：</p>
+<pre><code class="language-python">from transformers import AutoModel, AutoTokenizer
+
+def load_and_run_model():
+    # 加载模型和分词器
+    tokenizer = AutoTokenizer.from_pretrained(&quot;bert-base-chinese&quot;)
+    model = AutoModel.from_pretrained(
+        'bert-base-uncased'
+    )
+    # model.eval()  # 切换到推理模式
+
+    # 输入文本
+    text = &quot;这是一个测试句子&quot;
+    inputs = tokenizer(text, return_tensors=&quot;pt&quot;)
+
+    # 模型推理
+    outputs = model(**inputs)
+    # 输出包括：
+    # - `last_hidden_state`：模型最后一层隐藏状态
+    # - `pooler_output`：句子级别的表示
+    print(outputs.last_hidden_state.shape)  #torch.Size([2, 16, 768])
+
+load_and_run_model()
+</code></pre>
+<p><strong>高级使用</strong></p>
+<pre><code class="language-python">model = AutoModel.from_pretrained(
+    'bert-base-uncased', 
+    device_map=&quot;auto&quot;,         # 自动设备分配
+    torch_dtype=torch.float16, # 使用半精度浮点数减少内存占用
+    # low_cpu_mem_usage=True     # 分批加载模型参数
+).half().to('cuda')
+</code></pre>
+<p>在训练深度学习模型时，float32 类型通常是默认的数据类型。然而，float16 类型的数据占用的内存更少，因此使用 float16 类型可以减少内存使用，可能使模型训练更快。此外，某些特殊的硬件（例如，支持 Tensor Cores 的最新 NVIDIA GPU）可以在 float16 类型上进行更快的数学运算。</p>
+<p>half() 是 PyTorch 中的一个方法，用于将模型的权重和偏置从 float32（也称为 float）类型转换为 float16 类型。这种转换通常被称为 "半精度"（Half-Precision）浮点运算。</p>
+<h3 id="automodelforcausallm">模型 AutoModelForCausalLM</h3>
+<p><code>AutoModelForCausalLM</code>专门用于特定任务（<strong>语言生成任务</strong>）的自动模型工厂类，旨在预测给定文本上下文中的下一个单词或标记。<mark>与AutoModel相比，区别在于有没有lmhead。</mark>AutoModelForCausalLM的模型被预配置为生成模式，具有特定的输出层配置，使其能够预测下一个单词或标记。而AutoModel则更加灵活，适用于从文本分类到实体识别等多种任务。</p>
+<p><strong>基本使用</strong></p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+# 加载预训练的分词器和模型
+tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
+model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+
+# 编码输入文本，增加返回的张量
+input_text = &quot;The meaning of life is&quot;
+input_ids = tokenizer.encode(input_text, 
+     padding=True, truncation=True, return_tensors=&quot;pt&quot;)
+
+# 生成文本
+# 可调参数 max_new_tokens、num_beams、do_sample=True、温度、top_k top_p
+output = model.generate(input_ids, max_length=50)
+
+# 解码生成的文本
+decoded_output = tokenizer.decode(output[0])
+print(decoded_output)
+</code></pre>
+<h4 id="modelgenerate"><mark>model.generate 参数及其释义</mark></h4>
+<blockquote>
+<p><a href="https://blog.csdn.net/muyao987/article/details/125917234">基于 transformers 的 generate() 方法实现多样化文本生成：参数含义和算法原理解读_transformers generate-CSDN博客</a></p>
+</blockquote>
+<p>model.generate 是 Transformers 中用于生成文本的函数。它可以基于给定的文本序列生成新的文本序列。</p>
+<details class="lake-collapse"><summary id="u6ad0a47d"><strong><span class="ne-text" style="font-size: 16px">基本参数含义：</span></strong></summary><p id="ub3e52031" class="ne-p"><span class="ne-text" style="font-size: 16px"></span></p><ul class="ne-ul"><li id="u1b5304d5" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">input_ids（可选）：用于生成文本的输入序列的标记ID列表。如果未提供，则必须提供 decoder_start_token_id。</span></li><li id="u4d9832ef" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">max_length（可选）：生成文本序列的最大长度。</span></li><li id="u1c88d4cd" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">max_new_tokens</span></li><li id="u32485fa6" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">min_length（可选）：生成文本序列的最小长度。</span></li><li id="ub5f6a359" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">do_sample（可选）：一个布尔值，指示是否使用采样方法生成文本序列。如果为 False，则将使用确定性解码方法（greedy/beam search）。</span></li><li id="u49c897de" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">early_stopping（可选）：一个布尔值，指示是否启用提前停止策略。如果为 True，则将在遇到 eos_token_id 时提前停止生成。</span></li><li id="u29c35255" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">num_beams（可选）：生成文本序列时使用的束搜索的数量。</span></li></ul><ul class="ne-ul"><li id="ua35a50dd" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">use_cache（可选）：一个布尔值，指示是否使用KV缓存。如果为 True，则将使用缓存，以加速生成过程。</span></li></ul><p id="u383e9395" class="ne-p"><span class="ne-text" style="font-size: 16px"></span></p><p id="uf3ac1036" class="ne-p"><strong><span class="ne-text" style="font-size: 16px">多样性生成参数：</span></strong></p><p id="u6e4506ee" class="ne-p"><span class="ne-text" style="font-size: 16px"></span></p><ul class="ne-ul"><li id="uaac707a9" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">temperature (float, optional, defaults to 1.0)：控制生成文本序列的多样性的温度参数。值越高，生成的文本序列越不确定。</span></li><li id="u4713e97b" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">top_k (int, optional, defaults to 50)： 控制生成文本序列中保留的最高概率的数量。如果为 None，则将保留所有概率值。</span></li><li id="ua718648d" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">top_p (float, optional, defaults to 1.0) ： 如果设置为float &lt; 1，则只保留概率加起来达到top_p或更高的最小的最有可能的词汇集合进行生成。</span></li></ul><ul class="ne-ul"><li id="udd3f8604" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">typical_p (float, optional, defaults to 1.0)： 局部典型性衡量在已经生成的部分文本的情况下，预测下一个目标标记的条件概率与预测下一个随机标记的预期条件概率的相似程度。如果设置为float &lt; 1，则保留最小的、概率相加为typical_p或更高的局部典型标记的集合，用于生成。</span></li></ul><ul class="ne-ul"><li id="u92e72de8" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">epsilon_cutoff (float, optional, defaults to 0.0)：如果设置为严格介于0和1之间的float，只有条件概率大于epsilon_cutoff的标记会被采样。在论文中，建议的值在3e-4到9e-4之间，取决于模型的大小。</span></li></ul><ul class="ne-ul"><li id="ub33551cd" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">repetition_penalty (float, optional, defaults to 1.0) ：一个正数，用于惩罚已经在生成的文本序列中出现过的标记。值越高，将更严格地惩罚重复的标记。</span></li></ul><ul class="ne-ul"><li id="uae26082d" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">length_penalty (float, optional, defaults to 1.0)：对长度的指数惩罚，用于beam search。它作为指数被应用于序列的长度，反过来又被用来划分序列的分数。由于分数是序列的对数可能性（即负数），length_penalty &gt; 0.0会促进更长的序列，而length_penalty &lt; 0.0会鼓励更短的序列。</span></li></ul><ul class="ne-ul"><li id="u58956474" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">no_repeat_ngram_size (int, optional, defaults to 0)：如果设置为int &gt; 0，所有该大小的ngrams只能出现一次。</span></li></ul><ul class="ne-ul"><li id="uf2abf528" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">bad_words_ids（可选）：一个列表，其中包含不应出现在生成的文本序列中的标记的ID。</span></li></ul><ul class="ne-ul"><li id="ue3ca24c9" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">force_words_ids(List[List[int]] or List[List[List[int]]], optional)：必须生成的标记ID的列表。如果给定的是List[List[int]]，这将被视为一个必须包含的简单单词列表，与bad_words_ids相反。如果给定的是List[List[List[int]]]，这将触发一个disjunctive约束，即可以允许每个词的不同形式。</span></li></ul><p id="ua3d126b5" class="ne-p"><span class="ne-text" style="font-size: 16px"></span></p><p id="u32b81bc1" class="ne-p"><strong><span class="ne-text" style="font-size: 16px">其他参数：</span></strong></p><p id="u03563727" class="ne-p"><span class="ne-text" style="font-size: 16px"></span></p><ul class="ne-ul"><li id="u2974efb9" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">bos_token_id（可选）：用于指示生成文本序列的开头的开始标记的ID。如果未提供，则使用模型的默认开始标记。</span></li><li id="u9c588fc1" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">pad_token_id（可选）：用于指示填充标记的ID。</span></li><li id="u61ea9c29" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">eos_token_id（可选）：用于指示生成文本序列的结尾的结束标记的ID。如果未提供，则使用模型的默认结束标记。</span></li><li id="ue19ef9ae" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">num_return_sequences（可选）：生成文本序列的数量。</span></li><li id="ue20c7caf" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">attention_mask（可选）：用于指示哪些标记应该被注意力层忽略的注意力掩码。</span></li><li id="u89ab4009" data-lake-index-type="0"><span class="ne-text" style="font-size: 16px">**model_kwargs（可选）：其他用于生成文本序列的模型参数。</span></li></ul></details>
+<hr />
+<h4 id="sampling-controls"><a href="https://yonglun.me/prompt-engineering/#%E6%8A%BD%E6%A0%B7%E6%8E%A7%E5%88%B6%EF%BC%88sampling-controls%EF%BC%89">输出抽样控制（Sampling controls）</a></h4>
+<p>LLM 并不会“正式地”预测下一个 token，而是会为可能的下一个 token 生成一组概率（整个词表中的每个 token 都有一个概率），然后从中抽样确定实际输出的 token。</p>
+<p>其中，最常见的配置参数有：</p>
+<ul>
+<li><strong>Temperature（温度）</strong></li>
+<li><strong>Top-K</strong></li>
+<li><strong>Top-P（又称 nucleus sampling）</strong></li>
+</ul>
+<p>这些参数用于控制如何根据概率值最终确定要输出的 token。</p>
+<h5 id="temperature">温度（Temperature）</h5>
+<p>Temperature 控制 token 选择过程中的随机性程度。</p>
+<ul>
+<li><strong>低温度</strong>适用于希望获得<strong>确定性强、稳定一致</strong>结果的场景。</li>
+<li><strong>高温度</strong>则会更大的随机性，带来更具多样性、甚至带有意外惊喜的生成结果。</li>
+</ul>
+<h5 id="top-k-top-p">Top-K 和 Top-P</h5>
+<p>Top-K 和 Top-P（又称为 nucleus sampling，核采样）是大型语言模型中的两种常用采样策略，用于限制下一个预测 token 的选择范围，仅从具有最高预测概率的 token 中进行选择。</p>
+<p>它们与 Temperature（温度）一样，都是用来控制输出文本的<strong>随机性与多样性</strong>。</p>
+<ul>
+<li><strong>Top-K 采样</strong>：从模型预测的 token 分布中，选择前 K 个最可能的 token。</li>
+</ul>
+<p>Top-K 值越大，生成内容越富有创意与变化；值越小，生成内容越受限，更偏向事实性。</p>
+<p>当 Top-K 为 1 时，等价于贪婪解码（每次只选择概率最高的 token）。</p>
+<ul>
+<li><strong>Top-P 采样</strong>：选择一组 token，其<strong>累计概率不超过指定值 P</strong>。</li>
+</ul>
+<p>选择使用 Top-K 还是 Top-P，最好的方法是<strong>通过实验比较</strong>哪一种（或两者结合）更适合你的应用场景。</p>
+<hr />
+<h5 id="_8">抽样的优先顺序</h5>
+<p>在实际使用中，如何选择 Top-K、Top-P、温度（temperature）以及输出 token 数量，取决于具体任务和目标输出。<mark>这些参数之间也会相互影响</mark>，因此要特别理解你所使用的模型是如何<strong>组合这些采样设置</strong>的。</p>
+<p>若同时提供了 temperature、top-K 和 top-P 三种参数，模型会先从符合 top-K 和 top-P 条件的 token 中筛选候选集，再使用 temperature 在该集合中进行抽样。</p>
+<ul>
+<li>如果只有 Top-K 或 Top-P 可用，流程类似，但只使用其中一个限制条件；</li>
+<li>如果没有 temperature，模型会从 Top-K / Top-P 筛出的候选集中<strong>随机抽样</strong>一个 token；</li>
+<li>如果某一项参数设置到极端值，它可能会<strong>让其他参数变得无效</strong>或不起作用。</li>
+</ul>
+<hr />
+<h5 id="_9">推荐的参数组合起点：</h5>
+<ul>
+<li><strong>标准创意场景</strong>（平衡确定性与多样性）：</li>
+</ul>
+<p>temperature = 0.2, top-P = 0.95, top-K = 30</p>
+<ul>
+<li><strong>高创意输出</strong>（如创意写作、头脑风暴）：</li>
+</ul>
+<p>temperature = 0.9, top-P = 0.99, top-K = 40</p>
+<ul>
+<li><strong>低创意输出</strong>（如生成正式文档或总结）：</li>
+</ul>
+<p>temperature = 0.1, top-P = 0.9, top-K = 20</p>
+<ul>
+<li><strong>完全确定性输出</strong>（如数学题答案）：</li>
+</ul>
+<p>temperature = 0</p>
+<h3 id="configuration">Configuration配置详解</h3>
+<p>在 HuggingFace Transformers 中，<code>Configuration</code> 是一个关键组件，用于定义模型的结构及其行为。通过 <code>Configuration</code>，我们可以了解预训练模型的默认配置，也可以根据任务需求调整模型参数。</p>
+<p><strong>基本使用</strong></p>
+<pre><code class="language-python">from transformers import AutoConfig
+
+def load_model_config():
+    # 加载预训练模型的配置
+    config = AutoConfig.from_pretrained(&quot;bert-base-chinese&quot;)
+
+    # 查看模型参数
+    print(f&quot;隐藏层大小: {config.hidden_size}&quot;)
+    print(f&quot;注意力头数: {config.num_attention_heads}&quot;)
+    print(f&quot;隐藏层数量: {config.num_hidden_layers}&quot;)
+    print(f&quot;最大位置编码: {config.max_position_embeddings}&quot;)
+
+load_model_config()
+</code></pre>
+<p>配置的保存与加载</p>
+<pre><code class="language-python"># 保存配置到本地
+config.save_pretrained(&quot;./custom_config&quot;)
+
+# 从本地加载配置
+new_config = AutoConfig.from_pretrained(&quot;./custom_config&quot;)
+print(f&quot;加载的配置: {new_config}&quot;)
+</code></pre>
+<h3 id="dataset">Dataset 数据加载与预处理</h3>
+<p><a href="https://www.yuque.com/ningshixian/epwt8c/mcogunubd7y7ha17?singleDoc#">https://www.yuque.com/ningshixian/epwt8c/mcogunubd7y7ha17?singleDoc#</a> 《🤗HuggingFace-Dataset》</p>
+<h3 id="pipeline">Pipeline 快速入门</h3>
+<p><code>Pipeline</code> 封装了预处理、模型加载和后处理的完整流程，非常适合快速构建原型。以下是常见任务的 Pipeline 示例：<a href="https://github.com/zyds/transformers-code/tree/master/02-NLP%20Tasks">https://github.com/zyds/transformers-code/tree/master/02-NLP%20Tasks</a></p>
+<pre><code class="language-python">from transformers import pipeline
+from transformers.pipelines import SUPPORTED_TASKS
+print(SUPPORTED_TASKS.keys())
+
+def pipeline_examples():
+    &quot;&quot;&quot;常见任务Pipeline示例&quot;&quot;&quot;
+
+    # 1. 情感分析
+    sentiment_analyzer = pipeline(&quot;sentiment-analysis&quot;)
+    result = sentiment_analyzer(&quot;这个产品非常好用！&quot;)
+    print(f&quot;情感分析结果：{result}&quot;)
+
+    # 2. 文本生成
+    # 填充预设的模板 (prompt)、预测文本中被遮掩掉的词语（&quot;fill-mask&quot;）
+    generator = pipeline(&quot;text-generation&quot;, model=&quot;gpt2-chinese&quot;)
+    text = generator(&quot;人工智能正在&quot;, max_length=50)
+    print(f&quot;生成文本：{text}&quot;)
+
+    # 3. 命名实体识别
+    ner = pipeline(&quot;ner&quot;, model=&quot;bert-base-chinese&quot;)
+    entities = ner(&quot;华为总部位于深圳&quot;)
+    print(f&quot;识别实体：{entities}&quot;)
+
+    # 4. 问答系统
+    qa = pipeline(&quot;question-answering&quot;, model=&quot;bert-base-chinese&quot;)
+    context = &quot;北京是中国的首都，上海是中国最大的经济中心。&quot;
+    question = &quot;中国的首都是哪里？&quot;
+    answer = qa(question=question, context=context)
+    print(f&quot;问答结果：{answer}&quot;)
+
+    # 文本分类。这种方式，必须同时指定model和tokenizer
+    model = AutoModelForSequenceClassification.from_pretrained(&quot;uer/roberta-base-finetuned-dianping-chinese&quot;)
+    tokenizer = AutoTokenizer.from_pretrained(&quot;uer/roberta-base-finetuned-dianping-chinese&quot;)
+    pipe = pipeline(&quot;text-classification&quot;, model=model, tokenizer=tokenizer, device=0)
+
+    # 其他
+    # ● summarization （自动摘要）
+    # ● translation （机器翻译）
+    # ● zero-shot-classification （零训练样本分类）
+
+# 使用示例
+if __name__ == &quot;__main__&quot;:
+    pipeline_examples()
+
+</code></pre>
+<p>:::warning
+<strong>这些 pipeline 背后做了什么？</strong></p>
+<p>:::</p>
+<p>实际上它的背后经过了三个步骤：</p>
+<ol>
+<li>预处理 (preprocessing)，将原始文本转换为模型可以接受的输入格式；</li>
+<li>将处理好的输入送入模型；</li>
+<li>对模型的输出进行后处理 (postprocessing)，将其转换为人类方便阅读的格式。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745560860990-99746fd8-cae2-4110-a6c6-08dce5e757ad.png" /></p>
+<h2 id="_10">四、文本生成应用实战 🛠️</h2>
+<blockquote>
+<ul>
+<li><a href="https://transformers.run/c4/c16_finetune_llms/">https://transformers.run/c4/c16_finetune_llms/</a></li>
+<li><a href="https://www.heywhale.com/home/competition/61dd2a3dc238c000186ac330/content/1">【NLP最佳实践】Huggingface Transformers实战教程 - Heywhale.com</a> 主要是基于 bert 的应用</li>
+</ul>
+</blockquote>
+<h3 id="gpt2">使用 GPT2 进行文本生成</h3>
+<p>以下是使用 GPT2 模型进行文本生成的基本示例：</p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+
+def basic_text_generation():
+    # 加载 GPT2 模型和分词器
+    tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
+    model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+
+    # 输入提示文本
+    prompt = &quot;Once upon a time,&quot;
+
+    # 编码输入
+    inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;)
+
+    # 生成文本
+    outputs = model.generate(
+        inputs[&quot;input_ids&quot;], 
+        max_length=50,  # 最大生成长度
+        num_return_sequences=1,  # 返回的生成文本数量
+        no_repeat_ngram_size=2  # 避免重复 n-gram
+    )
+
+    # 解码生成结果
+    generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
+    print(f&quot;生成的文本: {generated_text}&quot;)
+
+    basic_text_generation()
+</code></pre>
+<p><strong>运行结果如下：</strong>\
+<img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1745747993842-e746837b-1752-40ba-bd9c-a8a09e813863.webp" /></p>
+<h3 id="_11">调整生成策略</h3>
+<p>通过调整采样策略，我们可以控制生成文本的多样性和连贯性。</p>
+<pre><code class="language-python">def advanced_text_generation():
+    tokenizer = AutoTokenizer.from_pretrained(&quot;gpt2&quot;)
+    model = AutoModelForCausalLM.from_pretrained(&quot;gpt2&quot;)
+
+    prompt = &quot;Artificial intelligence is&quot;
+    inputs = tokenizer(prompt, return_tensors=&quot;pt&quot;)
+
+    # 使用不同采样策略生成文本
+    outputs = model.generate(
+        inputs[&quot;input_ids&quot;],
+        max_length=50,
+        do_sample=True,  # 启用采样
+        top_k=50,  # Top-K 采样
+        top_p=0.9,  # Top-P 采样
+        temperature=0.7,  # 调整温度
+        repetition_penalty=1.2  # 重复惩罚
+    )
+
+    generated_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
+    print(f&quot;生成的文本: {generated_text}&quot;)
+
+advanced_text_generation()
+</code></pre>
+<h2 id="_12">五、训练&amp;微调🔥</h2>
+<p>微调的流程通常包括以下步骤：</p>
+<ol>
+<li>加载预训练模型和分词器；</li>
+<li>加载并预处理任务数据；</li>
+<li>使用 <code>Trainer</code> 或自定义训练循环进行训练；</li>
+<li>保存并评估模型。</li>
+</ol>
+<h3 id="trainer"><code>Trainer</code>模型微调</h3>
+<p>以下是一个完整的微调示例，我们将对一个中文情感分析数据集进行微调。</p>
+<pre><code class="language-python">from transformers import (
+    AutoTokenizer,
+    AutoModelForSequenceClassification,
+    Trainer,
+    TrainingArguments,
+)
+from datasets import load_dataset
+
+def fine_tune_model():
+    # 1. 加载预训练模型和分词器
+    model_name = &quot;bert-base-chinese&quot;
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+
+    # 2. 加载数据集
+    dataset = load_dataset(&quot;seamew/ChnSentiCorp&quot;)
+
+    # 3. 数据预处理
+    def preprocess_function(examples):
+        return tokenizer(examples[&quot;text&quot;], truncation=True, padding=&quot;max_length&quot;, max_length=128)
+
+    encoded_dataset = dataset.map(preprocess_function, batched=True)
+    encoded_dataset.set_format(type=&quot;torch&quot;, columns=[&quot;input_ids&quot;, &quot;attention_mask&quot;, &quot;label&quot;])
+
+    # 4. 定义训练参数
+    training_args = TrainingArguments(
+        output_dir=&quot;./results&quot;,             # 模型保存路径
+        evaluation_strategy=&quot;epoch&quot;,       # 每个 epoch 进行评估
+        save_strategy=&quot;epoch&quot;,             # 每个 epoch 保存模型
+        learning_rate=2e-5,                # 学习率
+        per_device_train_batch_size=16,    # 每个设备上的训练批次大小
+        per_device_eval_batch_size=64,     # 每个设备上的评估批次大小
+        num_train_epochs=3,                # 训练轮数
+        weight_decay=0.01,                 # 权重衰减
+        logging_dir=&quot;./logs&quot;,              # 日志路径
+        logging_steps=10,                  # 日志记录步数
+        load_best_model_at_end=True,       # 训练结束时加载最优模型
+        metric_for_best_model=&quot;accuracy&quot;,  # 评估指标
+    )
+
+    # 5. 定义评估指标
+    def compute_metrics(eval_pred):
+        from sklearn.metrics import accuracy_score
+        logits, labels = eval_pred
+        predictions = logits.argmax(axis=-1)
+        return {
+   &quot;accuracy&quot;: accuracy_score(labels, predictions)}
+
+    # 6. 初始化 Trainer
+    trainer = Trainer(
+        model=model,
+        args=training_args,
+        train_dataset=encoded_dataset[&quot;train&quot;],
+        eval_dataset=encoded_dataset[&quot;test&quot;],
+        tokenizer=tokenizer,
+        compute_metrics=compute_metrics,
+    )
+
+    # 7. 开始训练
+    trainer.train()
+
+    # 8. 保存模型
+    trainer.save_model(&quot;./fine_tuned_model&quot;)
+
+fine_tune_model()
+</code></pre>
+<h3 id="_13">自定义训练循环</h3>
+<p>除了使用 <code>Trainer</code>，我们也可以手动实现训练循环，以便对模型训练的细节进行更灵活的控制。</p>
+<pre><code class="language-python">import torch
+from torch.utils.data import DataLoader
+from transformers import AdamW
+
+def custom_training_loop():
+    # 1. 加载模型和分词器
+    model_name = &quot;bert-base-chinese&quot;
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    model = AutoModelForSequenceClassification.from_pretrained(model_name, num_labels=2)
+
+    if torch.cuda.is_available():
+        model = model.cuda()
+
+    # 2. 加载数据集并预处理
+    dataset = load_dataset(&quot;seamew/ChnSentiCorp&quot;)
+    def preprocess_function(examples):
+        return tokenizer(examples[&quot;text&quot;], truncation=True, padding=&quot;max_length&quot;, max_length=128)
+    encoded_dataset = dataset.map(preprocess_function, batched=True)
+    encoded_dataset.set_format(type=&quot;torch&quot;, columns=[&quot;input_ids&quot;, &quot;attention_mask&quot;, &quot;label&quot;])
+
+    # 3. 创建 DataLoader
+    train_loader = DataLoader(encoded_dataset[&quot;train&quot;], batch_size=16, shuffle=True)
+
+    # 4. 定义优化器
+    optimizer = AdamW(model.parameters(), lr=2e-5)
+
+    # 5. 开始训练
+    model.train()
+    for epoch in range(3):  # 训练 3 个 epoch
+        for batch in train_loader:
+            if torch.cuda.is_available():
+                batch = {k: v.cuda() for k, v in batch.items()}
+            optimizer.zero_grad()
+            outputs = model(**batch)
+            loss = outputs.loss
+            loss.backward()
+            optimizer.step()
+            if global_step % log_step == 0:
+                print(f&quot;ep: {ep}, global_step: {global_step}, loss: {output.loss.item()}&quot;)
+            global_step += 1
+        # clf = evaluate()
+        # print(f&quot;ep: {ep}, {clf}&quot;)
+        print(f&quot;Epoch {epoch + 1} completed. Loss: {loss.item()}&quot;)
+
+custom_training_loop()
+</code></pre>
+<h3 id="_14">模型评估&amp;结果可视化</h3>
+<pre><code class="language-python">import evaluate
+evaluate.list_evaluation_modules()
+
+accuracy = evaluate.load(&quot;accuracy&quot;)
+results = accuracy.compute(references=[0, 1, 2, 0, 1, 2], predictions=[0, 1, 1, 2, 1, 0])
+print(results)
+
+# 多个评估指标计算
+clf_metrics = evaluate.combine([&quot;accuracy&quot;, &quot;f1&quot;, &quot;recall&quot;, &quot;precision&quot;])
+clf_metrics.compute(predictions=[0, 1, 0], references=[0, 1, 1])
+
+def evaluate():
+    model.eval()
+    with torch.inference_mode():
+        for batch in validloader:
+            if torch.cuda.is_available():
+                batch = {k: v.cuda() for k, v in batch.items()}
+            output = model(**batch)
+            pred = torch.argmax(output.logits, dim=-1)
+            clf_metrics.add_batch(predictions=pred.long(), references=batch[&quot;labels&quot;].long())
+    return clf_metrics.compute()
+
+model.train()
+for epoch in range(3):  # 训练 3 个 epoch
+    ....
+    clf = evaluate()
+    print(f&quot;ep: {ep}, {clf}&quot;)
+</code></pre>
+<p>评估结果对比可视化</p>
+<pre><code class="language-python">from evaluate.visualization import radar_plot   # 目前只支持雷达图
+data = [
+   {&quot;accuracy&quot;: 0.99, &quot;precision&quot;: 0.8, &quot;f1&quot;: 0.95, &quot;latency_in_seconds&quot;: 33.6},
+   {&quot;accuracy&quot;: 0.98, &quot;precision&quot;: 0.87, &quot;f1&quot;: 0.91, &quot;latency_in_seconds&quot;: 11.2},
+   {&quot;accuracy&quot;: 0.98, &quot;precision&quot;: 0.78, &quot;f1&quot;: 0.88, &quot;latency_in_seconds&quot;: 87.6}, 
+   {&quot;accuracy&quot;: 0.88, &quot;precision&quot;: 0.78, &quot;f1&quot;: 0.81, &quot;latency_in_seconds&quot;: 101.6}
+   ]
+model_names = [&quot;Model 1&quot;, &quot;Model 2&quot;, &quot;Model 3&quot;, &quot;Model 4&quot;]
+
+plot = radar_plot(data=data, model_names=model_names)
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745805731326-d2b7434a-6159-4f88-a576-4e493995ac74.png" /></p>
+<h3 id="_15">模型预测</h3>
+<pre><code class="language-python">sen = &quot;我觉得这家酒店不错，饭很好吃！&quot;
+id2_label = {0: &quot;差评！&quot;, 1: &quot;好评！&quot;}
+model.eval()
+with torch.inference_mode():
+    inputs = tokenizer(sen, return_tensors=&quot;pt&quot;)
+    inputs = {k: v.cuda() for k, v in inputs.items()}
+    logits = model(**inputs).logits
+    pred = torch.argmax(logits, dim=-1)
+    print(f&quot;输入：{sen}\n模型预测结果:{id2_label.get(pred.item())}&quot;)
+</code></pre>
+<h2 id="_16">六、工程实践经验 🔧</h2>
+<p>在实际项目中，NLP 模型的训练和推理往往会遇到各种挑战，例如内存不足、训练速度缓慢、模型效果不佳等。为了高效地开发和部署基于 HuggingFace 的 NLP 应用，我们需要掌握工程中的一些优化技巧和问题解决方法。</p>
+<h3 id="61">6.1 内存优化技巧</h3>
+<p>深度学习模型通常需要占用大量的 GPU 和 CPU 内存，特别是在使用较大的预训练模型（如 GPT-3、BERT 大型版本）时。以下是几种常见的内存优化方法：</p>
+<h4 id="_17">内存监控</h4>
+<p>在优化前，我们首先需要实时监控内存的使用情况。以下代码展示了如何监控 GPU 和 CPU 的内存使用情况：</p>
+<pre><code class="language-python">import torch
+import psutil
+import os
+
+def monitor_memory():
+    &quot;&quot;&quot;监控 GPU 和 CPU 内存使用&quot;&quot;&quot;
+    stats = {
+    }
+
+    # GPU 内存使用
+    if torch.cuda.is_available():
+        stats[&quot;gpu_allocated&quot;] = torch.cuda.memory_allocated() / 1e9  # 转换为 GB
+        stats[&quot;gpu_cached&quot;] = torch.cuda.memory_reserved() / 1e9
+    else:
+        stats[&quot;gpu_allocated&quot;] = &quot;No GPU available&quot;
+
+        # CPU 内存使用
+        process = psutil.Process(os.getpid())
+    stats[&quot;cpu_used&quot;] = process.memory_info().rss / 1e9  # 转换为 GB
+
+    return stats
+
+print(monitor_memory())
+# 这段代码可以嵌入到训练或推理脚本中，定期输出内存使用情况，帮助发现内存瓶颈。
+</code></pre>
+<h4 id="gpu">GPU 内存优化</h4>
+<p><strong>(1) 混合精度训练：</strong>使用 FP16（半精度）可以显著减少模型的内存占用，同时提升计算速度。HuggingFace 提供了 <code>fp16</code> 参数，支持混合精度训练。</p>
+<pre><code class="language-python">from transformers import TrainingArguments
+
+training_args = TrainingArguments(
+    output_dir=&quot;./results&quot;,
+    fp16=True,  # 启用混合精度训练
+    per_device_train_batch_size=16,
+    num_train_epochs=3,
+)
+</code></pre>
+<p>在自定义训练循环中，可以使用 PyTorch 提供的 <code>torch.cuda.amp</code> 进行混合精度训练：</p>
+<pre><code class="language-python">from torch.cuda.amp import autocast, GradScaler
+
+scaler = GradScaler()  # 创建梯度缩放器
+for batch in train_loader:
+    optimizer.zero_grad()
+    with autocast():  # 自动混合精度
+        outputs = model(**batch)
+        loss = outputs.loss
+    scaler.scale(loss).backward()  # 缩放梯度
+    scaler.step(optimizer)  # 更新梯度
+    scaler.update()
+</code></pre>
+<hr />
+<p><strong>（2）梯度累积：</strong> 当 GPU 内存不足以容纳较大的批次时，可以通过梯度累积实现“虚拟大批量训练”。例如，设置 <code>gradient_accumulation_steps=4</code>，实际批量大小相当于 4 倍的 <code>per_device_train_batch_size</code>。</p>
+<pre><code class="language-python">from transformers import TrainingArguments
+
+training_args = TrainingArguments(
+    output_dir=&quot;./results&quot;,
+    per_device_train_batch_size=8,
+    gradient_accumulation_steps=4,  # 累积 4 次梯度
+    num_train_epochs=3,
+)
+</code></pre>
+<h4 id="_18">清理缓存</h4>
+<p>在训练或推理过程中，及时清理未使用的显存和内存非常重要：</p>
+<pre><code class="language-python">import torch
+import gc
+
+def clear_memory():
+    &quot;&quot;&quot;清理 GPU 和 CPU 缓存&quot;&quot;&quot;
+    if torch.cuda.is_available():
+        torch.cuda.empty_cache()  # 清理 GPU 缓存
+    gc.collect()  # 清理 Python 的垃圾回收
+</code></pre>
+<h3 id="62">6.2  动态批处理</h3>
+<p>动态批处理根据每个样本的实际长度分组，减少填充（padding）带来的计算浪费，提高 GPU 利用率。</p>
+<pre><code class="language-python">def dynamic_batching(dataset, tokenizer, max_tokens=12000):
+    &quot;&quot;&quot;动态批处理&quot;&quot;&quot;
+    lengths = [len(tokenizer.encode(text)) for text in dataset[&quot;text&quot;]]
+    batches = []
+    current_batch = []
+    current_tokens = 0
+
+    for text, length in zip(dataset[&quot;text&quot;], lengths):
+        if current_tokens + length &gt; max_tokens:
+            batches.append(current_batch)
+            current_batch = []
+            current_tokens = 0
+        current_batch.append(text)
+        current_tokens += length
+
+    if current_batch:
+        batches.append(current_batch)
+
+    return batches
+</code></pre>
+<h2 id="_19">常见问题与解决方案</h2>
+<p>在使用 HuggingFace 进行训练或推理时，可能会遇到一些常见问题。以下是常见问题及其解决方法。</p>
+<h3 id="_20">模型训练不稳定</h3>
+<ol>
+<li>学习率过高导致梯度爆炸可以使用学习率调度器（如 <code>linear</code> 或 <code>cosine</code>）：</li>
+</ol>
+<pre><code class="language-python">from transformers import get_scheduler
+
+lr_scheduler = get_scheduler(
+    &quot;linear&quot;, optimizer=optimizer, num_warmup_steps=500, num_training_steps=10000
+)
+</code></pre>
+<ol start="2">
+<li>数据质量差（如标签错误、样本分布不平衡）,则需要清洗数据，去除异常样本；</li>
+<li>模型初始化问题，需要初始化 Bert 或 GPT 等预训练模型，而非随机初始化。</li>
+</ol>
+<h3 id="gpu_1">GPU 内存不足</h3>
+<ol>
+<li>批量大小过大，可以减小批量大小或启用梯度累积；</li>
+<li>模型权重占用过多显存，可以启用混合精度训练或使用更小的模型。</li>
+</ol>
+<h3 id="_21">推理速度慢</h3>
+<ol>
+<li>批量大小太小，未充分利用 GPU，则需要增大批量大小，充分利用硬件资源；</li>
+<li>未启用量化或优化，使用动态推理优化工具（如 ONNX 或 TensorRT）进行加速。</li>
+</ol>
+<h3 id="_22">性能调优的经验与方法</h3>
+<h4 id="_23">基准测试</h4>
+<p>在优化模型性能前，需要对训练和推理过程进行基准测试，获取关键性能指标（如延迟、吞吐量、内存占用等）。</p>
+<pre><code class="language-python">import time
+
+def benchmark_inference(model, tokenizer, texts, batch_size=32):
+    &quot;&quot;&quot;评估推理性能&quot;&quot;&quot;
+    inputs = tokenizer(texts, return_tensors=&quot;pt&quot;, padding=True, truncation=True)
+    start_time = time.time()
+
+    with torch.no_grad():
+        for i in range(0, len(texts), batch_size):
+            batch_inputs = {
+                k: v[i:i+batch_size].to(&quot;cuda&quot;) for k, v in inputs.items()}
+            _ = model(**batch_inputs)
+
+    end_time = time.time()
+    print(f&quot;推理耗时: {end_time - start_time:.2f} 秒&quot;)
+</code></pre>
+<h4 id="onnx">使用 ONNX 进行推理优化</h4>
+<p>ONNX 是一个跨平台的模型格式，可以显著加速推理过程：</p>
+<pre><code class="language-plain">pip install onnx onnxruntime
+</code></pre>
+<p>将 HuggingFace 模型转换为 ONNX 格式：</p>
+<pre><code class="language-plain">python -m transformers.onnx --model=bert-base-chinese onnx/
+</code></pre>
+<p>在推理过程中使用 <code>onnxruntime</code> 加速：</p>
+<pre><code class="language-plain">import onnxruntime as ort
+
+ort_session = ort.InferenceSession(&quot;onnx/model.onnx&quot;)
+outputs = ort_session.run(None, {
+   &quot;input_ids&quot;: input_ids.numpy()})
+</code></pre>
+<h3 id="huggingface"><a href="https://zhuanlan.zhihu.com/p/475260268">如何优雅的下载huggingface模型</a></h3>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/662947944">https://zhuanlan.zhihu.com/p/662947944</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/475260268">https://zhuanlan.zhihu.com/p/475260268</a></p>
+</blockquote>
+<h4 id="git-lfs">Git LFS 模型下载方案（优雅，但不够灵活）</h4>
+<p><a href="https://blog.csdn.net/flyingluohaipeng/article/details/130788293">Git LFS</a>:（Large File Storage，解决git大文件存储问题）把音乐、图片、视频等指定的任意文件存在 Git 仓库之外，而在 Git 仓库中用一个占用空间 1KB 不到的文本指针来代替文件的存在,通过把大文件存储在 Git 仓库之外，可以减小 Git 仓库本身的体积，使克隆 Git 仓库的速度加快，也使得 Git 不会因为仓库中充满大文件而损失性能。</p>
+<p>1、安装</p>
+<pre><code class="language-python"># for linux
+apt-get install git-lfs
+yum install git-lfs
+# for mac
+brew install git-lfs
+#用git-lfs install检查是否正确安装
+git lfs install
+</code></pre>
+<p>2、下载HuggingFace文件</p>
+<pre><code class="language-python">git lfs install
+GIT_LFS_SKIP_SMUDGE=1 git clone https://huggingface.co/Qwen/Qwen-7B-Chat
+
+cd Qwen-7B-Chat
+git lfs pull --include=&quot;*.bin&quot;
+</code></pre>
+<p>3、另外一种方式：下载HuggingFace全部文件（包括大小文件）</p>
+<pre><code class="language-python">git lfs install
+git lfs clone https://huggingface.co/Qwen/Qwen-7B-Chat
+</code></pre>
+<p>4、git lfs 下载中断了，继续下载的命令</p>
+<pre><code class="language-python">git lfs fetch
+</code></pre>
+<p>但是，这种方案也存在着一定的问题，即会下载仓库中的所有文件，会大大延长模型下载的时间。如果想实现模型精确下载，我们还可以借助Hugging Face Hub，下面来介绍这种方案。</p>
+<h4 id="hugging-face">Hugging Face 官网下载（优雅，但需翻墙）</h4>
+<p>1、安装</p>
+<pre><code class="language-python">pip install huggingface_hub
+</code></pre>
+<p>2、模型下载</p>
+<pre><code class="language-python">#由于snapshot_download函数中默认的下载路径为&quot;https://huggingface.co&quot;，
+#需将镜像网站地址设置为&quot;https://hf-mirror.com&quot;
+$ export HF_ENDPOINT=https://hf-mirror.com
+
+from huggingface_hub import snapshot_download
+
+snapshot_download(repo_id='THUDM/chatglm3-6b',
+                  repo_type='model',  # 可选 [dataset,model] 
+                  local_dir='./chatglm3-6b', # 下载到本地的路径
+                  resume_download=True, # 断点续传
+                  cache_dir = &quot;/chj/.cache&quot; # 修改模型缓存路径
+                )
+</code></pre>
+<p>其中，repo_id为huggingface模型仓库ID，repo_type仓库类型，包含model和data两种，local_dir本地保存路径，如果没有会下载到/root/.cache/huggingface目录下，resume_download为是否断点续传。</p>
+<h4 id="_24">阿里魔搭社区下载（速度贼快）</h4>
+<p>需要按照modelscope包</p>
+<pre><code class="language-python">#pip install modelscope
+from modelscope import snapshot_download
+from modelscope.hub.snapshot_download import snapshot_download
+
+model_dir = snapshot_download('qwen/Qwen-7B', 
+                              cache_dir='./model_dir', 
+                              revision='master')
+</code></pre>
+<p>PS：其实huggingface不能访问的这一阵子，魔搭真的吃了不少流量，只希望模型可以越来越多，希望国产社区越做越好。</p>
+<h2 id="_25">小结 ✨</h2>
+<p>通过本指南的学习，我们从零开始全面了解了 <strong>HuggingFace Transformers</strong> 的核心功能和使用方法，并逐步拓展到实际工程中的优化和部署技巧，希望可以让各位读者能够更加熟练地使用 <strong>HuggingFace Transformers</strong>，开发出更高效、更智能的<code>NLP</code>应用。</p>
+<h2 id="_26">参考链接</h2>
+<p><a href="https://transformers.run/">Hello! · Transformers快速入门</a></p>
+<p><a href="https://fancyerii.github.io/2021/05/11/huggingface-transformers-1/">Huggingface Transformer教程(一) - 李理的博客</a></p>
+<p><a href="https://developer.aliyun.com/article/1649162">HuggingFace Transformers 库深度应用指南-阿里云开发者社区</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="zT3l9HV5MQQKON79.html">🤗HuggingFace-Dataset</a></span><span><a href="ijjUeHQgkYsEpKOC.html">下一篇：♨Pytorch笔记</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

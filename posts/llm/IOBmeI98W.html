@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>MASS (2019) · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 预训练经典</p>
+<h1 class="title">MASS (2019)</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-02-26<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>预训练经典</p>
+<article class="article"><blockquote>
+<p>Masked Sequence to Sequence Pre-training for Language Generation
+</p>
+</blockquote>
+<p>MASS 是一个专门面向生成的基于Transformer的序列到序列模型，由attention将encoder和decoder 连接在一起。<strong>Q：如何定义预训练任务？A：</strong>相比基础的Transformer结构，MASS的不同为： 它在编码器端输入一个被随机屏蔽长度为k的连续片段的句子（下图左侧），然后通过解码器预测被掩掉的长度为k的连续片段。其中decoder的输入会屏蔽在encoder中没有被屏蔽掉的token（下图右侧） 。</p>
+<p>对于一个给定的原始句子 <span class="math-inline">\(x∈X\)</span>，令 <span class="math-inline">\(x^{\setminus u:v}\)</span> 表示将 x 从 u 到 v 位置进行遮挡处理，<span class="math-inline">\(k=v−u+1\)</span> 为被遮挡词条的个数，<span class="math-inline">\(x^{u:v}\)</span> 为从 u 到 v 位置被遮挡的部分。MASS 利用被遮挡的序列 <span class="math-inline">\(x^{\setminus u:v}\)</span> 预测被遮挡的部分 <span class="math-inline">\(x^{u:v}\)</span> ，目标函数的对数似然如下：</p>
+<p>$ \begin{aligned}
+L(\theta ; \mathcal{X}) &amp;=\frac{1}{|\mathcal{X}|} \Sigma_{x \in \mathcal{X}} \log P\left(x^{u: v} | x^{\setminus u: v} ; \theta\right) \
+&amp;=\frac{1}{|\mathcal{X}|} \Sigma_{x \in \mathcal{X}} \log \prod_{t=u}^{v} P\left(x_{t}^{u: v} | x_{&lt;t}^{u: v}, x^{\setminus u: v} ; \theta\right)
+\end{aligned}
+ $</p>
+<p>举例说明，对于一个具有 8 个词条的序列，<span class="math-inline">\(x_3 x_4 x_5 x_6\)</span> 被遮挡的示例如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1677397082810-bfc278f2-a8ba-4f4c-81d0-c965a4c98d84.png" /></p>
+<p>模型仅预测遮挡的部分 <span class="math-inline">\(x_3 x_4 x_5 x_6\)</span> ，对于解码器中位置 4−6 利用 <span class="math-inline">\(x_3 x_4 x_5\)</span>  作为输入，利用特殊遮挡符号 <span class="math-inline">\(\left[\mathbb{M}\right]\)</span> 作为其他位置的输入。</p>
+<p>这种设计的优势有：</p>
+<ol>
+<li>decoder端的 输入是源输入中被屏蔽的文段 ，可以使decoder在预测的时候更加专注利用源输入，而不是目标端要预测的token的前一个token</li>
+<li>预测encoder端被屏蔽的文段 ，迫使encoder要更好的理解encoder输入中没有被屏蔽的文字。</li>
+<li>目标端 预测连续文段 ，decoder可以建立比预测离散token更好的语言建模能力。</li>
+<li>超参数k ，使模型更加的 灵活 。</li>
+</ol>
+<p>对于不同长度 k，MASS 包含了上文中提到的两种预训练模型：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>长度</th>
+<th>概率</th>
+<th>模型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>k=1</td>
+<td><span class="math-inline">\(P\left(x^{u} \mid x^{\setminus u} ; \theta\right)\)</span></td>
+<td>masked LM in BERT</td>
+</tr>
+<tr>
+<td>k=m</td>
+<td><span class="math-inline">\(P\left(x^{1:m} \mid x^{\setminus 1:m} ; \theta\right)\)</span></td>
+<td>masked LM in GPT</td>
+</tr>
+<tr>
+<td>k∈(1,m)</td>
+<td><span class="math-inline">\(P\left(x^{u:v} \mid x^{\setminus u:v} ; \theta\right)\)</span></td>
+<td>两种之间</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Q：MASS最终的掩码策略？A：</strong>从随机一个位置开始，选择<span class="math-inline">\(k=0.5m\)</span>，连续mask掉句子长度50%的tokens。过度地偏向编码器（<strong>k=1，masked LM in BERT</strong>）和过度地偏向解码器（<strong>k=m，masked LM in GPT</strong>）均不能在下游的自然语言生成任务中取得很好的效果。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="walnjmzMtMaK4lq6.html">BART (2019)</a></span><span><a href="w8QtUPU0En4OzTjK.html">下一篇：UniLM (2019)</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

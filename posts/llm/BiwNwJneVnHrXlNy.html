@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Positional Embeddings · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">Positional Embeddings</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-11-13<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><p><a href="https://magazine.sebastianraschka.com/p/understanding-positional-embeddings">https://magazine.sebastianraschka.com/p/understanding-positional-embeddings</a></p>
+<p>位置编码（Positional Encoding）是 Transformer 架构能够理解序列顺序的关键。从最初的绝对位置编码（Sin-Cos）到如今大语言模型标配的相对位置编码（RoPE）及其变体（YaRN），这一领域的演进非常迅速。</p>
+<h2 id="_1">主流大模型位置编码</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;"><strong>编码类型</strong></th>
+<th style="text-align: center;"><strong>核心机制与原理</strong></th>
+<th style="text-align: center;"><strong>经典模型</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">Learned Positional Embedding</td>
+<td style="text-align: center;">将每个位置视为一个独立的 Token，通过可学习的 Embedding 矩阵映射位置向量。</td>
+<td style="text-align: center;">BERT, Roberta, GPT, <strong>GPT2</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">Sinusoidal</td>
+<td style="text-align: center;">利用不同频率的正弦和余弦函数生成固定的绝对位置向量，直接与词向量相加。</td>
+<td style="text-align: center;"><strong>Transformer</strong> (原版)</td>
+</tr>
+<tr>
+<td style="text-align: center;">RoPE</td>
+<td style="text-align: center;">通过复数旋转矩阵对 Q 和 K 进行旋转，利用内积性质<strong>以绝对位置的形式实现相对位置编码</strong>。</td>
+<td style="text-align: center;">RoFormer, LLaMA, GLM，<strong>Qwen</strong>, Mistral</td>
+</tr>
+<tr>
+<td style="text-align: center;">NTK-Aware   (位置插值与高频外推)</td>
+<td style="text-align: center;">将长序列的位置索引按比例压缩进原训练区间；<strong>NTK</strong> 则通过调整 RoPE 的旋转基频（Base），做到“高频外推、低频内插”。</td>
+<td style="text-align: center;">Code LLaMA, Qwen-7B, LLaMA-2-Long</td>
+</tr>
+<tr>
+<td style="text-align: center;">YaRN   (Yet another RoPE extensioN)</td>
+<td style="text-align: center;">NTK-aware 的拓展，结合温度缩放和NTK-by-parts插值技术，提升长文本外推能力</td>
+<td style="text-align: center;"><strong>DeepSeek-V2/V3/R1</strong>, <strong>Qwen2/2.5</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">NoPE</td>
+<td style="text-align: center;">完全移除显式的位置编码，依赖 Decoder-only 架构中的因果掩码 隐式推断位置信息。</td>
+<td style="text-align: center;"><strong>Llama-4, SmolLM3, 学术前沿模型</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>许多前沿大模型开始采用 <strong>NoPE + RoPE 混合层</strong>（例如每 4 层使用 3 层 RoPE 捕捉局部精确位置，1 层 NoPE 负责全局长距离聚合），在降低 KV Cache 显存占用的同时进一步提升长文本性能。</p>
+<h2 id="absolute">绝对位置编码 absolute</h2>
+<h3 id="learned-positional-embedding">Learned Positional Embedding</h3>
+<p>最简单、最直接（但并非“最便宜”）的方法，直接通过可学习的Positional Embedding来编码位置信息。BERT就是这种方式，后续的一系列工作Roberta，<strong>GPT2</strong>等也都是采用这种方式。</p>
+<p>为了说明在输入嵌入中使用显式、学习到的位置向量，我们以 GPT-2 为例。GPT-2 在训练过程中学习一张位置向量表。下图展示了这些向量在架构中的作用，</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="GPT-2 在变压器块之前添加绝对位置信息，以紫色标示。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794969490133-cd6031eb-fd2b-4dc9-9f51-411487c34323.png" /></p>
+<p>上图所示的位置嵌入层采用了与 token 嵌入层相同的实现方式，即它们具有完全相同的输出维度，因此所得输入向量可以相互相加。下面的代码摘录了 GPT-2 代码实现：</p>
+<pre><code class="language-python">class GPTModel(nn.Module):
+    def __init__(self, cfg):
+        super().__init__()
+        self.tok_emb = nn.Embedding(cfg[&quot;vocab_size&quot;], cfg[&quot;emb_dim&quot;])
+        self.pos_emb = nn.Embedding(cfg[&quot;context_length&quot;], cfg[&quot;emb_dim&quot;])
+        self.drop_emb = nn.Dropout(cfg[&quot;drop_rate&quot;])
+
+        self.trf_blocks = nn.Sequential(
+            *[TransformerBlock(cfg) for _ in range(cfg[&quot;n_layers&quot;])])
+
+        self.final_norm = LayerNorm(cfg[&quot;emb_dim&quot;])
+        self.out_head = nn.Linear(
+            cfg[&quot;emb_dim&quot;], cfg[&quot;vocab_size&quot;], bias=False
+        )
+
+    def forward(self, in_idx):
+        batch_size, seq_len = in_idx.shape
+        tok_embeds = self.tok_emb(in_idx)
+        pos_embeds = self.pos_emb(torch.arange(seq_len, device=in_idx.device))
+        x = tok_embeds + pos_embeds  # Shape [batch_size, num_tokens, emb_size]
+        x = self.drop_emb(x)
+        x = self.trf_blocks(x)
+        x = self.final_norm(x)
+        logits = self.out_head(x)
+        return logits
+</code></pre>
+<p>当然这个方案的问题也非常明显，不具备外推的性质。长度在预设定好之后就被固定了。</p>
+<h3 id="sinusoidal-position-encodings">Sinusoidal position encodings</h3>
+<p>这是 "Attention Is All You Need" 论文中最初提出的绝对位置编码。它通过不同频率的正弦和余弦函数生成固定的位置向量，直接<strong>加</strong>到词嵌入（Word Embedding）上。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794969787683-a3fa1c70-3561-480f-96bb-8650b13f74c3.png" /></p>
+<p>具体来说，每个位置向量具有以下元素：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794969880008-c2029d75-5e75-48a6-b1b3-2ac112d5e9c9.png" /></p>
+<p><em>其中 m</em> 表示位置，索引<span class="math-inline">\(i\)</span>用于向量中的一对特征，$ d $是词嵌入的维度。</p>
+<hr />
+<p>这里，特征是位置矢量中的一个数字。例如，假设有一个小矢量（<em>d</em><sub>model</sub>= 8），其元素编号为 0 到 7。我们将这些组合分为四对，i 从 0 到 3。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="每个特征对的正弦和余弦条目" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794970168587-389f69f7-39eb-4080-9e8f-13d29518d777.png" /></p>
+<p>根据前面的公式， 位置 <em>m</em> 处的角度 （随后输入正弦函数或余弦函数分别得到<span class="math-inline">\(P\_{m, 2}\)</span>或<span class="math-inline">\(P\_{m, 2+ 1}\)</span>）的计算方式如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 9 — angle and frequency" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794970214520-443d2978-6237-4c65-b3a8-15b08b8c293e.png" /></p>
+<p>计算结果如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="位置2上的四对正弦和余弦" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794970302400-ad86303f-de25-4c4b-968c-e9819f4cf145.png" /></p>
+<p>下图可视化了不同对的正弦和余弦计算，然后这些计算被收集成位置向量。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 11 — sinusoidal encoding采样正弦函数和余弦函数以形成位置向量" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794970502479-afebc5f7-384b-4534-bd1c-c3b2b42d80a6.png" /></p>
+<hr />
+<p><strong>Implementing <strong><strong>Sinusoidal</strong></strong> in PyTorch</strong></p>
+<pre><code class="language-python">import torch
+import math
+
+class SinusoidalPositionalEncoding(torch.nn.Module):
+    def __init__(self, d_model, max_len=5000):
+        super().__init__()
+
+        # 创建一个 (max_len, d_model) 的矩阵
+        pe = torch.zeros(max_len, d_model)
+
+        # 生成位置索引: [0, 1, ..., max_len-1]
+        position = torch.arange(0, max_len, dtype=torch.float).unsqueeze(1)
+
+        # 计算分母中的频率项 (使用 log 空间计算以保持数值稳定性)
+        div_term = torch.exp(torch.arange(0, d_model, 2).float() * (-math.log(10000.0) / d_model))
+
+        # 偶数维度用 sin，奇数维度用 cos
+        pe[:, 0::2] = torch.sin(position * div_term)
+        pe[:, 1::2] = torch.cos(position * div_term)
+
+        # 注册为 buffer，不是模型参数（不参与梯度更新），但在 state_dict 中
+        self.register_buffer('pe', pe.unsqueeze(0))
+
+    def forward(self, x):
+        # x shape: [batch_size, seq_len, d_model]
+        # 将位置编码直接加到输入 x 上
+        x = x + self.pe[:, :x.size(1), :]
+        return x
+
+# 示例调用
+d_model = 512
+pos_enc = SinusoidalPositionalEncoding(d_model)
+x = torch.randn(1, 64, d_model) # 模拟输入
+output = pos_enc(x)
+print(f&quot;Sin-Cos output shape: {output.shape}&quot;)
+</code></pre>
+<h3 id="_2">小结</h3>
+<p>总结来说，下面的图12比较了我们迄今讨论的两种获取 绝对位置矢量的方法。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 12 — fixed vs learned positions图12：固定正弦和学习的绝对位置嵌入。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794970662757-b5edb0a5-2286-4042-8276-fc6e3ace0d4f.png" /></p>
+<hr />
+<h2 id="rope">RoPE 相对位置编码</h2>
+<blockquote>
+<ol>
+<li><strong>苏神的《</strong><a href="https://kexue.fm/archives/8265"><strong>Transformer升级之路：2、博采众长的旋转式位置编码</strong></a><strong>》</strong></li>
+<li>EleutherAI团队《<a href="https://blog.eleuther.ai/rotary-embeddings/">Rotary Embeddings: A Relative Revolution</a>》</li>
+</ol>
+</blockquote>
+<p>RoPE（Rotary Position Embedding，旋转位置编码）是苏神在 2021 年 <a href="https://arxiv.org/abs/2104.09864">RoFormer</a> 论文中提出的，目前已成为 LLaMA、Qwen、DeepSeek、Mistral 等几乎所有现代大语言模型的标配。</p>
+<p>它的核心思想极其优雅：<strong>通过绝对位置编码的形式，实现相对位置编码的效果</strong>——即对 Query 和 Key 向量按其绝对位置进行复数旋转，使得两者的内积仅依赖于它们的相对距离。</p>
+<p>下图 14 展示了在相对较新的 MiniMax-M3 中 RoPE 应用的概况，其中 QK-Norm 在 RoPE 之前对查询和键进行了归一化。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="MiniMax-M3 对 attention 内的 qk 应用 RoPE" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794971327664-a3a9f82f-f663-4e19-b6eb-9dd398a69f19.png" /></p>
+<blockquote>
+<p>顺便说一句：MiniMax-M3 只旋转每个查询和键头的一部分，这种变体被称为“partial RoPE”，我们将在后文中详细介绍。</p>
+</blockquote>
+<h3 id="_3">数学原理与核心推导</h3>
+<p>传统绝对位置编码（如 Sinusoidal 或 Learned）是在进入 Attention 之前将位置向量直接加到词嵌入上（<span class="math-inline">\(x_m + p_m\)</span>），这会导致 <span class="math-inline">\(q_m^T k_n\)</span> 展开后产生大量交叉项，无法纯粹体现相对距离 <span class="math-inline">\(m - n\)</span>。<mark>RoPE 则是在复平面上给向量做旋转，使得它们在计算注意力内积时，位置信息自动抵消并转化为只与相对距离相关的相位差。</mark></p>
+<p><mark></mark></p>
+<p><strong>二维情况（复数几何视角）</strong></p>
+<p>RoPE 最优美的地方在于其内积的平移不变性。我们要证明的是：两个向量 <span class="math-inline">\(q\)</span> 和 <span class="math-inline">\(k\)</span> 分别旋转了 <span class="math-inline">\(m\theta\)</span> 和 <span class="math-inline">\(n\theta\)</span> 后，它们的内积只与相对距离 <span class="math-inline">\((m-n)\theta\)</span> 有关。</p>
+<p>假设向量是二维的 <span class="math-inline">\(\mathbf{q} = \[q_0, q_1]^T\)</span>，我们可以将其看作复平面上的一个复数 <span class="math-inline">\(q_0 + i q_1\)</span>。根据复数乘法的几何意义，将向量逆时针旋转 <span class="math-inline">\(m\theta\)</span> 角度，等价于乘以 <span class="math-inline">\(e^{im\theta}\)</span>：</p>
+<p><span class="math-inline">\(f(\mathbf{q}, m) = \mathbf{q} e^{im\theta}\)</span></p>
+<p>同理，位置 <span class="math-inline">\(n\)</span> 的 Key 旋转 <span class="math-inline">\(n\theta\)</span> 角度：<span class="math-inline">\(f(\mathbf{k}, n) = \mathbf{k} e^{in\theta}\)</span>。</p>
+<p>计算两者的<u>复数内积</u>（<span class="math-inline">\(\text{Re}\[\mathbf{q} \mathbf{k}^\*]\)</span>）：</p>
+<p><span class="math-inline">\(\langle f(\mathbf{q}, m), f(\mathbf{k}, n) \rangle = \text{Re}\left\[ (\mathbf{q} e^{im\theta}) (\mathbf{k} e^{in\theta})^\* \right] = \text{Re}\left\[ \mathbf{q} \mathbf{k}^\* e^{i(m-n)\theta} \right]\)</span></p>
+<p>可以看到，旋转因子$ e^{im\theta} <span class="math-inline">\(和\)</span> e^{in\theta} <span class="math-inline">\(相乘后，指数部分的绝对位置\)</span> m <span class="math-inline">\(和\)</span> n <span class="math-inline">\(相减，变成了**相对位置**\)</span> (m-n) $。这就是为什么 RoPE 能够通过乘性的旋转，实现比加性位置编码更好的<strong>相对位置感知</strong>。</p>
+<p>:::warning
+Attention 机制里唯一传递信息交互的通道就是 <span class="math-inline">\(\mathbf{q}\_m\)</span> 与 <span class="math-inline">\(\mathbf{k}\_n\)</span> 的内积。当这个内积的结果既不丢掉词义（保留 <span class="math-inline">\(\mathbf{q}\mathbf{k}^\*\)</span>），又只随相对距离 <span class="math-inline">\(m-n\)</span> 发生规律性变化（乘以 <span class="math-inline">\(e^{i(m-n)\theta}\)</span>）时，模型在计算注意力分布的瞬间，就已经同时完成了“语义匹配”和“相对位置定位”这两件事——这就是最理想的位置编码。</p>
+<p>:::</p>
+<blockquote>
+<p>复数旋转 <span class="math-inline">\(\mathbf{q} e^{im\theta}\)</span> 如何变成二维旋转矩阵？</p>
+</blockquote>
+<p>工程计算中神经网络的张量都是实数，我们需要把复数乘法 <span class="math-inline">\(\mathbf{q} e^{im\theta}\)</span> 还原回实数向量 <span class="math-inline">\(\[q_0&#x27;, q_1&#x27;]^T\)</span>。利用欧拉公式（<span class="math-inline">\(e^{i\theta} = \cos \theta + i \sin \theta\)</span>），把这个复数乘法用欧拉公式展开成实数：</p>
+<p><span class="math-inline">\(\begin{aligned} \mathbf{q} e^{im\theta} &amp;= (q_0 + i q_1)(\cos m\theta + i \sin m\theta) \ &amp;= q_0 \cos m\theta + i q_0 \sin m\theta + i q_1 \cos m\theta + i^2 q_1 \sin m\theta \end{aligned}\)</span></p>
+<p>因为虚数单位满足 <span class="math-inline">\(i^2 = -1\)</span>，整理实部和虚部：</p>
+<p><span class="math-inline">\(\mathbf{q} e^{im\theta} = \underbrace{(q_0 \cos m\theta - q_1 \sin m\theta)}*{\text{新的第 0 维（实部）}} + i \underbrace{(q_0 \sin m\theta + q_1 \cos m\theta)}*{\text{新的第 1 维（虚部）}}\)</span></p>
+<p>把变换前后的实部和虚部写成列向量的形式：</p>
+<p><span class="math-inline">\(\begin{pmatrix} q_0&#x27; \ q_1&#x27; \end{pmatrix} = \begin{pmatrix} q_0 \cos m\theta - q_1 \sin m\theta \ q_0 \sin m\theta + q_1 \cos m\theta \end{pmatrix}\)</span></p>
+<p>将右边的系数提取出来，<strong>写成矩阵与向量的乘积，就得到了标准的二维逆时针旋转矩阵</strong>：</p>
+<p><span class="math-inline">\(\begin{pmatrix} q_0&#x27; \ q_1&#x27; \end{pmatrix} = \underbrace{\begin{pmatrix} \cos m\theta &amp; -\sin m\theta \ \sin m\theta &amp; \cos m\theta \end{pmatrix}}\_{\text{旋转矩阵 } \mathbf{R}} \begin{pmatrix} q_0 \ q_1 \end{pmatrix}\)</span></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 16 — position rotations成对轮换生成用于计算注意力分数的旋转查询和关键向量" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794981736387-0f1be940-dada-4b12-8660-a9bd76dd53ad.png" /></p>
+<p><strong>高维推广（两两分组）</strong></p>
+<blockquote>
+<p><mark>将 RoPE 应用于注意力机制</mark></p>
+</blockquote>
+<p>对于 <span class="math-inline">\(d\)</span> 维（<span class="math-inline">\(d\)</span> 为偶数）的隐藏层向量，</p>
+<ol>
+<li>RoPE 将相邻（或前后半段配对）的两个维度分为一组，共 <span class="math-inline">\(d/2\)</span> 组，</li>
+</ol>
+<p>→ <span class="math-inline">\(\[x_1, ..., x\_{d/2}]\)</span>+<span class="math-inline">\(\[x\_{d/2+1}, ..., x_d]\)</span></p>
+<ol start="2">
+<li>每组赋予不同的旋转频率 <span class="math-inline">\(\theta_j\)</span>：</li>
+</ol>
+<p><span class="math-inline">\(\theta_j = \text{base}^{-2j/d}, \quad j \in {0, 1, \dots, d/2 - 1}\)</span></p>
+<p>其中 $ \text{base} $默认通常为 10,000（现代长文本模型常将其调大至 500,000 或 1,000,000）。“频率”可以理解为句子每往后移动一个词，向量要多转多少度。</p>
+<ol start="3">
+<li><strong>稀疏矩阵表示</strong>：整体的变换可以表示为一个分块对角矩阵 <span class="math-inline">\(\mathbf{R}\_{\Theta, m}^d\)</span>：</li>
+</ol>
+<p>$ \boldsymbol{\mathcal{R}}_{d, m} = \begin{pmatrix}
+\cos m\theta_1 &amp; -\sin m\theta_1 &amp; 0 &amp; 0 &amp; \cdots \
+\sin m\theta_1 &amp; \cos m\theta_1 &amp; 0 &amp; 0 &amp; \cdots \
+0 &amp; 0 &amp; \cos m\theta_2 &amp; -\sin m\theta_2 &amp; \cdots \
+0 &amp; 0 &amp; \sin m\theta_2 &amp; \cos m\theta_2 &amp; \cdots \
+\vdots &amp; \vdots &amp; \vdots &amp; \vdots &amp; \ddots
+\end{pmatrix} $</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1767002438814-377dcba0-87e4-42cd-9539-6dfe6718454d.png" /></p>
+<p>这个高维旋转矩阵 <span class="math-inline">\(\mathbf{R}\_{\Theta, m}^d ∈ d \times d\)</span> 通常是一个稀疏矩阵（除了对角线附近的块，其他地方全是 0）。为了避免稀疏矩阵乘法的低效，工程实现上直接利用逐元素乘法（Hadamard 积）等价计算：</p>
+<p>$ \mathbf{R}<em>{\Theta, m}^d \mathbf{x} = \begin{pmatrix} x_0 \ x_1 \ x_2 \ x_3 \ \vdots \ x</em>{d-2} \ x_{d-1} \end{pmatrix} \otimes \begin{pmatrix} \cos m\theta_0 \ \cos m\theta_0 \ \cos m\theta_1 \ \cos m\theta_1 \ \vdots \ \cos m\theta_{d/2-1} \ \cos m\theta_{d/2-1} \end{pmatrix} + \begin{pmatrix} -x_1 \ x_0 \ -x_3 \ x_2 \ \vdots \ -x_{d-1} \ x_{d-2} \end{pmatrix} \otimes \begin{pmatrix} \sin m\theta_0 \ \sin m\theta_0 \ \sin m\theta_1 \ \sin m\theta_1 \ \vdots \ \sin m\theta_{d/2-1} \ \sin m\theta_{d/2-1} \end{pmatrix} $</p>
+<p>(注：HuggingFace 的实现中，通常将前半维 <span class="math-inline">\(\[0, d/2)\)</span> 与后半维 <span class="math-inline">\(\[d/2, d)\)</span> 配对，即 <code>q * cos + rotate_half(q) * sin</code>，数学性质完全等价且内存访问更连续)</p>
+<h3 id="feature-pairing">feature-pairing</h3>
+<p>最初的 RoPE 论文（RoFormer）采用的是<strong>相邻交错配对</strong>（Interleaved），即 <span class="math-inline">\((x_0, x_1), (x_2, x_3), \dots\)</span>；</p>
+<p>但现在大多数代码实现几乎全部转向了<strong>前后对半分割</strong>（Split-halves），即 <span class="math-inline">\((x_0, x\_{d/2}), (x_1, x\_{d/2+1}), \dots\)</span>。</p>
+<p>这两种写法在<strong>数学上完全等价</strong>，转向前后分割的核心原因全部来自<strong>底层硬件访存效率、向量化指令对齐以及工程代码简洁性</strong>。</p>
+<p>Split-halves（前后分割）的优势：</p>
+<ol>
+<li>将长度为 <span class="math-inline">\(d\)</span> 的向量从正中间一刀切开，前半段 <span class="math-inline">\(\mathbf{x}\_1 = \mathbf{x}\[0 : d/2]\)</span> 和后半段 <span class="math-inline">\(\mathbf{x}\_2 = \mathbf{x}\[d/2 : d]\)</span> 各自在物理显存中都是完全连续的一大块内存。</li>
+<li>构造旋转项 <span class="math-inline">\(\[-\mathbf{x}\_2, \mathbf{x}\_1]\)</span> 只需要两次连续块读取和拼接，完美契合 GPU 的合并访存（Memory Coalescing）与向量化加载指令。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794982363644-1560b0e7-5afd-4c59-8d5c-b1af7b896adf.png" /></p>
+<h3 id="pytorch">PyTorch 核心实现</h3>
+<p><a href="https://github.com/karpathy/nanochat/blob/master/nanochat/gpt.py#L51">https://github.com/karpathy/nanochat/blob/master/nanochat/gpt.py#L51</a></p>
+<pre><code class="language-python">import torch
+import torch.nn.functional as F
+
+def precompute_freqs_cis(dim: int, max_seq_len: int, theta: float = 10000.0):
+    # 1. 计算各维度的基础频率 theta_j = base^(-2j/d)
+    freqs = 1.0 / (theta ** (torch.arange(0, dim, 2)[: (dim // 2)].float() / dim))
+    # 2. 生成位置索引 m = [0, 1, ..., max_seq_len - 1]
+    t = torch.arange(max_seq_len, device=freqs.device)
+    # 3. 外积得到每个位置、每个维度的旋转角度 m * theta_j -&gt; shape: (seq_len, dim // 2)
+    freqs = torch.outer(t, freqs).float()
+    # 4. 拼接为 (seq_len, dim)，以适配 rotate_half 的前后半段配对
+    emb = torch.cat((freqs, freqs), dim=-1)
+    return emb.cos(), emb.sin()
+
+def rotate_half(x: torch.Tensor) -&gt; torch.Tensor:
+    # 将最后一维切分为前半部分 x1 和后半部分 x2，返回 [-x2, x1]
+    d = x.shape[-1] // 2
+    x1, x2 = x[..., :d], x[..., d:]
+    return torch.cat((-x2, x1), dim=-1)
+
+def apply_rotary_pos_emb(q: torch.Tensor, k: torch.Tensor, cos: torch.Tensor, sin: torch.Tensor):
+    # q, k shape: (batch_size, num_heads, seq_len, head_dim)
+    # cos, sin 广播对齐至 (1, 1, seq_len, head_dim)
+    cos = cos.unsqueeze(0).unsqueeze(0)
+    sin = sin.unsqueeze(0).unsqueeze(0)
+
+    q_embed = (q * cos) + (rotate_half(q) * sin)
+    k_embed = (k * cos) + (rotate_half(k) * sin)
+    return q_embed, k_embed
+</code></pre>
+<h3 id="rope_1">为什么 RoPE 能成为大模型主流？</h3>
+<ul>
+<li>天然的相对位置感知：内积结果严格只依赖 <span class="math-inline">\(m - n\)</span>，完全满足平移不变性，无需像 T5 或 Transformer-XL 那样在 Attention 内部维护复杂的相对位置偏置矩阵。</li>
+<li>远程衰减特性（Long-term Decay）：由于不同维度叠加了从高频到低频的三角函数，随着相对距离 <span class="math-inline">\(\vert{}m - n\vert{}\)</span> 增大，各频段相位逐渐抵消，Attention 分数的上界整体呈现随距离衰减的趋势，符合自然语言“局部依赖更强”的先验直觉。</li>
+<li>硬件与算子极度友好：</li>
+<li>仅作用于 <span class="math-inline">\(Q\)</span> 和 <span class="math-inline">\(K\)</span>（不改变 <span class="math-inline">\(V\)</span>），不引入任何可训练参数。</li>
+<li>计算完全是逐元素乘加（Element-wise），不破坏标准点积注意力 <span class="math-inline">\(QK^T\)</span> 的结构，可以无缝融合进 FlashAttention 等高性能 CUDA 算子中，且对 KV Cache 极其友好（只需缓存旋转后的 <span class="math-inline">\(K\)</span> 即可）。</li>
+<li>极强的长文本扩展/长度外推：虽然原生 RoPE 在超出预训练长度后注意力分布会崩溃，但得益于其清晰的频域结构（高频捕捉局部位置、低频捕捉全局距离），衍生出了 PI（位置插值）、<a href="https://kexue.fm/archives/9675">NTK-RoPE</a>、<a href="https://papers.cool/arxiv/2309.00071">YaRN</a>、<a href="https://kexue.fm/archives/9708">ReRoPE</a> 等一系列低成本甚至免微调的上下文长度外推方案，轻松将窗口从 4K 扩展至 128K 乃至 1M。<a href="https://spaces.ac.cn/archives/9948">Transformer升级之路：16、“复盘”长度外推技术</a></li>
+</ul>
+<hr />
+<h2 id="rope_2">为什么rope直接外推在长文本外推中受限？</h2>
+<p>尽管rope在预训练窗口范围内表现优异，其主要限制在于：</p>
+<ol>
+<li>**频率不变性：**0在预训练时被固定，无法适应更长的上下文长度。</li>
+<li>**频率分布的刚性：**所有维度的频率分布固定，不支持动态调整，导致当序列长度超出预训练范围\
+   时，旋转编码出现混乱。</li>
+</ol>
+<blockquote>
+<p>“但随着序列长度的增长，RoPE 旋转角度通过 <span class="math-inline">\(\Delta m \cdot \theta_i\)</span>增长，导致 RoPE 的长度外推失效（OOD，分布外泛化失败）”</p>
+</blockquote>
+<p>这句话的字面意思就是： 序列长度 <span class="math-inline">\(L\)</span> 越长，token 之间的最大相对距离 <span class="math-inline">\(\Delta m\)</span>（或位置索引 <span class="math-inline">\(m\)</span>）就越大；在基础频率 <span class="math-inline">\(\theta_i\)</span> 固定不变的前提下，旋转角度 <span class="math-inline">\(\Delta \phi_i = (m - n) \cdot \theta_i = \Delta m \cdot \theta_i\)</span> 会随着距离 <span class="math-inline">\(\Delta m\)</span> 线性无界增长。导致原版 RoPE 的旋转角度随长度按 <span class="math-inline">\(m\theta_i\)</span> 线性增长会超出训练时的角度范围，此时，旋转频率无法捕捉新的位置信息，导致模型性能显善下降。</p>
+<hr />
+<h2 id="rope_3">RoPE 长文本外推</h2>
+<p>为了进一步提升 RoPE 的长文本处理能力，一系列的 RoPE 变种被提出...</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>方法</strong></th>
+<th><strong>修改后的旋转角度公式</strong></th>
+<th><strong>核心思路</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>原版 RoPE</strong></td>
+<td><span class="math-inline">\(m \cdot \theta_i \\)</span>，<span class="math-inline">\(\theta_j = \text{base}^{-2j/d} \\)</span></td>
+<td>角度随位置 <span class="math-inline">\(m\)</span> 线性增长，超出训练长度即越界</td>
+</tr>
+<tr>
+<td><strong>PI（线性位置插值）</strong></td>
+<td><span class="math-inline">\(\left(\frac{m}{s}\right) \cdot \theta_i\)</span></td>
+<td><strong>位置压缩</strong>：不改频率 <span class="math-inline">\(\theta_i\)</span>，直接把长序列的位置索引 <span class="math-inline">\(m\)</span> 按比例缩小 <span class="math-inline">\(s\)</span> 倍，硬塞进 <span class="math-inline">\(\[0, L]\)</span> 的训练舒适区内。必须微调恢复</td>
+</tr>
+<tr>
+<td>**NTK-aware   **<strong>（调大基频 base）</strong></td>
+<td><span class="math-inline">\(m \cdot (b \cdot \alpha)^{-2i/d}\)</span><br/>(通常取 <span class="math-inline">\(\alpha = s^{\frac{d}{d-2}}\)</span>)</td>
+<td>等价于调大基频 <span class="math-inline">\(b\)</span>（如从 10000 →500000），低频维度旋转大幅减慢（接近插值），高频维度几乎不变（接近外推）。</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2309.00071"><strong>YaRN</strong></a><br/><strong>(NTK-by-parts + 温度缩放)</strong></td>
+<td><span class="math-inline">\(m \cdot \left\[(1 - \gamma_i)\frac{\theta_i}{s} + \gamma_i \theta_i\right]\)</span><br/>(配合注意力缩放 <span class="math-inline">\(\frac{1}{\sqrt{t}} \mathbf{q}\_m^T \mathbf{k}\_n\)</span>)</td>
+<td><strong>按波长分频段 + 熵补偿</strong>：高频维度不缩放（保局部精度），低频维度按<span class="math-inline">\(1/s\)</span>插值缩放（防角度越界），中频平滑过渡，再配合注意力温度补偿抵消长序列下的注意力熵增。</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="position-interpolation">位置内插（Position Interpolation）</h3>
+<p>它的做法是将预测的长文本的位置编码乘上一个因子<div class="math-display">\[k=\frac{L\_{train}}{L\_{test}}\]</div>，缩放到训练长度范围内。这样一来，只要调整k，就可以保证最大的相对位置也不超过训练长度，因此避免了外推。然而，它使得位置信息更加“拥挤”了，所以还需要进行一定步数的微调才能让模型重新工作。</p>
+<h3 id="ntk-aware-interpolation">NTK-Aware Interpolation</h3>
+<p>非均匀频率缩放，介于直接外推和线性内插之间的平滑方法</p>
+<p>NTK-RoPE 针对频率插值时高频信息丢失的问题进行了优化......</p>
+<h3 id="rerope"><a href="https://spaces.ac.cn/archives/9708">ReRoPE</a></h3>
+<p>ReRoPE (Rectified RoPE) 是一种RoPE的后处理方案，<strong>结合长度外推和位置内插</strong>的方法，设定一个窗口大小<div class="math-display">\[w\]</div>，在窗口内我们使用大小为 1 的位置间隔（直接外推），在窗口外我们使用大小为<div class="math-display">\[1/k\]</div>的位置间隔（位置内插）。实验结果表明，它们能够在几乎不损失训练效果的情况下免微调地扩展LLM的Context长度，并且实现了“longer context, lower loss”的理想特性。此外，不同于NTK-RoPE在超过某个长度后能力会大幅下降，ReRoPE似乎在任意长度下都表现良好。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113598-75d33298-f74d-4751-b732-4e581aa13ba2.png" /></p>
+<h3 id="yarn-yet-another-rope-extension"><a href="https://papers.cool/arxiv/2309.00071">Yarn (Yet another RoPE extensioN)</a></h3>
+<p>Yarn (NTK-aware + NTK-by-parts + Dynamic NTK) 是基于NTK-aware方法的进一步拓展，通过结合温度缩放和NTK-by-parts插值技术，全面提升长文本外推能力。它核心解决的问题是线性内插导致的self-attention 点积的值增大。由于线性内插会改变旋转向量转动的幅度，原来距离较远的q,k点积由于旋转幅度变小，他们的点积结果会增大，进而导致Softmax操作过于“锐化”，使得注意力分布集中于少数位置，削弱模型对全局上下文的关注能力。</p>
+<p>Yarn在 NTK-by-parts 基础上，引入注意力温度因子 t 来调整注意力分布：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745381113750-1ac745b5-34f1-497d-817c-c42c206a2658.png" /></p>
+<p><u>“YaRN”是免训练长度外推方案</u>，在LLAMA和LLAMA2的测试中，它的外推效果非常好，只是略逊于Leaky ReRoPE和ReRoPE。但 <strong>YaRN 不改变Attention和RoPE的形式，因此不会有额外的实现成本和推理成本</strong>，在满足这个条件之下（即可以完全代入已有的实现），YaRN是笔者测试过的效果最佳的长度外推方法。</p>
+<p><strong>核心差异：</strong> RoPE 的 <code>inv_freq</code> 是固定的，而 YaRN 根据扩展倍数 <code>scale</code> 动态调整这个频率。</p>
+<p>目前在<strong>国产大模型</strong>中，<strong>DeepSeek</strong> 是使用 YaRN 最具代表性的厂商。如果你在做后训练（Post-training）阶段的长文本扩展任务，YaRN 几乎是目前的 SOTA（State of the Art）首选方案。</p>
+<pre><code class="language-python">import torch
+import math
+
+def yarn_get_mscale(scale=1, mscale=1):
+    if scale &lt;= 1:
+        return 1.0
+    return 0.1 * math.log(scale) + 1.0
+
+class YaRNRotaryEmbedding(torch.nn.Module):
+    def __init__(self, dim, max_position_embeddings=2048, base=10000, scale=1, original_max_position_embeddings=2048):
+        super().__init__()
+        self.dim = dim
+        self.base = base
+        self.scale = scale # 扩展倍数 (例如想扩展到 4倍长度)
+
+        # 核心逻辑：修改 inv_freq
+        # 1. 计算原始频率
+        inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))
+
+        # 如果不扩展，直接使用原始 RoPE 逻辑
+        if scale &lt;= 1:
+            self.register_buffer(&quot;inv_freq&quot;, inv_freq)
+            self.mscale = 1.0
+        else:
+            # YaRN 的核心：频率修正 (Interpolation vs Extrapolation)
+            # 计算每个维度的波长
+            low, high = math.floor(dim * 2 / 3), math.ceil(dim / 2)
+
+            # 这里简化展示：对不同频段应用不同的插值策略
+            # 实际上 YaRN 使用一个 ramp 函数在 &quot;线性插值&quot; 和 &quot;不插值&quot; 之间平滑过渡
+
+            # 生成修正因子 (simplified idea)
+            factor = scale * original_max_position_embeddings / max_position_embeddings
+
+            # 对 inv_freq 进行缩放 (模拟 NTK-aware 缩放)
+            # 注意：这里是极大简化的示意，真实 YaRN 实现会计算 ramp_func
+            inv_freq = 1.0 / (base ** (torch.arange(0, dim, 2).float() / dim))
+
+            # 使用 scale 修改 base (NTK 方法) 或者直接修改 freq
+            # 假设我们做一个简单的线性插值作为演示：
+            inv_freq = inv_freq / scale 
+
+            self.register_buffer(&quot;inv_freq&quot;, inv_freq)
+            self.mscale = yarn_get_mscale(scale) # 长度缩放因子
+
+    def forward(self, x, seq_len=None):
+        if seq_len is None:
+            seq_len = x.shape[1]
+
+        t = torch.arange(seq_len, device=x.device).type_as(self.inv_freq)
+        freqs = torch.outer(t, self.inv_freq)
+        emb = torch.cat((freqs, freqs), dim=-1)
+
+        # YaRN 通常还会应用一个额外的幅度缩放 mscale
+        cos = emb.cos() * self.mscale
+        sin = emb.sin() * self.mscale
+
+        # 后续旋转逻辑与 RoPE 一致
+        # ... (省略 rotate_half 调用，同 RoPE)
+        return cos, sin 
+
+# 示例：尝试将上下文扩展 4 倍
+dim = 64
+# 假设原始模型只能处理 2048，现在我们想处理 8192
+yarn = YaRNRotaryEmbedding(dim, max_position_embeddings=8192, scale=4, original_max_position_embeddings=2048)
+print(f&quot;YaRN freq shape (half dim): {yarn.inv_freq.shape}&quot;)
+</code></pre>
+<p>:::info
+<strong>开源社区大量的长文本微调版本都使用了 YaRN，why？</strong></p>
+<ul>
+<li><strong>数据高效：</strong> YaRN 只需要大约 <strong>0.1%</strong> 的原始预训练数据量（约为几亿 token）进行微调，就能把窗口扩大 4-8 倍。对于 DeepSeek 这种追求模型迭代速度的厂商，这是极其划算的。</li>
+<li><strong>解决“注意力熵”问题：</strong> 传统的线性插值（Linear Interpolation）直接拉伸位置编码会导致注意力分布变得过于“平坦”（高熵），模型会变“困惑”。YaRN 通过引入 <strong>Temperature Scaling</strong>（温度系数），修正了注意力分数的分布，使得模型在长距离下依然能保持敏锐的关注度。</li>
+<li><strong>兼容 FlashAttention：</strong> YaRN 本质上只是修改了 RoPE 的频率（Frequency），完全不改变 Attention 的计算逻辑，因此可以无缝兼容 FlashAttention 2，这对工业级推理至关重要。</li>
+</ul>
+<p>:::</p>
+<p>:::info
+<strong>为什么 YaRN 要额外加一个注意力温度补偿（Attention Temperature Scaling）？</strong></p>
+<ul>
+<li>当上下文从 <span class="math-inline">\(4\text{K}\)</span> 暴增到 <span class="math-inline">\(128\text{K}\)</span> 时，注意力矩阵要对多出 32 倍的 Token 做 Softmax 归一化，注意力分布会变得过于“平坦”（熵变大），导致模型抓不住重点。</li>
+<li>YaRN 在计算 Softmax 之前给 <span class="math-inline">\(\mathbf{q}\_m^T \mathbf{k}\_n\)</span> 乘以系数 <span class="math-inline">\(\frac{1}{t}\)</span>（工程实现上直接等价于在旋转时把 <span class="math-inline">\(\mathbf{q}\)</span> 和 <span class="math-inline">\(\mathbf{k}\)</span> 的模长同时乘以 <span class="math-inline">\(\sqrt{1/t} = 0.1\ln(s) + 1\)</span>），把变平的注意力分布重新“拉尖”，无需修改底层 FlashAttention 算子即可生效。</li>
+</ul>
+<p>:::</p>
+<h2 id="rope_4">现代架构 RoPE 演进</h2>
+<h3 id="partial-rope">Partial RoPE</h3>
+<p>常规的“完整”RoPE 会在每个查询和键头中轮换所有维度。Partial RoPE 是一种变体，只旋转部分，其余维度保持不变。</p>
+<p>例如，<a href="https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/config.json">MiniMax-M3 的配置</a>在每个 128 维 head 内使用 64 个旋转维度。这就意味着 32 个旋转特征对和 64 个不变的尺寸。下图展示了这种状况。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Figure 29 — partial128 维头中的全 RoPE 和部分 RoPE" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794983014003-65c21fac-f2ac-4be8-8ed5-0021249e1085.png" /></p>
+<p>那么，partial RoPE 的意义是什么？这样可以节省一些内存。例如，在上述 MiniMax-M3 示例中，旋转一半特征会使预先计算的余弦和正弦表的大小也减半。因此，在 partial RoPE 中，每个表不再需要 64 列，而是只需 32 列。不过需要注意的是，KV 缓存仍然会为每个缓存的令牌存储完整的密钥和值向量。</p>
+<blockquote>
+<p>在我看来，partial RoPE 几乎不值得。</p>
+</blockquote>
+<h3 id="nope-no-position-embedding">NoPE (no position embedding)</h3>
+<p>在传统认知中，自注意力（Self-Attention）本身具有<strong>置换不变性</strong>，如果不加位置编码，模型就分不清“猫追狗”和“狗追猫”。</p>
+<blockquote>
+<p>置换对称性：无论输入序列中元素的排列顺序如何打乱（置换），模型对每个元素计算出的输出特征集合在数值上完全不变，即模型本身完全“分不清顺序”。</p>
+</blockquote>
+<p><mark>但 </mark><a href="https://arxiv.org/abs/2305.19466"><mark>NoPE</mark></a><mark> 打破了这一固有认知，仅依靠 Decoder-only 架构中的因果掩码（Causal Mask）打破置换对称性，让模型在多层前向传播中自动隐式涌现出位置感知能力。。理论上不受特定窗口长度的显式位置边界约束。</mark></p>
+<p><mark></mark></p>
+<p>彻底去掉显式位置编码，模型如何将因果掩模作为位置信号使用？</p>
+<p>核心在于<strong>因果掩码（Causal Mask）在第一层破坏了置换对称性，</strong>由于<strong>参与加权平均的上下文长度 <strong><span class="math-inline">\(t\)</span></strong> 不同</strong>，不同位置输出的隐藏状态向量在<strong>方差、模长以及各维度分布上必然存在统计差异****。随后第二层及更深层将这些隐式特征读取并转化为相对距离判断</strong></p>
+<p>你可以把因果掩码想象成“每个词只能回头看自己前面的人，看不到后面的人”。因为每个词能看到的人数不一样——第 1 个词只能看到 1 个人，第 10 个词能看到 10 个人——所以当大家把看到的信息做平均汇总时，排在越后面的词，汇总的样本越多，算出来的数值大小（方差/信号浓度）就越稀释。就像往一杯水里滴一滴墨水：第 1 个词是 1 滴墨水配 1 份水（浓度 100%），第 10 个词是 1 滴墨水配 10 份水（浓度 10%）。第一层网络通过感受这种“信息被稀释的程度”（或者专门盯着开头第一个词占了多少比重），就自动摸清了自己排在第几位，后面的网络层再拿着这个“隐形编号”去计算词与词之间隔了多远。</p>
+<p>NoPE 的局限性与挑战</p>
+<ol>
+<li><strong>短距离精细位置感知较弱：</strong> 对于需要精确计数的任务（如“数出这句话里第 5 个词”、“局部窗口内的严格词序对齐”），第一层完全依靠统计方差隐式推断位置，收敛速度慢于直接注入高频旋转角的 RoPE，小参数量模型上表现尤为明显。</li>
+<li><strong>上下文窗口拉长后的注意力稀释（Attention Dilution）：</strong> 当序列极长时，依靠因果掩码统计特性区分位置 <span class="math-inline">\(t=100,000\)</span> 和 <span class="math-inline">\(t=100,001\)</span> 的方差差异会变得极其微弱（<span class="math-inline">\(\frac{1}{t} 与 \frac{1}{t+1} \\)</span> 几乎无差别），导致超长距离下的纯 NoPE 依然可能出现位置分辨率退化，需要配合 <strong>Attention Scaling（如 <strong><span class="math-inline">\(\log n\)</span></strong> 温度缩放）</strong> 或局部 RoPE 层协同工作。</li>
+<li><strong>不适用于双向 Encoder：</strong> 如果没有因果掩码（如 BERT 类双向模型），自注意力完全恢复置换不变性，NoPE 会彻底失效。</li>
+</ol>
+<h3 id="rnope"><a href="https://arxiv.org/abs/2501.18795">RNoPE</a></h3>
+<p>虽然因果掩码足以让模型“学出”位置编码，但这种隐式机制存在天然的物理瓶颈⬆️</p>
+<p><strong>RNoPE（RoPE + NoPE 混合方法）</strong>：在部分层（通常是局部滑动窗口注意力层）保留 RoPE 以精准捕捉局部相对词序，而在另一部分层（通常是全局注意力层）采用 NoPE 以消除长距离位置衰减限制，兼顾短文本精细理解与超长上下文泛化能力。</p>
+<p><a href="https://huggingface.co/blog/smollm3#architecture-and-training-details">SmolLM3</a>（3B 参数）在三层中应用 RoPE，并在第四层跳过，这一模式重复运行 36 层。有趣的是，SmolLM3 作者提到，这种分层模式提高了长上下文性能。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="SmolLM3 的架构（左）及其 36 个变压器模块所采用的位置方法（右）。每四个区块跳过 RoPE。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794983581279-8423ca87-2218-4d5b-b89e-2c6c3e40078c.png" /></p>
+<h3 id="_4">最新趋势咋选？</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794983715220-a0618993-f787-41d5-8ae9-c8ab2997716f.png" /></p>
+<p>如上图 35 所示， using RoPE in <em>every</em> softmax attention layer 仍然是最常见的选择。不过，其使用率在逐年下降，这可能是一个趋势。</p>
+<p>而混合 RoPE 和 NoPE 的模型数量不断增加。这些群体仍然很小，因此很难说这些趋势是否会持续。</p>
+<p>在使用 RoPE 的模型中，partial RoPE 在 2025 至 2026 年间变得更为常见。它从 2025 年 RoPE 模型中的少数，增长到 2026 年在两个组别中占多数，如下图所示。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794983891004-ce9c1edb-1100-49ff-930c-f7bcda2e2606.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="FHd4ymBXai.html">MoE（Mixture of Experts）</a></span><span><a href="y6qE-JiBFe6eCYYv.html">下一篇：Loss Function（损失函数）</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

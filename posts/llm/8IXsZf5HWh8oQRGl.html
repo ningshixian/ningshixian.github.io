@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Deepseek R1 笔记 🔥 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 前沿模型</p>
+<h1 class="title">Deepseek R1 笔记 🔥</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-23<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>前沿模型</p>
+<article class="article"><blockquote>
+<p>【DeepSeek-R1深度解读 bilibili】 <a href="https://www.bilibili.com/video/BV1dHw4e8E3e/?share_source=copy_web&amp;vd_source=e4fd7e911eae2521fc75720c4adb53a3">https://www.bilibili.com/video/BV1dHw4e8E3e/?share_source=copy_web&amp;vd_source=e4fd7e911eae2521fc75720c4adb53a3</a></p>
+</blockquote>
+<p>:::info</p>
+<h2 id="deepseek-r1">DeepSeek-R1 太长不看版</h2>
+<ol>
+<li>R1-Zero是纯RL训练（RL硬训），没有SFT作为初始步骤</li>
+<li>直接基于v3 base model跳过sft做grpo（选择 GRPO 的主要原因是 - 降低强化学习训练成本，以及不再需要 value model）</li>
+<li><strong>定义奖励</strong>。R1-Zero 主要关注数学、程序这类可自动验证(verifiable)的问题，简单通过规则即可判别答案对错，所以不考虑神经奖励模型（即基于 LLM 的奖励模型，这些模型通过偏好数据进行训练），而是使用基于规则的结果奖励，它 i）避免reward hacking，ii）节省计算成本，iii）更易于实现。</li>
+<li>无需显式地教模型如何分解问题、寻找解决方案、执行回溯或评估自己的思路。相反，我们只需在训练过程中为模型提供正确的激励（或奖励）。他便可自发涌现复杂的推理能力，逐渐演变 long-cot thinking。例如，回溯和自我优化、"Aha-moment" ....</li>
+<li>R1 训练包括四个阶段：SFT -&gt; RL -&gt; 增强SFT -&gt; 增强RL</li>
+<li>依旧是基于v3 base model，将推理式训练与 LLM 的标准后训练方法相结合。</li>
+<li>阶段 1（冷启动SFT） 和阶段 2（reasoning-oriented RL）重复 R1-Zero 提出的大规模强化学习训练过程，目标不是训好的模型，而是给第3阶段产生大量且多样化的SFT数据</li>
+<li>阶段 3（<strong>拒绝采样</strong>）还增加了非推理 通用数据，要求 v3 生成长思维链来解释复杂查询的输出，这些数据得到了增强 —— 不过，更简单的查询没有任何思维链。</li>
+<li>阶段 4（<strong>通用 ****RLHF</strong>）目标是使模型与人类偏好对齐，同时继续磨练其推理能力。通过结合规则和基于偏好的奖励做RL训练，使其在通用数据上更有帮助且无害，具有格式化、语言统一、推理模式判别、cot摘要功能。</li>
+<li>R1 从零到一 Tang 出了一条<strong>基于大规模强化学习的____大语言模型____推理技术路线，</strong>避开了过去一年多（自OpenAl的Q*在社交媒体讨论）业内广泛思索的通过在训练中进行显式搜索过程（<u>step、prm、MCTS、树推理</u>）实现推理的"误区"；通过纯强化学习（pure RL）提高模型推理能力的第一步</li>
+<li><strong>传统Post-Training的目标是使得模型通用能力提高，而通用里面的瓶颈是推理难题，解决数学难题的好处在于：</strong></li>
+<li>模型的逻辑推理能力提升</li>
+<li>数学推理能力能够泛化到其他领域</li>
+<li>学习到的推理形式能够加强模型结构化推理</li>
+</ol>
+<p>:::</p>
+<p>:::info</p>
+<h2 id="_1">新趋势</h2>
+<p><strong>长思维链（Inference Scaling Law, 也叫Test Time Scaling Law）</strong>。推理模型和标准 LLM 之间的关键区别在于它们的输出结构。推理模型不会直接生成最终答案（带有可选的简明解释），而是生成一个较长的思维链，其详细描述了模型的推理过程。这个较长的思维链长度不一，从而在推理时可实现可控的计算成本：较长的思维链 = 更多的 token = 更多的计算。这样，在推理时使用更多的计算（生成较长的思维链）已成为一种工具，可让用户动态调整模型的推理能力。大模型的 Scaling Law</p>
+<p><strong>Self-RL（Post-train Scaling Law, 也叫 RL Scaling Law）</strong>。显然，LLM 使用较长的思维链执行复杂推理策略的能力是个新方向并且激动人心。从最近的研究中，这些特殊能力发展的关键因素是大规模强化学习训练。我们在 [1] 中看到，如果模型得到正确的激励，这种推理能力就会在强化学习期间自然涌现出来 —— 通常是通过确定性和可靠的基于规则的奖励。此外，我们可以通过使用更多的计算进行强化学习训练来进一步提高模型的推理能力 —— 这是我们可以利用的另一个 Scaling Law！</p>
+<p><strong>蒸馏是有效的</strong>。我们可以基于强大的大型推理模型，使用简单的策略将这些模型的能力蒸馏给更小、更密集的模型！这一发现导致了该领域研究的爆炸式增长，我们很可能会在不久的将来看到更多高效和蒸馏的推理模型发布。该领域的一个关键问题是较小的模型能否泛化，还是说难以完全匹敌其教师模型的广度。</p>
+<p>:::</p>
+<p>Netflix 资深研究科学家 Cameron R. Wolfe 发布「揭秘推理模型」深度长文</p>
+<ul>
+<li><a href="https://cameronrwolfe.substack.com/p/demystifying-reasoning-models">https://cameronrwolfe.substack.com/p/demystifying-reasoning-models</a></li>
+</ul>
+<p><a href="https://www.zhihu.com/pin/1870433279267717122?native=1\&amp;scene=share\&amp;utm_medium=social\&amp;utm_psn=1870434479799136258\&amp;utm_source=wechat_timeline">可能是最好的DeepSeek-R1解读！</a>- 小冬瓜</p>
+<ol>
+<li>【R1是怎么做的？】 解读DeepSeek-R1的完整训练流程，那么R1-Zero和R1的区别是什么？R1-Zero是否重要？ <a href="https://zhuanlan.zhihu.com/p/19623772462">【解读】DeepSeek-R1：RL前真的不需要SFT了吗???</a></li>
+<li>【R1为什么能work？】既然R1-Zero是有效的，Rethink Math Reasoning Problem，我们将Post-Traning问题再统一定义，在数学问题上，R1-Zero是简化成end-to-end reasoning learning，在端到端视角下，RL只是其一优化手段，那么我们可以不用RL的基础就能理解R1为什么能work <a href="https://zhuanlan.zhihu.com/p/20053834500">再深挖DeepSeek-R1: Reward is Enough</a></li>
+<li>【R1 GRPO算法的实现细节是什么？】说回到实现方法，最关键的当属GRPO，实际上与PPO的差异在于更多的采样（实际上也是一种探索），另外是规则奖励的优势，惊呼Reward is Enough，你只管给reward，剩下的交给RL。手撕GRPO如下： <a href="https://zhuanlan.zhihu.com/p/20812786520">【手撕LLM-GRPO】你只管给Reward, 剩下的交给RL（附代码）</a></li>
+</ol>
+<h2 id="_2">导读问题</h2>
+<p>我们设置以下问题，来帮助理解，会更多的阐明概念、问题和动机来剖析 Reasoning</p>
+<ol>
+<li>Post-Training的目标是什么？为什么要解决数学问题？推理能力与通用能力之间的关系是什么？</li>
+<li><code>DeepSeek-R1-Zero</code> RL训练学习到的到底是什么？<a href="https://zhida.zhihu.com/search?content_id=253033122\&amp;content_type=Article\&amp;match_order=1\&amp;q=CoT\&amp;zhida_source=entity">CoT</a>过程一定是正确的吗？能否部署？</li>
+<li><code>DeepSeek-R1-Zero</code> 为什么不愿在RL前SFT？能否在后续增加指令微调？RL时<a href="https://zhida.zhihu.com/search?content_id=253033122\&amp;content_type=Article\&amp;match_order=1\&amp;q=base%E6%A8%A1%E5%9E%8B\&amp;zhida_source=entity">base模型</a>是如何采样的？<code>R1</code>冷启动是否是为了解决什么问题</li>
+<li><code>DeepSeek-R1-Zero</code> 对于<code>DeepSeek-R1</code> 是否是前置必要的？</li>
+<li><code>DeepSeek-R1</code> 为什么仍要SFT和Preference Learning？通用SFT数据存在的意义是什么？</li>
+<li><code>DeepSeek-R1</code> 在应用部署时是否是多模型？</li>
+<li>什么是<code>Long-CoT</code>? 能否不用RL也能实现Long-CoT?</li>
+<li>ReFT(Reinforcement Learning Finetune) 是否是一种端到端学习？</li>
+<li>为什么会有“Aha Moment” 行为？为什么不显式教授Reasoning技巧？</li>
+<li>“Aha Moment”是否就一定能强化推理能力？</li>
+<li>PRM和MCTS是否是Reasoning的错误路径？</li>
+<li>MCTS在LLM场景的真实瓶颈在哪里？</li>
+<li>“MATH推理”到“通用任务推理的泛化”的距离有多远？</li>
+</ol>
+<h2 id="deepseek-r1-100">DeepSeek-R1 100问</h2>
+<p><a href="https://blog.sciencenet.cn/blog-439941-1469698.html">让推理大模型如何思考很重要：回溯DeepSeek-R1中11个数据问题</a></p>
+<h2 id="deepseek-r1_1">DeepSeek-R1的完整训练流程</h2>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/19623772462">【解读】DeepSeek-R1：RL前真的不需要SFT了吗???</a></p>
+<p><a href="https://newsletter.languagemodels.co/p/the-illustrated-deepseek-r1"><em>https://newsletter.languagemodels.co/p/the-illustrated-deepseek-r1</em></a></p>
+</blockquote>
+<p>dpsk r1的技术报告提到了2个模型，分别是 DeepSeek-R1-Zero 和 DeepSeek-R1，</p>
+<ol>
+<li><mark>R1-Zero：疯狂的</mark><a href="https://zhida.zhihu.com/search?content_id=252947226\&amp;content_type=Article\&amp;match_order=1\&amp;q=CoT\&amp;zhida_source=entity"><mark>CoT</mark></a><mark>推理机器，无SFT纯RL训练的实验性质模型。</mark>全程无标注数据的参与，就是认准了一个目标：让模型的 reward 变高。这个阶段别和我谈模型格式错误逻辑混乱这种细节，我不看模型表现，只看 reward。只不过 reward 变高的过程中，发现模型的输出越来越长了，反思能力也自己涌现出来了；</li>
+<li><mark>基于 zero 训练的 R1：带冷启动(Cold Start) SFT + 多阶段 RL post training。</mark>sft 没有被抛弃，除了rule-based reward，reward_model 也被请回来了，<a href="https://zhida.zhihu.com/search?content_id=252990060\&amp;content_type=Article\&amp;match_order=1\&amp;q=reject+sampling\&amp;zhida_source=entity">reject sampling</a> 也出手了。先学推理，再学说话，细品！</li>
+</ol>
+<p>Deepseek 额外进行了蒸馏工作，基于Qwen和Llama作为Base从R1数据蒸馏成小模型。不过没有对蒸馏方案和 rl 方案进行更深入的探索，仅仅是草率的抛出了一个结论：<strong>小模型蒸馏更好，大模型用 rule-based rl 更好？</strong></p>
+<hr />
+<p><strong>R1 训练流程（简化版）</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762676409481-c12c1044-8fec-4e9e-9104-c292088a00eb.png" /></p>
+<p><strong>R1 训练流程（详细版）</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762676440102-256aedd9-5795-4dbd-ac48-2807a84728a4.png" /></p>
+<h3 id="1deepseek-r1-zero-pure-rl">1、<code>DeepSeek-R1-Zero</code> Pure RL 训练</h3>
+<p>:::info
+<strong>R1-Zero 的特别之处？为啥爆火？</strong></p>
+<ol>
+<li>以往的研究重度依赖于大量的监督数据（人类标注数据）来提升模型性能，收集这些数据非常耗时。</li>
+<li>而 R1-Zero <strong>不依赖监督微调</strong> (SFT)，仅是通过**<mark>纯粹的强化学习</mark>**过程实现的自我进化，显著提升推理能力，避开了推理数据难以标注和获取的问题。</li>
+</ol>
+<p>:::</p>
+<p>R1-Zero 中的 Zero来自Alpha Zero，<u>特指无需人类数据</u>，即可从零实现模型自我迭代。R1-Zero 跳过了经典后训练阶段中的监督微调，直接运用**纯粹的强化学习训练模式**就实现了推理能力的大幅提升，在数学代码等问题上显著飞跃。并且在强化学习训练过程中自然涌现长文本推理能力，这其中的关键操作核心在于一个是基于规则的奖励 Rule-based Reward 和以推理为中心的大规模强化学习。接下来我们也进行逐步的拆解。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379066628-33606008-4b6b-4066-b3db-32b49a0dc679.png" /></p>
+<h4 id="grpo-rl">GRPO RL 算法</h4>
+<blockquote>
+<p><mark>GRPO 算法解读参考：</mark><a href="https://www.yuque.com/ningshixian/epwt8c/wyanglg0heeuq505?singleDoc#"><mark>https://www.yuque.com/ningshixian/epwt8c/wyanglg0heeuq505?singleDoc# </mark></a></p>
+</blockquote>
+<p>为了降低 RL 训练成本，我们采用了 <code>GRPO</code>（组相对策略优化）算法， 该方法放弃了 critic model（通常尺寸与 policy model 大小相同），而是用 group scores 来估计基线。目的是<strong>让正确项相对上的优势估计更大，而错误的回答将得到负的值。</strong></p>
+<ul>
+<li><strong>当全错和全对时，优势是无效的，那么可以skip掉；</strong></li>
+<li>如果一个问题难以采样到正确的答案，由于没有正反馈，将导致难以有效优化，初期RL可能存在训练缓慢和不稳定问题。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067086-70cb3330-ddcb-4287-8411-fe14c2ecddc3.png" /></p>
+<p>具体来说，对于每个问题 q，GRPO 从老的 policy $ \pi_{\theta_{old}} <span class="math-inline">\(中采样得到一组输出0\)</span>， 并通过 rule 得到对应的奖励 <div class="math-display">\[$ r={r_1, r_2,...,r_G}∈{0,1}\]</div><span class="math-inline">\(，然后用下面的目标函数优化 policy 2\)</span>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067275-d3806938-2c01-425e-9fdc-5dba61d69851.png" /></p>
+<p>奖励 r 是sentence-level的，奖励是标量值。</p>
+<h4 id="rule-based-reward-system">奖励建模（rule-based reward system）：</h4>
+<p>奖励是 training signal 的来源，它<mark>决定了强化学习的优化方向</mark>。奖励通常有两种：一个是 model-based，通常需要有神经网络或带学习参数的算法，对数据进行打分，如 preference reward，PRM；另一种是 ruled-based，指的是按照一定的规则就能确认，如选择题的ABCD选项、字符串匹配和算术题数字、以及围棋，均可以通过确定的规则进行判别。</p>
+<p>R1-Zero阶段只关注 math,code 这类可自动验证 <strong>verifiable</strong> 的任务（有标准答案、可利用程序进行规则判断），所以采用了一个<mark>基于规则的奖励系统</mark>（rule-based reward system）， 该系统主要由两种类型的奖励组成。</p>
+<p><strong>类型一：准确性奖励 （Accuracy Rewards）</strong></p>
+<p>检验评估响应与ground truth是否正确（whether the response is correct）。例如，</p>
+<ol>
+<li>对于具有确定性结果的<mark>数学问题</mark>，要求模型以<mark>指定格式</mark>提供最终答案，从而能可靠地基于规则验证正确性，思考过程<code>{SOLUTION}</code>不参与规则奖励的判别。</li>
+<li>对于代码问题，可以使用编译器对生成的程序进行编译，然后运行预定义的测试用例。</li>
+</ol>
+<p><strong>类型二：格式奖励（Format rewards）</strong></p>
+<p>我们还采用了一个格式奖励模型，<mark>强制推理模型将其思考过程放在</mark><code>&lt;think&gt;</code> 和<code>&lt;/think&gt;</code>标签内。</p>
+<p>:::warning
+为啥不使用神经奖励模型（neural reward model）？</p>
+<p>A：因为我们发现神经奖励模型可能会在大规模强化学习过程中出现 reward hacking 行为， 并且重新训练奖励模型需要额外的训练资源，也会使整个训练流程变得更加复杂。</p>
+<p>B：<strong>奖励滥用（reward hacking）</strong>：欺骗奖励模型得分。可以简单理解为咱们小时候做数学题的‘格式分’（如：数学题前写‘解：’来得分），但这些分数奖励实际上并不能帮助模型很好的学习到如何解题。</p>
+<p>:::</p>
+<blockquote>
+<p>open-r1 通过调用 hf 的三方库进行判别 <a href="https://github.com/huggingface/Math-Verify">huggingface/Math-Verify</a> ，也可以用LLM-As-Judge的形式进行判别，参照OpenAI的<a href="https://link.zhihu.com/?target=https%3A//github.com/openai/simple-evals">SImpleEval</a>的实现， 判别模版如下，即让GPT-4模型<a href="https://zhida.zhihu.com/search?content_id=253184829\&amp;content_type=Article\&amp;match_order=1\&amp;q=in-context+learning\&amp;zhida_source=entity">in-context learning</a>来判别。</p>
+</blockquote>
+<hr />
+<p>**另外需要注意的一点是，**RL过程中采样出来的CoT Solution，是否是step-by-step，是否是每一步都正确，是否是逻辑连贯，是否是乱码，是否是混合语言，是否是格式混乱，是否是Aha Moment，都不重要，只要Final Answer是正确，那么哪怕solution是乱码，每个token都是有益的正反馈（通过adavatage形式）</p>
+<h4 id="_3">训练模板（提示词模板）</h4>
+<p>另一方面，对于可验证结果任务，我们不需要提前准备具体的解答过程<code>{SOLUTION}</code>，只需<strong>通过 prompt 策略</strong>让模型on-policy在线采样(合成)。可以看到下面的模板，没有复杂的思考范式诱导，仅是要求 DeepSeek-R1-Zero 首先生产一个推理过程，然后再给出最终答案。 我们有意将约束限制在这一结构内，避免任何 content-specific biases —— 例如，mandating reflective reasoning or promoting particular problem-solving strategies —— 以确保我们能够准确地观察模型在 RL 过程中的自然进化。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="提示模型首先输出推理过程 （置于\&lt;think&gt; 标签内），然后给出最终答案 （置于\&lt;answer&gt;标签内）。" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067323-e654f339-8e37-46b5-8d8b-1214eba770ff.png" /></p>
+<h4 id="r1-zero"><strong>关于R1-zero的几点结论</strong></h4>
+<ol>
+<li>通过 RL，DeepSeek-R1-Zero 能够在<mark>无需任何监督微调数据的情况下获得强大的推理能力</mark>， 也就是说模型<mark>仅通过 RL 就能有效学习和泛化</mark><strong><mark>（Pure RL to Develop Reasoning Capabilities）</mark></strong></li>
+</ol>
+<blockquote>
+<p>这里Pure RL是指：没有显式提供一些真正的long cot数据让模型去背去学，我只是在sys_msg里告诉模型先思考，再回答。接着通过RL一轮又一轮的训练，模型产出的responses越来越长，且在某个时刻自动涌现出自我验证、反思、顿悟、纠错的行为。</p>
+</blockquote>
+<ol start="2">
+<li>自我进化：随着训练steps的增加，模型的思考时间在整个训练过程中呈现出持续改进（增加）的趋势，逐渐倾向于产出更长的response（如下图所示）。随着 test-time computation 的增加，自我进化过程中最显著的方面之一是出现了复杂行为。比如<strong>反思行为</strong>以及模型<strong>主动探索</strong>解决问题的替代方法。这些行为并非明确编程的结果，而是模型与强化学习环境互动的结果。 这种自发的发展显著增强了 DeepSeek-R1-Zero 的推理能力，使其能够以更高的效率和准确性应对更具挑战性的任务。</li>
+<li>这种进步并非外部调整的结果，而是模型内部的自然发展。</li>
+<li>DeepSeek-R1-Zero 自然获得了<mark>通过增加 test-time computation 来解决越来越复杂的推理任务</mark>的能力。</li>
+<li>这里所说的 computation 是指生成几百到几千个不等的<mark>推理 token</mark>，使模型能够<mark>更深入地探索和完善其思考过程</mark>。</li>
+<li>DeepSeek-R1-Zero 的自我进化过程非常好地展示了<mark>强化学习是如何驱动模型自主提升推理能力的</mark>。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067309-61448650-3d4b-47ab-9082-4a322c593336.png" /></p>
+<ol start="3">
+<li>“Aha Moment” 顿悟时刻。Wait, wait. Wait. That's an aha moment I can flag here. 它凸显了<mark>强化学习的力量和美感</mark>：</li>
+<li>我们并没有明确地教导模型如何解决问题，而是仅仅提供了正确的激励（规则reward），模型便能够自主地发展出高级的问题解决策略。</li>
+<li>“顿悟时刻” 有力地提醒了我们 RL 激发人工智能系统新智能水平的潜力，为未来更具自主性和适应性的模型铺平了道路。</li>
+<li>r1 zero 取得亮眼效果得益于</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067427-f6967f6d-1b68-4ea0-bfba-3e300398f130.png" /></p>
+<h4 id="r1-zero_1"><strong>R1-Zero 的缺陷</strong></h4>
+<p>尽管 DeepSeek-R1-Zero 展示了强大的推理能力，并且能够自主发展出意外且强大的推理行为，但它也面临一些问题。例如，DeepSeek-R1-Zero 遇到了诸如可读性差、语言混用等挑战。 为了使推理过程更具可读性，我们探索了 DeepSeek-R1。</p>
+<p>r1 zero的训练是一个探索性的过程，它验证了RL本身对于激励模型产生推理的能力。在这个探索结论上，开始正式进入r1的训练。</p>
+<h3 id="2deepseek-r1">2、<code>DeepSeek-R1</code> 训练细节</h3>
+<p>:::warning
+<strong>R1 为啥效果这么好？</strong></p>
+<ol>
+<li>理科能力（如数学和代码），有 golden Answer，模型可以靠rule 进行 self-RL</li>
+<li>文科能力（如QA和创作），无标准答案，RL靠V3判别，可能对模型的创造性给予了更多的奖励，易造成幻觉现象；另外，DS招了不少北大文学系同学来做对齐（数据百晓生？道听途说，https://www.zhihu.com/question/10570728428）</li>
+</ol>
+<p>:::</p>
+<p>R1 训练思路概述：依旧在 DeepSeek-V3-Base 模型的基础上，利用 R1-Zero 作为数据合成器，结合SFT+RL二者的优势，（步骤一）先训练一个 R1-reasoning 模型用于生成高质量 sft reasoning 数据，（步骤二）再融合v3 的 sft general 数据进行全场景推理能力泛化。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379516670-4a7450c5-eb87-4bfc-8478-0a48c45ad301.png" /></p>
+<p><mark>包括四个阶段：SFT -&gt; RL -&gt; 增强SFT -&gt; 增强RL</mark>。具体来讲，</p>
+<h4 id="_4">阶段一：冷启动</h4>
+<p>为了避免从基础模型直接开始 RL 训练导致的<mark>不稳定冷启动</mark>阶段， 我们构建了**<mark>小型高质量的</mark>**<mark>的长 CoT 推理数据集</mark>（≈5,000个，人工标注的带反思和验证的长思维链），并<mark>对V3-Base模型进行微调（SFT）</mark>， 得到一个 initial RL actor。</p>
+<p>DeepSeek 团队尝试了多种方法构建高质量的冷启动数据，包括：</p>
+<ol>
+<li>提供一个 CoT 作为示例，然后使用 <code>few-shot prompting</code> 生成更多例子；</li>
+<li><mark>直接提示模型</mark>（directly prompting models），让它生成<mark>带有反思和验证过程的详细回答</mark>；</li>
+<li><mark>收集 DeepSeek-R1-Zero 输出的一些回答</mark>，并通过<mark>人工标注</mark>对输出的质量进行增强（北大古文系？）</li>
+</ol>
+<p>:::warning</p>
+<h4 id="_5">冷启动数据的好处</h4>
+<ol>
+<li>提升输出的可读性</li>
+</ol>
+<p>DeepSeek-R1-Zero 的主要问题之一是输出的内容经常可读性很差。可能会混杂多种语言，或者不是 markdown 格式，无法高亮一些重点。</p>
+<p>因此，在为 DeepSeek-R1 创建冷启动数据时，我们设计了一种可读性很好的格式，在每个响应的末尾包含一个总结，并过滤出对读者不友好的响应。 在这里，我们定义输出格式为 <code>|special_token|&lt;reasoning_process&gt;|special_token|&lt;summary&gt;</code>，其中 <code>&lt;reasoning_process&gt;</code> 是用户输入的 query 对应的 CoT（推理过程），而 <code>&lt;summary&gt;</code> 用于总结推理结果，提高阅读性，所以R1并不需要额外的摘要模型。</p>
+<ol>
+<li>潜力</li>
+</ol>
+<p>基于人的先验知识（human priors）精心设计冷启动数据，观察到训练出来的模型比 DeepSeek-R1-Zero 表现更好。</p>
+<ol>
+<li>我们相信迭代式训练（iterative training）是很好的训练推理模型的方式。</li>
+</ol>
+<p>:::</p>
+<h4 id="reasoning">阶段二：面向 reasoning 的强化学习</h4>
+<p>在使用冷启动数据对 DeepSeek-V3-Base 进行微调后，第二阶段的训练过程<mark>与 DeepSeek-R1-Zero 相同</mark>：使用大规模强化学习进行后训练。 这一阶段<mark>专注于提升模型的 reasoning 能力</mark>，特别是在推理密集型任务中，如编码、数学、科学和逻辑推理，这些任务具有明确定义的问题和解决方案。</p>
+<p>在训练过程中，我们观察到 CoT 经常出现语言混用（language mixing），特别是在 RL 提示词涉及多种语言时。 为了缓解这个问题，我们在 RL 训练中引入了一种<strong>语言一致性奖励（language consistency reward）</strong>，计算方式是 CoT 中目标语言单词的比例（proportion of target language words in the CoT）。 尽管消融实验表明，这种对齐会导致模型性能略有下降，但这种奖励与人类偏好一致，使其更具可读性。</p>
+<blockquote>
+<p>讨论：此处的语言一致性奖励机制的计算公式原文并没有给出。猜测可能仍是rule-based的方式，可能是剔除了数字、标点符号等语言无关的信息后算CoT过程中的最大同一语言占比。</p>
+</blockquote>
+<p>最后，我们直接将推理任务的准确性与语言一致性奖励相加来形成最终奖励。 然后，我们在微调后的模型上应用 RL 训练，直到它在推理任务上收敛。这个阶段的 RL 收敛时，保存一个 checkpoint 供第三阶段使用。</p>
+<h4 id="_6">==第一轮训练小结==</h4>
+<p>阶段 1+2 其实并不是实际想要的模型，只是为了给后续真正R1的训练收集/合成大量的可用reasoning数据。可用指的是哪些“可读性强、质量高”的reasoning数据</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067549-b9ac3c03-ddc8-494a-a4f2-8079478b0126.png" /></p>
+<h4 id="sft">阶段三：拒绝采样和<strong>全场景 SFT</strong></h4>
+<blockquote>
+<p><code>Rejection sampling</code> is a technique where the LLM generates multiple candidate answers and then filters out those that do not meet certain criteria, retaining only the “good” results。It is used to enhance the quality and reliability of the model’s outputs, making them more aligned with desired standards or distributions</p>
+</blockquote>
+<p><mark>利用第二阶段的 checkpoint 收集 SFT 数据</mark>，与之前的冷启动数据不同，这一阶段的 SFT 数据不仅包含推理任务数据（~600K），还涵盖了其他领域的常规数据(~200K)，以增强模型在写作、角色扮演和其他通用任务中的能力。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067863-707df051-b961-4650-8bd0-851b3294f964.png" /></p>
+<p>具体来说，我们按照以下方式生成数据并微调模型：</p>
+<hr />
+<p><strong>推理数据（Reasoning data）：600k</strong></p>
+<p>人工构造一批推理提示词，取阶段 2 训练的 checkpoint 进行<strong>拒绝采样</strong>来生成推理轨迹。</p>
+<p>为了更好扩展数据集，保证多样性（这是<a href="https://www.zhihu.com/people/lemonround">猛猿</a>猜的），在这一阶段</p>
+<ul>
+<li>除了使用之前规则式的RM，还引入deepseek v3判断一条轨迹是否应该保留（比如这条轨迹所指向的答案和v3的预测结果是否一致）。</li>
+<li>由于模型输出有时会杂乱无章且难以阅读，我们会过滤掉带有混合语言、冗长段落和代码块的思维链。</li>
+<li>对于每个提示，我们采样多个响应，对同一问题只保留最多3个奖励分高于预设值（如Top 10%）的不同解法（这是我猜的）。</li>
+</ul>
+<p>总共，我们收集了大约 <code>600k</code> 个与推理相关的训练样本。</p>
+<p><strong>非推理数据（Non-Reasoning data）：200k</strong></p>
+<p>对于非推理数据，如写作、事实问答、自我认知和翻译，我们采用 DeepSeek-V3 pipeline， 并复用 DeepSeek-V3 的一部分 SFT 数据集。</p>
+<ul>
+<li>对于某些非推理任务，我们调用 DeepSeek-V3 来生成一个潜在的思维链，然后通过提示回答问题。</li>
+<li>对于更简单的查询，如 “hello”，我们不会在响应中提供 CoT。</li>
+</ul>
+<p>最终，我们收集了总共大约 <code><mark>200k</mark></code> 个与推理无关的训练样本。</p>
+<p>我们使用上述整理的数据集（约 800k 样本）对 DeepSeek-V3-Base 进行了<mark>两个 epoch 的微调</mark>。</p>
+<h4 id="_7">阶段四：全场景的强化学习</h4>
+<p>为了进一步使模型与人类偏好对齐，我们又进行了一轮强化学习，在完善模型推理能力的同时， 提高模型的有用性和无害性（<code>helpfulness and harmlessness</code>）。</p>
+<p>具体来说，我们组合使用 reward signals 和多样化的 prompt distributions 来训练模型。</p>
+<ul>
+<li>对于推理数据，遵循 DeepSeek-R1-Zero 中的方法，利用基于规则的奖励来指导数学、编码和逻辑推理领域的学习过程。</li>
+<li>对于通用数据，借助奖励模型，以捕捉复杂微妙场景中的人类偏好。我们基于 DeepSeek-V3 pipeline，并采用类似的偏好对和训练提示分布。</li>
+<li>对于有用性，仅关注最终总结，确保评估强调响应对用户的实用性和相关性，同时尽量减少对底层推理过程的干扰。</li>
+<li>对于无害性，评估模型的整个响应，包括推理过程和总结，以识别和减轻在生成过程中可能出现的任何潜在风险、偏见或有害内容。</li>
+</ul>
+<h4 id="_8">==第二轮训练小结==</h4>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379067833-41874ce2-5545-4f2d-8edf-9f47f950b838.png" /><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068004-e35b9eb3-41d6-444b-be3f-15c7530e7c97.png" /></p>
+<h4 id="r1">关于 R1 的几点总结</h4>
+<ol>
+<li>多阶段训练下的冷启动让RL训练更加稳定,避免初期不稳定、加速收敛、提升思维链可读性</li>
+<li>未来后训练的重心会逐步倾向于RL,但是少量训练用于SFT可能还是必须的</li>
+<li>强化学习技术不只局限在基于规则的数学、算法代码等容易提供奖励的领域，它还可以创造性地把强化学习所带来的强推理能力，泛化到其他领域</li>
+</ol>
+<blockquote>
+<p>可以思考在垂直领域中，收集问题和答案，是否也可以无脑的做RL，也就是Reinforcement Fine-Tune(ReFT)</p>
+</blockquote>
+<p>**R1 最终的表现如何？**如下所示，R1 在大多数推理任务上的表现与 o1 相当甚至超过 o1。与 R1-Zero 不同，R1 还具有相当强的编程能力。在通用任务上，由于其混合训练管道，R1 继续表现良好。总的来说，R1 是一个非常强大的模型，似乎与 OpenAI 的 o1 不相上下，并且可以高精度地解决各种任务（包括传统任务和推理导向任务）。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068068-e6e79305-4700-489d-a397-9d0932f61262.png" /></p>
+<hr />
+<p>**SFT 是必要的吗？**R1-Zero 展现了在没有 SFT 的情况下训练出强大推理模型的能力，而完整的 R1 模型使用多个 SFT 阶段来获得更强大的最终模型。</p>
+<p>那么你看可能会有这样的疑问：如果还用sft，那前面zero的实验是不是白做了？既然得到了RL本身就有激发模型做long cot和反思的能力，那要sft干嘛？这里谈一下我的理解：-- <a href="https://www.zhihu.com/people/lemonround">猛猿</a></p>
+<ul>
+<li>整体来看，强化学习之前执行一些 SFT 训练（即「冷启动」）时，可为强化学习提供更好的先验，i）可以消除强化学习训练初始阶段的不稳定性，ii）能加快训练速度，iii）能提高模型质量。因此，<mark>SFT 并非完全必要，但如有数据，它仍会很有用！</mark></li>
+<li>具体来说，在冷启动阶段，你只是用了千条数据做sft而已；在第2阶段，虽然使用了80w这一较多数量的数据，但这波数据的使用是一次性的，你不需要让这个过程贯穿在RL on-policy训练的每个step。</li>
+<li>而在拥有这个起点之后，更强的推理和反思能力，则是靠RL来做，这正是受到zero的启发。</li>
+</ul>
+<h3 id="3deepseek-r1">3、DeepSeek-R1 蒸馏</h3>
+<blockquote>
+<p><a href="https://www.xiaohongshu.com/explore/67a7369c000000002901c2b2?app_platform=ios\&amp;app_version=8.69.4\&amp;share_from_user_hidden=true\&amp;xsec_source=app_share\&amp;type=normal\&amp;xsec_token=CBA3FoMJzS_l_5xkJC61zEBtWXowrg-V4InqFUxHnTF5g=\&amp;author_share=1\&amp;xhsshare=WeixinSession\&amp;shareRedId=N0szMzc2NTw2NzUyOTgwNjY0OTc2RkhA\&amp;apptime=1739011915\&amp;share_id=89c9d580e2684cd1b343f99128cccb01">🙊别问了，DeepSeek-R1的蒸馏就是SFT！！！</a></p>
+</blockquote>
+<p>关于知识蒸馏的一些基础知识可以看 蒸馏微调范式</p>
+<p>为了使小型模型具备类似 DeepSeek-R1 的推理能力， 我们<mark>直接用 DeepSeek-R1 生成的 800k 样本对开源模型进行微调</mark>。</p>
+<p>**R1蒸馏采用的是硬蒸馏 / 合成数据蒸馏。**首先选择了几种不同大小的 Qwen-2.5 和 LLaMA-3 模型。然后，在以上<mark>基础模型上进行监督微调（SFT）</mark></p>
+<ol>
+<li>「**从零R1训练小模型 VS. 蒸馏R1到小模型，哪个推理能力更强？」**实验给出的结论是，使用R1蒸馏比从零RL训练效果好</li>
+<li>通过增加强化学习训练，蒸馏模型的性能可能得到进一步提升。</li>
+<li>蒸馏虽好可不要贪杯，base模型要求仍要好（看1.5B和7B的对比）</li>
+<li>我们的主要目的是<mark>展示蒸馏技术的有效性</mark>，叠加 RL 阶段的探索就留给更社区研究。</li>
+<li>蒸馏的层级是text的话，那么就不需要考虑<u>词表适配</u>的问题。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068327-a7794e5b-6911-45d9-858d-3ddcfb395793.png" /></p>
+<p>这是一个简单的知识蒸馏流程，但结果却非常惊艳。如上所示，经过蒸馏的 Qwen2.5-14B 模型的表现优于 QwQ-32B-Preview，后者是 R1 发布之前最好的开放式推理模型。此外，即使是最小的蒸馏模型也比未针对推理进行优化的标准封闭式 LLM 表现更好（例如 GPT-4o），而 32B 和 70B 参数的蒸馏模型在大多数基准测试中的性能都超过了 o1-mini。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745379068420-6a177de9-b6a2-4d72-b62c-f75b9636c7ae.jpeg" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="通过 sft 蒸馏推理能力是可行的" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068517-d199e22a-3137-4317-8665-9444c0d90dfb.png" /></p>
+<p><mark></mark></p>
+<p>:::warning
+讨论：小的模型其实表达能力是有限的，在做RL的时候其实是要求原始模型具备一定的推理理解能力（保证RL训练过程中explore的效率，如果原模型很蠢，那可能要花更长的时间去寻找思路解题，甚至无法解决）并有足量的参数支持学习。蒸馏的方式相当于直接教会了模型基础的思路，个人认为这个和R1的cold start是异曲同工的，感觉可以将蒸馏这一块的步骤替换掉cold start部分，然后后续沿用R1的思路尝试再做一个对比实验，或许性能还会有提升。</p>
+<p>:::</p>
+<p><mark></mark></p>
+<h2 id="_9">不成功的尝试</h2>
+<blockquote>
+<p>https://zhuanlan.zhihu.com/p/20053834500</p>
+</blockquote>
+<p>deepseek-r1的技术报告里面提到两个“失败的尝试” prm和mcts都不work，其实更有意义，<a href="https://www.zhihu.com/question/10080578443/answer/83591704303"><strong>知乎解读</strong></a>。</p>
+<ul>
+<li><strong>Process Reward Model （PRM）:</strong> deepseek 反驳 prm 路线的三个理由是</li>
+<li>定义一个 fine-grain step 很困难；</li>
+<li>很难确定一个 step 是否正确，机器标不准，人标无法 scaling up；</li>
+<li>一旦 <a href="https://zhida.zhihu.com/search?content_id=252990060\&amp;content_type=Article\&amp;match_order=1\&amp;q=PRM\&amp;zhida_source=entity">PRM</a> 被引入，不可避免的 <a href="https://zhida.zhihu.com/search?content_id=252990060\&amp;content_type=Article\&amp;match_order=1\&amp;q=reward+hacking\&amp;zhida_source=entity">reward hacking</a>，且训练资源耗费会更多。</li>
+<li><strong>Monte Carlo Tree Search （MCTS）:</strong></li>
+<li>MCTS 在 token 生成任务中面临搜索空间过大的问题，且 value model 的训练较为困难。</li>
+</ul>
+<h3 id="_10">过程监督是否无效？</h3>
+<p>结论：无效</p>
+<p>实际上LLM的过程定义是不具体的：</p>
+<ol>
+<li>步骤不具体：按照换行符换分，按照段落划分，按照字符数量划分，按照逻辑部落划分，这里有很大的区别，另外不同的任务的定义有所区分，比如代码是否可以是function-level还是line-level</li>
+<li>准确性判别：如果一个leetcode问题，生成导出使用暴力搜索的方法步骤， 或者我们输出一段代码能够运行，但是<a href="https://zhida.zhihu.com/search?content_id=253033122\&amp;content_type=Article\&amp;match_order=1\&amp;q=%E5%86%85%E5%AD%98%E6%B3%84%E6%BC%8F\&amp;zhida_source=entity">内存泄漏</a>，我们能100%一致性标注出准确还是错误吗？</li>
+</ol>
+<p>上述数据标签噪声大，那么所训PRM性能也受限。</p>
+<h3 id="mcts">MCTS是否无效？</h3>
+<p>结论：无效</p>
+<p>尝试像AlphaGo那样用MCTS来提升推理，但发现语言生成的搜索空间太大了，容易陷入局部最优解。</p>
+<p>围棋的难度相较LLM Next-Token generation式的MDP简单的多。另外价值网络也会直接影响生成的选择，LLM Next Token预测较围棋网络下子 inference成本大的多，工程受限下的MCTS试错成本高。</p>
+<p>我们前面提到的<code>GRPO</code>也具有用了搜索的思想，在线采样实际上是MC Rollout，但是不做常规的动作或状态价值估计，从真实奖励进行估计优势，需要花费inference的成本。</p>
+<h2 id="kimi-k15-vs-deespseek-r1">补充：Kimi k1.5 vs DeespSeek R1</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068584-eec32f0a-c6a5-423b-a802-021fca4bc93f.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068941-10976449-0328-411c-a02f-bf537a88510f.png" /></p>
+<h2 id="_11">参考资料</h2>
+<ul>
+<li>报告 <a href="https://github.com/deepseek-ai/DeepSeek-R1/blob/main/DeepSeek_R1.pdf">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a></li>
+<li>HuggingFace链接：https://huggingface.co/deepseek-ai</li>
+<li><a href="https://mp.weixin.qq.com/s/Wuz0H9jmZYV1jM1Y-twTlA">DeepSeek-R1 是怎么训练的｜深度拆解</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/19843230707?utm_psn=1866147912389644288">记录对DeepSeek-R1的一些理解 - 知乎-猛猿</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/19838650037">大道至简的 o1 - 知乎</a></li>
+<li><a href="https://mp.weixin.qq.com/s?__biz=MjM5ODkzMzMwMQ==\&amp;mid=2650447386\&amp;idx=1\&amp;sn=9e08c36db85120cf55bf893a0a617ead\&amp;chksm=bf49ea2b02540b4fae589347b17168c6ab89de01831e8c319e12b6f73cad5a09d176fa1333f2\&amp;mpshare=1\&amp;srcid=0131VNUG7iahgbdfE9EbVf2i\&amp;sharer_shareinfo=d5bd2429066f4ecec3016b14b233b010\&amp;sharer_shareinfo_first=d5bd2429066f4ecec3016b14b233b010\&amp;from=singlemessage\&amp;scene=294\&amp;subscene=10000\&amp;sessionid=1738332034\&amp;clicktime=1738332733\&amp;enterid=1738332733\&amp;ascene=0\&amp;fasttmpl_type=0\&amp;fasttmpl_fullversion=7572126-zh_CN-zip\&amp;fasttmpl_flag=0\&amp;realreporttime=1738332733167\&amp;devicetype=android-34\&amp;version=28003653\&amp;nettype=cmnet\&amp;abtest_cookie=AAACAA%3D%3D\&amp;lang=zh_CN\&amp;countrycode=CN\&amp;exportkey=n_ChQIAhIQuyBAoZRU2ACGrH1eASAMDxLiAQIE97dBBAEAAAAAAAKsNabL9a8AAAAOpnltbLcz9gKNyK89dVj0sQodDRd8AwqOdZ8KFyszjbwTNtLw1vsLusjYzVap6gNefmRuD5EEX52kdMwPZgKakWtlUM9h8ab4YOTSYY6RclG%2FShDetBXfQOrxdMkHv8n%2BVf4EmqaW1TuQRy%2BtIv430OPInbasYwfIDdZyk%2BotQN%2FVhve4Zy%2Fzar3IyRVWx6BrCslBSFYWAETvFvXi1jzOFlZ4NFfx7J%2FmZLwwvrSzOjU45XO4gnH8VZqI6QCdnbNxfqFPtnxGnWEZa5w%3D\&amp;pass_ticket=b0IUWRK6Qv6HyzC1V2x9254aaGoeg%2FBcODwLcaSUBoPO7qOWxwp2nGgkrHLRNuKk\&amp;wx_header=3\&amp;clickpos=0\&amp;clicktag=bar_share\&amp;from_safari=0">Jay Alammar：图解DeepSeek-R1</a></li>
+<li><a href="https://arthurchiao.art/blog/deepseek-r1-paper-zh/">https://arthurchiao.art/blog/deepseek-r1-paper-zh/</a> 👍</li>
+<li><a href="https://mp.weixin.qq.com/s/W7X5_9uVTstInev3-UjExg"><strong>两万字长文深度解密DeepSeek-R1、Kimi 1.5，强推理模型凭什么火出圈？</strong></a><strong>这篇写的十分十分详细，还得抽时间细读学习！</strong></li>
+</ul>
+<hr />
+<hr />
+<h2 id="r1-">R1 满血版-推理平台</h2>
+<blockquote>
+<p><a href="https://datakhazix.feishu.cn/wiki/TUWtwM8jIib6MGk63wQcGj7RnBh?from=from_copylink">国内已部署DeepSeek模型第三方列表</a></p>
+</blockquote>
+<ol>
+<li>1、英伟达NIM：<a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fbuild.nvidia.com%2Fdeepseek-ai%2Fdeepseek-r1">网页链接</a></li>
+<li>2、GitHub Models: <a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fgithub.com%2Fmarketplace%2Fmodels%2Fazureml-deepseek%2FDeepSeek-R1%2Fplayground">网页链接</a></li>
+<li>3、硅基流动: <a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fcloud.siliconflow.cn%2Fplayground%2Fchat%2F17885302724">网页链接</a> ✔</li>
+<li>4、together.ai：<a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fapi.together.ai%2Fplayground%2Fchat%2Fdeepseek-ai%2FDeepSeek-R1">网页链接</a></li>
+<li>5、Poe: <a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fpoe.com%2FDeepSeek-R1">网页链接</a>、<a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fpoe.com%2FDeepSeek-R1-FW">网页链接</a></li>
+<li>6、秘塔搜索：<a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fmetaso.cn">网页链接</a></li>
+<li>7、字节跳动火山引擎：<a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Fconsole.volcengine.com%2Fark%2Fregion%3Aark%2Bcn-beijing%2Fexperience">网页链接</a> ✔</li>
+</ol>
+<h2 id="rl">RL 训练框架</h2>
+<ul>
+<li><a href="https://huggingface.co/docs/trl/index">trl</a> 提供了一套工具来使用强化学习训练 transformer 语言模型，从监督微调步骤 (SFT)、奖励建模步骤 (RM) 到近端策略优化 (PPO) 步骤。该库与 🤗 <a href="https://github.com/huggingface/transformers"><u>transformers</u></a>集成。</li>
+<li><a href="https://github.com/volcengine/verl">verl</a> 是一个灵活、高效且可用于生产的 RL 训练库，实现与现有 LLM 框架（如 PyTorch FSDP、Megatron-LM 和 vLLM）无缝集成。支持单机多卡训练，轻松与流行的 HuggingFace 模型集成</li>
+<li><a href="https://github.com/hiyouga/EasyR1">EasyR1</a> 基于<a href="https://github.com/volcengine/verl">verl</a>分支开发的一个高效可扩展的多模态强化学习框架，支持视觉-语言模型Qwen2.5-VL的高效RL训练，支持 GRPO 训练。</li>
+<li><a href="https://github.com/ZihanWang314/RAGEN">Ragen</a>: 基于<a href="https://github.com/volcengine/verl">verl</a>框架开发的一个训练具备推理能力的 LLM Agent 方法，RL（强化学习）+ LLM（大语言模型）+ Agents（智能体）</li>
+</ul>
+<h2 id="r1_1">R1 复现<strong>项目梳理</strong></h2>
+<p><a href="https://mp.weixin.qq.com/s/BYPKP5oXg1V4C_vg0VFGhw">DeepSeek R1范式复现笔记</a> 梳理了主流开源 R1 项目，并动手实践多个开源项目的再复现以及交叉验证，包括了详细的实验设置、训练数据、基座选择、RL 基本设置等，并给出了实验代码和再复现效果对比</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>Github</strong></th>
+<th><strong>训练集</strong></th>
+<th><strong>测试集</strong></th>
+<th><strong>模型</strong></th>
+<th><strong>RL 框架</strong></th>
+<th><strong>优点</strong></th>
+<th><strong>缺点</strong></th>
+<th><strong>易上手评级</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/hkust-nlp/simpleRL-reason"><strong>simpleRL-reason</strong></a></td>
+<td>MATH 8K(level 3-5)，AIME 2024   MATH 500   AMC Minerva Math，OlympiadBench</td>
+<td>AIME 2024   MATH 500   AMC</td>
+<td>Qwen2.5-7B</td>
+<td>OpenRLHF</td>
+<td>1）实现简单   2）系统工作支持 PRM/ORM/R1 等   3）RL 框架支持多机多卡</td>
+<td>1）RL 算法暂不支持 GRPO</td>
+<td>⭐️⭐️⭐️</td>
+</tr>
+<tr>
+<td><a href="https://github.com/huggingface/open-r1"><strong>open-r1</strong></a></td>
+<td>DigitalLearningGmbH/MATH-lighteval   AI-MO/NuminaMath-TIR</td>
+<td>AIME 2024   MATH-500   GPQA Diamond</td>
+<td>DeepSeek-R1-Distill-Qwen-7B   Qwen2.5-Math-7B   Qwen2.5-1.5B-Instruct</td>
+<td>TRL</td>
+<td>1）实现简单   2）全流程支持 R1 系列工作（sft/rl/sft+rl）</td>
+<td>1）多机训练暂不支持</td>
+<td>⭐️⭐️</td>
+</tr>
+<tr>
+<td><a href="https://github.com/unsloth"><strong>unsloth</strong></a></td>
+<td>GSM8K</td>
+<td>GSM8K[test]</td>
+<td>LLAMA 3.1(8B)   Phi4   Qwen2.5-1.5B</td>
+<td>TRL</td>
+<td>1）官方声称最接近 R1 的复现方式   2）接口简单</td>
+<td>1）多卡需付费</td>
+<td>⭐️</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Unakar/Logic-RL"><strong>logit-RL</strong></a></td>
+<td><a href="https://zhuanlan.zhihu.com/p/21290410831?utm_medium=social\&amp;utm_psn=1870471200251207683\&amp;utm_source=wechat_session"><strong>涮月亮的谪仙人</strong></a></td>
+<td><a href="https://zhuanlan.zhihu.com/p/21290410831?utm_medium=social\&amp;utm_psn=1870471200251207683\&amp;utm_source=wechat_session"><strong>涮月亮的谪仙人</strong></a></td>
+<td><strong>Qwen2.5-7B-Instruct</strong></td>
+<td><strong>veRL</strong></td>
+<td><strong>1）RL 框架支持多种算法   ****2）复现率较高</strong></td>
+<td><strong>1）多机训练暂不支持</strong></td>
+<td><strong>⭐<strong><strong>️</strong></strong>⭐<strong><strong>️</strong></strong>⭐****️</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/Jiayi-Pan/TinyZero"><strong>tinyzero</strong></a><br/>**   **</td>
+<td><a href="https://zhuanlan.zhihu.com/p/20241001710?utm_psn=1870463078174420992"><strong>知乎解读</strong></a></td>
+<td><a href="https://zhuanlan.zhihu.com/p/20241001710?utm_psn=1870463078174420992"><strong>知乎解读</strong></a></td>
+<td><strong>Qwen2.5-3B</strong></td>
+<td><strong>veRL</strong></td>
+<td><strong>1）RL 框架支持多种算法   ****2）复现率较高</strong></td>
+<td><strong>1）多机训练暂不支持</strong></td>
+<td><strong>⭐<strong><strong>️</strong></strong>⭐<strong><strong>️</strong></strong>⭐****️</strong></td>
+</tr>
+<tr>
+<td><a href="http://github.com/agentica-project/deepscaler"><strong>DeepScaleR</strong></a></td>
+<td><a href="http://pretty-radio-b75.notion.site/DeepScaleR-Surpassing-O1-Preview-with-a-1-5B-Model-by-Scaling-RL-19681902c1468005bed8ca303013a4e2"><strong>博客</strong></a></td>
+<td><a href="http://pretty-radio-b75.notion.site/DeepScaleR-Surpassing-O1-Preview-with-a-1-5B-Model-by-Scaling-RL-19681902c1468005bed8ca303013a4e2"><strong>博客</strong></a></td>
+<td><strong>R1-Distilled-Qwen-1.5B</strong></td>
+<td><strong>veRL</strong></td>
+<td><strong>1）RL 框架支持多种算法   ****2）复现率较高</strong></td>
+<td><strong>1）多机训练暂不支持</strong></td>
+<td><strong>⭐<strong><strong>️</strong></strong>⭐<strong><strong>️</strong></strong>⭐****️</strong></td>
+</tr>
+<tr>
+<td><a href="https://github.com/oatzero"><strong>oatzero</strong></a></td>
+<td>8K MATH</td>
+<td>MATH 500</td>
+<td>Qwen2.5-Math-7B/1.5B   Qwen2.5-7B/3B   Microsoft-Rho-Math-7B   DeepSeek-Math-7B-Base</td>
+<td>OAT</td>
+<td>1）统一集成了 tinyzero 等代码</td>
+<td>1）多机训练暂不支持</td>
+<td>⭐️⭐️</td>
+</tr>
+<tr>
+<td><a href="https://github.com/eddycmu/demystify-long-cot"><strong>demystify</strong></a></td>
+<td>MATH</td>
+<td>WebInstruct   MATH-500   TheoremQA   MMLU-Pro-1k</td>
+<td>Llama3.1-8B   Qwen2.5-Math-7B</td>
+<td>OpenRLHF</td>
+<td>1）实现简单   2）论文本身较扎实（训练 &amp; 验证充分）</td>
+<td>1）实验 setting 与 R1 稍有区别</td>
+<td>⭐️⭐️</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>其他开源的 R1 复现工作</strong></p>
+<ul>
+<li><a href="https://github.com/dhcode-cpp"><strong>dhcode-cpp</strong></a><strong>/</strong><a href="https://github.com/dhcode-cpp/X-R1"><strong>X-R1</strong></a>** **<strong>🔥</strong></li>
+<li>受到<a href="https://github.com/deepseek-ai/DeepSeek-R1"><u>DeepSeek-R1</u></a>和<a href="https://github.com/huggingface/open-r1"><u>open-r1</u></a>的启发，我们从基础模型中生成了训练成本最低的 0.5B R1-Zero “Aha Moment”💡，以加速 Scaling Post-Training 的发展。（实验中....）</li>
+<li>\~~前身是 ~~~~https://github.com/dhcode-cpp/r1-xdg~~~~，已不再更新~~</li>
+<li><a href="https://github.com/datawhalechina/unlock-deepseek"><strong>unlock-deepseek/Datawhale-R1</strong></a></li>
+<li><strong>使用 3 张 A800(80G) 计算卡，花了 20 小时训练时间，做出了可能是国内首批 DeepSeek R1 Zero 的中文复现版本，我们把它叫做 Datawhale-R1，用于 R1 Zero 复现教学。</strong></li>
+</ul>
+<h2 id="_12">高质量推理数据集汇总</h2>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/27028798701">覆盖数学/代码/科学/谜题，高质量推理数据集汇总，助力复现DeepSeek超强推理能力</a></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>数据集</th>
+<th>描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://huggingface.co/datasets/SynthLabsAI/Big-Math-RL-Verified">Big-Math-RL-Verified</a></td>
+<td>于 2025 年发布，一个包含超过25万个高质量数学问题的数据集，这些问题具有可验证的答案，是最大的适用于RL训练的开放数学问题数据集。问题按难度分为五个等级。具体介绍：https://www.xiaoqiedun.com/posts/2025-02-25-big-math/<br/><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379068923-5dc6c170-e521-424a-8611-8071b627dd7c.png" /></td>
+</tr>
+<tr>
+<td><a href="https://link.zhihu.com/?target=https%3A//huggingface.co/datasets/openai/gsm8k">GSM8K</a></td>
+<td>GSM8K（小学数学 8K）是一个包含 8.5K 道高质量、语言多样化的小学数学应用题的数据集。该数据集的创建是为了支持需要多步推理的基本数学问题的问答任务。</td>
+</tr>
+<tr>
+<td><a href="https://link.zhihu.com/?target=https%3A//huggingface.co/datasets/AI-MO/NuminaMath-1.5"><strong>NuminaMath 1.5</strong></a></td>
+<td>NuminaMath 1.5 是 <a href="https://link.zhihu.com/?target=https%3A//huggingface.co/datasets/AI-MO/NuminaMath-CoT">NuminaMath-CoT</a> 数据集的改进版本。包含了大约 900k 个高质量的竞赛级别数学问题，每个问题的解决方案都采用链式思维 (CoT) 格式。这些问题来源于中国高中数学练习和美国及国际数学奥林匹克竞赛问题。</td>
+</tr>
+<tr>
+<td><a href="https://link.zhihu.com/?target=https%3A//huggingface.co/datasets/open-r1/openr1-220k-math">OpenR1-Math-220k</a></td>
+<td>于 2025 年发布，一个大规模数学推理数据集，每道题都有DeepSeek R1针对 NuminaMath 1.5 中的问题生成的 2 到 4 条推理痕迹，筛选后保留 22 万条高质量的数学问题及其推理轨迹。</td>
+</tr>
+<tr>
+<td><a href="https://link.zhihu.com/?target=https%3A//go.hyper.ai/0p72o"><strong>LIMO</strong></a></td>
+<td>LIMO 数学推理基准数据集仅包含了 817 个高质量数学推理样本，旨在通过精心挑选高质量的训练样本，训练和评估大模型的数学推理能力，提升其在数学考试、竞赛题目（如 AIME、MATH-500 等）上的表现</td>
+</tr>
+<tr>
+<td><a href="https://hyper.ai/cn/datasets/31161">TAL-SCQ5K</a></td>
+<td>好未来<u>中文数学竞赛数据集</u>，包含 5K 道中文数学竞赛题目，这些题目采用多项选择题形式，但涵盖了小学、初中和高中阶段数学领域的各个主题。这组数据集提供了详细的解题步骤，并且所有题目中的数学表达式均以标准文本模式的 Latex 格式呈现。</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k">OpenThoughts-114k</a></td>
+<td>于 2025 年发布，专注于<u>数学、代码、科学和谜题</u>等领域，包含 11.4 万个高质量样本。旨在训练小型推理模型，使其在数学和代码推理任务上超越现有的大型模型（如 DeepSeek-R1-Distill-Qwen-32B 和 DeepSeek-R1-Distill-Qwen-7B）。</td>
+</tr>
+<tr>
+<td><a href="https://link.zhihu.com/?target=https%3A//go.hyper.ai/DJDyn"><strong>Bespoke-Stratos-17k</strong></a></td>
+<td>于 2025 年发布，覆盖<u>代码、数学和科学谜题</u>等多个领域，包含 17k 个高质量推理样本。该数据集来自Sky-T1，借助DeepSeek-R1生成（包含问题、推理轨迹和答案），通过 gpt-4o-mini 过滤错误的数学解决方案。<br/>数据集由 3 部分组成：编程数据（5,000 条来自 APPs 和 TACO 的数据）、数学数据（10,000 条来自 NuminaMATH 数据集的 AIME 、 MATH 和 Olympiads 子集）以及科学与谜题数据（1,000 条来自 STILL-2 的数据）。</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets/Magpie-Align/Magpie-Reasoning-V2-250K-CoT-Deepseek-R1-Llama-70B">Magpie-Reasoning-V2</a></td>
+<td>利用 Llama3-70B 生成指令，利用 DeepSeek-R1-Llama-70B 生成响应，包含 250K CoT 推理样本，覆盖了<u>数学推理、编码和一般问题</u>解决等各种任务。</td>
+</tr>
+<tr>
+<td><a href="https://top.aibase.com/tool/dolphin-r1">Dolphin-R1</a></td>
+<td>于 2025 年发布，覆盖<u>多样化的数据</u>来源，涵盖不同的推理风格和对话场景，包含 80 万 个高质量推理样本，其中30万条来自DeepSeek-R1的推理样本、30万条来自Gemini 2.0 flash thinking的推理样本以及20万条Dolphin聊天样本。适用于推理模型训练和优化对话交互体验</td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/datasets/Congliu/Chinese-DeepSeek-R1-Distill-data-110k">Chinese-DeepSeek-R1-Distill-data-110k</a></td>
+<td>刘聪大佬个人的自用蒸馏数据集，中文开源蒸馏满血 R1 的数据集，包括 ~37k Math、2k Exam、12k Stem 以及 ~59k 通用类型数据（包含弱智吧、逻辑推理、小红书、知乎、 Chat 等）</td>
+</tr>
+<tr>
+<td><a href="https://modelscope.cn/datasets/BAAI/TACO"><u>BAAI-TACO</u></a></td>
+<td>代码生成的基准，包含 ~26k 个code问题</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="ds-r1">附录：<strong>DS-R1 训练流程（通俗版）</strong></h2>
+<blockquote>
+<p><a href="https://m.okjike.com/originalPosts/6790fd052d8ef3d9a04c5941?s=eyJ1IjoiNTgyNzBlNmU5ZjFkZjQxMzAwMGYyODU1IiwiZCI6MX0%3D">自学成才之路，DeepSeek R1 论文解读</a></p>
+<p>-- 文章作者：Gemini 2.0 Flash Thinking Experimental 01-21</p>
+</blockquote>
+<h3 id="_13"><strong>亮点一： 告别“刷题班”，纯“实战”也能练出推理大神！</strong></h3>
+<p>我们平时学习，是不是经常要“刷题”？ 做大量的练习题，才能巩固知识，提高解题能力。 以前训练AI模型，也差不多是这个套路，要先给AI“喂”大量的“习题”（监督数据），让它学习知识和语言，然后再进行“特训”（微调），提升特定技能。</p>
+<p>这种“刷题+特训”的模式，好像已经成了AI界的“标准操作”。</p>
+<p>但是，DeepSeek-AI团队却偏偏不走寻常路，他们想试试看：能不能让AI跳过“刷题班”，直接通过“实战演练”（强化学习）来提升推理能力？</p>
+<p>他们就搞出了一个叫做 DeepSeek-R1-Zero 的模型，这个模型最牛的地方在于，它完全没有“刷题”，直接就上了“战场”——用强化学习（RL）技术，对基础模型进行训练。</p>
+<p>这就像啥感觉呢？ 就好比我们训练一个篮球队员，不是先让他背各种篮球战术和技巧，而是直接把他放到球场上，让他在比赛中不断尝试、不断摸索、不断进步！</p>
+<p>结果你猜怎么着？ 这种看似“野蛮”的训练方式，竟然也培养出了推理能力超强的AI模型！ DeepSeek-R1-Zero 在各种推理能力测试中表现惊艳，甚至还展现出一些意想不到的“超能力”：</p>
+<p>“自我验算”技能 (Self-Verification)： 模型自己做完题后，还会“回头检查”，看看答案对不对，如果发现错了，还会自己改正！ 这简直就像考试时，学霸做完题还会认真验算一样，太自觉了！</p>
+<p>“反思总结”技能 (Reflection)： 模型还能“反思”自己的思考过程，分析哪里做得好，哪里做得不好，简直就是“学而时习之”的AI版！</p>
+<p>“超长解题思路” (Long CoT)： 模型能够生成非常详细的解题步骤，一步一步地展示它是怎么思考的，这就像学霸考试时，不仅写出答案，还把详细的解题过程都写出来，让你一看就明白！</p>
+<p>更厉害的是，DeepSeek-R1-Zero 的这些推理能力，都是纯粹通过强化学习“自己长出来”的，没有借助任何“刷题”数据的帮助。 这就像在证明，即使不“刷题”，只要方法对头，“野路子”也能练成武林高手！</p>
+<p>DeepSeek-R1-Zero 的成功，对于AI研究来说，简直是个重磅炸弹！ 它首次证明了，AI的推理能力，真的可以通过强化学习来“激发”出来，不需要死板地“刷题”。 这为我们打开了新的思路，原来训练AI，还可以这么“放飞自我”！</p>
+<h3 id="deepseek-r1_2">亮点二： “冷启动”+多阶段训练，打造更强推理“发动机” DeepSeek-R1</h3>
+<p>重要技术特点是<strong>通过深度推理 SFT 数据与通用 SFT 数据的混合微调</strong>，实现了推理能力的跨任务泛化。</p>
+<p>虽然 DeepSeek-R1-Zero 已经很厉害了，但DeepSeek-AI团队并不满足，他们还想更上一层楼，打造更强大的推理引擎！ 他们发现，R1-Zero 在实际应用中，还是有些小瑕疵，比如：</p>
+<p>“看不懂的解题过程”： 模型有时候的推理过程，有点“跳跃”，不够直观，就像学霸的草稿纸，只有他自己能看懂。</p>
+<p>“语言混乱”： 模型在处理一些复杂问题时，可能会出现“中英文混用”的情况，让人感觉有点“精分”。</p>
+<p>为了解决这些问题，并进一步提升推理能力，DeepSeek-AI团队推出了 DeepSeek-R1 模型。 R1 模型在 R1-Zero 的基础上，进行了全面升级，秘诀就在于 “冷启动数据” 和 “多阶段训练”。</p>
+<p>“冷启动数据”，就像是给模型一个“预习”，让它先对人类的推理方式有个初步了解。 研究人员收集了一些高质量的推理数据，先用这些数据对基础模型进行“热身”，让模型初步掌握人类期望的推理风格。</p>
+<p>这就像什么呢？ 就好比运动员在正式训练前，要先做一些准备活动，拉伸筋骨，让身体进入状态，这样才能更好地适应高强度的训练。</p>
+<p>“热身”之后，DeepSeek-R1 就进入了多阶段强化学习训练的“正赛”。 这个训练过程就像“升级打怪”，一步一个脚印，逐步提升模型的推理能力：</p>
+<p>“推理能力专项提升” (Reasoning-oriented RL)： 在“热身”模型的基础上，进行强化学习训练，重点提升模型在数学、代码、逻辑推理等硬核任务上的能力，就像专门请了个“奥数金牌教练”来辅导模型一样。</p>
+<p>“通用能力全面发展” (Rejection Sampling and Supervised Fine-Tuning)： 当模型在推理能力上取得显著进步后，利用强化学习模型的输出来生成新的高质量“习题”，并结合其他领域的“习题”（比如写作、问答等），再次进行“刷题”，全面提升模型的各种技能，就像让“奥数金牌选手”也去参加语数外全科竞赛，力争全面发展！</p>
+<p>“用户体验优化” (Reinforcement Learning for all Scenarios)： 在模型“全科成绩”都提升之后，再进行第二阶段的强化学习训练，这次训练会考虑更广泛的场景和用户需求，让模型更“接地气”，更好用，更贴心，就像让“全能学霸”也去参加各种社会实践活动，提升综合素质，成为更受欢迎的人！</p>
+<p>通过 “冷启动数据”+“多阶段训练” 的组合拳，DeepSeek-R1 模型不仅解决了R1-Zero 的一些小问题，还在推理能力上实现了 “火箭式” 提升。 实验结果表明，DeepSeek-R1 在各种推理任务上的表现，已经可以和 OpenAI 最顶尖的 o1-1217 模型 “掰手腕” 了！</p>
+<h3 id="_14">亮点三： 推理能力“平民化”，小个子也能有大智慧！</h3>
+<p>大语言模型虽然很厉害，但动辄几百亿、上千亿的参数，就像个“巨无霸”，普通电脑根本跑不动，普通人也用不起。 怎么才能让推理能力“飞入寻常百姓家”，让大家都能享受到AI的智慧呢？ DeepSeek-AI 团队给出了一个妙招：知识蒸馏！</p>
+<p>知识蒸馏，简单来说，就是把“大模型老师”的知识和能力，“压缩”到“小模型学生”身上。 DeepSeek-AI 团队以 “超级学霸” DeepSeek-R1 为 “老师”，训练出了一批 “迷你学霸”——小模型学生，包括 1.5B、7B、8B、14B、32B、70B 等多个版本。 （这里的“B”就是参数量的单位，数字越小，模型就越小）</p>
+<p>更让人惊喜的是，这些 “迷你学霸” 表现超出了预期，不仅性能超过了同等大小的其他开源模型，甚至在某些方面，还能和一些更大的“闭源大牛”掰掰手腕！ 例如：</p>
+<p>DeepSeek-R1-Distill-Qwen-7B （7B小模型）在 AIME 2024 测试中，成绩超过了 QwQ-32B-Preview （32B大模型）！ 这就像一个“小学生”打败了“大学生”，简直是“以下克上”的典范！</p>
+<p>DeepSeek-R1-Distill-Qwen-32B （32B小模型） 在多个测试中，都取得了非常优秀的成绩，甚至可以媲美 OpenAI 的 o1-mini 模型 （也是个不小的模型）！ 这就像“迷你学霸”也能考出“重点高中”的水平，太励志了！</p>
+<p>更更更重要的是，DeepSeek-AI 团队 免费开源 了 DeepSeek-R1-Zero、DeepSeek-R1，以及这六个 “迷你学霸” 模型！ 这意味着，我们这些普通人，也能免费用上这么强大的AI模型，简直是 “良心之作”！ 研究人员和开发者们也可以基于这些开源模型，进行更深入的研究和应用开发，共同推动AI技术的发展！</p></article>
+<nav class="pn"><span>← 上一篇：<a href="B-2W16qX1Ax69gng.html">DeepSeek V系列🔥</a></span><span><a href="dEqXjarR9UG_jD4g.html">下一篇：OpenAI o1 / OSS</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

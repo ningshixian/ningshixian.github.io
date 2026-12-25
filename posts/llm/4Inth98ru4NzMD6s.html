@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>梯度累积 | 梯度裁剪 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 训练基础</p>
+<h1 class="title">梯度累积 | 梯度裁剪</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-11-02<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>训练基础</p>
+<article class="article"><p>在真实的大模型训练循环中，仅有上述五个模块还不够，必须加上两个关键的工程机制：</p>
+<h2 id="1-gradient-clipping">1. Gradient Clipping（梯度裁剪）</h2>
+<p>深层 Transformer 在反向传播时，偶尔会因为异常数据（脏数据或极长序列）产生巨大的梯度尖峰（Gradient Spike），单步更新就能摧毁之前积累的所有特征。我们需要计算所有参数梯度的全局 L2 范数，一旦超过阈值（通常设为 <code>1.0</code>），就按比例整体缩小：</p>
+<pre><code class="language-python">def clip_grad_norm(params, max_norm=1.0):
+    # 计算全局 L2 范数
+    total_norm = np.sqrt(sum(np.sum(p['grad'] ** 2) for p in params))
+    if total_norm &gt; max_norm:
+        clip_coef = max_norm / (total_norm + 1e-6)
+        for p in params:
+            p['grad'] *= clip_coef
+    return total_norm
+
+</code></pre>
+<h2 id="2-gradient-accumulation">2. Gradient Accumulation（梯度累积）</h2>
+<p>大模型训练通常需要百万级 Token 的 Batch Size 才能保证梯度方向准确，但单张显卡的显存往往塞不下这么大的 Batch。梯度累积的思路是：连续执行 <span class="math-inline">\(K\)</span> 次前向和反向传播，不清空梯度而是累加，等攒够 <span class="math-inline">\(K\)</span> 个 Micro-Batch 后，再调用一次 <code>optimizer.step()</code> 更新权重并清零梯度。这在数学上与直接训练 <span class="math-inline">\(K\)</span> 倍大的 Batch 完全等价。</p>
+<blockquote>
+<p><strong>梯度累加</strong> 是一种在显存（VRAM）有限的情况下，通过在多个微批次（mini-batches）上累积梯度，来模拟更大批量大小（Batch Size）训练模型的技术。</p>
+</blockquote>
+<hr />
+<h3 id="1">1. 核心原理</h3>
+<p>在常规深度学习训练中，每个步骤的标准流程如下：</p>
+<ol>
+<li>取一个 batch 输入模型计算损失（Forward）。</li>
+<li>计算损失相对于参数的梯度（Backward）。</li>
+<li>优化器更新参数（<code>optimizer.step()</code>）。</li>
+<li>清空累积的梯度（<code>optimizer.zero_grad()</code>）。</li>
+</ol>
+<p><strong>显存瓶颈：</strong> 模型的前向传播和反向传播中，显存占用主要由网络参数和中间激活值（Activation Maps）决定。输入 batch 越大，中间激活值占用的显存呈线性增长，容易导致 CUDA Out of Memory (OOM)。</p>
+<hr />
+<p><strong>梯度累加的做法：</strong>\
+利用数学上梯度的可加性 <span class="math-inline">\(\nabla\_{\theta} L\_{total} = \frac{1}{K} \sum\_{i=1}^{K} \nabla\_{\theta} L_i\)</span>：</p>
+<ul>
+<li>将一个大的“目标 Batch”（例如大小为 64）拆分成若干个小的“微批次”（Micro-batch，例如大小为 16）。</li>
+<li>进行 <span class="math-inline">\(K = 4\)</span> 次微批次的前向传播与反向传播。</li>
+<li>在这 <span class="math-inline">\(K\)</span> 次迭代中<strong>不调用</strong> <code>optimizer.zero_grad()</code>，反向传播计算的梯度会默认在参数的 <code>.grad</code> 属性中累加。</li>
+<li>累积满 <span class="math-inline">\(K\)</span> 次后，再执行一次 <code>optimizer.step()</code> 并清空梯度。</li>
+<li><strong>显存占用只取决于单次微批次的大小</strong>，但参数更新的效果近似等同于大 Batch。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="把一个大 Batch 拆分成多个 micro-batch，每个 micro-batch 前后向计算后的梯度累加，在最后一个 micro-batch 累加结束后，统一更新模型。" src="https://cdn.nlark.com/yuque/0/2023/webp/8420697/1683628561855-56cf6d7b-6d57-4759-b02c-7590b890000c.webp" /></p>
+<hr />
+<h3 id="2">2. 关键注意事项</h3>
+<ol>
+<li><strong>Loss 必须除以累加步数（Scale Loss）：</strong>\
+   PyTorch 的标准损失函数（如 <code>CrossEntropyLoss(reduction='mean')</code>）计算的是当前微批次的<strong>平均损失</strong>。如果不除以累加步数 <span class="math-inline">\(K\)</span>，反向传播相加后的梯度总和将扩大 <span class="math-inline">\(K\)</span> 倍。\
+   正确写法：</li>
+</ol>
+<p><span class="math-inline">\(L\_{\text{scaled}} = \frac{L}{K}\)</span></p>
+<ol start="2">
+<li><strong>Batch Normalization (BN) 偏差：</strong>\
+   BN 的均值和方差统计是基于当前的微批次计算的。梯度累加虽然能模拟大 Batch 的参数更新方向，但<strong>无法改变 BN 统计量基于小 Batch 的事实</strong>。在 Transformer 或大语言模型（采用 Layer Normalization / RMSNorm）中无此问题。</li>
+<li><strong>学习率调度器（LR Scheduler）的步进时机：</strong>\
+   <code>scheduler.step()</code> 必须在 <code>optimizer.step()</code> 执行之后触发，不能在每个 micro-batch 都调用。</li>
+</ol>
+<hr />
+<h3 id="3-pytorch">3. PyTorch 代码示例</h3>
+<p>下面是一个对比标准训练与梯度累加训练的完整代码示例：</p>
+<pre><code class="language-python">import torch
+import torch.nn as nn
+import torch.optim as optim
+from torch.utils.data import DataLoader, TensorDataset
+
+# 1. 构造简易数据和线性模型
+X = torch.randn(1024, 20)
+y = torch.randint(0, 2, (1024,))
+dataset = TensorDataset(X, y)
+
+# 假设由于显存受限，硬件只能承受 batch_size=16
+# 但我们希望达到的等效优化效果是 batch_size=64
+micro_batch_size = 16
+target_batch_size = 64
+accumulation_steps = target_batch_size // micro_batch_size  # 4
+
+dataloader = DataLoader(dataset, batch_size=micro_batch_size, shuffle=True)
+
+model = nn.Sequential(
+    nn.Linear(20, 64),
+    nn.ReLU(),
+    nn.Linear(64, 2)
+)
+criterion = nn.CrossEntropyLoss()
+optimizer = optim.AdamW(model.parameters(), lr=1e-3)
+
+# 2. 梯度累加训练循环
+model.train()
+optimizer.zero_grad()  # 确保训练开始前梯度归零
+
+for epoch in range(2):
+    total_loss = 0.0
+
+    for step, (inputs, targets) in enumerate(dataloader):
+        # (1) 前向传播
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+
+        # (2) 缩放损失：重要！因为梯度会累加，平均损失需要分摊到每个 step
+        loss_scaled = loss / accumulation_steps
+
+        # (3) 反向传播：累积梯度到 model 参数的 .grad 属性
+        loss_scaled.backward()
+
+        total_loss += loss.item()
+
+        # (4) 累加步数满足或到达最后一个 batch 时更新参数
+        if (step + 1) % accumulation_steps == 0 or (step + 1) == len(dataloader):
+            # 可选：防止梯度爆炸进行梯度裁剪
+            torch.nn.utils.clip_grad_norm_(model.parameters(), max_norm=1.0)
+
+            # 更新权重
+            optimizer.step()
+
+            # 清空累计的梯度
+            optimizer.zero_grad()
+
+    print(f&quot;Epoch {epoch + 1} Finished, Average Loss: {total_loss / len(dataloader):.4f}&quot;)
+
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="8FmEBPLPnJtWmcLB.html">学习率调度</a></span><span><a href="qoE4-m3SYZ7DAArZ.html">下一篇：Prompt Engineering</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

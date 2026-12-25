@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>grokking“顿悟” · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 工具与收藏</p>
+<h1 class="title">grokking“顿悟”</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-07-01<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>工具与收藏</p>
+<article class="article"><h2 id="_1">介绍</h2>
+<blockquote>
+<p><a href="https://x.com/dongxi_nlp/status/1938686764014879148">https://x.com/dongxi_nlp/status/1938686764014879148</a></p>
+</blockquote>
+<p>在 LLM 训练的语境中，有一种现象叫 grokking。 </p>
+<p>模型在训练早期就完全记住训练集，却在很长一段时间里，测试准确率低；但再持续优化，测试准确率突然飙升，显示出 “迟到的泛化”。 </p>
+<p>Grokking，不是瞬间gotcha，而是一个过程，如同 “顿悟”，往往意为着 “求索 -&gt; 不得 -&gt; 顿悟”。 </p>
+<p>LLM 随时响应着我们的回答，似乎每秒都是gotcha瞬间，但 grokking 时刻，可能只会被更少的人拥有。</p>
+<h2 id="grokked-transformers">Grokked Transformers</h2>
+<p>:::color3
+Grokked Transformers are Implicit Reasoners: A Mechanistic Journey to the Edge of Generalization</p>
+<p>本文发现 <mark>GPT2 可以通过长时间训练--即所谓的"顿悟(grokking)"现象--&gt;学会进行隐式推理</mark>，1️⃣但这种能力只有在<u>经过远超过度拟合的扩展训练后才能稳健获得(grokking)</u>；2️⃣模型在「组合推理」中未能展现出系统性泛化，但在「比较推理」中成功实现了系统性泛化，文章指出，Transformer的非递归设计禁止了不同层之间的记忆共享，也即缺乏显式的跨层记忆共享机制可能是导致组合任务中OOD泛化失败的原因。3️⃣通过logit lens和因果追踪分析，深入分析了transformer在训练过程中的内部机制变化，揭示了模型在<u>grokking过程中逐渐形成了泛化回路</u>，这些回路本质上是信息流的路径，突出了模型如何学习表示和操纵知识以进行推理。</p>
+<p>除了展示 grokking 进行隐性推理的可能性之外，本文还提供了有价值的<strong>实用建议：数据分布是关键</strong>：**训练数据中推断事实（使用规则得出）与原子事实的比例显著影响 grokking 的速度。**这表明精心设计训练数据可以加速并可能增强隐性推理。</p>
+<p>:::</p>
+<h2 id="_2">背景</h2>
+<p>CoT 可以提升大模型推理任务的表现，但是模型显式的推理步骤在大规模预训练的过程中，即模型形成核心能力的过程中，是得不到的（即使你可以构造多步推理的数据，但是这不是模型自己生成的推理思路）</p>
+<p>作者因此发问：<mark>transformers是否能够学会隐式地推理参数化知识（Implicit Reasoning）</mark></p>
+<p><strong>与步骤清晰的显式推理不同，隐式推理需要结合已知事实和规则来推断新结论，这是</strong>一项对类人智能至关重要的技能。论文“Grokked Transformers 是隐式推理者”研究了这一挑战，探索 LLM 背后的架构 Transformers 是否真的可以掌握这项技能。该论文的核心发现很有希望：<strong>Transformers 可以学习隐式推理，但只能通过“Grokking”，这是一种涉及超出过度拟合点的扩展训练的现象。</strong>这一发现挑战了隐式推理本质上超出当前模型的理解范围的观点。相反，它表明<strong>解锁这种能力可能取决于重新思考我们的训练方法。</strong></p>
+<h2 id="_3">前置知识</h2>
+<h3 id="grokking">什么是Grokking</h3>
+<p><mark>Grokking指的是，对于一个</mark><strong><mark>训练数据较少</mark></strong><mark>的任务，即使模型在训练集上已经表现出过拟合的迹象，只要我们继续使用远远超出</mark><mark>过拟合</mark><mark>的训练步数，模型有可能突破一个临界点，从而获得更高的泛化性能（</mark>在测试集上泛化的突然提升）</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350729216-0d2f056b-b710-4fca-aab6-864a088e7426.png" /></p>
+<p>OpenAI在ICLR2021数学推理workshop中发布的论文《Grokking: Generalization beyond overfitting on small algorithmic datasets》首次引入了神经网络中的Grokking概念。他们发现Grokking 本质上是在学习输入数字的一个好的表征。如图所示，可以看到由初始化向记忆期再到顿悟现象出现的过程，数字的表征逐步开始体现当前学习任务的任务结构。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350729471-a08eecc0-911d-4b88-a930-fc5bd9aa00f9.png" /></p>
+<h3 id="_4">组合推理和比较推理</h3>
+<ul>
+<li>组合推理：模型需要将不同的事实片段“串联”起来</li>
+<li>比较推理：对不同的实体属性进行比较分析，识别相似性、差异性</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350729401-42e8818a-e2bd-4d42-b6a6-53e007af52fb.png" /></p>
+<h3 id="vs">原子事实 vs. 推论事实</h3>
+<ul>
+<li>两个原子事实：（1）Barack’s wife is Michelle，（2）Michelle is born in 1964。</li>
+<li>两个原子事实推导出的推论事实：Barack’s wife is born in 1964</li>
+</ul>
+<h3 id="-">神经网络内部机制-分析方法</h3>
+<p>具体的分析方法涉及到 causal tracing [63, 35, 19, 65, 12] 和 logit lens [40, 15, 71]等，解读：<a href="https://zhuanlan.zhihu.com/p/689749415">语言模型完成事实回忆任务使用到的若干重要机制</a>。</p>
+<ul>
+<li><mark>Logit Lens </mark>将模型的隐藏状态通过unembedding过程映射到logits（对应词表中每个词元的对数几率），观察每一层的隐藏状态对最终预测的贡献。不改变模型的内部状态，只是观察和分析隐藏状态与logits之间的关系。</li>
+<li><mark>Causal Tracing</mark> 旨在通过<u>干预</u>模型的某些部分（例如，某些神经元或层的激活值），观察这些干预如何影响模型的最终输出，从而理解这些部分在决策中的作用（因果影响/因果强度）。</li>
+<li>Causal Tracing 关注的是因果性，而不是相关性。它试图回答“如果某个特征或神经元的值发生变化，模型的输出会如何变化？”这样的问题。</li>
+<li>Causal Tracing 的步骤：选择关键节点作为干预点 -&gt; 执行干预(屏蔽、替换) -&gt; 观察干预前后的输出变化 -&gt; 追踪信息在模型中的流动路径</li>
+</ul>
+<h2 id="_5">实验设置</h2>
+<p>作者专注于两种代表性的推理类型：<u>“组合”和“比较”</u>，探索transformers是否能够以一种泛化的方式，隐式地从知识中归纳并应用潜在的规则。</p>
+<p>作者发现transformers可以学习隐式的推理（但是只能通过grokking，即，通过远远超出过拟合的训练步数）。</p>
+<p>作者在整个训练过程中深入研究了模型的内部结构，进行分析实验，揭示了：1）grokking背后的机制，例如“泛化回路”（generalizing circuit）的形成，以及2）泛化回路的“系统性”与“构造”之间的联系。作者的发现指导了数据和训练设定，以更好地诱导隐式推理，并建议对transformers结构进行潜在改进，例如鼓励跨层知识共享。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350729405-0306cde0-0f43-4b5e-8efb-1785f2021ccf.png" /></p>
+<h2 id="_6">组合推理分析</h2>
+<ol>
+<li><strong><mark>grokking可以在“ID泛化”中观察到，但是在“OOD泛化”中观察不到</mark></strong></li>
+</ol>
+<p>对于组合推理任务（上图 1 左），在训练集准确率拉满的时候（14k steps左右），测试集准确率最高也只达到了9.2%。然而，仅仅是训练地更久，泛化程度会持续增长，并且花了拟合训练集所需步数50倍的时间之后，在模型测试集上也达到了几乎完美的准确率（即grokking）。另一方面，在OOD泛化测试上，即使延长训练到2M步，也未能观察到泛化。</p>
+<p>对于人类来说，一旦你知道 A 的妈妈是 B，B 的年龄是 C，你就可以推断出 A 妈妈的年龄。但对于 transformer 来说，情况并非如此，如果它从未在训练中将 B 的年龄是 C（这个特定事实）视为第二跳事实（这是我们的 OOD 设置，其中底层原子事实在训练期间从未与任何东西组合，尽管所有原子事实本身都包含在训练中）</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350729360-5084c5ff-fc9a-4558-bbc9-da06856d0a9f.png" /></p>
+<ol>
+<li><strong><mark>训练数据分布（而不是训练数据的大小）定性地影响泛化行为</mark></strong></li>
+</ol>
+<p>作者发现，决定grokking和泛化的关键因素，<strong>与训练中推断事实与原子事实之间的比率（关键数据分布 ϕ）相关，而与训练数据的绝对大小（entities｜ε｜）关系不大。</strong>这似乎与先前工作中关于关键数据大小的假设相矛盾，例如 Varma 等人的<a href="https://t.co/FXeOqpPFIM">https://arxiv.org/abs/2309.02390</a> 。之前的工作认为，训练集大小对grokking的发生起到重要作用。然而，当作者通过更改｜ε｜并始终控制ϕ =9时，训练数据大小并没有定性地影响模ϕ型的泛化。实际上，增大或者减小训练数据既没有影响ID泛化的速度，也没有影响OOD泛化的能力（即之前提到的“系统性”，systematicity）。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730305-d7a39405-b5f5-44bc-81e8-b35a94cd20c0.png" /></p>
+<p><strong>小结</strong></p>
+<p>transformer能够通过grokking来掌握组合规则，控制实验表面数据分布（例如，推论/原子比率φ）是表征模型泛化的关键因素。然而，一些重要的问题仍然存在：在grokking过程中发生了什么，为什么会发生，以及为什么transformers在处理分布外（OOD）的例子时会遇到困难？回答这些问题需要更深入地理解（模型内部工作的变化），作者将在接下来进行调查。</p>
+<h3 id="grokking_1">分析模型在grokking时的内部机制</h3>
+<p><mark>在 grokking 过程中发生了什么？为什么会发生 grokking？为什么模型在组合的 OOD 泛化中失败，但在比较中却成功了？</mark></p>
+<p>用 <div class="math-display">\[S\[i,a],a∈{h,r1,r2}\]</div> 表示在「第i层, a位置」的hidden states。作者通过将一个组合任务的输入（h, r1, r2）交给语言模型，并在某个hidden states处，<strong>使用由（h, r1‘, r2）产生的hidden states进行替换。通过分析最后模型的输出变化，即可反应出被修改的hidden states的作用。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730406-6a34d37e-e696-469e-9151-0a0fa964c023.png" /></p>
+<p><strong>泛化回路（generalizing circuit）</strong></p>
+<p>作者在训练过程中的不同模型checkpoint上运行了一系列 logit lens和causal tracing 实验。在图4中展示了<mark>发现的泛化回路（即发生grokking后的因果计算路径）</mark>。具体来说，作者定位了一个高度可解释的因果图，它由第0层、第5层和第8层的状态组成，作者剔除了弱节点/连接（详见附录D）。第5层将回路分成了较低层和较高层，其中 1）较低层从输入h, r1中检索第一跳事实(h, r1, b)，将桥接实体b存储在S[5, r1]中，并将r2的处理“延迟”到S[5, r2]；2）较高层从S[5, r1]和S[5, r2]中检索第二跳事实(b, r2, t)，并将尾部t存储到输出状态S[8, r2]。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730534-3cf8841a-7c86-4384-915e-ca402f530364.png" /></p>
+<p><strong>grokking阶段发生了什么</strong></p>
+<p>为了理解grokking背后的机制，作者追踪了在grokking过程中（grokking的“开始点”是训练性能饱和的点）不同checkpoint的causal tracing强度和logit lens的结果。作者观察到在grokking过程中发生了两个显著的增强（在已识别的计算子图中）。第一个是S[5, r1]和最终预测t之间的因果连接，在grokking之前非常弱（附录D），在grokking过程中显著增长（图4(b)）。第二个是S[5, r2]中r2的成分，作者绘制了其平均倒数排名（MRR）（图4(c)）。此外，我们发现状态S[5, r1]在整个grokking过程中有很大的桥接实体b的成分（图4(c)）。这些观察强烈表明，<mark>模型在grokking期间逐渐在上层（5-8层）形成第二跳</mark>。这也表明，在grokking之前，模型很可能主要是通过直接将(h, r1, r2)与t关联起来，而不是通过第一跳，来记忆train_inferredID中的例子。</p>
+<p><strong>为什么grokking会发生？</strong></p>
+<p><mark>Grokking的发生是因为模型在训练过程中从低效的记忆回路（Cmem）逐渐过渡到高效的泛化回路（Cgen）。</mark></p>
+<ul>
+<li>记忆回路（Cmem）：模型通过记忆训练数据中的具体样本来拟合数据。这种回路在训练初期被快速学习，导致训练性能迅速饱和，但泛化能力较差。</li>
+<li>泛化回路（Cgen）：模型通过学习更高效的表示和推理规则来拟合数据。这种回路相对更有效，能以更低的复杂度拟合数据，但需要更长的时间才能被学习。</li>
+</ul>
+<p>这一过渡受到显式正则化（如权重衰减）的驱动，并且随着推论/原子比率（φ）的增加而加速。训练数据的大小不影响Grokking的速度，而更大的正则化因子会加速这一现象。</p>
+<p><strong>解释并弥补OOD泛化的不足</strong></p>
+<p>虽然通过Grokking现象获得了组合推理能力（即Cgen回路），但模型在分布外（OOD）泛化方面仍然存在不足。</p>
+<p>这种不足主要源于Cgen回路对原子事实的存储限制以及Transformer的非递归设计。为了弥补这一不足，需要<mark>引入跨层记忆共享机制</mark>，允许原子事实在不同层之间共享和访问。<mark>取消Transformer层的顺序调用</mark>也是一种有效的改进方向，可以提升模型的灵活性和效率。这些改进措施将有助于显著提升模型在OOD设定中的泛化能力。</p>
+<ul>
+<li>Cgen仅在高层存储那些在训练期间作为组合推理的一部分出现的原子事实，因此OOD原子事实可能根本没有被存储在上层。</li>
+<li><a href="https://link.zhihu.com/?target=https%3A//www.arxiv.org/abs/2407.06677">（再次做个宣传, 我们最近的文章已经做了类似的事情，当我们取消掉transformer layer的顺序调用，模型的能力和效率都可以得到提升）</a></li>
+</ul>
+<h2 id="_7">比较推理分析</h2>
+<ol>
+<li><strong><mark>grokking可以在“ID泛化”以及“OOD泛化”中均被观察到</mark></strong></li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730723-6ef5e201-67cd-4321-8783-2011b9ab4917.png" /></p>
+<h3 id="grokking_2">分析模型在grokking时的内部机制</h3>
+<ol>
+<li>模型通过grokking，在比较任务上获得了系统性的泛化，这与组合任务是不同的。按照与前面相似的解释性技术，作者在图5a中绘制了比较任务的泛化回路。模型“<mark>并行地</mark>” （1）把label （a&lt;, a=, a&gt;）从a位置送到S[7,a]处；（2）在浅层(0-5)，模型接受两个原子事实，并且把attribute value存在S[5,e1], S[5, e2]中；（3）上层(5-8)比较v1和v2，并且从S[7,a]取出label。</li>
+<li><u>与组成的电路相比，有主要差异</u>：1、两个原子事实并行检索，这表明原子事实仅存储在较低层中，而没有在不同区域中具有单独的副本。跟踪整个Grokking模型的变化，我们观察到从S [7，A]和S [5，E1]到最终预测的因果关系显着加强了（图5（b））。2、我们还发现，在整个Grokking中，S [7，A]始终编码标签空间，S [5，E1]，S [5，E2]逐渐编码两个属性值（图5（c））。这证实了从CMEM到CGEN的类似过渡在Grokking期间发生。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350730453-4584abcd-06c7-4f70-8a17-6e9808762827.png" /></p>
+<h2 id="_8">参数化记忆对于复杂推理的重要性</h2>
+<p>最令人兴奋的发现来自于对涉及更大搜索空间的复杂推理任务进行实验。这里的任务是一个非常标准的搜索问题，其中要求模型从大量（~5000）描述已知属性或一组实体之间的关系的事实中推断出两个查询实体之间的比较关系（例如，更年轻，更高）。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350734018-018d8974-59e6-47fd-bcf1-2a501dbb89fd.png" /></p>
+<p>在这里，<strong>完全grokked Transformer 的表现优于 GPT-4-Turbo 和 Gemini-1.5-Pro 等最先进的 LLM，</strong>它们依赖于从大量外部数据库（非参数内存）中检索信息。这表明，<mark>学习和存储模型参数（参数内存）中的知识可能是解决更复杂推理挑战的关键。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350734398-fe256064-117c-4e23-a523-284df66aa2e1.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350734488-29995baf-608a-4d7b-974e-20e838110646.png" /></p>
+<h2 id="_9"><strong>论文总结</strong></h2>
+<ol>
+<li><strong>Grokking与数据分布</strong>：Transformer模型能够通过grokking学习隐式推理，但这种能力只有在经过远超过度拟合的扩展训练后才能稳健获得。另外，数据分布（如推断事实与原子事实的比例）而非数据大小，是决定grokking和泛化的关键因素。</li>
+<li><strong>泛化能力</strong>：模型在组合任务中未能展现出系统性泛化，但在比较任务中成功实现了系统性泛化。文章指出，Transformer的非递归设计禁止了不同层之间的记忆共享，也即缺乏显式的跨层记忆共享机制可能是导致组合任务中OOD泛化失败的原因。<strong>所以....适当的跨层记忆共享机制，可以改善transformers的泛化能力</strong></li>
+<li><strong>悟过程的内部机理探索</strong>：通过logit lens和因果追踪分析，深入分析了transformer模型在训练过程中的内部机制变化，揭示了模型在“悟”（grokking）过程中逐渐形成了泛化回路，这些回路本质上是信息流的路径，可以帮助了解和推进模型如何学习表示和操纵知识以进行推理。</li>
+<li><strong>参数化记忆的力量</strong>：在具有大搜索空间的复杂推理任务中，完全grokking的Transformer能够实现近乎完美的准确率，而基于<u>非参数化记忆（如扩展上下文、CoT、检索增强）</u>的SOTA LLMs表现不佳（例如GPT-4-Turbo [43]和Gemini-Pro-1.5 [16]）。突显了<u>参数化记忆</u>在对复杂推理进行压缩和整合信息方面的能力！</li>
+</ol>
+<p>两种类型的记忆在很大程度上是彼此互补的 - 参数内存具有压缩和集成信息的独特能力，但也不可避免地会损失且遭受幻觉，而非参数存储器则是无损的，也可以提供归因。如何决定参数和非参数记忆（或如何定义这种权衡的目标）之间的权衡是未来工作的另一个有趣的开放问题。</p>
+<h2 id="_10"><strong>未来研究方向</strong></h2>
+<ul>
+<li><mark>跨层记忆共享机制</mark>：建议在未来的模型设计中引入更高效的跨层记忆共享机制，以提升系统性泛化能力</li>
+<li>（<a href="https://x.com/shao__meng/status/1811187309116895402">HelloMonica 最近的文章Mixture-of-Modules已经做了类似的事情</a>，重新设计 Transformer 模型为动态模块集合，从而打破传统的深度有序计算范式。MoM 的核心理念是任何层都可以根据其处理能力来计算一个 token，而不仅仅是遵循从浅到深的顺序。在 MoM 中，两个路由会迭代选择注意力模块和前馈网络模块，动态构建 token 的前向传递中的计算图。MoM 在 GLUE 和 XSUM 基准测试中，不论参数数量如何，始终超越了标准的 Transformer 模型。）</li>
+<li><mark>优化数据分布</mark>：进一步研究如何优化训练数据的分布，特别是推断事实与原子事实的比例，以加快模型的泛化速度和提高泛化性能。</li>
+<li><mark>结合显式推理和隐式推理</mark>：探索如何有效结合显式推理步骤（如chain-of-thought prompting）和隐式推理能力，以提升模型在复杂推理任务中的表现。</li>
+<li>-- 探索 Transformer 在「因果推理/长链推理」的内部工作机制，发现模型在推理过程中依赖的关键计算单元</li>
+<li>（<a href="https://openreview.net/forum?id=0Ag8FQ5Rr3">The Super Weight in Large Language Models</a> 论文已被拒稿）</li>
+</ul>
+<h2 id="_11">参考资料</h2>
+<ul>
+<li>论文：<a href="https://arxiv.org/abs/2405.15071">Grokked Transformers are Implicit Reasoners NeurIPS'24</a></li>
+<li><strong>项目：</strong><a href="https://github.com/OSU-NLP-Group"><strong>OSU-NLP-Group</strong></a><strong>/</strong><a href="https://github.com/OSU-NLP-Group/GrokkedTransformer"><strong>GrokkedTransformer</strong></a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/710298941">知乎解读 1：过拟合的Transformers会获得更强的推理能力</a> ✔</li>
+<li><a href="https://zhuanlan.zhihu.com/p/710660114">知乎解读 2：顿悟后的transformer是隐式推理者</a></li>
+<li>Twitter 解读 1：https://x.com/hhsun1/status/1794947958091227646 ✔</li>
+<li>Twitter 解读 2：https://x.com/IntuitMachine/status/1799387211869139208</li>
+<li>补充 AAAI2025 <a href="https://mp.weixin.qq.com/s/0t9MCfUI8mG9HIicl9iBaw">探究组合推理的黑盒，窥探 Transformer 脑回路</a></li>
+</ul>
+<hr />
+<h2 id="grokked">Grokked 代码实践</h2>
+<p>项目：<a href="https://github.com/OSU-NLP-Group">OSU-NLP-Group</a>/<a href="https://github.com/OSU-NLP-Group/GrokkedTransformer">GrokkedTransformer</a></p>
+<p><strong>前置准备工作</strong></p>
+<pre><code class="language-plain">git clone https://github.com/OSU-NLP-Group/GrokkedTransformer.git
+</code></pre>
+<p><strong>Environmental Setup</strong></p>
+<pre><code class="language-plain">conda create --name grok python=3.10 ipykernel -y
+source activate grok
+
+pip install --upgrade pip
+pip install torch==1.13.1 torchvision==0.14.1 torchaudio==0.13.1
+!Downgrading numpy from 2.0.0 to 1.26.4 works, python 3.11
+# pip install tokenizers==0.15.0
+
+## 针对 cu121 环境 - faq
+# pip install torch==2.2.2 torchvision==0.17.2 torchaudio==2.2.2 --index-url https://download.pytorch.org/whl/cu121
+# pip uninstall transformer-engine # 否则cu121环境下transformers会报错!
+
+# 比较耗时，耐心等待
+cd transformers &amp;&amp; pip install --no-cache-dir --verbose -e . &amp;&amp; cd ..
+cd simpletransformers &amp;&amp; pip install --no-cache-dir --verbose -e . &amp;&amp; cd ..
+</code></pre>
+<p><strong>Data Preparation</strong></p>
+<ul>
+<li>从 <a href="https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wang_13930_buckeyemail_osu_edu/EghpRAb3V71FnQsi44nuAfsB47HZSmmWuxt5DML2hqtM7w?e=TWeYkW"><u>link</u></a> 下载并解压缩到<code>data/</code>，或者运行 <code>{composition/comparison/complex_reasoning}.ipynb</code> 生成数据✔</li>
+<li>从 <a href="https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wang_13930_buckeyemail_osu_edu/EiTbt6SLSLhLrJd_kgJJBtIBPerEzHziFVsmn98pP8sSZQ?e=KUaI0d"><u>link</u></a> 下载并解压缩到<code>LLM/</code> ✔</li>
+</ul>
+<h3 id="model-training"><strong>Model Training</strong></h3>
+<ul>
+<li>run_with_exp.sh</li>
+<li>当前基于 GPT2，实验了组合推理数据，跑了 50w steps</li>
+</ul>
+<pre><code class="language-plain"># # 使用示例
+# # 假设输入参数为：数据集名=composition，权重衰减=0.1，层数=8，GPU=7
+# bash run.sh composition.2000.200.18.0 0.1 8 7
+# bash run.sh comparison.1000.12.6 0.1 8 7
+
+MODEL_PATH=gpt2             # 使用的基础模型是GPT-2
+#MODEL_PATH=gpt2-large
+
+DATASET=data/\$1/           # 数据集路径，\$1是第一个输入参数（如数据集名称）
+WEIGHT_DECAY=\$2            # 权重衰减系数，\$2是第二个输入参数（正则化超参）
+N_LAYERS=\$3                 # 模型层数，\$3是第三个输入参数（调整模型深度）
+GPU=\$4                     # 指定使用的GPU编号，\$4是第四个输入参数
+
+OUTPUT_DIR=output/\$1_\$2_\$3  # 输出目录（需替换为实际路径）
+
+# 多GPU训练（已注释，备用）
+# CUDA_VISIBLE_DEVICES=0,1,2,3 python -m torch.distributed.launch --nproc_per_node=4 --master_port 12345 main.py \
+
+# 单GPU训练
+CUDA_VISIBLE_DEVICES=$GPU python main.py \
+  --data_dir $DATASET \               # 数据集路径
+  --model_name_or_path ${MODEL_PATH} \ # 加载预训练模型（GPT-2）
+  --weight_decay $WEIGHT_DECAY \      # 权重衰减系数（防止过拟合）
+  --output_dir $OUTPUT_DIR \          # 模型和日志输出目录
+  --max_seq_length 10 \               # 输入序列最大长度（截断/填充到10）
+  --max_length 10 \                   # 生成文本的最大长度
+  --block_size 10 \                   # 分块处理数据的块大小
+  --train_batch_size 512 \            # 训练批次大小
+  --eval_batch_size 512 \             # 评估批次大小
+  --learning_rate 1e-4 \              # 学习率
+  --gradient_accumulation_steps 1 \   # 梯度累积步数（1表示不累积）
+  --save_step 50000 \                 # 每5万步保存一次模型
+  --save_step_dense 40000 \           # 可能特定层或密集部分的保存间隔
+  --max_steps 1500000 \               # 最大训练步数（1.5M次迭代）
+  --do_train \                        # 执行训练模式
+  --scheduler constant_schedule_with_warmup \ # 带预热的恒定学习率调度器
+  --fp16 \                            # 使用混合精度训练（节省显存）
+  --evaluate_during_training \        # 训练时进行评估
+  --predict_during_training \         # 训练时进行预测
+  --init_weights \                    # 初始化模型权重（可能用于从头训练）
+  --add_tokens \                      # 添加自定义Token（如特殊标记）
+  --n_layer $N_LAYERS                 # 设置模型层数（调整模型复杂度）
+</code></pre>
+<ul>
+<li>对于附录 E.2 节中的参数共享方案，使用<code>--n_layer 4</code>和<code>--add_recurrence</code> flag 运行上述命令。</li>
+<li><a href="https://buckeyemailosu-my.sharepoint.com/:f:/g/personal/wang_13930_buckeyemail_osu_edu/EtXABU00W65KvWZ4hqKaq6kB7cag7Gi5UUoXH5qMb9AdTg?e=o73sqm"><u>预训练模型检查点可以从这里</u></a>下载，其中目录以<code><dataset_name><em><weight_decay></em><num_layers></code>命名，包含训练期间的下采样检查点（完整检查点太大而无法上传），标记为<code>checkpoint-<training_step>/</code></li>
+</ul>
+<h3 id="evaluation"><strong>Evaluation</strong></h3>
+<p>对于基于非参数记忆的 LLM，缓存的评估脚本和结果包含在中<code>LLM.ipynb</code></p>
+<ul>
+<li>当前基于 GPT2，实验了组合推理数据，跑了 50w steps</li>
+<li>每隔 2000 steps 存下 ckpt，分别计算 train/test(ID)/test(OOD)的 Accuracy </li>
+</ul>
+<pre><code class="language-plain">python eval_qa.py --dir &lt;path_to_saved_checkpoints&gt;
+#python eval_qa.py --dir  output/composition.2000.200.18.0_0.1_8/
+#python eval_qa.py --dir  output/comparison.1000.12.6_0.1_8/
+</code></pre>
+<pre><code class="language-python">checkpoint-2000 | id_atomic: 0.007; ood_atomic: 0.001; train_inferred: 0.008; test_inferred_iid: 0.01; test_inferred_ood: 0.001
+checkpoint-10000 | id_atomic: 0.553; ood_atomic: 0.005; train_inferred: 0.196; test_inferred_iid: 0.035; test_inferred_ood: 0.0
+checkpoint-12000 | id_atomic: 0.965; ood_atomic: 0.017; train_inferred: 0.632; test_inferred_iid: 0.238; test_inferred_ood: 0.0
+checkpoint-14000 | id_atomic: 0.999; ood_atomic: 0.075; train_inferred: 0.971; test_inferred_iid: 0.786; test_inferred_ood: 0.0
+</code></pre>
+<p>输出</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350734494-c2a7cc33-c9e4-42a4-81c9-d222f535c696.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350734504-130b9c8c-4c6b-4fdc-91b8-1aca63f0301d.png" /></p>
+<h3 id="logit-lens-causal-tracing"><strong>Logit lens &amp; Causal tracing</strong></h3>
+<pre><code class="language-powershell">python causal_tracing_{comparison/composition}.py \
+    --dataset &lt;dataset_name&gt; \
+    --model_dir &lt;your_dir&gt; \
+    --save_path &lt;your_save_path&gt; \
+    --num_layer &lt;number_layer_of_model&gt; \
+    --wd &lt;weight_decay_used&gt;
+
+# Logit lens &amp; Causal tracing
+# device = torch.device('cuda:5')
+python causal_tracing_composition.py \
+    --dataset composition.2000.200.18.0 \
+    --model_dir output \
+    --save_path output/tracing.json \
+    --num_layer 8 \
+    --wd 0.1
+
+python causal_tracing_comparison.py \
+    --dataset comparison.1000.12.6 \
+    --model_dir output \
+    --save_path output/tracing.json \  # 改名
+    --num_layer 8 \
+    --wd 0.1
+</code></pre>
+<p>执行完毕会得到 tracing.json，存储了模型每层的 logit 结果以及跟 prediction 的因果强度 MMR</p>
+<pre><code class="language-yaml">['rank_before', 
+'b_rank_pos1_1', 'r2_rank_pos2_1', 'b_rank_pos1_2', 'r2_rank_pos2_2', 'b_rank_pos1_3', 'r2_rank_pos2_3', 'b_rank_pos1_4', 'r2_rank_pos2_4', 'b_rank_pos1_5', 'r2_rank_pos2_5', 'b_rank_pos1_6', 'r2_rank_pos2_6', 'b_rank_pos1_7', 'r2_rank_pos2_7', 
+'h_1', 'h_2', 'h_3', 'h_4', 'h_5', 'h_6', 'h_7', 
+'r1_1', 'r1_2', 'r1_3', 'r1_4', 'r1_5', 'r1_6', 'r1_7', 
+'r2_1', 'r2_2', 'r2_3', 'r2_4', 'r2_5', 'r2_6', 'r2_7']
+</code></pre>
+<p>最后跑下可视化 <code>visualization.ipynb</code> 获取<strong>「内部因果结构 热力图」和「grokking 折线图」</strong></p>
+<blockquote>
+<p>基于扰动实验来计算排名</p>
+</blockquote>
+<p>组合推理实验-复现情况</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350735616-6fd8747c-18e3-408a-a964-faad9a788840.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350735532-55c61963-7540-4ce9-8dd1-bc7c467b298c.png" /></p>
+<p>比较推理实验-复现情况</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350735639-ad297bd9-2d05-4344-b324-66f712a2303d.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1751350735647-0dea78d2-d78d-4e2e-900a-aea325e9028b.png" /></p></article>
+<nav class="pn"><span>← 上一篇：<a href="uyE7aNQioouKgVID.html">The Bitter Lesson（苦涩的教训）</a></span><span><a href="MeInQpk0-.html">下一篇：去AI味 / 蒸馏文风</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

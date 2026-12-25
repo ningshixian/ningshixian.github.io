@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>MoE（Mixture of Experts） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 手撕架构</p>
+<h1 class="title">MoE（Mixture of Experts）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-09<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>手撕架构</p>
+<article class="article"><blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/1953393084743255809">彻底学会MOE-一只小切墩</a></p>
+<p>好文：<a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts">A Visual Guide to Mixture of Experts (MoE)</a></p>
+</blockquote>
+<h1 id="1-dense-moe">1 Dense &amp; MOE</h1>
+<p>Dense：每次激活全部参数。</p>
+<p>MoE ：<strong>用一个轻量级的路由器，为每个输入的 Token，动态地、稀疏地选择一小部分专家来激活和计算。专家通常就是FFN。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697500454-e1046d9a-6251-4cba-86a8-2d5a169ab328.png" /></p>
+<p>这样做的好处是什么？假设我们有64个专家，但路由器每次只选择2个。那么：</p>
+<ol>
+<li><strong>参数量巨大</strong>：模型的总参数量是64个专家的总和，规模非常庞大，这让它有能力“记忆”更多的世界知识。</li>
+<li><strong>计算量不变</strong>：在一次前向传播中，每个 Token 实际只经过了2个专家的计算。如果每个专家的大小和原始密集模型的FFN大小相仿，那么计算成本（FLOPs）就只增加了路由器的开销，几乎可以忽略不计。</li>
+</ol>
+<p><strong>一句话总结：MoE 用“总参数量巨大”换取了“知识容量”，同时通过“稀疏激活”维持了极低的“计算成本”。</strong></p>
+<h1 id="2">2 路由器如何选择专家？</h1>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697500495-c70f769a-590d-4c66-a1c5-fa4515f75b73.png" /></p>
+<p>可以想到有很多种选择方式，但越复杂的规则训练越麻烦，因此目前<mark>主流是第一种（每个 token 选择k个专家）</mark>。</p>
+<h1 id="3-topk-routing">3 主流topk routing方法</h1>
+<p>token采用什么方式选择k个专家？比如RL选，运筹学解，但是都太复杂，还是训练复杂的问题。</p>
+<p><mark>这里介绍主流</mark><code><mark>top k routing</mark></code><mark>方法：</mark></p>
+<p><strong>Top-K Routing</strong> 是 MoE 中最常见的稀疏路由方法：对于每个 Token，Router 根据其隐藏表示与各 Expert 的可学习路由权重计算匹配分数，并通过 Softmax 得到路由概率；随后只选择概率最高的 <strong>K 个 Expert</strong> 参与计算，其余专家的门控权重置为 0，最终将被选中专家的输出按照对应门控权重进行加权求和，作为该 Token 的 MoE 输出。这样可以做到 <strong>“参数规模很大，但每个 Token 只激活少量专家”</strong>，从而在显著扩大模型容量的同时，将单次前向计算量控制在较低水平。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697500482-6827459b-031c-4f49-b9a2-293588035899.png" /></p>
+<p><strong>Top-K Routing 公式表达如下：</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697500493-c99bfb32-6e38-43b5-993b-b63372288687.png" /></p>
+<p>我们以处理单个 Token <code>t</code> 的第 <code>l</code> 层 MoE 模块为例，并假设 <code>K=2</code>。</p>
+<p><strong>第 1 步：输入就位 (Input)</strong></p>
+<p>一个 Token 经过前序模块的计算，以向量$ u_t^l $的形式抵达 MoE 层。这个向量是该 Token 在当前层的丰富语义表示。</p>
+<p><strong>第 2 步：计算“亲和度”并归一化 (Affinity Scoring &amp; Normalization)</strong></p>
+<p>路由器需要判断该将这个 Token <span class="math-inline">\(u_t^l\)</span> 发送给哪个专家。为此，它为每个专家 <code>i</code> 维护一个可学习的“身份”向量 <span class="math-inline">\(e_i^l\)</span>。路由器通过计算输入向量 <span class="math-inline">\(u_t^l\)</span> 与每一个专家身份向量  <span class="math-inline">\(e_i^l\)</span> 的<strong>点积 (dot product)</strong>，来衡量它们之间的“亲和度”或“匹配度”。点积结果越大，代表该专家越适合处理这个 Token。随后，应用 <strong>Softmax</strong> 函数。<span class="math-inline">\((u_t^l \* e_i^l)\)</span> 就是计算亲和度的点积操作。**Softmax **对所有 <code>N</code> 个专家的亲和度分数进行归一化，得到一组总和为 1 的权重 <span class="math-inline">\(s\_{i,t}\)</span>。</p>
+<p><strong>第 3 步：选出 Top-K 专家 (Top-K Selection)</strong></p>
+<p>路由器查看所有专家的 Softmax 权重 ，并从中选出得分最高的 K 个（这里是2个）。</p>
+<p><strong>第 4 步：生成稀疏门控 (Gating)</strong></p>
+<p>这是实现“稀疏激活”的关键一步。路由器会生成一个“门控”值 <span class="math-inline">\(g\_{i,t}\)</span>。</p>
+<ul>
+<li>如果专家 <code>i</code> 是被选中的 Top-K 专家之一，那么它的门控值 <span class="math-inline">\(g\_{i,t}\)</span> 就等于它在上一步计算出的 Softmax 权重 <span class="math-inline">\(s\_{i,t}\)</span>。</li>
+<li>如果专家 <code>i</code> 未被选中，它的门控值 <span class="math-inline">\(g\_{i,t}\)</span> 则被强制设为 <strong>0</strong>。</li>
+</ul>
+<p>这样，我们就得到了一个<strong>稀疏的门控向量</strong>，其中只有 K 个位置有非零值。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775719576134-ba1b1788-7876-454a-96ea-05fb52b1cc71.png" /></p>
+<p><strong>第 5 步：并行计算与加权汇总 (Gated Aggregation)</strong></p>
+<p>输入向量 <span class="math-inline">\(u_t^l\)</span> 被同时发送给<strong>所有 N 个专家</strong>（在概念上）。每个专家 <code>i</code> 都对其进行一次前馈网络计算 。</p>
+<p>但是，由于门控值 <span class="math-inline">\(g\_{i,t}\)</span> 的作用，只有被选中的 Top-K 个专家的计算结果会被保留，其余 <code>N-K</code> 个专家的输出都会因为乘以 0 而被丢弃。</p>
+<p>最后，将所有专家的输出与其对应的门控值相乘，再求和，得到 MoE 层的核心输出。这个过程本质上是一个<strong>加权平均</strong>，权重就是稀疏的门控值。</p>
+<p><strong>第 6 步：残差连接 (Residual Connection)</strong></p>
+<p>与标准 Transformer 模块一样，为了保证信息流的通畅和训练的稳定性，我们将 MoE 层的计算结果与原始输入 <span class="math-inline">\(u_t^l\)</span> 相加。</p>
+<h1 id="4-moe">4 MOE变体</h1>
+<p>早期的 MoE 想法很直接：把一个标准的 FFN 复制 N 份，就成了 N 个专家。但很快，研究者们发现了一些更聪明的玩法，尤其是以 DeepSeek 等模型为代表的创新，让 MoE 的效率更上一层楼。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697500602-40e57f43-17ba-42d9-b328-9e7ab99c2aa3.png" /></p>
+<ul>
+<li><strong>思想</strong>：为什么要让每个专家都那么“胖”呢？我们可以把每个专家的规模（例如，中间层的维度）缩小，比如缩小到原来的1/4。这样一来，在总参数量不变的前提下，我们就可以拥有4倍数量的专家！</li>
+<li><strong>好处</strong>：专家数量越多，模型的分工可以更细致，路由器的选择也更丰富、更灵活。实践证明，在计算量相当的情况下，<u>拥有大量细粒度的专家，其性能通常优于少量“臃肿”的专家。</u></li>
+<li><strong>思想</strong>：会不会有一些基础的、通用的计算模式，是所有 Token 都需要处理的？如果每次都通过路由器去选择专家来执行这些通用任务，似乎有点浪费。</li>
+<li><strong>方案</strong>：因此，研究者们提出，除了那些需要被路由选择的“路由专家”外，再<u>设立一两个“共享专家”</u>。每个 Token 在被送往路由专家的同时，也必须经过这些共享专家的处理。</li>
+<li><strong>效果</strong>：这种“公私结合”的模式，让模型既能处理通用模式，又能进行个性化、专业化的处理。DeepSeek 的一系列实验表明，这种设计能带来显著的性能提升。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697501432-52c2f122-769d-49bf-93e6-1e6bdb3ea66d.png" /></p>
+<p>主流大模型的MOE参数：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697501246-60510253-e727-4f45-b707-90abd4dc2a2d.png" /></p>
+<h1 id="5-">5 路由的复杂性--负载均衡 &amp; 专家容量</h1>
+<p>然而，这个简单的函数常常导致路由器会选择相同的专家，因为某些专家可能比其他专家学习得更快：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791356864-7950e10e-9ce2-46a1-8ccf-8e855a088d3a.webp" /></p>
+<p>不仅会导致选择的专家分布不均，还有一些专家几乎不会被训练到，这导致在训练和推理过程中都会出现问题。</p>
+<p>因此，我们希望在训练和推理过程中，专家之间具有相等的重要性，这就是我们所说的负载均衡。从某种意义上说，这是为了防止对同一专家的过拟合。</p>
+<h2 id="_1">负载均衡</h2>
+<p>为了平衡专家的重要性，我们需要关注路由器，因为它是决定在特定时刻选择哪些专家的主要组成部分。</p>
+<ol>
+<li><strong>KeepTopK</strong></li>
+</ol>
+<p>负载均衡路由器的一种方法是通过一个简单的扩展，叫做 KeepTopK。通过<mark>引入可训练的（高斯）噪声，我们可以防止总是选择相同的专家：</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410039-900e89a6-7f29-47da-bbf1-8a5f8371f33f.webp" /></p>
+<p>然后，除了你想激活的前 k 个专家（例如 2 个）之外，其余专家的权重将被设置为 -∞：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410175-9eb6aec0-de72-44e8-8e47-a8a0f63fb846.webp" /></p>
+<p>通过将这些权重设置为 -∞，这些权重上的 SoftMax 输出将导致概率为 0：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758791410249-97b6d534-08fc-418b-96d0-6d290f234abb.png" /></p>
+<p>KeepTopK 策略是许多大型语言模型仍然使用的一种方法，尽管有很多有前景的替代方案。请注意，KeepTopK 也可以在没有添加额外噪声的情况下使用。</p>
+<ol start="2">
+<li><strong>Token 选择</strong></li>
+</ol>
+<p>KeepTopK 策略是将每个 token 路由发送到少数几个选定的专家。这种方法称为 Token Choice，允许将给定的 token 发送到一个专家（top-1 路由）：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410076-f40368d7-1bce-4e55-9e07-6841fc404a19.webp" /></p>
+<p>或发送到多个专家（top-k 路由）：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410141-a5ba8534-f0d8-4046-9645-66068f3b62d9.webp" /></p>
+<p>一个主要的好处是，它允许对专家的贡献进行加权和整合。</p>
+<ol start="3">
+<li><strong>辅助损失</strong></li>
+</ol>
+<p>为了在训练期间获得更均匀的专家分布，辅助损失（也称为负载均衡损失）被添加到网络的常规损失中。</p>
+<p>它添加了一个约束，强制要求专家具有相等的重要性。</p>
+<p>这个辅助损失的第一个组成部分是对整个批次中每个专家的路由器值进行求和：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410428-c3c5207d-e64a-42a2-98da-5c0fb3bf4f3c.webp" /></p>
+<p>这给出了每位专家的重要性分数，表示无论如何输入，某位专家被选择的可能性。</p>
+<p>我们可以使用这个来计算变异系数（CV），它告诉我们不同专家之间的重要性分数差异有多大。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410404-79c8531d-a283-43f4-bab5-3271fb797511.webp" /></p>
+<p>例如，如果重要性分数差异很大，CV 就会很高：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410514-423c40ae-4a6b-4aef-9cf1-ef74dad764fc.webp" /></p>
+<p>相反，如果所有专家的权重分数相似，CV 就会很低（这是我们希望的）：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410576-ef29d1d3-7087-407c-b39b-216f7249a6b8.webp" /></p>
+<p>使用这个 CV 分数，我们可以在训练过程中更新辅助损失，目的是尽可能降低 CV 分数（从而给每个专家相等的重要性）：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410701-a3c737b5-b78f-462a-acef-3d94d2aeffe8.webp" /></p>
+<p>最后，辅助损失作为一个独立的损失加入到训练中进行优化。</p>
+<hr />
+<h2 id="_2">专家容量</h2>
+<p>不平衡不仅存在于被选择的专家中，也存在于分配给专家的 token 分布中。</p>
+<p>例如，如果输入 token 不成比例地分配给某个专家，而忽视了其他专家，那么也可能导致训练不足：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1758791410843-765c894c-d4b1-4b9c-8752-b533658e5c27.png" /></p>
+<p>这里的问题不仅是哪些专家被使用，而是它们被使用的频率。</p>
+<p><mark>解决这个问题的一种方法是限制每个专家可以处理的 token 数量，即专家容量。当一个专家的容量达到上限时，剩余的 token 会被发送到下一个专家：</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410937-277f5a2c-05dd-40ca-9db7-1dfd50034101.webp" /></p>
+<p>如果两个专家的容量都已满，那么 token 将不会被任何专家处理，而是被发送到下一层，这就是 token 溢出。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1758791410888-a3b29b32-cb9d-4389-8094-eaeba8e766ce.webp" /></p>
+<h1 id="5-moe">5 训练MOE</h1>
+<p>MoE最大的一个难题在于：<strong>路由决策是离散的（选或不选），而深度学习的基石——梯度下降——最喜欢的是平滑、可微的函数。</strong> 这个矛盾导致了训练上的两个核心痛点：</p>
+<ol>
+<li><strong>梯度回传困难</strong>：路由器做出“选择”这个动作，本身是不可微分的。我们无法直接通过梯度告诉路由器：“嘿，你上次选错了专家，下次应该选另一个！” 训练信号的传递非常间接和微弱。</li>
+<li><strong>负载不均衡 (Load Imbalance)</strong>：由于某些专家可能天然更“受欢迎”，在训练初期，路由器可能很快就学会了只把大量的 Token 送给少数几个专家，导致“强者愈强，弱者愈弱”。这会让大部分专家参数得不到有效训练，模型容量被严重浪费，就像一个团队里只有几个人在拼命干活，其他人都在“摸鱼”。</li>
+</ol>
+<p>为了解决这些问题，研究者们设计了一种巧妙的“<mark>辅助损失函数</mark>”（Auxiliary Loss）<strong>。在计算模型主要的预测损失（比如预测下一个词的准确率）之外，还会额外计算一个</strong>“负载均衡损失”。</p>
+<h2 id="51-deepseek-v1v2">5.1 Deepseek v1/v2</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697501311-c4a1ef0b-97f4-4770-b931-cc78e1d7e874.png" /></p>
+<p>这个损失函数的设计目标是：<strong>惩罚那些导致专家负载不均衡的路由行为。</strong> <u>它会统计每个专家在一批数据中被分配了多少 Token，如果发现分配得非常不均匀，就会产生一个较大的损失值。</u>这个损失值会被加到总损失中，通过梯度下降，间接地“劝告”路由器：“下次分配得均匀一点，不然就罚你！”</p>
+<p>图中的公式来自 DeepSeek 团队的技术分享，展示了 MoE 模型中至关重要的“平衡损失函数”（Balancing Loss），</p>
+<h3 id="per-expert-balancing">Per-Expert Balancing（专家粒度的平衡）</h3>
+<p>这是 MoE 中最核心的平衡策略，旨在确保所有专家都能获得大致相等的训练机会。如果某些专家很少被选中，它们将得不到充分训练；反之，如果少数专家承担了绝大部分工作，它们就会成为性能瓶颈，也违背了 MoE 专业分工的初衷。</p>
+<p>图中的公式 (12), (13), (14) 定义了专家平衡损失：</p>
+<p><strong>含义</strong>:  计算了在整个批次（Batch）的 <code>T</code> 个 token 中，路由器分配给第 <code>i</code> 个专家的<strong>平均路由概率</strong>。  是路由器对于 token <code>t</code> 分配给专家 <code>i</code> 的概率值。</p>
+<p><strong>目的</strong>: 这个值反映了路由器“倾向于”选择专家 <code>i</code> 的平均置信度。</p>
+<p><strong>含义</strong>:  计算了被实际路由到第 <code>i</code> 个专家的 <strong>token 比例</strong>。<code>Σ 1(...)</code> 是一个计数器，统计了批次中有多少 token 最终选择了专家 <code>i</code>。<code>N'</code> 是专家总数，<code>T</code> 是 token 总数。（这里的 <code>K'</code> 是指 Top-K 的 K 值）。</p>
+<p><strong>目的</strong>: 这个值直接衡量了专家 <code>i</code> 的实际“工作量”或负载。</p>
+<p><strong>含义</strong>: 这是最终的<strong>专家平衡损失函数</strong>。它通过将每个专家的负载比例  和其平均路由概率  相乘，然后求和得到。 是一个超参数，用来调节这个辅助损失在总损失中的权重。</p>
+<p><strong>工作原理</strong>: 这个损失函数同时惩罚了两种不均衡的情况：1) 某个专家的  过高（负载过重）；2) 某个专家的  过高（路由器过度自信地倾向于它）。为了最小化这个损失，模型必须学会将 token <strong>均匀地</strong>分配给所有专家，即让所有专家的  和  都趋于一个较小且接近的值。</p>
+<h3 id="per-device-balancing">Per-Device Balancing（设备粒度的平衡）</h3>
+<p>当模型规模非常大，需要将专家分布到多个计算设备（如 GPU）上进行训练时（即专家并行，Expert Parallelism），仅仅保证专家间的负载均衡是不够的。我们还需要确保<strong>每个设备上的计算负载是均衡的</strong>，否则，负载较重的设备会成为整个训练流程的瓶颈，导致其他设备空闲等待，降低硬件利用率。</p>
+<p>图中的公式 (15), (16), (17) 正是为了解决这个问题：</p>
+<p><strong>含义</strong>: 计算了第 <code>i</code> 个<strong>设备</strong>上所有专家的<strong>平均 token 比例</strong>。  是部署在设备 <code>i</code> 上的专家集合，  是该设备上某个专家的负载。</p>
+<p><strong>目的</strong>: 衡量了设备 <code>i</code> 的平均计算负载。</p>
+<ul>
+<li><strong>含义</strong>: 计算了路由器分配给第 <code>i</code> 个<strong>设备</strong>上所有专家的<strong>总路由概率</strong>。</li>
+<li><strong>目的</strong>: 衡量了路由器将计算任务分配到设备 <code>i</code> 的总倾向。</li>
+</ul>
+<p><strong>含义</strong>: 这是设备平衡损失，其结构与专家平衡损失类似，但聚合的层级是设备。  是对应的超参数。</p>
+<p><strong>工作原理</strong>: 通过最小化这个损失，可以促使路由器不仅在专家间进行均衡分配，还要考虑到这些专家所在的物理设备，从而实现跨设备的计算负载均衡。</p>
+<h2 id="52-deepseek-v3">5.2 Deepseek v3</h2>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762697501367-732d3525-72e1-4c9b-9d8d-fbc330d42212.png" /></p>
+<h3 id="auxiliary-loss-free-balancing">Auxiliary Loss Free Balancing</h3>
+<p>免辅助损失的平衡策略**，**其核心思想是引入“每个专家的偏置（per-expert biases）”。</p>
+<p><strong>1️⃣****通过可学习的偏置（Bias）直接干预路由</strong></p>
+<p>传统的 MoE 模型完全依赖于一个辅助损失函数来“间接”地引导路由器学会均衡地分配 token。</p>
+<p>DeepSeek v3 提出了一种更直接的方法：</p>
+<ul>
+<li><u>为每个专家设置一个可学习的偏置项 。</u></li>
+<li>在选择专家时，不再仅仅比较路由器为每个专家生成的原始分数 ，而是比较“分数 + 偏置”，即$ s_{i,t}+b_i $。对于一个 token <code>t</code>，路由决策（即选择哪些专家）是基于  这个新分数来决定的。只有那些新分数排进前  名的专家才会被选中。</li>
+<li>$ b_i <span class="math-inline">\(的作用就像一个“优先权调节器”。如果某个专家  28  在一段时间内接收的 token 太少，系统可以通过**提高**它的\)</span> b_i <span class="math-inline">\(值，使其在下一次路由竞争中更有优势，从而“吸引”更多的 token。反之，如果某个专家负载过重，就可以**降低**其\)</span> b_i $ 值。</li>
+<li>这种对 <span class="math-inline">\(b_i\)</span> 的调整是在线学习（online learning）的，意味着它可以在训练过程中被动态、快速地更新，以实时响应负载的变化。</li>
+<li><strong>请注意</strong>：偏置 <span class="math-inline">\(b_i\)</span> 只影响<strong>专家选择</strong>的过程。一旦专家 <code>i</code> 被选中，最终的门控值（gating value）仍然是原始分数$ s_{i,t} <span class="math-inline">\(，而不是\)</span> s_{i,t}+b_i $。这确保了偏置项不会影响专家输出的加权求和。</li>
+</ul>
+<p><strong>2️⃣</strong>**“免辅助损失”的真相：一个并非完全“免”的策略**</p>
+<p>尽管该方法被称为“免辅助损失”，但是<strong>它并非完全没有辅助损失</strong>。</p>
+<ul>
+<li>DeepSeek-V3 主要依赖这种免损失的策略，但为了<strong>防止在单个序列内出现极端的不平衡</strong>，它还会额外使用一个“补充性的序列级平衡损失（complementary sequence-wise balance loss）”。</li>
+<li><strong>这意味着</strong>：基于偏置的在线调整是主要的、主动的平衡手段，而辅助损失则像一个“安全网”，用于处理一些极端情况，确保系统不会失控。</li>
+</ul>
+<p>总而言之，DeepSeek v3 的这项技术通过引入可在线学习的“专家偏置”，实现了一种更主动、更直接的负载均衡控制，同时保留了传统的辅助损失作为补充，以应对极端情况。这代表了对 MoE 训练稳定性和效率的进一步优化探索。</p>
+<h2 id="53-moe">5.3 MoE 训练的核心注意事项</h2>
+<ol>
+<li><strong>平衡损失权重</strong> <code><strong>α</strong></code>：<code>α1</code> 和 <code>α2</code> 的选择至关重要。如果太小，将无法有效约束路由器的行为，导致负载不均；如果太大，则可能干扰主任务的学习。这通常需要通过实验进行调试。</li>
+<li><strong>专家容量（Expert Capacity）</strong>：为了在硬件上实现高效计算，通常会为每个专家设置一个“容量”，即它在一个批次中最多能处理的 token 数量。如果路由到某个专家的 token 数量超过其容量，多余的 token 会被“丢弃”（dropped），即它们不会经过这个 MoE 层的专家网络计算。设置合适的容量因子（Capacity Factor）对于平衡计算效率和模型性能非常重要。</li>
+<li><strong>路由策略和稳定性</strong>：除了平衡损失，还可以采用一些技巧来提升路由的稳定性，例如在路由器的 logits 上增加噪声，以鼓励在训练初期进行更多的探索，避免路由器过早地“锁定”少数几个专家。</li>
+<li><strong>分布式训练方案</strong>：对于大规模 MoE 模型，必须采用专家并行、数据并行等混合并行策略。Per-device balancing 的思想在这种情况下尤为关键，它直接关系到分布式训练的整体效率。</li>
+</ol>
+<h1 id="moe">MoE 代码实现</h1>
+<blockquote>
+<p>原文：<a href="https://huggingface.co/blog/AviSoori1x/makemoe-from-scratch">makemoe-from-scratch</a> - Huggingface</p>
+</blockquote>
+<p>本博客介绍了从头开始实现稀疏的专家语言模型。详细解释了模型的实施过程，包括采用稀疏混合专家取代传统的前馈神经网络，实现 top-k 门控和带噪声的 top-k 门控，以及采用 Kaiming He 初始化技术</p>
+<p>这主要受到 Andrej Karpathy 的项目“<a href="https://github.com/karpathy/makemore">makemore</a>”的启发并基于该项目，并从该实现中借鉴了许多可重用的组件。就像 makemore 一样，makeMoE 也是一种自回归字符级语言模型，但使用前面提到的稀疏专家混合架构。博客的其余部分重点介绍此架构的关键元素及其实现方式。我的目标是让您在阅读此博客并逐步浏览存储库中的代码后，直观地了解这一切的工作原理。</p>
+<p>:::color1
+这里的 Github 存储库提供了端到端的实现：<a href="https://github.com/AviSoori1x/makeMoE/tree/main">https://github.com/AviSoori1x/makeMoE/tree/main</a></p>
+<ul>
+<li>makeMoE.py 是 PyTorch 的一个单文件实现。</li>
+<li>makMoE_from_Scratch.ipynb 文件详细讲解了整个模型架构的原理以及各个部分是如何协同工作的。我建议从这里开始。</li>
+<li>makeMoE_from_Scratch_with_Expert_Capacity.ipynb 只是在上述教程的基础上增加了专家容量，以实现更高效的训练。</li>
+<li>\~~makeMoE_Concise.ipynb 是一个可修改的集成实现，我鼓励大家对其进行修改、理解、改进并创建自己的版本。~~</li>
+</ul>
+<p>:::</p>
+<h1 id="_3">相关面试题</h1>
+<blockquote>
+<p><a href="https://mp.weixin.qq.com/s/moQTjfDS7nH-JU_VKQZf1Q">大模型面试考点：混合专家模型 (MoE) 到底是什么？</a></p>
+</blockquote>
+<p><strong>Q1: Dense Transformer 和 MoE 区别是什么？何时应选择MoE而非Dense架构？</strong>\
+A:</p>
+<ul>
+<li>Dense Transformer：所有token经过相同的全连接层处理，参数完全共享，计算量随模型规模线性增长。</li>
+<li>MoE (Mixture of Experts)：引入稀疏性，也即稀疏激活，每个输入token由门控网络动态分配仅激活部分专家（如1-2个），计算量仅随激活的专家数增长，模型总参数量可大幅增加但计算成本可控。适用于需极大规模模型（如千亿参数以上）但计算资源有限。任务需要异构计算（如不同子任务需要不同专家）。不适用于小规模模型（MoE收益不足以抵消通信开销）。对推理延迟敏感的场景（路由引入额外开销）。</li>
+</ul>
+<hr />
+<p><strong>Q2: DeepSeek MoE都有哪些改进？</strong>\
+A: 这里贴下知乎大佬的图，总结的非常好！</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775721918378-9ffad43b-0eb5-4579-8f44-200c0cafb83c.png" /></p>
+<hr />
+<p><strong>Q3: 如何解决MoE训练中的专家负载不均衡问题？</strong>\
+A: 专家负载不均衡表现为某些专家被过度激活（过载），而其他专家未被充分利用（欠载）。\
+<strong>1. 辅助损失函数（Auxiliary Loss）</strong>：通过引入额外的损失项，直接惩罚专家利用率的不均衡性，迫使门控网络均匀分配样本。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775721989163-15e3c5da-dd9d-486f-a1f3-9c77eeedef0a.png" /></p>
+<p><strong>2. 硬性约束（Hard Constraints）</strong>：强制限制每个专家处理的样本数量，确保最低利用率。</p>
+<ul>
+<li><strong>截断式路由（GShard）</strong>：在Top-k选择时，动态调整阈值，确保每个专家分配的样本数不低于预设值。</li>
+<li><strong>负载感知重采样</strong>：若某专家负载过低，在反向传播时对其梯度进行加权放大，或在下一批次中增加其被选中的概率。</li>
+</ul>
+<p><strong>3. 动态路由策略（Dynamic Routing）</strong>：根据实时负载动态调整专家选择策略，优先激活欠载专家。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775722020119-78415756-699b-4abf-845d-92ee65a93d13.png" /></p>
+<p><strong>4. 初始化与预热策略（Warm-up Initialization）</strong>：在训练初期强制均匀分配样本，避免冷启动问题。</p>
+<ul>
+<li><strong>均匀门控预热</strong>：在训练前  步固定门控输出为均匀分布 ， 为专家数，之后再放开学习。</li>
+<li><strong>渐进式释放</strong>：逐步增加路由的选择自由度，例如从均匀分布逐步过渡到动态门控。</li>
+</ul>
+<p><strong>5. 正则化与相似性惩罚（Regularization）</strong>：通过约束专家之间的相似性，间接促进负载均衡。</p>
+<ul>
+<li><strong>专家多样性损失</strong>：惩罚不同专家输出之间的相关性，例如最小化专家输出的余弦相似性：</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775722035247-e3add942-dc42-4946-9450-e26bf8ef9e14.png" /></p>
+<ul>
+<li><strong>参数正交化</strong>：强制专家网络的权重矩阵正交化，减少冗余性。</li>
+</ul>
+<hr />
+<p><strong>Q4: 为什么MoE模型更难收敛？如何缓解？</strong>\
+A:\
+<strong>原因</strong></p>
+<ol>
+<li><strong>路由决策的离散性与梯度不稳定性</strong> ：门控网络的输出通常是基于Top-k选择的离散决策（如选择前2个专家），导致路由函数的梯度不可导（或近似梯度噪声大）。</li>
+<li><strong>专家初始化与冷启动问题</strong> ：若某些专家在训练初期未被激活（责任权重接近零），其参数无法更新，形成“死专家”。</li>
+<li><strong>门控网络与专家的耦合优化</strong> ：门控网络和专家的参数需同步优化，但两者的目标可能冲突（例如门控需快速切换专家，而专家需稳定学习局部特征）。导致训练过程震荡，收敛路径复杂。</li>
+</ol>
+<p><strong>解决方案</strong></p>
+<ol>
+<li><strong>改进路由机制的连续性</strong>：
+   * <strong>软性门控（Soft Gating）</strong>：用连续概率分布替代硬性Top-k选择，通过调节温度参数  控制选择的软硬程度（高温更均匀，低温更尖锐）。
+   * <strong>Gumbel-Softmax松弛</strong>：引入Gumbel噪声对离散选择进行连续近似，使路由可导，训练初期使用高温，逐渐降温以逼近离散决策。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775722071481-0ec0adc0-eda0-402f-8b48-53d7432d1874.png" /></p>
+<ol start="2">
+<li><strong>专家初始化与预热策略</strong>
+   * <strong>均匀初始化阶段</strong>：训练初期（如前1万步）固定门控网络输出为均匀分布，强制所有专家均被激活。
+   * <strong>渐进式路由释放</strong>：逐步增加路由的选择自由度，例如从均匀分布过渡到动态门控，避免冷启动问题。</li>
+<li><strong>负载均衡与专家利用率约束</strong>
+   * <strong>负载均衡损失（Load Balancing Loss）</strong>：在总损失中加入专家利用率的正则项，其中  为批次内专家  的平均责任权重，最小化其熵以鼓励均匀分配。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1775722093315-edbb9d3e-a18a-4175-a98b-99fbe1f4067f.png" /></p>
+<pre><code>- **&lt;font style=&quot;color:rgb(76, 73, 72);&quot;&gt;硬性负载约束&lt;/font&gt;**&lt;font style=&quot;color:rgb(76, 73, 72);&quot;&gt;：限制单个专家处理的样本比例不超过阈值（如2倍平均负载），超出部分强制重分配到其他专家。&lt;/font&gt;
+</code></pre>
+<p>4. <strong>专家参数的正则化与共享</strong>
+- <strong>专家间参数共享</strong>：部分专家共享底层参数（如前几层），减少冗余并降低优化难度。
+- <strong>DropExpert正则化</strong>：随机丢弃部分专家（类似Dropout），迫使模型依赖多样化路径。
+- <strong>专家多样性损失</strong>：惩罚专家输出之间的相似性，例如最小化余弦相似性：\</p>
+<p>5. <strong>分阶段训练与课程学习</strong>
+- <strong>专家预训练</strong>：先独立训练各专家（固定门控），再联合优化门控网络。
+- <strong>渐进式任务难度</strong>：从简单任务（如粗粒度分类）逐步过渡到复杂任务，帮助路由网络学习合理的分工策略。
+6. <strong>动态路由策略优化</strong>
+- <strong>重要性加权采样</strong>：对低频样本或任务增加路由权重，确保相关专家被激活。
+- <strong>专家协作机制</strong>：允许专家间传递中间特征（如交叉注意力），缓解路由错误导致的性能损失。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="azTU1s6MzcSvCV40.html">Attention in LLMs</a></span><span><a href="BiwNwJneVnHrXlNy.html">下一篇：Positional Embeddings</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

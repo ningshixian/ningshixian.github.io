@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>DeepSeek V系列🔥 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 前沿模型</p>
+<h1 class="title">DeepSeek V系列🔥</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-07-31<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>前沿模型</p>
+<article class="article"><p>DeepSeek 系列模型通过一系列架构与训练创新，从高效基础模型（V3）到纯RL推理模型（R1），再到集成思考能力的混合模型（V3.1/V3.2），直至百万上下文智能体（V4）。</p>
+<p>V3 强调 ML‍A/MoE/FP8 等高效训练；R1 首创纯RL后训练（GRPO）激发链式思维；V3.1 将推理能力融入基础模型，支持思考/非思考双模式；V3.2 引入稀疏注意力(DSA)和大规模Agent训练；V4 则用CSA/HCA注意力和百万级上下文彻底提升长序列处理效率。</p>
+<h1 id="deepseek"><mark>DeepSeek的技术演进脉络</mark></h1>
+<h2 id="_1">里程碑</h2>
+<p><strong>2024年12月——DeepSeek V3</strong>\
+DeepSeek V3作为671B参数的MoE模型，凭借极低的训练成本（约560万美元GPU小时）和对标GPT-4o的性能引发全球关注。V3引入了多Token预测（MTP）、无辅助损失负载均衡（DeepSeekMoE）、FP8等关键创新，奠定了DeepSeek技术路线的基础。</p>
+<p><strong>2025年1月——DeepSeek R1</strong>\
+R1推理模型横空出世，以有限计算资源训练的模型达到了与OpenAI o1相媲美的推理性能，瞬间让DeepSeek跻身全球最受关注的AI公司之列，并引发英伟达股价单日大跌近17%。**R1 **在V3基础上引入全新的后训练范式：完全依赖强化学习（GRPO算法），无需链式思维示例（Chain-of-Thought数据），即可使模型自主学会复杂推理策略。</p>
+<p><strong>2025年____8月____——V3.1过渡版本</strong></p>
+<p>结合了V3和R1的优势，推出单一模型同时支持“思考”与“非思考”两种模式，简单问题可快速输出，复杂问题可切换到长CoT推理；其基础版经过额外840B token 预训练，将上下文扩展至128K；后训练进一步提升了对函数调用和多步Agent任务的支持；</p>
+<p><strong>2025年____12月____——V3.2过渡版本</strong>\
+重点强化智能体与稀疏长文推理能力。引入了稀疏注意力（DSA）来大幅降低长上下文推理成本，设计了1800+环境和85000+代理任务来强化多步工具使用。结果V3.2基础版在公开Benchmarks上达到了GPT-5一流水平；Speciale高算力版本更超越GPT-5并在2025年数学/信息学奥赛中夺金。</p>
+<p><strong>2026年4月24日——DeepSeek V4 预览版发布</strong>\
+一次架构跃迁，目标将百万级上下文成为常规能力。V4 系列核心创新是混合注意力：Compressed Sparse Attention (CSA) 和 Heavily Compressed Attention (HCA) 交替使用，一方面用精细压缩关注局部信息，一方面用粗粒度压缩获得全局视野。辅以mHC超连接、FP4 MoE量化、异构KV缓存等设计，V4在百万上下文下推理效率远超前代。同时，V4原生支持三档推理强度（非思考/思考高效/极致思考），适配不同复杂度任务。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>版本</strong></th>
+<th style="text-align: left;"><strong>定位/主题</strong></th>
+<th style="text-align: left;"><strong>核心创新点（示例）</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>DeepSeek-V3</strong></td>
+<td style="text-align: left;">高效基础模型 (671B)</td>
+<td style="text-align: left;">MLA（KV压缩）、DeepSeekMoE（精细MoE，去除辅助Loss）、FP8 训练、DualPipe 并行流水线、MTP 多Token预测…</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DeepSeek-R1</strong></td>
+<td style="text-align: left;">思考推理模型 (基于V3)</td>
+<td style="text-align: left;">纯强化学习后训练（GRPO 算法）、自动涌现链式思维行为（自我反思、验证、策略调整）、“零SFT”R1-Zero 实验（无监督RL）…</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DeepSeek-V3.1</strong></td>
+<td style="text-align: left;">Base+Reasoner 混合 (671B)</td>
+<td style="text-align: left;">混合推理模式：同一模型支持“思考”(CoT)与“非思考”模式；上下文延伸至128K（额外840B tokens 继续预训练）；后训练增强工具调用和多步Agent能力；思考效率提升（CoT Token数减少20–50%）。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DeepSeek-V3.2</strong></td>
+<td style="text-align: left;">智能体思考模型</td>
+<td style="text-align: left;">DeepSeek 稀疏注意力 (DSA)：长上下文高效注意力机制；大规模RL管线（RL预算&gt;预训练10%）；海量Agent任务训练（1800+环境，85000+任务）；专家模型蒸馏（领域专家→通用）；性能达GPT-5水平，Speciale 版更胜。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DeepSeek-V4</strong></td>
+<td style="text-align: left;">百万上下文智能体</td>
+<td style="text-align: left;">混合CSA/HCA注意力：压缩稀疏与重度压缩交替，使1M上下文可用；mHC 超连接强化残差；Muon 优化器；FP4量化MoE权重；异构KV缓存（支持磁盘存储）；新推理模式（非思考/高强度思考/极致思考）；2种规格：V4-Pro (1.6T总参，49B激活) 与 V4-Flash (284B总参，13B激活)，均原生支持1M上下文。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_2">核心架构与模块差异</h2>
+<p>从架构角度看，V3 及其后续版本均基于 Transformer 加深度稀疏MoE：V3引入了多头潜在注意力(MLA)用于KV压缩，并设计了DeepSeekMoE（无辅助Loss负载均衡）。V3.1/V3.2 沿用该架构，仅在训练数据和微调方式上调整；V3.2版在注意力上加入了DSA机制，在模型输出端强化了思考分支。</p>
+<p>V4 则对基础架构进行了重大升级：采用了CSA和HCA两种新注意力机制。其中CSA将输入分块压缩，Top-k注意力关注相关摘要信息；HCA则将大块输入彻底聚合为单一表示，从而提供全局上下文概览。两者交替堆叠，使模型可在高粒度和低粒度之间切换思考。V4同样保持深度稀疏MoE结构（继续使用DeepSeekMoE），但在残差连接处加入了mHC超连接以加强梯度传递。此外，V4引入了Mu‌on优化器及FP4量化等硬件协同技术，以优化百万上下文计算效率。</p>
+<h2 id="_3">训练范式与算法创新</h2>
+<p><strong>V3</strong> 预训练时对数据和模型规模进行了协同设计：在14.8万亿token的多语言语料上进行标准自回归训练，期间采用FP8混合精度和DualPipe流水线降低通信延迟，缩减训练成本（仅2.664M H800 GPU小时）。预训练后，V3还通过常规的SFT和RLHF（参见Distillation from R1）阶段增强模型安全性和对话能力。\
+<strong>R1</strong> 训练范式颠覆了常规：采用纯RL First策略。R1-Zero版放弃了任何人工标注数据，直接用GRPO算法和简单规则型奖励进行训练，使模型在训练过程中自动形成迭代解题（reflection）、验证和策略搜索行为。改进版R1则先用“冷启动”SFT数据微调基础模型，再用RL精炼性能。无监督RL的使用带来了表征学习的新视角：模型不再依赖人工Chain-of-Thought示例，而是自发学习“内隐搜索”策略。\
+<strong>V3.1/V3.2</strong> 继承了R1的后训练思想，并将其与基础模型训练融合：V3.1在继续预训练基础上混入R1的推理能力（部分通过蒸馏），支持推理与普通回答切换；V3.2进一步在后训练阶段投入更大算力（预训练计算预算的10%以上用于RL）。V3.2还设计了大规模Agent环境和任务集合，使用专门的环境奖励对模型进行强化，使其学会在复杂多步工具使用场景中协同推理。在所有版本中，损失函数均基于标准自回归目标或RL目标，未披露私有的额外正则或激励细节。</p>
+<p><strong>V4</strong> 的训练同样分多阶段：首先进行SFT（跨领域大语料），然后对数学、编程、Agent等多个领域独立训练专家模型（先SFT后GRPO RL），最后通过在线蒸馏将各领域专家融入统一模型。该“专家→通用”管线确保了模型在多任务上的高性能，但具体数据集和损失细节未公开。</p>
+<h2 id="_4">性能与成本权衡</h2>
+<p><strong>参数规模:</strong> V3/V3.1/V3.2 版均为671B总参数、37B激活参数；V4-Pro扩展到1.6T总参（49B激活），V4-Flash为284B（13B激活）。<strong>上下文长度:</strong> V3系默认128K；V4系原生支持1M。\
+<strong>训练成本:</strong> DeepSeek-V3 完整预训练耗费约2.664M H800 GPU小时，约5.6M美元；R1后训练极高效，仅耗约$0.294M。V3.1和V3.2后续训练因加入大量RL，成本相对增加（V3.1扩充840B tokens训练，V3.2动用预训练10%以上计算）；V4基础预训练使用了32–33T token。具体训练时间/成本未公开，但通过架构和算法优化，所有版本均在可控预算内完成了大规模训练。\
+<strong>推理效率:</strong> 随着版本升级推理效率持续提升。V3的MoE+MLA实现了3倍推理加速；R1架构与V3相同，其思考模式下Token消耗较多但能一次输出完整解；V3.1通过CoT压缩减少了20–50%思维链长度；V3.2因DSA和精简输出而降低了计算开销；V4在百万令牌环境中推理FLOPs仅为V3.2的10–27%。总体来看，新技术使得每代模型在保持或提升效果的同时，显著降低了大上下文推理所需的计算和存储负担。</p>
+<h2 id="_5">应用场景</h2>
+<ul>
+<li><strong>思考/非思考模式:</strong> V3 系列原生为非思考对话模式，需手动提示启用长逻辑。R1 总是执行链式推理（思考模式）。V3.1/V3.2 则支持混合模式：普通交互用“非思考”模式快速响应，复杂问题自动切换至“思考”模式。V4 原生提供三档推理强度（非思考/思考高效/思考极致），满足从日常问答到高难度任务的不同需求。</li>
+<li><strong>工具与Agent:</strong> V3仅限文本对话应用；R1扩展了代码、数学推理能力，但原始版本不支持函数调用。V3.1针对工具调用和多轮Agent任务进行了优化，在编程和搜索场景有更好表现。V3.2则构建了完整的Agent训练生态，模型可在搜索、编程和工具场景中联动思考并产出可靠结果。V4 本身即面向代理智能体（如代码库理解、多文档推理、长期记忆等场景）设计，推理模式与世界知识能力也明显增强。</li>
+</ul>
+<h1 id="v3">V3 核心创新点</h1>
+<blockquote>
+<ul>
+<li><a href="https://github.com/deepseek-ai/DeepSeek-V3/blob/main/DeepSeek_V3.pdf">技术报告</a></li>
+<li><a href="https://mp.weixin.qq.com/s/CiPtCODwi1VCFiJSh-0Deg">报告解读-超详细 </a></li>
+</ul>
+</blockquote>
+<p>V3是2024年12月发布的旗舰模型，总参数671B，每次只激活37B，在 14.8T token 上进行了预训练</p>
+<p>后续V3.1、V3.1-Terminus、V3.2等小版本，主要是优化Agent能力、提升效率、降价。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379873199-2eaf4027-a966-4058-b42e-ef5319940796.png" /></p>
+<p>DeepSeek-V3 采用了 Multi-head Latent Attention (MLA) 和 DeepSeekMoE 架构，这些架构在 DeepSeek-V2 中已经得到了充分验证。MLA 通过低秩压缩技术减少了推理时的 Key-Value 缓存，显著提升了推理效率。DeepSeekMoE 则通过细粒度的专家分配和共享专家机制，实现了经济高效的训练。</p>
+<h2 id="multi-head-latent-attention-mla">Multi-head Latent Attention (MLA)</h2>
+<p>MLA 通过低秩压缩技术，将 Key 和 Value 向量压缩成低维度的潜在向量，只需缓存压缩后的表示，从而显著减少 KV 缓存的内存占用，同时保持了与标准多头注意力（MHA）相当的性能。</p>
+<p>**MLA 的物理意义：**在传统的多头注意力中，键和值是分别独立生成和存储的。但实际上它们都是从同一个输入token生成的，彼此之间存在一定的相关性。mla通过将它们压缩到同一个向量中，强迫模型去学习和利用这种相关性。这种联合建模的方式使得压缩后的向量能更好地总结原始键值对的信息。因此，mla在大幅降低缓存开销的同时，还能通过更好地挖掘键值相关性而获得性能的提升。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379874192-f4d6f8ab-c524-4fdf-83c2-2edb428927ff.png" /></p>
+<h2 id="deepseekmoe">DeepSeekMoE</h2>
+<p>DeepSeekMoE 采用了更细粒度的专家分配策略，每个 MoE 层包含 1 个共享专家和 256 个路由专家，每个令牌激活 8 个专家，确保了计算的高效性。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379872547-17d0b76a-f665-45e3-9291-117978c5b9cb.png" /></p>
+<h2 id="_6">无辅助损失负载均衡</h2>
+<p>DeepSeek-V3 首次引入了 无辅助损失的负载均衡策略，避免了传统方法中因强制负载均衡而导致的模型性能下降。通过动态调整专家偏置，模型在训练过程中保持了良好的负载均衡，同时提升了整体性能。</p>
+<h2 id="multi-token-prediction-mtp">训练策略：Multi-Token Prediction (MTP)</h2>
+<ul>
+<li>Multi-Token Prediction（MTP） 训练目标：DeepSeek-V3 使用D个顺序模块来预测未来的D个额外token，而不是仅仅预测下一个token。每个模块包含共享的嵌入层、输出头和 Transformer 块，确保了预测的因果链完整性。这一策略不仅提高了数据效率，还使得模型能够更好地预规划未来令牌的表示，从而在推理时加速生成过程。<a href="https://zhuanlan.zhihu.com/p/15037286337">【论文解读】MTP：让LLM一次性预测多个token</a></li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379872897-b287cc73-9690-451d-9871-b326f37c030b.png" /></p>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/15037286337">推理加速</a> ： MTP 模块可以用于推测解码（Speculative Decoding），在推理时显著加速生成过程，生成速度提升了 1.8 倍。</li>
+</ul>
+<p>借鉴了medusa的self specutive decoding，多头预测的思路是一致的，medusa主要用在推理，MTP主要目的是优化训练。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379872974-bd4d886e-1d0b-44a5-8920-9f679b53d97d.png" /></p>
+<h2 id="fp8">FP8 低精度训练</h2>
+<p>DeepSeek-V3 支持 FP8 混合精度训练，通过精细的量化策略和高精度累加，显著降低了训练时的 GPU 内存占用和计算开销。这一创新使得 DeepSeek-V3 在保持高性能的同时，大幅降低了训练成本。</p>
+<ul>
+<li>FP8 混合精度框架：大多数计算密集型操作（如 GEMM）在 FP8 精度下执行，而少数关键操作（如嵌入模块和注意力操作）仍保持高精度（BF16 或 FP32），确保了训练的数值稳定性。</li>
+<li>精细量化策略 ： 通过分块量化（Tile-wise Quantization）和块级量化（Block-wise Quantization），DeepSeek-V3 有效减少了量化误差，尤其是在处理激活梯度时，避免了模型发散。</li>
+</ul>
+<h2 id="_7">训练与部署</h2>
+<p><strong>数据</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1745379873594-567a9986-394c-47e0-890b-727d27303900.png" /></p>
+<p>**长上下文扩展：**DeepSeek-V3 采用了 <strong>YaRN</strong> 技术进行上下文扩展，逐步将上下文窗口从 4K 扩展到 32K，再扩展到 128K，确保了模型在长上下文任务中的稳定性。</p>
+<p>**训练成本：**DeepSeek-V3 在配备 2048 个 NVIDIA H800 GPU 的集群上训练，总训练成本约为 557.6 万美元。这一成本远低于其他同级别模型，得益于 DeepSeek 团队在算法、框架和硬件上的协同优化。</p>
+<p>**推理与部署优化：**DeepSeek-V3 的推理部署采用了 预填充（Prefilling） 和 解码（Decoding） 分离的策略，确保了在线服务的高吞吐量和低延迟。通过冗余专家部署和动态路由策略，模型在推理时保持了高效的负载均衡。</p>
+<ul>
+<li>冗余专家部署 ：在推理时，DeepSeek-V3 通过冗余专家部署策略，确保每个 GPU 处理近似数量的令牌，避免了负载不均衡。</li>
+<li>动态路由策略 ： DeepSeek-V3 探索了动态冗余策略，在每个推理步骤中动态选择激活的专家，进一步优化了推理效率。</li>
+</ul>
+<hr />
+<h1 id="v32-dec-1-2025">V3.2 <strong>(Dec 1, 2025)</strong></h1>
+<blockquote>
+<p><a href="https://magazine.sebastianraschka.com/p/technical-deepseek">https://magazine.sebastianraschka.com/p/technical-deepseek</a></p>
+</blockquote>
+<p>DeepSeek-V3.2 采用的架构与 DeepSeek-V3.2-Ex 完全相同</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794913758071-b15768ec-8e18-4817-9490-828909708141.png" /></p>
+<h2 id="deepseek-sparse-attention-dsa">DeepSeek Sparse Attention (DSA)</h2>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/1957032283270812718">小冬瓜AIGC：【手撕 DSA】 DeepSeek-V3.2 的 Sparse Attention 比 NSA 好在哪？</a></p>
+</blockquote>
+<p>DeepSeek Sparse Attention（DSA） 是 DeepSeek 在 V3.2-Exp 等长上下文模型中引入的核心注意力优化架构。与滑动窗口注意力相同的理念：只能处理部分过去的令牌。然而，DSA 并非通过固定宽度滑动窗口选择可被关注的标记，而是通过索引器和标记选择器决定哪些过去的标记可以被关注。</p>
+<p>先利用轻量级索引器计算粗粒度相关性，仅筛选出 Top-K 个最相关的历史 token，再从 HBM 中按需读取这些稀疏块进行精确注意力计算，将访存复杂度从 <span class="math-inline">\(O(S)\)</span> 降至亚线性甚至常数级。</p>
+<pre><code class="language-plain">DSA 稀疏注意力:
+  Q → Lightning Indexer(FP8) → 筛选出 top-k 个最相关 token
+  → 只对这些 token 做注意力 → Softmax → 加权求和
+  复杂度: O(L × k), k=2048 ≈ O(L) (线性！)
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图 10：在 DSA 中，当前代币可以关注过去的特定数量代币（而非常规因果关注中的所有代币）。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794913426098-fb401a07-441f-475a-aab1-1c0f1f5500da.png" /></p>
+<ol>
+<li><strong>第一步：闪电索引器（Lightning Indexer）</strong>
+   * 采用极速且轻量化的 FP8 计算，采用简化的多头点积结构，使用 <code>ReLU</code> 代替昂贵的 <code>Softmax</code> 来生成 logits 得分，无需访问完整的 Value 向量，快速为当前 Query Token 与全部历史 Token 的相关性打分（得分条）。</li>
+<li><strong>第二步：topk-token 选择器</strong>
+   * 根据索引器打出的分数，直接选出相关性最高的 <strong>Top-k</strong> 个历史 token，将那些与当前内容不相关的 Token（未选中）Mask 掉。</li>
+<li><strong>第三阶段：细粒度主注意力 (Sparse MLA/MQA)</strong>：
+   * 针对选中的高亮 Token，基于 <strong>MLA（多头潜在注意力）的 MQA 模式</strong>仅加载这 <span class="math-inline">\(k\)</span> 个压缩后的潜在 KV 向量进行精算，大幅降低了 KV Cache 显存与访存开销。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/webp/8420697/1785489523820-db5b6bf2-c862-46e8-a62d-ddcacaee50ff.webp" /></p>
+<p>优缺点</p>
+<ul>
+<li><strong>性能与成本收益</strong>：在 128K 等超长上下文场景下，DSA 能够削减约 70% 的冗余注意力计算，将推理延迟与 API 成本降低 50% 左右，同时在长文档检索（RAG）、代码库全局分析等任务上几乎无损甚至优于全量注意力（过滤掉了无关噪音的干扰）。</li>
+<li><strong>局限性（适用边界）</strong>：对于信息密度极高、几乎每个 token 都强耦合的任务（如超长多步形式化数学证明、全局精确词频统计），Top-k 截断仍可能存在信息筛选偏差，因此通常需要保留全量注意力的切换能力作为兜底。</li>
+</ul>
+<h2 id="self-verification-and-self-refinement"><strong>Self-Verification and Self-Refinement</strong></h2>
+<p>DeepSeek V3.2 同样采用<a href="https://arxiv.org/abs/2511.22570v1">DeepSeekMath V2</a>的<strong>自我验证与自我优化功能</strong></p>
+<p><strong>DeepSeekMath V2</strong>，作为 DeepSeek V3.2 的概念验证。针对传统强化学习（RLVR）仅关注最终结果、无法保证推理过程严谨的局限，该模型引入了基于大语言模型的自我验证（Self-Verification）机制。训练阶段，团队引入了独立的证明验证器（LLM 2）对生成器的推导过程进行打分，并增设元验证器（LLM 3）来监督验证器的评估质量，形成了类似生成对抗网络（GAN）的协同进化架构，从而在不依赖外部符号验证器的情况下确保证明的严密性。</p>
+<p>在推理与自我优化（Self-Refinement）阶段，DeepSeekMath V2 并不需要额外挂载独立的验证模型，而是将训练中内化的严格评分标准直接应用于自身输出，实现“生成+验证”二合一的单模型迭代修正。这种设计既避免了传统单模型自我验证时容易“盲目自信”的缺陷，又大幅节省了推理算力成本。实验表明，通过多达 8 轮的自我迭代优化，模型的数学竞赛成绩达到了金牌水平，且随着迭代次数的增加，其准确率仍展现出持续上升的潜力。</p>
+<h2 id="_8">奖励更新</h2>
+<p>采用了基于组相对策略优化（GRPO）算法的强化学习与可验证奖励（RLVR）程序，类似于 DeepSeek R1。不过在 DeepSeek V3.2 中，他们更改了奖励：</p>
+<ul>
+<li>对于推理和代理任务，我们采用基于规则的结果奖励、长度惩罚和语言一致性奖励。</li>
+<li>对于一般任务，我们采用生成式奖励模型，每个提示都有自己的评分标准。</li>
+<li>取消了格式奖励，但对代理性任务增加了篇幅惩罚。然后，对于没有符号验证器（数学）或代码解释器来验证答案的一般任务，他们会使用奖励模型（另一个训练出来输出奖励分数的大型语言模型）。</li>
+</ul>
+<h2 id="grpo">GRPO 稳定性更新</h2>
+<p>DeepSeek V3.2 中的 GRPO** 也做了更新**</p>
+<blockquote>
+<p><a href="https://arxiv.org/abs/2503.14476">DAPO</a> 通过非对称裁剪、动态采样、代币级损失以及显式基于长度的奖励整形对 GRPO 进行了修改。Dr. GRPO 更改了 GRPO 的目标，去除了长度和标准的归一化。</p>
+</blockquote>
+<ul>
+<li><strong>Domain‑specific KL strengths (including zero for math):</strong> 与 DAPO 和 DR. GRPO 在数学式 RL 中总是省略 KL 不同，DeepSeek V3.2 在目标中保留一个 KL 项，但对其权重进行每个领域调整。不过，他们也指出，非常弱甚至零的 KL 通常最适合数学。（但它不是完全去除它，而是变成了一个超参数。）</li>
+<li><strong>Unbiased KL estimate:</strong> 如上所述，DeepSeek V3.2 并未消除 KL 惩罚。除了把 KL 当作调优调节旋钮外，他们还提出通过重新加权 KL 项，使 KL 项与主损失使用的重要性比相同，从而修正 GRPO 中 KL 惩罚的估算方式，使 KL 梯度实际上匹配样本来自旧政策而非现行政策的事实。</li>
+<li><strong>Off‑policy sequence masking:</strong> 当他们在多个梯度步骤重复使用滚动数据（滚动是模型生成的完整序列的术语），DeepSeek V3.2 测量当前策略在每个完整答案上偏离推广策略的程度，并直接剔除那些既有负优势又“过于偏离策略”的序列。因此，这防止模型从过于偏离策略或过于陈旧的数据中学习。</li>
+<li><strong>Keep routing for MoE models:</strong> 对于专家混合骨干网，它们记录哪些专家在推广时被激活，并在训练时强制使用相同的路由模式，因此梯度更新只针对那些产生了抽样答案的专家。</li>
+<li><strong>保留 top-p / top-k 的采样掩码：</strong> 当推广采用 top-p 或 top-k 采样时，DeepSeek V3.2 会存储选择掩模，并在计算 GRPO 损失和 KL 时重新应用，使训练时的动作空间与采样时实际可用的空间相匹配。</li>
+<li><strong>Keep original GRPO advantage normalization:</strong> Dr. GRPO 表明，GRPO 的长度和每组标准差归一化指标偏向于过长错误答案和超高权重的非常简单或非常难题。GRPO 博士通过去除这两个术语，回归公正的 PPO 式目标来解决这个问题。相比之下，DAPO 转向代币层面的亏损，同时改变长线和短线答复的权重。然而，DeepSeek V3.2 保留了最初的 GRPO 规范化，而是专注于其他修复，如上述。</li>
+</ul>
+<p>总体来说，DeepSeek V3.2 比其他一些近期模型更接近原始的 GRPO 算法，但增加了一些逻辑上的调整。</p>
+<h2 id="deepseek-v32-speciale">DeepSeek V3.2-Speciale</h2>
+<p>DeepSeek V3.2 还有一个极端、扩展思维的变体，称为 DeepSeek V3.2-Speciale，它在 RL 阶段只基于推理数据进行训练（更接近 DeepSeek R1）。除了仅基于推理数据进行训练外，它们还降低了强化学习期间的时长惩罚，使模型能够输出更长的响应。</p>
+<p>生成更长的响应是一种推断尺度，由于响应长度增加，响应成本提高，以换取更好的结果。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1794914179607-4dba4342-2b7b-40a1-8da5-007be1dd4d2b.png" /></p>
+<hr />
+<h1 id="v4-infra">V4: 从架构到 Infra 的全栈重构</h1>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/2030982954617414764">DeepSeek-V4技术报告解读: 从架构到Infra 的全栈重构</a></p>
+<p>DeepSeek-V4 系列，含代码</p>
+<p><a href="https://zhuanlan.zhihu.com/p/2032043071395869284">小冬瓜AIGC：手撕 DeepSeek-V4 (1) : 模型架构</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/2037107284803842257">小冬瓜AIGC：手撕 DeepSeek-V4 (2): 注意力方案</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/2039632097103623588">小冬瓜AIGC：手撕 DeepSeek-V4 (3): HCA（Heavily Compressed Attention）</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/2046142495940145191">小冬瓜AIGC：手撕 DeepSeek-V4 (4): CSA (Compressed Sparse Attention)</a></p>
+<p>DeepSeek-V4 前瞻，含代码</p>
+<p><a href="https://zhuanlan.zhihu.com/p/24841366485">小冬瓜AIGC：【手撕NSA】DeepSeek新作-原生稀疏注意力-超长文(附代码)</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/1957032283270812718">小冬瓜AIGC：【手撕 DSA】 DeepSeek-V3.2 的 Sparse Attention 比 NSA 好在哪？</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/1990683672337223894">小冬瓜AIGC：【手撕 mHC】详解DeepSeek残差链接mHC进化之路（超长文、附代码）</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/1994713080131772751">小冬瓜AIGC：【手撕Engram】DeepSeek 的 Conditional Memory 能取代 Attention 吗？</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/2029134107490132079">DeepSeekV4中RoPE设计解析</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/2055280822568194555">手撕DSpark: 不用 RNN! DeepSeek 解锁 "半自回归" 投机解码</a></p>
+</blockquote>
+<p>2026年4月24日，DeepSeek V4预览版上线并开源。<strong>分两个版本：</strong></p>
+<ul>
+<li>DeepSeek-V4-Pro：1.6T参数，稀疏激活49B，1M上下文</li>
+<li>DeepSeek-V4-Flash：284B参数，稀疏激活13B，1M上下文</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1785587816292-12719d99-1908-4d48-84fc-8b1f9c44c6b4.png" /></p>
+<p><u></u></p>
+<p>如果把 V3/R1 的主题词概括为 " MoE + 推理 RL"，那 V4 的主题词是<strong>要把 1M context 变成日常可用</strong>。这不是做一个 " 顶到 1M" 的能力演示，而是让 1M token 的单 token FLOPs 与 KV cache 能被实际推理服务承担。这背后需要围绕长上下文重构基础设施——架构、infra、训练、后训练、数据、rollout、沙箱围绕 1M context 和 agent 轨迹整体重写一遍。</p>
+<h2 id="_9">一、核心亮点速览</h2>
+<p>效果</p>
+<ul>
+<li><mark>最大亮点：全系列支持</mark><strong><mark>100万token上下文</mark></strong><mark>。</mark>大模型做 1M 上下文不是新鲜事，难的是在 1M 上下文里还能算得快、训得稳。DeepSeek 死磕“百万上下文在底层到底怎么算才便宜”、“深层网络怎么不炸”、“十几个领域的专家怎么合并”。1M context 下，V4-Pro 仅需 V3.2 的 27% single-token FLOPs、10% KV cache；V4-Flash 进一步降到 10% FLOPs、7% KV cache。</li>
+<li><strong>开源模型进入闭源前沿区间</strong>：V4-Pro-Max 在 Codeforces 达到 3206 rating，SWE Verified 达到 80.6，MCPAtlas Public 达到 73.6。</li>
+</ul>
+<p>Infra</p>
+<ul>
+<li><strong>Agent 训练依赖可执行轨迹</strong>：DSec 沙箱支持 Function Call / Container / microVM / fullVM，并记录全序 trajectory log；agent 数据的关键是可执行、可评分、可复现。</li>
+<li><strong>大规模 RL 需要可恢复 rollout</strong>：Token 级 WAL、preemptible rollout service、deterministic kernels 共同解决抢占、重跑和 batch 变化带来的训练偏差。</li>
+<li><strong>长上下文瓶颈在 KV cache 管理</strong>：分层 KV cache 和 on-disk SWA 策略说明，长上下文部署不只是 attention 算法问题，还包括 cache layout、prefix reuse 和外存管理。</li>
+<li><strong>FP4 QAT（MXFP4）</strong>：V4 在预训练后期引入 FP4 量化感知训练</li>
+</ul>
+<p>算法</p>
+<ul>
+<li><strong>CSA + HCA ____混合注意力____方案</strong>：CSA 负责压缩后 top-k 稀疏检索，HCA 负责重压缩后的全局 dense 记忆，SWA 补局部细节。</li>
+<li><strong>mHC 用约束残差提升深层稳定性</strong>：将残差变换矩阵约束到 doubly stochastic 流形，通过 Sinkhorn-Knopp 投影控制谱范数。</li>
+<li><strong>Muon 仍需稳定性技巧配合</strong>：Muon 是主优化器，但 trillion-scale MoE 仍依赖 Anticipatory Routing 和 SwiGLU Clamping 控制 loss spike。</li>
+<li><strong>Specialist + OPD 替代 mixed RL</strong>：先分别训练 math/code/agent/IF 专家，再用 full-vocabulary OPD 蒸馏回统一 student，降低多能力混训干扰。</li>
+<li><strong>Actor-as-GRM 面向难验证任务</strong>：用 rubric-guided data 和 Generative Reward Model 替代传统 scalar reward model，适合开放式写作、办公和 agent 任务。</li>
+</ul>
+<blockquote>
+<p>这一次焦点转向了<strong>效率的极致追求</strong>，而非单纯的能力突破。</p>
+</blockquote>
+<h2 id="_10">二、架构创新</h2>
+<p>DeepSeek-V4 延续了 DeepSeekMoE + MTP 的骨架，但在三个关键位置做了替换：</p>
+<ol>
+<li>残差连接：<code><mark>Residual</mark></code> → <strong>Manifold-Constrained Hyper-Connections (mHC)</strong></li>
+<li>注意力层：<code><mark>MLA</mark></code> → <strong>CSA（Compressed Sparse Attention）+ HCA（Heavily Compressed Attention）混合注意力</strong></li>
+<li>优化器：<code><mark>AdamW</mark></code> → <strong>Muon</strong>（仅部分模块仍用 AdamW）</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="V4 整体架构图" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789128174897-f89bb033-7998-4d36-9d58-e4866d08f9e5.png" /></p>
+<h3 id="mhc">流形约束超连接（mHC）</h3>
+<p>可以理解成「残差连接」的升级版。传统残差结构及扩展方案的核心痛点与 mHC 的改进逻辑主要体现在以下几个方面：</p>
+<p><strong>1️⃣</strong>** 打破单残差流的信息瓶颈**</p>
+<p>16 年标准 ResNet 提出的残差连接是现代大模型的基石 <span class="math-inline">\(X\_{l+1} = X_l + F(X_l)\)</span>，靠它保证深层网络的稳定训练和信息传递。但用久了大家发现一个核心痛点——**层数越深，残差里的有效信息越容易被稀释，早期层的关键信息直接被埋住，导致**<strong>深层特征表征趋同</strong>。</p>
+<blockquote>
+<p>Kimi 通过严谨的理论推导与实验验证，定位到了现代大模型里标准残差连接的两大致命缺陷：</p>
+<ol>
+<li>在主流的PreNorm范式下，固定等权的残差累加会让隐藏状态的幅值随层数线性增长，越深层的网络，想要影响最终结果就必须学习更大的输出，不仅每层的有效贡献被持续稀释，还会直接影响训练稳定性；</li>
+<li>传统残差会把前面所有层的信息压缩成单一状态传递给下一层，不管是注意力层还是MLP层，都只能拿到这份无差别的聚合信息，既没法针对性强调 / 抑制某一层的贡献，早期层的关键信息一旦被累加淹没，深层就再也无法精准找回。</li>
+</ol>
+</blockquote>
+<p>24 年 <strong>超连接（Hyper-Connections, HC）</strong> <strong>的引入</strong>把残差流沿宽度方向扩展，引入三个线性映射 <span class="math-inline">\(A_l,B_l,C_l\)</span>，理论上增强模型的表达能力：</p>
+<p><span class="math-inline">\(X\_{l+1} = B_l X_l + C_l F(A_l X_l)\)</span></p>
+<p>HC 的优势是在不改动内部层的情况下，给残差增加了一个正交的扩展维度。然而，DeepSeek团队在实践中发现堆叠多层 HC 时训练数值不稳定，训练直接崩溃，难以 scale。</p>
+<p><strong>2️⃣</strong>** mHC 的流形约束解法**</p>
+<p>26 年 DeepSeek 在 HC 基础上增加 Manifold-Constrained, 称为 mHC。</p>
+<p><strong>mHC 的核心创新</strong>：给残差变换矩阵$ B_l $施加了<strong>正交/流形几何约束</strong>（如双随机矩阵约束）——确保其保持双重随机性（行和与列和均为1）。这一约束的数学意义：双重随机矩阵保证混合过程不会放大信号总量，类似于一种"守恒律"，防止梯度爆炸或信号消失。</p>
+<p><span class="math-inline">\(undefined\)</span></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789143707680-aa30f021-b7b9-4b35-9b98-3a9fc7936b7b.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1785585107774-b809e029-3f33-40d4-8af8-56b6bc89e11b.png" /></p>
+<blockquote>
+<p>ps：相比于进一步扩大残差流，Kimi 选择了另一条激进的路线：直接在层间做Attention来替代朴素的Residuals，并通过精细的设计使其能满足训练和推理的效率要求，最终成功地将它拓展到足够大的模型上。想了解细节请右转 <a href="https://zhuanlan.zhihu.com/p/2017980131965150919">Attention Residuals 回忆录 - 苏剑林的文章 - 知乎</a></p>
+</blockquote>
+<h3 id="csa-hca">混合注意力：CSA + HCA</h3>
+<p>这是V4最具工程创新价值的部分，也是实现百万Token上下文高效推理的核心技术。</p>
+<p><strong>问题根源：标准注意力的二次复杂度</strong></p>
+<p>标准Transformer的注意力机制具有与序列长度的二次复杂度：对于n个Token，注意力计算需要O(n²)的FLOPs，KV缓存需要O(n)的内存。若不进行架构改造，百万Token上下文在实际推理中几乎不可行。</p>
+<p><strong>V4的解决方案：三层注意力混合</strong></p>
+<p>V4在不同Transformer层中交错部署三种注意力机制：</p>
+<pre><code class="language-plain">Transformer层 1:  滑动窗口注意力（SWA）
+                  ↓ 仅关注最近128个原始Token
+Transformer层 2:  压缩稀疏注意力（CSA）
+                  ↓ 压缩比4:1，然后稀疏Top-1024选择
+Transformer层 3:  重压缩注意力（HCA）
+                  ↓ 极高压缩比128:1，低成本全局上下文
+
+...（按层交错部署）
+</code></pre>
+<blockquote>
+<p>对于超长上下文，<strong>压缩 KV cache</strong> 比硬算稀疏 top-k 更根本地降低 FLOPs 与访存。但纯压缩会牺牲精度，因此引入两种压缩率的层交错，再叠加稀疏选择</p>
+</blockquote>
+<p><code><strong>HCA</strong></code><strong>（Heavily Compressed Attention）</strong>：压缩率<span class="math-inline">\(m&#x27;=128\)</span>，每 128 个 token 的 KV 压成 1 个 entry，但不做稀疏选择，直接 dense attention，用于捕获全局信息。由于长度已经压到原本的 1/128，dense attention 的开销也很小</p>
+<p><code><strong>CSA</strong></code><strong>（Compressed Sparse Attention）</strong>：压缩率<span class="math-inline">\(m=4\)</span>，每 4 个 token 的 KV 压成 1 个 entry，再在压缩后的 entries 上跑 DeepSeek Sparse Attention（DSA）——每个 query 通过 lightning indexer 选 top-k 个压缩 entry 做 attention（V4-Pro 取 k=1024）。压缩过程用两条独立的 KV 序列 <span class="math-inline">\(C^a,C^b\)</span> 配合 softmax 归一化的门控权重做加权合并，两者拼接后计算注意力，兼顾全局与局部。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1785584660756-4abe9bb3-b63b-4ee9-baf1-4c8fd6de618d.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="HCA 架构图。结构与 CSA 对应但更简：Hidden States → Token-Level Compressor → Heavily Compressed KV Entries（压缩率 m' \gg m），直接与 Sliding Window KV Entries 一起送入 Shared KV MQA，无稀疏选择步骤" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789145907888-68b85c16-d967-4b31-9836-1bf510ca64ea.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="CSA 架构图。左侧展示 Hidden States of KV Tokens → Token-Level Compressor → Compressed KV Entries，中间 Lightning Indexer 生成 Index Scores 后由 Top-k Selector 挑出 Selected Compressed KV Entries，再与 Sliding Window KV Entries 拼接进入 Shared KV MQA" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789145913395-5b1a54b9-6eb7-44bb-a07d-bb5c9f09ac6e.png" /></p>
+<p><strong>交错配置</strong>：前两层用 <code>SWA</code> 或 <code>HCA</code>，后面 <code>CSA</code> 与 <code>HCA</code> 交替排布。从架构层面就把 " 能粗看的层粗看、需要精看的层精看 " 落实下来</p>
+<p><strong>Lightning Indexer</strong>：为了让 sparse 选择本身不拖后腿，CSA 设计了一个低秩、低精度的 indexer：query 走下投影得到 ，再上投影出多头 indexer query；indexer 的 QK 直接用 <strong>FP4</strong> 计算。indexer 与 main attention 共享 ，避免重复投影</p>
+<p><strong>Sliding Window 补丁</strong>：压缩会丢失块内局部依赖。CSA 和 HCA 都额外挂一条  的滑窗 attention 分支，把最近 128 个未压缩 token 的 KV 也塞进 core attention。另有 attention sink（可学习的分母加项）允许 head 把总 attention score 调到远小于 1</p>
+<p><strong>Grouped Output Projection</strong>：query 头数  很大（Pro 是 128），直接从  投回  维代价太高。V4 先分  组降维到 ，再拼起来投到 ，大幅削减输出投影的参数与 FLOPs</p>
+<p><strong>效率账</strong>：以 BF16 GQA8（head dim 128）为基准，V4 系列 1M context 下 KV cache 可压到基准的 <strong>约 2%</strong>；即便相比本就高效的 V3.2，V4-Pro 的 1M 单 token FLOPs 只要 27%，KV 只要 10%</p>
+<h3 id="adamwmuon">从AdamW到Muon</h3>
+<p>在万亿参数规模下，训练不稳定性会快速复合。Adam系优化器的二阶矩估计在极大规模下可能产生较大方差，导致有效步长不稳定。Muon通过Newton方向近似提供了更接近真实曲率的更新方向，DeepSeek报告了更快的收敛速度和更好的训练稳定性。</p>
+<p>V4 抛弃了传统的 AdamW 作为主优化器，主体参数用 <strong>Muon</strong>，只有 embedding、prediction head、RMSNorm 权重、mHC 的静态偏置这些元素级参数还保留 AdamW。</p>
+<p>另一个细节：V4 的 attention 架构允许直接对 Q 和 KV entries 做 RMSNorm，从而<strong>不再需要 QK-Clip</strong>，attention logits 天然不会炸\</p>
+<h3 id="deepseekmoe_1">DeepSeekMoE 的微调整</h3>
+<p>MoE 架构沿用 V3：细粒度 routed expert + shared expert + 无辅助 loss 负载均衡。V4 做了几处小调：</p>
+<ul>
+<li>亲和度分数的激活函数从 <code><mark>Sigmoid(·)</mark></code> 改为 <code><mark>Sqrt(Softplus(·))</mark></code></li>
+<li>去掉对路由 node 数的约束，重新设计并行策略维持效率</li>
+<li><strong>前 3 个 MoE 层用 Hash routing</strong>（按 token ID 的哈希函数决定 expert），不再走 token-wise gating</li>
+<li><strong>无辅助损失负载均衡升级</strong>：在V3的无辅助损失负载均衡基础上，V4额外引入了轻量的序列内平衡损失（Sequence-wise Balance Loss），防止单个序列内出现极端专家不均衡现象。</li>
+<li><strong>FP4量化专家权重</strong>：MoE路由专家权重从FP8降至FP4存储，在不显著影响质量的前提下将专家权重内存占用减半。</li>
+</ul>
+<h2 id="infra">三、Infra 技术栈</h2>
+<h2 id="_11">四、预训练</h2>
+<h3 id="41">4.1 数据构建</h3>
+<p>在 V3 数据管线之上做了四个方向的加强：</p>
+<ol>
+<li><strong>Web 数据去批量自动生成与模板化内容</strong>（应对 model collapse 风险）</li>
+<li><strong>编码与数学</strong> 仍是核心；<strong>中训阶段加入 agentic data</strong> 增强编码能力</li>
+<li><strong>多语言语料扩大</strong>，强化长尾文化知识</li>
+<li><strong>长文档重点策展</strong>：优先科学论文、技术报告等高学术密度材料。这里有个被很多解读忽视的关键点——V4 追求的不是 " 凑出 1M token 的长文本 " 而是 <strong>long effective context</strong>：文档内部必须存在真实的长程依赖（跨章节引用、定理到证明的跨段落调用、长函数调用链等），否则模型即便 " 看到 " 了长文本也学不到长程 reasoning 模式</li>
+</ol>
+<p>最终 pre-training 语料超过 <strong>32T tokens</strong>（相比 V3 几乎翻了一番）。Tokenizer 仍是 V3 的 128K 词表，外加若干上下文构建的 special token。Packing 策略沿用（多个样本拼进同一序列以提高 GPU 利用率），但因为拼接会让跨样本 token 意外地落进同一 attention window，V4 启用 <strong>sample-level attention mask</strong> 做硬隔离（V3 没有这一步）——在长序列高打包率下这一步对防止 " 跨样本泄漏 " 变得重要</p>
+<h3 id="42">4.2 模型/训练超参</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>配置</th>
+<th>DeepSeek-V4-Flash</th>
+<th>DeepSeek-V4-Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layers</td>
+<td>43</td>
+<td>61</td>
+</tr>
+<tr>
+<td><span class="math-inline">\(d\_{\text{hidden}}\)</span></td>
+<td>4096</td>
+<td>7168</td>
+</tr>
+<tr>
+<td>Experts</td>
+<td>1 shared + 256 routed</td>
+<td>1 shared + 384 routed</td>
+</tr>
+<tr>
+<td>Activated experts</td>
+<td>6</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Query heads n_h</td>
+<td>64</td>
+<td>128</td>
+</tr>
+<tr>
+<td>CSA attention top-k</td>
+<td>512</td>
+<td>1024</td>
+</tr>
+<tr>
+<td>MTP depth</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Total / Activated</td>
+<td>284B / 13B</td>
+<td>1.6T / 49B</td>
+</tr>
+<tr>
+<td>Training tokens</td>
+<td>32T</td>
+<td>33T</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>序列长度 Curriculum</strong>：4K → 16K → 64K → 1M <strong>稀疏化 Curriculum</strong>：先用 dense attention 预热 1T tokens，在 64K 序列长度处引入稀疏（先 warmup lightning indexer，再正式训练），然后稀疏注意力陪伴剩余训练</p>
+<p><strong>Muon 配置</strong>：momentum 0.95、weight decay 0.1、update RMS rescale 到 0.18（为复用 AdamW learning rate）。AdamW 仅用于 embedding/head/RMSNorm 等</p>
+<h3 id="43">4.3 训练稳定性：两把救火钥匙</h3>
+<p>训练 T 级 MoE 模型必然遇到 loss spike。V4 发现 spike 与 <strong>MoE 层的 outlier</strong> 强相关，而路由机制又会放大 outlier。两招：</p>
+<p><strong>① Anticipatory Routing</strong>：把 backbone 和 routing 的参数更新解耦。第  步用  算特征，但用  的历史参数来算 routing index。工程上，提前在第  步读取第  步的数据、一起算 routing index 并 cache，流水线和 EP 通信重叠后，wall-time 开销约 +20%。更妙的是<strong>动态触发</strong>：只有检测到 loss spike 才回滚并激活 Anticipatory Routing，稳定一段时间后再回归标准训练。总开销可忽略</p>
+<p><strong>② SwiGLU Clamping</strong>：经验性发现把 SwiGLU 的 linear 分量 clamp 到 、gate 分量上限 10，能有效消除 outlier。机制尚不清楚，但效果显著</p>
+<h3 id="44-base">4.4 Base 模型评估</h3>
+<p>V4-Flash-Base（13B 激活）在绝大多数 benchmark 上<strong>反超 V3.2-Base（37B 激活）</strong>，尤其世界知识和长上下文任务。V4-Pro-Base 再上一个台阶：</p>
+<ul>
+<li>SimpleQA-Verified 55.2 vs V3.2 的 28.3</li>
+<li>FACTS Parametric 62.6 vs V3.2 的 27.1</li>
+<li>MMLU-Pro 73.5 vs V3.2 的 65.5</li>
+<li>LongBench-V2 51.5 vs V3.2 的 40.2</li>
+</ul>
+<h2 id="specialist-opd">五、后训练：Specialist + OPD 两阶段🔥</h2>
+<p>V4 的后训练范式相比 V3.2 有一个方法学级别的替换：<strong>把原先的 mixed RL 阶段整个换成 On-Policy Distillation (OPD)</strong>。</p>
+<p>整体流程：</p>
+<ol>
+<li><strong>Specialist Training</strong>：针对 math / code / agent / instruction following 等每个域，独立训练一个 expert 模型（SFT + GRPO RL）</li>
+<li><strong>On-Policy Distillation</strong>：学生模型在自己采样的 trajectory 上，从 10+ teacher 的全词表 logits 分布拟合 reverse KL。将所有专家能力整合进一个统一学生模型，避免了<strong>知识干扰</strong></li>
+</ol>
+<h3 id="51-specialist-training">5.1 Specialist Training</h3>
+<p>每个 expert 都走 SFT → GRPO 的标准流程\
+<strong>Generative Reward Model（GRM）</strong>：硬核创新在这里。</p>
+<p>对 " 难验证 " 的任务（不是那种有 test case 或 rule-based verifier 的简单任务），传统做法是做 scalar reward model（走 RLHF 路线，需要大量人工标注）。V4 <strong>完全舍弃 scalar reward model</strong>，改用：</p>
+<ul>
+<li><strong>rubric-guided RL data</strong>（带评分 rubric 的数据）</li>
+<li><strong>让 actor 网络本身兼任 GRM</strong>，直接用 RL 优化 GRM</li>
+</ul>
+<p>这样做的收益是让模型的 " 评判能力 " 和 " 生成能力 " 在同一参数空间里共同进化——评判时可以调用自身的推理能力，生成时又能内化评判标准。只需要少量多样化的人工标注，模型靠自身逻辑泛化到复杂任务</p>
+<h3 id="52-on-policy-distillation-full-vocabulary-logits-10">5.2 On-Policy Distillation：用 Full-Vocabulary Logits 蒸馏 10+ 老师</h3>
+<p>对 N 个 expert 模型，学生 <span class="math-inline">\(\pi\_{\theta}\)</span> 的目标是：</p>
+<p><span class="math-inline">\(\mathcal{L}*{\mathrm{OPD}}(\theta)=\sum*{i=1}^{N} w\_{i} \cdot D\_{\mathrm{KL}}\left(\pi\_{\theta} | \pi\_{E\_{i}}\right)\)</span></p>
+<p>关键点：</p>
+<ul>
+<li>是 <strong>reverse KL</strong>，轨迹从学生自己采样（保持 on-policy）</li>
+<li>学生会 " 选择性 " 地靠近相关任务的 teacher（数学题靠向数学 teacher，代码题靠向代码 teacher）</li>
+<li>相比传统 weight merging / mixed RL，在 logits 级对齐更稳，能有效避免 " 能力抵消 "</li>
+</ul>
+<p><strong>为什么要 full-vocabulary 而不是 per-token KL 估计？</strong> 之前很多工作把 full KL 退化成 token-level estimate（用 <span class="math-inline">\(\log \left(\pi\_{E\_{i}} / \pi\_{\theta}\right)\)</span> 当 advantage 塞进 policy loss 复用 RL 框架）。省资源但梯度方差高、训练不稳。V4 坚持做 full-vocab KL，代价是工程难度陡增。</p>
+<h3 id="53-agent">5.3 Agent 能力是如何 " 训 " 出来的</h3>
+<p>这是我最关心的问题。V4 没有用像 PF-LLM 那样把 agent 数据合成流程写成详细菜谱，但把几条线索拼起来可以看清楚脉络：</p>
+<p><strong>① 中训阶段注入 agentic data</strong>：预训练数据构建中明确 " 通过在 <strong>mid-training</strong> 阶段加入 agentic data 进一步强化编码能力 "——这意味着 base 模型已经见过大量工具调用轨迹</p>
+<p><strong>② Specialist 阶段做 agent 专门训练</strong>：agent 与 math、code、IF 一起作为独立 domain，有自己的 SFT 数据 + GRPO RL。V4 没披露具体的 trajectory 合成方法，但提了两类关键反馈信号：</p>
+<ul>
+<li>易验证任务：rule-based verifier 或 test case（例如代码能否跑通、命令输出是否匹配）</li>
+<li>难验证任务：<strong>rubric + GRM</strong>（actor 自己同时充当评分者）</li>
+</ul>
+<p><strong>③ DSec：production-grade 沙箱支撑 rollout</strong></p>
+<p>这是 V4 agent 能力的底座基础设施。DeepSeek Elastic Compute（DSec）是一套 Rust 写的沙箱平台，由 API gateway、per-host agent、cluster monitor 三个组件组成，跑在 3FS 分布式文件系统上。<strong>单集群管理数十万并发 sandbox 实例</strong>。</p>
+<p><strong>④ RL 框架为百万 token 上下文专项优化</strong>：rollout data 被拆成 metadata + 重 per-token field，后者走 shared-memory loader 避免节点内重复、用完立刻释放。on-device mini-batch 数动态调节，平衡吞吐与 I/O。token 粒度 WAL 保证重启不 regeneration from scratch（否则有 length bias——短响应更容易存活会让模型偏向短输出）</p>
+<p>换句话说，V4 没有完全披露 agent 数据合成的具体 prompt/task/reward 细节，但它<strong>把 agent 训练变成了一个 infra 问题</strong>：只要沙箱足够多、足够快、trajectory 可追溯、reward 可获取（rule 或 GRM），specialist + OPD 的范式就能把 agent 能力蒸进统一模型</p>
+<p><strong>一个隐含的方法论</strong>：V4 反复强调 agent 能力的核心不是 " 模型会不会调用工具 "（SFT 阶段已经能把 tool-call schema 学得很好），而是 " <strong>能不能稳定地生成高质量多步轨迹</strong> "。后者的决定性因素是基础设施而不是数据配方——也是为什么 V4 把如此大的篇幅花在 DSec、WAL rollout、MegaMoE 上</p>
+<p>把 DSec + trajectory log + preemptible rollout 这三块拼起来看，V4 事实上定义了 agent 训练基础设施的 <strong>四根支柱</strong>，研究者可以把这套框架直接迁移到自己的 agent pipeline：</p>
+<ol>
+<li><strong>执行真实性（Execution Authenticity）</strong>：沙箱必须能执行真实命令、真实网络调用、真实文件系统操作。Function Call 池消除冷启动，microVM/fullVM 支撑需要完整 guest OS 的场景（如跑浏览器 agent）</li>
+<li><strong>打分可用性（Reward Accessibility）</strong>：reward 必须能机器化生成。简单任务靠 rule-based verifier（test case、文件 hash 检查）；难验证任务靠 rubric + actor-as-GRM</li>
+<li><strong>轨迹可复现性（Trajectory Reproducibility）</strong>：全序 trajectory log + overlaybd 毫秒级快照，使得任何历史 rollout 都能在任意时刻完整重放，这是 debug 和长程 RL 的必要条件</li>
+<li><strong>能力可融合性（Capability Mergeability）</strong>：specialist 的 agent 能力必须能通过 OPD 蒸回 unified model 而不被其它 domain 的 teacher 抵消——这要求 reverse KL 的 full-vocabulary 精度以及对 teacher 组合权重的精细控制</li>
+</ol>
+<hr />
+<h2 id="_12">一些讨论</h2>
+<p><strong>1. 为什么是 " 压缩 + 稀疏 " 混合，而不是纯稀疏？</strong></p>
+<p>纯稀疏（DSA / NSA 类）top-k 本身已经能显著降 FLOPs，但 KV cache 大小没变。对 1M context 而言，KV 显存占用才是上限天花板，尤其涉及 RL rollout 和大 batch serving。CSA 把 " 压缩 KV " 和 " 稀疏选择 " 叠起来，一次攻克显存和算力两个瓶颈</p>
+<p><strong>2.Specialist + OPD 范式 vs 单一 unified RL</strong></p>
+<p>V3.2 用的是 mixed RL（所有域混一起训），V4 换成了 <mark>specialist + OPD</mark>。背后可能的逻辑：</p>
+<ul>
+<li>不同域的 reward model / verifier 差异极大，混合 RL 容易被 " 某个域的 reward hack" 拖累其它域</li>
+<li>specialist 阶段每个 expert 可以用最适合自己的 reward（例如数学用 rule-based，code 用 test case，写作用 rubric-GRM），互不干扰</li>
+<li>OPD 的 reverse KL 让学生 " 选择性 " 靠拢相关 teacher，而不是把所有 teacher 的偏好无差别平均——这更像 " 按需组合专家 "</li>
+</ul>
+<p><strong>3.V4 的底层公设：infra 是算法的一部分</strong></p>
+<p>把 V4 所有改动按贡献排序：</p>
+<ul>
+<li>硬件效率贡献：CSA+HCA、MegaMoE、FP4 QAT、on-disk KV cache（直接决定 1M context 能不能用）</li>
+<li>训练稳定贡献：mHC、Muon、Anticipatory Routing、SwiGLU Clamp、bitwise 确定性 kernel</li>
+<li>能力上限贡献：specialist + OPD + GRM、Interleaved Thinking、DSec 沙箱</li>
+</ul>
+<p>前两类是 " 让 V4 能跑起来 "，后一类才是 " 让 V4 值得跑 "。V4 让我印象最深的是：<strong>DSec 这种级别的沙箱 infra，本身就是 agent 模型的核心训练资产</strong>。它决定了你能在多大规模 / 多高保真度下生成 agent trajectory——而这个能力一旦建立，data 和 reward 就成了可重复的副产品</p>
+<p>换一个角度：在 PF-LLM 时代大家比拼的是 " 谁的 SFT + RL 数据合成链更精巧 "；到 V4 这里，比拼的重心转到 " 谁的沙箱/WAL rollout/full-vocab OPD 的工程体系更稳健 "。<strong>Agent 能力的核心竞争力已经从 " 数据菜谱 " 转向 " 基础设施 "</strong>——这是 V4 留给后来者最值得警惕、也最值得学习的一条经验<strong>\
+____4. ____标量奖励模型正在成为过去式</strong></p>
+<p>在做复杂任务（Hard-to-verify）的对齐时，别再去标那种只给一个固定分数的 Reward Model 了。让 Actor 模型本身兼职 Judge，用生成式的方式（GRM）给出评价并直接参与优化，不仅更稳，还能大幅度降低数据标注成本。</p>
+<h1 id="v41-flash">V4.1-flash 🚧</h1>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/2081395729059395473">DeepSeek-V4.1技术报告: Causal Encoder-Decoder架构与后训练解析</a></p>
+</blockquote>
+<p>2026年 9 月 10 日，DeepSeek V4.1 Flash 正式上线</p>
+<p>DeepSeek-V4.1 围绕<strong>长程 Agent 工作负载</strong>，从模型架构、缓存压缩、训练数据到推理部署做了系统性重构，核心目标是让百万 token 上下文又长又便宜。</p>
+<blockquote>
+<p>百万 token 上下文的全局 KV 缓存压到每 token 890 字节，约为 V4-Flash 的四分之一；持久化缓存缩到约八分之一，长输入的 prefill 计算接近减半。</p>
+</blockquote>
+<p>长程 Agent 会持续读取代码、文档和工具结果，输入随交互增长，已有上下文也要反复保存、搬运和恢复。V4.1 围绕这类负载调整了整个模型系统：全新的模型结构 Causal Encoder-Decoder（CED）缩短长输入的计算路径，CSA2 跨层共享全局 KV 与稀疏索引，FP4 减少缓存字节数，SWA Bounded Replay 用少量重算恢复局部状态。视觉编码器、Engram、DSpark，以及相应的训练和推理基础设施，也在同一版本中整合，实现原生支持多模态视觉理解。</p>
+<h2 id="_13">模型结构概览</h2>
+<p>V4.1 保留了 DeepSeekMoE 的共享专家与细粒度路由专家。每层包含 1 个共享专家和 384 个路由专家，每个 token 选择 6 个路由专家。主要变化发生在注意力、层间信息流和缓存生成方式上。</p>
+<p>V4 的全局注意力采用 CSA 与 HCA 混合结构，V4.1 统一为 CSA2，再按层分配不同的计算与复用职责。语言主干共 40 层，前 20 层组成 causal encoder，后 20 层组成 decoder。两部分都保持因果约束，文本继续按自回归方式生成。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="DeepSeek-V4.1-Flash 的整体架构。该 40 层网络分为因果编码器和解码器两部分，各 20 层。所有前馈层均使用标准的 DeepSeekMoE。前两层编码器使用滑动窗口注意力机制 (SWA)；其余编码器层使用压缩稀疏注意力机制 2 (CSA2)，其中 CSA2(ratio, mode) 指定压缩比和模式。该模型还使用了单遍m HC、Engram、DSpark 和分层稀疏索引器。" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789291532103-144df4ad-3790-4ec0-8016-7b9b30ca4264.png" /></p>
+<p>40 层主干分成以下几组，层号从 1 开始计数。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>层范围</th>
+<th>全局注意力配置</th>
+<th>分组方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encoder 第 1 至 2 层</td>
+<td>纯 SWA</td>
+<td>只处理局部窗口</td>
+</tr>
+<tr>
+<td>Encoder 第 3 至 20 层</td>
+<td>CSA2，压缩率 2</td>
+<td>3 组，每组 1 个 Full 加 5 个 Reuse</td>
+</tr>
+<tr>
+<td>Decoder第 21 至 24 层</td>
+<td>CSA2，压缩率 1</td>
+<td>1 个 Full 加 3 个 Reuse</td>
+</tr>
+<tr>
+<td>Decoder 第 25 至 40 层</td>
+<td>CSA2，压缩率 1</td>
+<td>4 组，每组 1 个 Reindex 加 3 个 Reuse</td>
+</tr>
+</tbody>
+</table></div>
+<p>全模型只有 4 层生成独立的全局 KV，另外 4 层重新做索引，30 层直接复用 KV 和索引。所有层仍有自己的局部 SWA，窗口为 128 tokens。共享全局状态的同时，各层继续计算自己的 query，保留不同深度的信息读取方式。</p>
+<p>全局信息跨层共享，局部计算保留深度，稀疏检索在少数层重新调整。</p>
+<h2 id="_14">🔑 核心要点</h2>
+<h3 id="1-causal-encoder-decoder-ced">1. 架构：Causal Encoder-Decoder (CED)</h3>
+<ul>
+<li>40 层主干拆成前 20 层 Encoder + 后 20 层 Decoder，均保持因果约束</li>
+</ul>
+<blockquote>
+<p>传统 T5、Flan-UL2 一类 encoder-decoder 则用双向 encoder 编码源序列，再由 decoder 自回归生成目标序列。</p>
+</blockquote>
+<ul>
+<li>Encoder 负责处理长输入并生成全局 KV，Decoder 直接复用，<strong>省去了逐 token 跑完整模型的开销</strong></li>
+<li>prefill 激活 8B 参数，decode 激活 16B，支持 <strong>1M 上下文</strong></li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/gif/8420697/1789493795248-48beb497-2da2-4664-a8ac-b4ff8399e185.gif" /></p>
+<h3 id="2-csa2">2. 注意力：CSA2 跨层复用</h3>
+<p><code>CSA</code>（Compressed Sparse Attention）升级：同时处理两件事：保存多少全局 KV，以及每个 query 花多少计算选出要读取的 KV。前者影响显存和缓存容量，后者影响注意力索引成本。V4.1 把两者拆开配置，因此有 Full、Reindex、Reuse 三种模式。</p>
+<ul>
+<li>三种模式：<strong>Full</strong>（生成 KV+索引）、<strong>Reindex</strong>（重新选择检索范围）、<strong>Reuse</strong>（直接复用索引）</li>
+<li>全模型只有 4 层生成独立全局 KV，30 层直接复用</li>
+<li>分层稀疏索引将后续层的搜索范围从百万 token 缩小到候选池，单 token decode FLOPs 随长度增长显著放缓</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="图 4：CSA2 的 Full、Reindex 和 Reuse 模式" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789302775546-eca65e03-fac8-412f-a450-b83081850a19.png" /></p>
+<h3 id="3-fp4">3. 缓存压缩：FP4 + 分层存储</h3>
+<ul>
+<li>全局 KV 量化到约 4 bit（E2M1），全局 KV 降到 <strong>890 bytes/token</strong>（V4 的 1/4）</li>
+<li>持久化缓存缩到约 <strong>1/8</strong>：全局 KV 长期保留（≥72h），SWA 短期缓存放分布式内存池（分钟级 TTL）</li>
+<li>缓存未命中时回放 128 token 重建局部状态</li>
+</ul>
+<h3 id="4">4. 其他架构组件</h3>
+<ul>
+<li><strong>Single-Pass mHC</strong>：优化残差连接的访存，激活读写量减半</li>
+<li><strong>Engram</strong>（196B 参数）：条件记忆模块，通过 n-gram 哈希查表，推理时后台 RDMA 预取</li>
+<li><strong>DSpark</strong>：推测解码，3 个 Transformer block 做草稿，动态决定验证 token 数</li>
+</ul>
+<h3 id="5">5. 多模态与预训练</h3>
+<ul>
+<li>从头训练 DeepSeek-ViT，pixel-unshuffle 将视觉 token 压缩到 1/9</li>
+<li>45T tokens 预训练（文本:多模态 = 7:1），从 64K 逐步扩展到 1M 上下文</li>
+<li>图像与文本分别维护 MoE 专家负载偏置</li>
+</ul>
+<h3 id="6-rl">6. 后训练：任务三元组 + 异步 RL + 多教师蒸馏</h3>
+<ul>
+<li><strong>任务三元组</strong>：Problem + Environment + Verification，持续质检形成闭环</li>
+<li><strong>通用 Agent</strong>：从真实交互构造 mocked tools，覆盖 SaaS/企业应用</li>
+<li><strong>Coding Agent</strong>：多角色流水线（选题→环境搭建→试做→修复），含 fail-to-pass 和 pass-to-pass 评测</li>
+<li><strong>异步 RL</strong>：sample 级粒度调度，处理长度偏差和 off-policy 数据</li>
+<li><strong>OPD</strong>：超过 40 个教师做全词表 on-policy 蒸馏</li>
+</ul>
+<h3 id="7">7. 可控推理强度</h3>
+<ul>
+<li>Effort 作为显式条件写入 system prompt，低 effort 惩罚额外推理，高 effort 放松惩罚</li>
+<li>effort 从 25→100，平均 Pass@1 从 67.1% 提升到 76.3%，输出 token 约 2.5 倍</li>
+</ul>
+<h3 id="8">8. 评测亮点</h3>
+<ul>
+<li>DeepSWE：54.4% → 74.2%</li>
+<li>Terminal-Bench 2.1：82.7% → 90.6%</li>
+<li>Codeforces rating 3471，GPQA Diamond 90.9%</li>
+<li>多 Agent 协作在 ProgramBench 上 Almost@1 达 30.04%（单 Agent 20.39%）</li>
+</ul>
+<blockquote>
+<p>DeepSeek 官方称：<strong>V4.1 Flash 在性能、费用、速度、总用时等各项指标上已经全面超越 V4 Pro！</strong></p>
+</blockquote>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1789302462927-f1dda641-0a37-4e36-bbda-6b549a39a599.png" /></p>
+<p>图 1：Agent 基准表现与历代模型的全局 KV 缓存大小</p></article>
+<nav class="pn"><span>← 上一篇：<a href="VLfqtGO7wE7K7ySZ.html">MiniMax M系列</a></span><span><a href="8IXsZf5HWh8oQRGl.html">下一篇：Deepseek R1 笔记 🔥</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

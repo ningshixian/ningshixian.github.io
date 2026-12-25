@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>🇨🇳中文预训练模型研究进展&amp;整理 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 预训练经典</p>
+<h1 class="title">🇨🇳中文预训练模型研究进展&amp;整理</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-08-24<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>预训练经典</p>
+<article class="article"><blockquote>
+<p><a href="https://www.jsjkx.com/CN/article/openArticlePDF.jsp?id=20915">https://www.jsjkx.com/CN/article/openArticlePDF.jsp?id=20915</a>
+</p>
+</blockquote>
+<p>近两年,中文预训练模型受 到广大学者的关注并取得了一定的研究成果.为了阐明现有 的中文预训练模型,本节主要从以下６个方面对现有的预训练 模型进行分类,图３展示了典型的中文预训练模型的分类图. </p>
+<ol>
+<li>预训练模型的方法改进,主要包括掩码方式的转变、 位置编码的转变、LN 层的位置变化、MoE 层的使用、多粒度训练和其他改进. </li>
+<li>融入外部信息的预训练,主要包括命名实体、知识图 谱、语言学知识和特定知识.</li>
+<li>关于多模态融合的预训练模型. </li>
+<li>侧重于高效计算的预训练,主要包括数据处理阶段、 预训练阶段以及技术优化. </li>
+<li>指特定领域的预训练,主要包括对话系统和其他领域 的预训练模型. </li>
+<li>介绍一些其他变体,主要侧重于典型的英文预训练模 型开源的中文版本.</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1680254358588-f7d5a435-a025-4266-aab2-ccb13e698648.png" /></p>
+<h2 id="_1">开源的中文预训练模型汇总</h2>
+<blockquote>
+<p><a href="https://github.com/lonePatient">lonePatient</a><mark>/</mark><a href="https://github.com/lonePatient/awesome-pretrained-chinese-nlp-models">awesome-pretrained-chinese-nlp-models</a>
+</p>
+</blockquote>
+<p><mark></mark></p>
+<h3 id="nlu">NLU系列</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>版本</th>
+<th>作者</th>
+<th>源地址</th>
+<th>应用领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChineseBERT</td>
+<td>base</td>
+<td><a href="https://github.com/ShannonAI">ShannonAI</a></td>
+<td><a href="https://github.com/ShannonAI/ChineseBert">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>NEZHA-base</td>
+<td>base</td>
+<td><a href="https://github.com/huawei-noah">HUAWEI</a></td>
+<td><a href="https://github.com/huawei-noah/Pretrained-Language-Model">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>MacBERT-base</td>
+<td>base</td>
+<td><a href="https://github.com/ymcui">Yiming Cui</a></td>
+<td><a href="https://github.com/ymcui/MacBERT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>WoBERT</td>
+<td>base</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/WoBERT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>WoBERT-plus</td>
+<td>base</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/WoBERT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>ZEN-Base</td>
+<td>base</td>
+<td><a href="https://github.com/sinovation">Sinovation Ventures AI Institute</a></td>
+<td><a href="https://github.com/sinovation/ZEN">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>ernie-3.0-base</td>
+<td>base</td>
+<td><a href="https://github.com/PaddlePaddle">PaddlePaddle</a></td>
+<td><a href="https://github.com/PaddlePaddle/PaddleNLP/tree/develop/model_zoo/ernie-3.0">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>roformer</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/roformer">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>roformerV2</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/roformer-v2">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>LatticeBERT</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/alibaba">Alibaba</a></td>
+<td><a href="https://github.com/alibaba/AliceMind/tree/main/LatticeBERT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>Mengzi-BERT</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/Langboat">Langboat</a></td>
+<td><a href="https://github.com/Langboat/Mengzi">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>bloom-6b4-zh</td>
+<td>6B(L30)</td>
+<td><a href="https://huggingface.co/Langboat">Langboat</a></td>
+<td><a href="https://github.com/huggingface/transformers">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>TaCL</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/yxuansu">yxuansu</a></td>
+<td><a href="https://github.com/yxuansu/TaCL">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>chinese_GAU-alpha-char_L-24_H-768</td>
+<td>base</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/GAU-alpha">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>pai-ckbert-base-zh</td>
+<td>base</td>
+<td><a href="https://github.com/alibaba">Alibaba</a></td>
+<td><a href="https://huggingface.co/alibaba-pai">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>Chinese-LERT-base</td>
+<td>400m</td>
+<td><a href="https://github.com/ymcui">Yiming Cui</a></td>
+<td><a href="https://github.com/ymcui/LERT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nlg">NLG系列</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>版本</th>
+<th>类型</th>
+<th>源地址</th>
+<th>应用领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CDial-GPTLCCC-base</td>
+<td>base</td>
+<td>GPT</td>
+<td><a href="https://github.com/thu-coai/CDial-GPT">CDial-GPT</a></td>
+<td>中文对话</td>
+</tr>
+<tr>
+<td>roformer-gpt</td>
+<td>base(L12)</td>
+<td>GPT</td>
+<td><a href="https://github.com/ZhuiyiTechnology/roformer">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>NEZHA-Gen</td>
+<td>base</td>
+<td>GPT</td>
+<td><a href="https://github.com/huawei-noah/Pretrained-Language-Model/tree/master/NEZHA-Gen-TensorFlow">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>CPM</td>
+<td>26亿参数</td>
+<td><a href="https://cpm.baai.ac.cn/">项目首页</a></td>
+<td><a href="https://github.com/TsinghuaAI/CPM-Generate">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>Mengzi-T5</td>
+<td>base(L12)</td>
+<td>T5</td>
+<td><a href="https://github.com/Langboat/Mengzi">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>盘古α-2.6B</td>
+<td>2.6G</td>
+<td><a href="https://git.openi.org.cn/PCL-Platform.Intelligence/PanGu-Alpha/src/branch/master">项目首页</a></td>
+<td><a href="https://git.openi.org.cn/PCL-Platform.Intelligence/PanGu-Alpha">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>EVA2.0-base</td>
+<td>base</td>
+<td><a href="https://wudaoai.cn/model/detail/EVA">项目首页</a></td>
+<td><a href="https://github.com/thu-coai/EVA">github</a></td>
+<td>中文开放域对话</td>
+</tr>
+<tr>
+<td>BART-base</td>
+<td>base</td>
+<td>Seq2Seq</td>
+<td><a href="https://github.com/fastnlp/CPT">github</a></td>
+<td>中文通用</td>
+</tr>
+<tr>
+<td>Wenzhong</td>
+<td>large(L24)</td>
+<td>GPT2</td>
+<td><a href="https://github.com/IDEA-CCNL">IDEA-CCNL</a></td>
+<td><a href="https://github.com/IDEA-CCNL/Fengshenbang-LM">github</a></td>
+</tr>
+<tr>
+<td>Yuyuan</td>
+<td>large(L24)</td>
+<td>GPT2</td>
+<td><a href="https://github.com/IDEA-CCNL">IDEA-CCNL</a></td>
+<td><a href="https://github.com/IDEA-CCNL/Fengshenbang-LM">github</a></td>
+</tr>
+<tr>
+<td>ChatYuan</td>
+<td>large</td>
+<td>T5</td>
+<td><a href="https://github.com/clue-ai">ClueAI</a></td>
+<td><a href="https://github.com/clue-ai/ChatYuan">github</a></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="nlu-nlg">NLU-NLG系列</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>版本</th>
+<th>作者</th>
+<th>源地址</th>
+<th>应用领域</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SimBERT Base</td>
+<td>base</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/pretrained-models">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>roformer-sim</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/roformer-sim">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>roformer-sim-v2</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/ZhuiyiTechnology">ZhuiyiTechnology</a></td>
+<td><a href="https://github.com/ZhuiyiTechnology/roformer-sim">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>Zhouwenwang</td>
+<td>roformer   base(L12)</td>
+<td><a href="https://huggingface.co/IDEA-CCNL/Zhouwenwang-110M">huggingface</a></td>
+<td><a href="https://github.com/IDEA-CCNL/Fengshenbang-LM">github</a></td>
+<td>中文通用</td>
+</tr>
+<tr>
+<td>CPM-2</td>
+<td>110亿参数</td>
+<td><a href="https://github.com/BAAI-WuDao">BAAI-WuDao</a></td>
+<td><a href="https://github.com/BAAI-WuDao/Model">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>CPT-base</td>
+<td>base(L12)</td>
+<td><a href="https://github.com/fastnlp">fastNLP</a></td>
+<td><a href="https://github.com/fastnlp/CPT">github</a></td>
+<td>通用</td>
+</tr>
+<tr>
+<td>OPD</td>
+<td>6.3B</td>
+<td><a href="https://github.com/thu-coai">thu-coai</a></td>
+<td><a href="https://github.com/thu-coai/OPD">github</a></td>
+<td>中文开放域对话</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="llm">LLM</h3>
+<p>大规模语言模型：表格中只罗列出参数量大于10B以上模型。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>大小</th>
+<th>结构</th>
+<th>语言</th>
+<th>下载</th>
+<th>机构</th>
+<th>项目地址</th>
+<th>时间</th>
+<th>文献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>flan-ul2</td>
+<td>20B</td>
+<td>encoder-decoder</td>
+<td>多语言</td>
+<td><a href="https://huggingface.co/google/flan-ul2/tree/main">ckpt</a></td>
+<td><a href="https://ai.google/research/">Google</a></td>
+<td><a href="https://github.com/google-research/google-research/tree/master/ul2">ul2</a></td>
+<td>2023-03</td>
+<td><a href="https://arxiv.org/pdf/2205.05131v3.pdf">paper</a></td>
+</tr>
+<tr>
+<td>CPM-Bee</td>
+<td>10B</td>
+<td>Decoder</td>
+<td>中英文</td>
+<td>待发布</td>
+<td><a href="https://live.openbmb.org/">OpenBMB</a></td>
+<td><a href="https://github.com/OpenBMB/CPM-Live">CPM-Live</a></td>
+<td>2023-01</td>
+<td></td>
+</tr>
+<tr>
+<td>BLOOM</td>
+<td>176B</td>
+<td>Decoder</td>
+<td>多语言</td>
+<td><a href="https://huggingface.co/bigscience/bloom">ckpt-95000</a></td>
+<td><a href="https://github.com/bigscience-workshop">BigScience</a></td>
+<td><a href="https://github.com/bigscience-workshop/Megatron-DeepSpeed">Megatron-DeepSpeed</a></td>
+<td>2022-11</td>
+<td><a href="https://arxiv.org/pdf/2211.05100.pdf">paper</a></td>
+</tr>
+<tr>
+<td><em>BLOOMZ</em></td>
+<td>176B</td>
+<td>Decoder</td>
+<td>多语言</td>
+<td><a href="https://huggingface.co/bigscience/bloomz">ckpt-498</a></td>
+<td><a href="https://github.com/bigscience-workshop">BigScience</a></td>
+<td><a href="https://github.com/bigscience-workshop/Megatron-DeepSpeed">Megatron-DeepSpeed</a></td>
+<td>2022-11</td>
+<td><a href="https://arxiv.org/abs/2211.01">paper</a></td>
+</tr>
+<tr>
+<td>flan-t5-xxl</td>
+<td>11B</td>
+<td>encoder-decoder</td>
+<td>多语言</td>
+<td><a href="https://huggingface.co/google/flan-t5-xxl">ckpt</a></td>
+<td><a href="https://ai.google/research/">Google</a></td>
+<td><a href="https://github.com/google-research/t5x">t5x</a></td>
+<td>2022-11</td>
+<td><a href="https://arxiv.org/pdf/2210.11416.pdf">paper</a></td>
+</tr>
+<tr>
+<td>CPM-Ant+</td>
+<td>10B</td>
+<td>Decoder</td>
+<td>中英文</td>
+<td><a href="http://openbmb.oss-cn-hongkong.aliyuncs.com/model_center/cpm-ant-plus-10b/cpm-ant-plus-10b.zip">ckpt</a></td>
+<td><a href="https://live.openbmb.org/">OpenBMB</a></td>
+<td><a href="https://github.com/OpenBMB/CPM-Live">CPM-Live</a></td>
+<td>2022-10</td>
+<td><a href="https://www.openbmb.org/community/blogs/blogpage?id=98afef2ce45f4fe9a4bc15a66d7ccb92">blog</a></td>
+</tr>
+<tr>
+<td>GLM</td>
+<td>130B</td>
+<td>Decoder</td>
+<td>中英文</td>
+<td><a href="https://docs.google.com/forms/d/e/1FAIpQLSehr5Dh_i3TwACmFFi8QEgIVNYGmSPwV0GueIcsUev0NEfUug/viewform">申请下载</a></td>
+<td><a href="https://github.com/THUDM">清华大学</a></td>
+<td><a href="https://github.com/THUDM/GLM-130B">GLM-130B</a></td>
+<td>2022-10</td>
+<td><a href="http://arxiv.org/abs/2210.02414">paper</a></td>
+</tr>
+<tr>
+<td>CPM-Ant</td>
+<td>10B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://openbmb.oss-cn-hongkong.aliyuncs.com/model_center/cpmlive-10b/cpm_live_10B.zip">ckpt</a></td>
+<td><a href="https://live.openbmb.org/">OpenBMB</a></td>
+<td><a href="https://github.com/OpenBMB/CPM-Live">CPM-Live</a></td>
+<td>2022-09</td>
+<td><a href="https://www.openbmb.org/community/blogs/blogpage?id=98afef2ce45f4fe9a4bc15a66d7ccb92">blog</a></td>
+</tr>
+<tr>
+<td>GLM</td>
+<td>10B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://lfs.aminer.cn/misc/cogview/glm-10b-chinese.zip">ckpt</a></td>
+<td><a href="https://github.com/THUDM">清华大学</a></td>
+<td><a href="https://github.com/THUDM/GLM">GLM</a></td>
+<td>2022-09</td>
+<td><a href="https://arxiv.org/abs/2103.10360">paper</a></td>
+</tr>
+<tr>
+<td>源1.0</td>
+<td>245B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://air.inspur.com/home">API申请</a></td>
+<td><a href="https://air.inspur.com/home">浪潮</a></td>
+<td><a href="https://github.com/Shawn-Inspur/Yuan-1.0">Yian-1.0</a></td>
+<td>2021-09</td>
+<td><a href="https://arxiv.org/abs/2110.04725">paper</a></td>
+</tr>
+<tr>
+<td>CPM-2</td>
+<td>11B</td>
+<td>encoder-decoder</td>
+<td>中文</td>
+<td><a href="https://resource.wudao.baai.ac.cn/home?ind=2&amp;name=WuDao%20WenYuan&amp;id=1394901846484627456">申请下载</a></td>
+<td><a href="https://www.baai.ac.cn/">智源研究院</a></td>
+<td><a href="https://github.com/TsinghuaAI/CPM">CPM</a></td>
+<td>2021-06</td>
+<td><a href="https://arxiv.org/abs/2106.10715">paper</a></td>
+</tr>
+<tr>
+<td>CPM-2</td>
+<td>10B</td>
+<td>encoder-decoder</td>
+<td>中英文</td>
+<td><a href="https://resource.wudao.baai.ac.cn/home?ind=2&amp;name=WuDao%20WenYuan&amp;id=1394901846484627456">申请下载</a></td>
+<td><a href="https://www.baai.ac.cn/">智源研究院</a></td>
+<td><a href="https://github.com/TsinghuaAI/CPM">CPM</a></td>
+<td>2021-06</td>
+<td><a href="https://arxiv.org/abs/2106.10715">paper</a></td>
+</tr>
+<tr>
+<td>PanGu-Alpha</td>
+<td>13B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://openi.pcl.ac.cn/PCL-Platform.Intelligence/PanGu-Alpha">ckpt</a></td>
+<td><a href="https://openi.pcl.ac.cn/PCL-Platform.Intelligence">鹏城实验室</a></td>
+<td><a href="https://openi.pcl.ac.cn/PCL-Platform.Intelligence/PanGu-Alpha">PanGu-Alpha</a></td>
+<td>2021-05</td>
+<td><a href="https://arxiv.org/pdf/2104.12369.pdf">paper</a></td>
+</tr>
+<tr>
+<td>PanGu-Alpha</td>
+<td>200B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td>待发布</td>
+<td><a href="https://openi.pcl.ac.cn/PCL-Platform.Intelligence">鹏城实验室</a></td>
+<td><a href="https://openi.pcl.ac.cn/PCL-Platform.Intelligence/PanGu-Alpha">PanGu-Alpha</a></td>
+<td>2021-05</td>
+<td><a href="https://arxiv.org/pdf/2104.12369.pdf">paper</a></td>
+</tr>
+<tr>
+<td>PLUG</td>
+<td>27B</td>
+<td>encoder-decoder</td>
+<td>中文</td>
+<td><a href="https://www.alice-mind.com/portal#/">申请下载</a></td>
+<td><a href="https://www.alice-mind.com/portal#/">阿里巴巴</a></td>
+<td><a href="https://github.com/alibaba/AliceMind">AliceMind</a></td>
+<td>2021-04</td>
+<td></td>
+</tr>
+<tr>
+<td>GPT-3</td>
+<td>13B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td>待发布</td>
+<td><a href="https://modelscope.cn/organization/damo">达摩院</a></td>
+<td><a href="https://modelscope.cn/models/damo/nlp_gpt3_text-generation_13B/summary">GPT-3预训练生成模型</a></td>
+<td>2021-04</td>
+<td></td>
+</tr>
+<tr>
+<td>GPT-3</td>
+<td>30B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td>待发布</td>
+<td><a href="https://modelscope.cn/organization/damo">达摩院</a></td>
+<td><a href="https://modelscope.cn/models/damo/nlp_gpt3_text-generation_30B/summary">GPT-3预训练生成模型</a></td>
+<td>2021-04</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chatllm">ChatLLM</h3>
+<p>具备问答和对话等功能的大型语言模型。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>大小</th>
+<th>结构</th>
+<th>语言</th>
+<th>下载</th>
+<th>机构/个人</th>
+<th>项目地址</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ChatLLaMA</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>多语言</td>
+<td><a href="https://huggingface.co/P01son/ChatLLaMA-zh-7B">ckpt</a></td>
+<td><a href="https://github.com/ydli-ai">Li Yudong</a></td>
+<td><a href="https://github.com/ydli-ai/Chinese-ChatLLaMA">Chinese-ChatLLaMA</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>Chinese-Vicuna</td>
+<td>13B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://huggingface.co/Chinese-Vicuna/Chinese-Vicuna-lora-13b-belle-and-guanaco">ckpt</a></td>
+<td><a href="https://github.com/Facico">Facico</a></td>
+<td><a href="https://github.com/Facico/Chinese-Vicuna">Chinese-Vicuna</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>Chinese-Vicuna</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://huggingface.co/Chinese-Vicuna/Chinese-Vicuna-lora-7b-belle-and-guanaco">ckpt</a></td>
+<td><a href="https://github.com/Facico">Facico</a></td>
+<td><a href="https://github.com/Facico/Chinese-Vicuna">Chinese-Vicuna</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>ChatYuan-V2</td>
+<td>0.7B</td>
+<td>Encoder-Decder</td>
+<td>中英文</td>
+<td><a href="https://huggingface.co/ClueAI/ChatYuan-large-v2/tree/main">ckpt</a></td>
+<td><a href="https://github.com/clue-ai">元语智能</a></td>
+<td><a href="https://github.com/clue-ai/ChatYuan">ChatYuan</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>Chinese-LLaMA-Alpaca</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://github.com/ymcui/Chinese-LLaMA-Alpaca">lora-ckpt</a></td>
+<td><a href="https://github.com/ymcui">Yiming Cui</a></td>
+<td><a href="https://github.com/ymcui/Chinese-LLaMA-Alpaca">Chinese-LLaMA-Alpaca</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>Luotuo</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>中文</td>
+<td><a href="https://huggingface.co/silk-road/luotuo-lora-7b-0.3">ckpt</a></td>
+<td>商汤科技&amp;华中师范大学</td>
+<td><a href="https://github.com/LC1332/Chinese-alpaca-lora">Chinese-alpaca-lora</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>BELLE-LLAMA</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>中英文</td>
+<td><a href="https://huggingface.co/BelleGroup/BELLE-LLAMA-7B-2M">ckpt</a></td>
+<td><a href="https://github.com/LianjiaTech">贝壳</a></td>
+<td><a href="https://github.com/LianjiaTech/BELLE">BELLE</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>BELLE-BLOOM</td>
+<td>7B</td>
+<td>Decoder</td>
+<td>中英文</td>
+<td><a href="https://huggingface.co/BelleGroup/BELLE-7B-2M">ckpt</a></td>
+<td><a href="https://github.com/LianjiaTech">贝壳</a></td>
+<td><a href="https://github.com/LianjiaTech/BELLE">BELLE</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>ChatGLM-6B</td>
+<td>6B</td>
+<td>Decoder</td>
+<td>中英双语</td>
+<td><a href="https://huggingface.co/THUDM/chatglm-6b">ckpt</a></td>
+<td><a href="https://github.com/THUDM">清华大学</a></td>
+<td><a href="https://github.com/THUDM/ChatGLM-6B">ChatGLM-6B</a></td>
+<td>2023-03</td>
+</tr>
+<tr>
+<td>ChatRWKV</td>
+<td>7B</td>
+<td>RNN</td>
+<td>中/英文</td>
+<td><a href="https://huggingface.co/BlinkDL/rwkv-4-pile-7b/tree/main">ckpt</a></td>
+<td><a href="https://github.com/BlinkDL">BlinkDL</a></td>
+<td><a href="https://github.com/BlinkDL/ChatRWKV">ChatRWKV</a></td>
+<td>2023-01</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="_2">预训练模型的方法改进</h2>
+<h3 id="_3">掩码方式的转变</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1680254440948-bf274532-c2dd-4625-975b-41d06470d167.png" /></p>
+<h3 id="_4">位置编码的转变</h3>
+<h3 id="ln">LN 的位置变化</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1680254515526-1479b790-7c7e-412f-9d4a-d4b404d97f1b.png" /></p>
+<h3 id="moe">MoE层的使用</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1680254540425-dd3af49f-371b-457b-a79e-8fcf8842e47f.png" /></p>
+<h2 id="_5"></h2></article>
+<nav class="pn"><span>← 上一篇：<a href="j-939RGL4WylUUn4.html">UER: An Open-Source Toolkit for Pre-training Models</a></span><span></span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

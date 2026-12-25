@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>LLM Scaling Laws · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 训练框架</p>
+<h1 class="title">LLM Scaling Laws</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-23<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>训练框架</p>
+<article class="article"><h2 id="scaling-laws"><strong>什么是缩放定律Scaling Laws</strong></h2>
+<p>:::info
+Scaling Law（缩放定律）是一种模型性能在<strong>不同尺度</strong>下（如模型参数量、数据量或计算量）的变化规律，通常表现为变量间的<strong>幂律关系</strong></p>
+<p>:::</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1747212809104-74dc678a-ada2-4135-9bd2-de49c15ded1e.png" /></p>
+<p><strong>核心特性</strong>： </p>
+<ol>
+<li><strong>幂律关系</strong>：模型性能与规模的非线性关联，例如测试损失（Test Loss）随计算量增加呈幂律下降。 </li>
+<li><strong>尺度不变性</strong>：规律在不同规模下保持一致性，如小模型与大模型的性能扩展遵循相同法则。 </li>
+</ol>
+<h2 id="scaling-law">三种Scaling Law</h2>
+<blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/22658624635">S型智能增长曲线：从Deepseek R1看Scaling Law的未来 - 张俊林的文章 - 知乎 </a>
+</p>
+</blockquote>
+<ol>
+<li><strong>Pre-train Scaling Law</strong></li>
+<li><strong>Post-train Scaling Law(RL Scaling Law)</strong></li>
+<li><strong>Inference Scaling Law(也叫Test Time Scaling Law)</strong></li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/jpeg/8420697/1745376987154-bdaf3606-3bb3-4164-9d97-4aad404ecc61.jpeg" /></p>
+<p>普遍认为预训练阶段的Scaling Law已经走缓，而O1/R1类模型开启了RL和Test Time阶段的新型Scaling Law。--deepseek可以看做rl 和test scaling law具体做法的开源！</p>
+<p>张俊林认为：无论是RL还是Test Time，它们的Scaling Law曲线也应是S型的，就是说总会到顶，或者说早晚要撞墙。也许现阶段最值得讨论的问题是：它们两个何时或者什么条件下会撞墙？如果撞墙了，有没有新的Scaling Law能顶替上来？如果有，那么就可以往图上新增一个S型曲线，这会进一步提升大模型的整体智能（大模型摩尔定律？：通过技术创新，不断产生新的S型Scaling Law子曲线，叠加到现有曲线中，以此来制造出大模型效果整体仍在指数上升通道假象的S型曲线。）而且，最关键的问题可能是：如果有，那么，这个新的Scaling Law会是什么？这可能是当前阶段最有价值的一个问题。--test time Scaling的S型曲线观点在李飞飞最新的s1这个模型论文中也能隐约看到。</p>
+<p>:::info
+🌸 为什么没有监督微调SFT Scaling Law呢？</p>
+<p>sft 和 pretrain 其实区别不大，loss 函数完全一样，只是数据分布略有不同，属于对 base 模型进行“加工”</p>
+<p>实际验证下来，确实二者之间的规律大致相同 SFT Scaling Law验证</p>
+<p>想了解更多，请转至<a href="https://zhuanlan.zhihu.com/p/125742148?utm_psn=1797447601949380609">漫谈Supervised Finetuning中的Scaling Law</a></p>
+<p>:::</p>
+<h3 id="1-pre-train-scaling-law">1 Pre-Train Scaling Law</h3>
+<p>预训练阶段的 Scaling Law 是 AI 发展的基石，它遵循特定的扩展定律：随着预训练中参数增加、投入的计算资源和数据越多，模型的表现就越出色。<a href="https://papers.cool/arxiv/2001.08361">《Scaling Laws for Neural Language Models》</a>、<a href="https://papers.cool/arxiv/2203.15556">《Training Compute-Optimal Large Language Models》</a>等工作的实验结果表明，尺度定律多数呈现“幂律（Power law）”的形式$ y=kx^{-\alpha} $</p>
+<ul>
+<li><strong>模型参数量（N）</strong> ：性能随参数增加呈对数提升，但需匹配足够的数据量（<span class="math-inline">\(D \propto \sqrt{N}\)</span>）。 </li>
+<li><strong>数据量（D）</strong> ：数据不足会导致模型欠拟合，过量则边际效益显著下降。 </li>
+<li><strong>计算量（C）</strong> ：训练成本与 <span class="math-inline">\(N \times D\)</span> 成正比，例如 GPT-3 的千亿参数需数万 GPU 小时。 </li>
+</ul>
+<h3 id="2-post-train-scaling-law-rl-scaling-law">2 <strong>Post-train Scaling Law (RL Scaling Law)</strong></h3>
+<blockquote>
+<p><a href="https://mp.weixin.qq.com/s/h5cFZnU4T7K7YscMYc61pQ">目前对Grok 3分析最为透彻的一篇文章</a>
+</p>
+</blockquote>
+<p>Post-Training 阶段采取 RL Scaling，其效果可能跟基座模型的大小是有正相关关系的。</p>
+<p>RL Scaling 受以下因素影响： </p>
+<ol>
+<li><strong>奖励稀疏性</strong>：RL 任务的反馈信号通常稀疏，需更大规模模型捕捉复杂策略。</li>
+<li><strong>探索-利用权衡</strong>：模型规模扩大可能加速策略收敛，但也增加过拟合风险。 </li>
+<li><strong>计算效率</strong>：RL 需多轮环境交互，计算成本远高于监督学习，需优化采样效率。 </li>
+</ol>
+<p>deepseek可以看做rl 和test scaling law具体做法的开源！</p>
+<h3 id="3-inference-time-compute-scaling">3 Inference-Time Compute Scaling</h3>
+<blockquote>
+<p><a href="https://www.yuque.com/ningshixian/epwt8c/uw3m2d9svmrc6xcs?singleDoc#">Inference-Time Compute Techniques</a> 
+</p>
+</blockquote>
+<p>o1引入了一个全新的扩展法则：推理过程中分配的计算资源越多，模型的推理能力就越强。 </p>
+<p>随着测试时间计算（如训练时间计算）的扩展，正在发生范式转变，转向使用更多测试时间计算的“推理”模型。通过这种范式转变，这些“推理”模型不再单纯关注训练时间计算（预训练和微调），而是在训练和推理之间取得平衡。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1747213024940-c885c389-44ea-47c5-9929-5462436b3151.webp" /></p>
+<hr />
+<h2 id="_1">其他</h2>
+<h3 id="scaling-law_1">蒸馏 Scaling Law</h3>
+<blockquote>
+<p>https://www.xiaoqiedun.com/posts/2025-02-14-distillation-scaling-law/
+</p>
+</blockquote>
+<p>苹果提出的蒸馏 Scaling Law 指导了模型压缩与计算资源优化，例如在有限预算下平衡教师训练与学生蒸馏的开销。</p>
+<p>知识蒸馏通过教师模型（Teacher）向学生模型（Student）迁移知识，其 Scaling Law 呈现独特规律： </p>
+<ol>
+<li><strong>计算分配法则</strong>： <ol>
+<li>当需训练多个学生模型时，蒸馏优于监督学习；若仅需单个学生且需训练教师，则监督学习更高效。 </li>
+<li>最优计算分配公式：<span class="math-inline">\(C_{\text{student}} \propto \sqrt{C_{\text{teacher}}}\)</span>，确保学生性能最大化。 </li>
+</ol>
+</li>
+<li><strong>能力差距现象</strong>： <ol>
+<li>教师过强可能导致学生表现下降，因两者学习能力差异形成“知识鸿沟”。 </li>
+</ol>
+</li>
+<li><strong>性能预测</strong>： <ol>
+<li>蒸馏损失$ L_{\text{distill}} \propto N_{\text{student}}^{-α} \cdot D_{\text{distill}}^{-β} <span class="math-inline">\(，其中\)</span> α, β $为任务相关指数。 </li>
+</ol>
+</li>
+</ol>
+<h3 id="pre-train-scaling-law">讨论：<strong>pre-train Scaling Law 是否仍然成立</strong></h3>
+<p>预训练阶段的 Scaling Law 成立吗？当然是成立的，所谓 “Scaling Law 撞墙”，大家普遍遇到的问题是数据不够了，没有大量新数据，导致预训练阶段的 Scaling Law 走势趋缓，注意是趋缓但不是停顿，预训练阶段的 Scaling Law 并没到天花板。</p>
+<p>按照 Chinchilla Scaling Law 推断，即使没有新数据，也并不意味着模型效果提不上去了，很简单，只要增加基座模型尺寸，效果仍然会提高，只是从付出的算力和获得的效果提升来说很不合算，性价比过低，这是为何大家转到 RL Scaling Law 和 Test Time Scaling Law 的原因，是因为付出同样的算力，在后面两个阶段大模型智商提升更明显，就是性价比高。</p>
+<p>目前可以提高模型效果的 Scaling 方法，按照性价比由高到低排序的话: Test time Scaling Law&gt; RL Scaling Law&gt;预训练阶段 Scaling Law（数据不够了，只能推大模型尺寸），有性价比高的 Scaling，当然优先做这种，性价比低的 Scaling，只有在没有性价比更高的情况下才会采用。这跟购物一个道理，有性价比高的当然不会去买性价比低的商品。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="lIWFKJrbypMd4PN8.html">X-R1-zero 实践指南</a></span><span><a href="k1FdZjN15CF.html">下一篇：SFT Scaling Law验证</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

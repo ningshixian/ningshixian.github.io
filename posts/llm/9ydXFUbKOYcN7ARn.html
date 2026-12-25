@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
+<h1 class="title">Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-05-19<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<article class="article"><blockquote>
+<p>使用 Selective Log-Softmax 减少 PPO 和 GRPO 中的 VRAM 占用空间</p>
+<p><a href="https://www.tylerromero.com/posts/2025-02-selective-log-softmax/">https://www.tylerromero.com/posts/2025-02-selective-log-softmax/</a></p>
+</blockquote>
+<p><mark>在训练语言模型时，我们经常需要将对数（原始模型输出）转换为对数概率。标准方法</mark><code><mark>log_softmax</mark></code><mark>要求计算词汇表中每个标记在序列中每个位置的概率。对于较大的词汇量，这会消耗大量的显存 (VRAM)。</mark></p>
+<blockquote>
+<p><mark>VRAM 是 GPU 的快速板载内存。VRAM 是在固定数量的 GPU 上训练较大模型的主要瓶颈。它也是批次大小的瓶颈，会影响训练吞吐量和稳定性。。您可能会看到以下代码：</mark></p>
+</blockquote>
+<pre><code class="language-python">def naive_selective_log_softmax(logits, index):
+    logprobs = logits.log_softmax(dim=-1)  # shape: (batch_size, seq_len, vocab_size)
+    return torch.gather(logprobs, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
+</code></pre>
+<p><mark>例如，假设词汇量为 32768，序列长度为 1024，批处理大小为 16，</mark><code><mark>log_softmax</mark></code><mark>单纯计算就会消耗</mark><strong><mark>2.1GB</mark></strong><mark>的显存！这还不包括存储对数向量所需的 2.1GB 内存。</mark><strong><mark>然而，在很多情况下，我们只需要特定词条的对数概率</mark></strong><mark>——通常是那些实际生成或出现在训练数据中的词条。</mark></p>
+<p><mark>这种优化对于像 PPO 和 GRPO 这样微调语言模型的强化学习算法尤其有价值。这些方法只需要模型输出中实际生成的 token 的对数概率，而不是词汇表中所有可能的 token 的对数概率。此外，对于这些算法的典型实现，</mark><strong><mark>VRAM 的峰值消耗发生在实现这些对数概率的过程中！</mark></strong><mark>因此，优化这个操作可以直接让我们用更大的批量大小进行训练。</mark></p>
+<blockquote>
+<p><a href="https://www.tylerromero.com/posts/2025-02-selective-log-softmax/#efficient-solution"><mark>要跳转到优化解决方案，请单击此处</mark></a><mark></mark></p>
+</blockquote>
+<p><mark>让我们回顾一下，</mark><code><mark>log_softmax</mark></code><mark>对于每个输入 logit </mark><span class="math-inline">\(X_i\)</span><mark> 实际计算：</mark></p>
+<p><mark></mark><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1747618279168-56a99ecd-2d25-497c-b131-4fe6eb5d020c.png" /></p>
+<p><mark>本质上，它只是取每个单独的 logit 并</mark><a href="https://pytorch.org/docs/stable/generated/torch.logsumexp.html#torch-logsumexp"><mark>logsumexp</mark></a><mark>从整个 logit 分布中减去。</mark></p>
+<p><mark>我们可以通过以下方式进行优化：</mark></p>
+<ol>
+<li><mark>Computing the</mark><mark> </mark><code><mark>logsumexp</mark></code><mark> </mark><mark>values over the full logit distribution</mark></li>
+<li><mark>Gathering just the logits for the tokens we care about</mark></li>
+<li><mark>Subtracting the </mark><code><mark>logsumexp</mark></code><mark> values from our gathered logits to get the final log probabilities</mark></li>
+</ol>
+<p><mark>代码如下：</mark></p>
+<pre><code class="language-python">def selective_log_softmax_take1(logits, index):
+    logsumexp_values = torch.logsumexp(logits, dim=-1)  # shape: (batch_size, seq_len)
+    token_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)  # shape: (batch_size, seq_len)
+    token_logprobs = token_logits - logsumexp_values  # shape: (batch_size, seq_len)
+    return token_logprobs
+</code></pre>
+<p><mark>表面上看，这似乎应该会降低选择性 log-softmax 运算的内存需求——我们现在只输出大小为</mark><code><mark>batch_size * sequence_length</mark></code><mark>的张量，而不是</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark>。然而，有一个问题。在内部，</mark><code><mark>torch.logsumexp()</mark></code><mark>会分配一个大小为</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark> 的张量来对 logits 进行指数运算。因此，不幸的是，我们的峰值内存消耗根本没有减少。</mark></p>
+<p><mark>我们能做些什么来改善这种情况？</mark></p>
+<p><mark>Well，我们可以逐个计算批次中每个序列的 logsumexp 值。这意味着它只在内部</mark><code><mark>torch.logsumexp()</mark></code><mark>实现一个</mark><code><mark>sequence_length * vocab_size</mark></code><mark>张量。</mark></p>
+<pre><code class="language-python">def selective_log_softmax_take2(logits, index):
+    logsumexp_values = torch.stack([torch.logsumexp(l, dim=-1) for l in logits])
+    token_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
+    token_logprobs = token_logits - logsumexp_values
+    return token_logprobs
+</code></pre>
+<p><mark>这种方法通过仅分配与</mark><code><mark>batch_size * sequence_length</mark></code><mark>和</mark><code><mark>sequence_length * vocab_size</mark></code><mark>而不是</mark><code><mark>batch_size * sequence_length * vocab_size</mark></code><mark>成比例的张量，可以有效减少峰值内存使用量。</mark></p>
+<p><mark>让我们运行一个基准测试来验证我们是否正确。我们还将包含以下消融操作，它只是</mark><code><mark>log_softmax</mark></code><mark>在批次维度上循环计算。</mark></p>
+<pre><code class="language-python">def selective_log_softmax_ablation1(logits, index):
+    token_logprobs = []
+    for logits_row, index_row in zip(logits, index):
+        logprobs_row = logits_row.log_softmax(dim=-1)  # (seq_len, vocab_size)
+        token_logprobs_row = torch.gather(logprobs_row, dim=-1, index=index_row.unsqueeze(-1)).squeeze(-1)
+        token_logprobs.append(token_logprobs_row)
+    return torch.stack(token_logprobs)
+</code></pre>
+<p><mark>以下是基准测试脚本：</mark></p>
+<pre><code class="language-python">import time
+import torch
+
+def measure_memory_and_time(func, logits, index, n_runs=100):
+    torch.cuda.reset_peak_memory_stats()
+    result = func(logits, index)
+    mem_peak = torch.cuda.max_memory_allocated()
+    start_time = time.perf_counter()
+    for _ in range(n_runs):
+        func(logits, index)
+    avg_time = (time.perf_counter() - start_time) / n_runs
+    return result, avg_time, mem_peak
+
+# Simulated data
+torch.manual_seed(42)
+vocab_size = 32768
+seq_len = 1024
+batch_size = 16
+
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+logits = torch.randn(batch_size, seq_len, vocab_size, device=device, dtype=torch.float32)
+index = torch.randint(0, vocab_size, (batch_size, seq_len), device=device)
+logit_mem = torch.cuda.max_memory_allocated()
+
+# Run all methods
+naive_result, naive_time, naive_mem = measure_memory_and_time(naive_selective_log_softmax, logits, index)
+take1_result, take1_time, take1_mem = measure_memory_and_time(selective_log_softmax_take1, logits, index)
+take2_result, take2_time, take2_mem = measure_memory_and_time(selective_log_softmax_take2, logits, index)
+ablation1_result, ablation1_time, ablation1_mem = measure_memory_and_time(selective_log_softmax_ablation1, logits, index)
+
+# Check equivalence
+print(&quot;Logits Dtype:&quot;, logits.dtype)
+print(&quot;Max absolute difference (naive and take1):&quot;, (naive_result - take1_result).abs().max().item())
+print(&quot;Max absolute difference (naive and take2):&quot;, (naive_result - take2_result).abs().max().item())
+print(&quot;Max absolute difference (naive and ablation1):&quot;, (naive_result - ablation1_result).abs().max().item())
+print(&quot;Memory consumed by logits: {:.2f} MB&quot;.format(logit_mem / 1e6))
+print(&quot;Naive method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(naive_time, naive_mem / 1e6))
+print(&quot;Take1 method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(take1_time, take1_mem / 1e6))
+print(&quot;Take2 method time:      {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(take2_time, take2_mem / 1e6))
+print(&quot;Ablation1 method time:  {:.6f} sec, Memory peak: {:.2f} MB&quot;.format(ablation1_time, ablation1_mem / 1e6))
+</code></pre>
+<p>运行此基准测试 “内存使用与词汇量的关系。take1 被朴素方法掩盖了，因为它们有相同的内存需求。” 将 logits 存储为 float32 格式来运行此脚本会得到以下输出：</p>
+<pre><code class="language-plain">Logits Dtype: torch.float32
+Max absolute difference (naive and take1): 1.9073486328125e-06
+Max absolute difference (naive and take2): 1.9073486328125e-06
+Max absolute difference (naive and ablation1): 0.0
+Memory consumed by logits: 2147.61 MB
+Naive method time:      0.000018 sec, Memory peak: 4295.16 MB
+Take1 method time:      0.000965 sec, Memory peak: 4295.29 MB
+Take2 method time:      0.012608 sec, Memory peak: 2282.03 MB
+Ablation1 method time:  0.004153 sec, Memory peak: 2416.31 MB
+</code></pre>
+<p><mark>在此基准测试设置下，</mark><strong><mark>此操作的峰值 VRAM 使用量减少了 47%（从 4295MB 降至 2282MB）</mark></strong><mark>，同时保持了数值稳定性。</mark><strong><mark>现在大部分内存消耗是由于输入 logits 的大小（2147MB）造成的</mark></strong><mark>。虽然在实践中（对于 LLM 后训练），此操作的速度影响并不大，但所提出的方法明显比朴素方法慢。</mark></p>
+<h3 id="_1"><em><mark>消融分析</mark></em></h3>
+<p><mark>有人可能会注意到，消融方法也只分配与</mark><code><mark>sequence_length * vocab_size</mark></code><mark>成比例的张量，那么为什么它比</mark><code><mark>selective_log_softmax_take2</mark></code><mark>消耗更多的内存呢？这是因为</mark><code><mark>logsumexp()</mark></code><mark>和</mark><code><mark>log_softmax()</mark></code><mark>的梯度公式需要存储不同的中间值以进行后向计算。</mark></p>
+<p><mark>对于</mark><code><mark>log_softmax</mark></code><mark>，梯度公式为：</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1747618895689-87fa4897-7661-4cdd-91ee-18b474ffe7bf.png" /></p>
+<p><mark>对于</mark><code><mark>logsumexp</mark></code><mark>，梯度公式为：</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1747618918813-4f4ccd78-d66a-4a7d-b813-f555dc7e2014.png" /></p>
+<p><mark>对于向后传递</mark><code><mark>logsumexp</mark></code><mark>，我们需要：</mark></p>
+<ul>
+<li><mark>输入的Softmax：</mark><code><mark>(sequence_length, vocab_size)</mark></code></li>
+</ul>
+<p><mark>对于向后传递</mark><code><mark>log_softmax</mark></code><mark>，我们需要：</mark></p>
+<ul>
+<li><mark>输入的Softmax：</mark><code><mark>(sequence_length, vocab_size)</mark></code></li>
+<li><mark>原始</mark><code><mark>log_softmax</mark></code><mark>输出：</mark><code><mark>(sequence_length, vocab_size)</mark></code></li>
+</ul>
+<p><mark>因此，虽然这两种方法都避免在前向传递过程中分配额外的 vocab_size 尺度张量，但</mark><code><mark>selective_log_softmax_ablation1</mark></code><mark>需要存储</mark><code><mark>log_softmax</mark></code><mark>后向传递的完整输出，从而导致更高的内存使用率。</mark></p>
+<h3 id="_2"><em><mark>数值稳定性</mark></em></h3>
+<p><mark>值得注意的是，当对数函数被转换为</mark><code><mark>bfloat16</mark></code><mark>或</mark><code><mark>float16</mark></code><mark>时，</mark><code><mark>selective_log_softmax_take2</mark></code><mark>在数值上是不稳定的：</mark></p>
+<pre><code class="language-plain">Logits Dtype: torch.bfloat16
+Max absolute difference (naive and take1): 0.0625
+Max absolute difference (naive and take2): 0.0625  # &lt;- this is the issue
+Max absolute difference (naive and ablation1): 0.0
+Memory consumed by logits: 1073.87 MB
+Naive method time:      0.000018 sec, Memory peak: 2147.65 MB
+Take1 method time:      0.000474 sec, Memory peak: 2147.75 MB
+Take2 method time:      0.005142 sec, Memory peak: 1141.11 MB
+Ablation1 method time:  0.002016 sec, Memory peak: 1208.22 MB
+</code></pre>
+<p>因此，在处理全精度（torch.float32和torch.float64）张量时，我们应该使用selective_log_softmax_take2；而在使用降低精度（torch.bfloat16和torch.float16）张量时，应回退到selective_log_softmax_ablation1以保持准确性。</p>
+<h3 id="_3"><em><mark>高效的解决方案</mark></em></h3>
+<p><mark>完整的代码片段如下：</mark></p>
+<pre><code class="language-python">def selective_log_softmax(logits, index):
+    &quot;&quot;&quot;Compute log softmax probabilities for selected tokens.
+
+    Args:
+        logits (`torch.Tensor`):
+            Logits tensor of shape `(..., num_classes)`.
+        index (`torch.Tensor`):
+            Index tensor of shape `(...)`, specifying the positions to gather from the log-softmax output.
+    Returns:
+        `torch.Tensor`:
+            Gathered log probabilities with the same shape as `index`.
+    &quot;&quot;&quot;
+    if logits.dtype in [torch.float32, torch.float64]:
+        logsumexp_values = torch.stack([torch.logsumexp(lg, dim=-1) for lg in logits])  # loop to reduce peak mem consumption
+        selected_logits = torch.gather(logits, dim=-1, index=index.unsqueeze(-1)).squeeze(-1)
+        token_logprobs = selected_logits - logsumexp_values  # log_softmax(x_i) = x_i - logsumexp(x)
+    else:
+        # logsumexp approach is unstable with bfloat16, fall back to slightly less efficent approach
+        token_logprobs = []
+        for logits_row, index_row in zip(logits, index):  # loop to reduce peak mem consumption
+            logprobs_row = logits_row.log_softmax(dim=-1)
+            token_logprobs_row = torch.gather(logprobs_row, dim=-1, index=index_row.unsqueeze(-1)).squeeze(-1)
+            token_logprobs.append(token_logprobs_row)
+        token_logprobs = torch.stack(token_logprobs)
+    return token_logprobs
+</code></pre>
+<p><mark>我已将此优化贡献给多个流行的开源 RLHF 库，包括</mark><a href="https://github.com/huggingface/trl"><mark>huggingface/TRL</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/huggingface/trl/pull/2773"><mark>PR 1</mark></a><mark>、</mark><a href="https://github.com/huggingface/trl/pull/2799"><mark>PR 2</mark></a><mark> </mark><mark>]、</mark><a href="https://github.com/OpenRLHF/OpenRLHF"><mark>OpenRLHF</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/OpenRLHF/OpenRLHF/pull/718"><mark>PR 3</mark></a><mark> </mark><mark>]、</mark><a href="https://github.com/volcengine/verl"><mark>Verl</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/volcengine/verl/pull/220"><mark>PR 4</mark></a><mark> </mark><mark>] 和</mark><a href="https://github.com/allenai/open-instruct"><mark>allenai/open-instruct</mark></a><mark> </mark><mark>[</mark><mark> </mark><a href="https://github.com/allenai/open-instruct/pull/584"><mark>PR 5</mark></a><mark> </mark><mark>]。此实现也被纳入</mark><a href="https://github.com/PrimeIntellect-ai/prime-rl"><mark>PrimeIntellect-ai/prime-rl</mark></a><mark> </mark><mark><a href="https://github.com/PrimeIntellect-ai/prime-rl/blob/a092a54029549d600d32d3b3f123ea3607498604/src/zeroband/training/loss.py#L47"></mark>[<mark>此处]，用于</mark></a><a href="https://storage.googleapis.com/public-technical-paper/INTELLECT_2_Technical_Report.pdf"><mark>INTELLECT-2</mark></a><mark>模型的训练</mark><mark>。</mark></p>
+<p><mark>以下是在 TRL </mark><code><mark>GRPOTrainer</mark></code><mark>中实现选择性 log-softmax 之前和之后 RTX 4090（24GB VRAM）上的实际 GPU 内存使用情况：</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1747619053801-bb1ada4b-9f10-411c-bfe8-0d781284d09d.png" /></p>
+<p><mark>对于如此简单的改变来说，峰值 VRAM 需求减少 10% 是一个很大的改进！</mark></p>
+<p><mark></mark></p></article>
+<nav class="pn"><span>← 上一篇：<a href="LjJ6pd0JZBcoM87F.html">7 GRPO 🔥</a></span><span><a href="Y1fB4MTFh42ihGRR.html">下一篇：KL 蒙特卡洛估计方法</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

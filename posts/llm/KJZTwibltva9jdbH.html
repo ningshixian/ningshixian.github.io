@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>🤗HuggingFace-peft · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / LLM / 工具与收藏</p>
+<h1 class="title">🤗HuggingFace-peft</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-04-25<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>工具与收藏</p>
+<article class="article"><p><a href="https://maeiee-garden.vercel.app/notes/000.wiki/Hugging%20Face">Hugging Face</a> 的 peft 库是一种实现参数高效微调（Parameter-Efficient Fine-Tuning，PEFT）的方法，它可以有效地将预训练的语言模型（PLMs）适应到各种下游应用，而无需微调所有模型的参数。微调大规模 PLMs 通常代价高昂，因此，PEFT 方法只微调少量（额外的）模型参数，从而大大降低了计算和存储成本。最新的 SOTA PEFT 技术实现了与全微调相当的性能。</p>
+<p>peft 库与 <a href="https://maeiee-garden.vercel.app/notes/000.wiki/Hugging%20Face%20Accelerate">Hugging Face Accelerate</a> 库无缝集成，支持利用 <a href="https://maeiee-garden.vercel.app/notes/000.wiki/DeepSpeed">DeepSpeed</a> 和 <a href="https://maeiee-garden.vercel.app/notes/000.wiki/Big%20Model%20Inference">Big Model Inference</a> 来处理大规模模型。它支持的方法包括：</p>
+<ul>
+<li><a href="https://maeiee-garden.vercel.app/notes/000.wiki/LoRA">LoRA</a>：低秩适应大型语言模型</li>
+<li><a href="https://maeiee-garden.vercel.app/notes/Prefix%20Tuning">Prefix Tuning</a>：优化连续提示以进行生成，<a href="https://maeiee-garden.vercel.app/notes/P-Tuning%20v2">P-Tuning v2</a>：提示调整可以在各种规模和任务中与微调相媲美</li>
+<li><a href="https://maeiee-garden.vercel.app/notes/000.wiki/P-Tuning">P-Tuning</a>：GPT 也能理解</li>
+<li><a href="https://maeiee-garden.vercel.app/notes/Prompt%20Tuning">Prompt Tuning</a>：参数高效提示调整的规模力量</li>
+<li><a href="https://maeiee-garden.vercel.app/000.wiki/AdaLoRA/">AdaLoRA</a>：参数高效微调的自适应预算分配</li>
+<li><a href="https://maeiee-garden.vercel.app/notes/IA3">IA3</a>：通过抑制和放大内部激活来注入适配器</li>
+</ul>
+<p>peft 库提供了一些使用案例，包括使用消费级硬件通过适应 LLMs 来获得与全微调相当的性能，以及参数高效调整扩散模型等。此外，peft 库还支持使用 Accelerate 进行分布式训练和推理，以及使用 Accelerate 的 DeepSpeed 集成进行 PEFT 模型训练等。</p>
+<p>peft 库可以应用于各种场景，包括：</p>
+<ul>
+<li>通过适应 LLMs 来获得与全微调相当的性能</li>
+<li>参数高效调整扩散模型</li>
+<li>保存计算和存储，即使对于中等和小型模型</li>
+<li>使用 Accelerate 进行分布式训练和推理</li>
+<li>使用 Accelerate 的 Big Model 推理功能进行 PEFT 模型推理</li>
+</ul>
+<p>以下是一个简单的示例，展示了如何使用 peft 库进行模型微调：</p>
+<pre><code class="language-python"># Step1 导入相关包
+from datasets import Dataset
+from transformers import AutoTokenizer, AutoModelForCausalLM
+from peft import get_peft_config, get_peft_model, LoraConfig, TaskType
+
+# Step2 加载数据集
+ds = Dataset.load_from_disk(&quot;../data/alpaca_data_zh/&quot;)
+
+# Step3 数据集预处理
+tokenizer = AutoTokenizer.from_pretrained(&quot;Langboat/bloom-1b4-zh&quot;)
+
+def process_func(example):
+    MAX_LENGTH = 256
+    input_ids, attention_mask, labels = [], [], []
+    instruction = tokenizer(&quot;\n&quot;.join([&quot;Human: &quot; + example[&quot;instruction&quot;], example[&quot;input&quot;]]).strip() + &quot;\n\nAssistant: &quot;)
+    response = tokenizer(example[&quot;output&quot;] + tokenizer.eos_token)
+    input_ids = instruction[&quot;input_ids&quot;] + response[&quot;input_ids&quot;]
+    attention_mask = instruction[&quot;attention_mask&quot;] + response[&quot;attention_mask&quot;]
+    labels = [-100] * len(instruction[&quot;input_ids&quot;]) + response[&quot;input_ids&quot;]
+    if len(input_ids) &gt; MAX_LENGTH:
+        input_ids = input_ids[:MAX_LENGTH]
+        attention_mask = attention_mask[:MAX_LENGTH]
+        labels = labels[:MAX_LENGTH]
+    return {
+        &quot;input_ids&quot;: input_ids,
+        &quot;attention_mask&quot;: attention_mask,
+        &quot;labels&quot;: labels
+    }
+tokenized_ds = ds.map(process_func, remove_columns=ds.column_names)
+
+
+# Step4 创建模型
+peft_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM, 
+    target_modules=&quot;.*\.1.*query_key_value&quot;, 
+    inference_mode=False, 
+    r=8, 
+    lora_alpha=32, 
+    lora_dropout=0.1
+)
+model = AutoModelForCausalLM.from_pretrained(&quot;Langboat/bloom-1b4-zh&quot;)
+model = get_peft_model(model, peft_config)
+model.print_trainable_parameters()
+# output: trainable params: 2359296 || all params: 1231940608 || trainable%: 0.19151053100118282
+
+# Step5 配置训练参数
+args = TrainingArguments(
+    output_dir=&quot;./chatbot&quot;,
+    per_device_train_batch_size=1,
+    gradient_accumulation_steps=8,
+    logging_steps=10,
+    num_train_epochs=1
+)
+
+# Step6 创建训练器
+trainer = Trainer(
+    model=model,
+    args=args,
+    tokenizer=tokenizer,
+    train_dataset=tokenized_ds,
+    data_collator=DataCollatorForSeq2Seq(tokenizer=tokenizer, padding=True),
+)
+
+# Step7 模型训练
+trainer.train()
+
+# Step8 模型推理
+model = model.cuda()
+ipt = tokenizer(&quot;Human: {}\n{}&quot;.format(&quot;考试有哪些技巧？&quot;, &quot;&quot;).strip() + &quot;\n\nAssistant: &quot;, return_tensors=&quot;pt&quot;).to(model.device)
+tokenizer.decode(model.generate(**ipt, max_length=128, do_sample=True)[0], skip_special_tokens=True)
+</code></pre>
+<p>部署推理 inference</p>
+<pre><code class="language-python">from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import PeftModel
+
+model = AutoModelForCausalLM.from_pretrained(&quot;Langboat/bloom-1b4-zh&quot;)
+tokenizer = AutoTokenizer.from_pretrained(&quot;Langboat/bloom-1b4-zh&quot;)
+
+# 加载Lora模型
+p_model = PeftModel.from_pretrained(model, model_id=&quot;./chatbot/checkpoint-500/&quot;)
+
+ipt = tokenizer(&quot;Human: {}\n{}&quot;.format(&quot;考试有哪些技巧？&quot;, &quot;&quot;).strip() + &quot;\n\nAssistant: &quot;, return_tensors=&quot;pt&quot;)
+tokenizer.decode(p_model.generate(**ipt, do_sample=False)[0], skip_special_tokens=True)
+
+# 模型合并
+merge_model = p_model.merge_and_unload()
+merge_model.save_pretrained(&quot;./chatbot/merge_model&quot;)
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="Sj-bp5lSXbINPCkQ.html">Agentic-RL 算法技术手册</a></span><span><a href="zT3l9HV5MQQKON79.html">下一篇：🤗HuggingFace-Dataset</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
