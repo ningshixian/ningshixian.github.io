@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>坐席辅助——会话摘要 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 智能辅助</p>
+<h1 class="title">坐席辅助——会话摘要</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-02<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>智能辅助</p>
+<article class="article"><h2 id="dialogue-summarization">对话摘要（Dialogue Summarization）</h2>
+<p>对话摘要是知识规则自学习的核心算法能力之一，被应用于新问题发现，相似问题挖掘，答案挖掘，意图澄清优化等领域。</p>
+<p><strong>资料收集：</strong></p>
+<ul>
+<li><a href="https://tech.meituan.com/2022/05/26/exploration-of-dialogue-summary-technology-sigir.html">对话摘要技术在美团的探索（SIGIR）</a></li>
+<li><a href="https://www.aminer.org/research_report/60cca2c630e4d5752f50e6c5">赛尔笔记｜ 对话摘要简述</a>（冯夏冲 2021.16 哈工大SCIR）</li>
+<li><a href="https://xcfeng.net/res/presentation/Dialogue_Summarization_DAMO.pdf">对话摘要最新进展简述</a>（冯夏冲 2022.1 达摩院分享）</li>
+<li><a href="https://pris-nlp.github.io/project/%E5%B7%A5%E5%8D%95%E5%AF%B9%E8%AF%9D%E6%91%98%E8%A6%81%E9%A1%B9%E7%9B%AE/">工单对话摘要项目</a>（徐蔚然老师研究组 北邮）</li>
+<li>Baichuan2-Sum：用于对话摘要的指令微调 Baichuan2-7B 模型<ul>
+<li>论文地址：<a href="https://arxiv.org/abs/2401.15496">https://arxiv.org/abs/2401.15496</a></li>
+</ul>
+</li>
+<li><a href="https://cloud.baidu.com/doc/WENXINWORKSHOP/s/3lvgg6o1i">购物平台客服对话摘要</a>（百度智能云千帆 模型精调最佳实践）</li>
+<li>DOP-Tuning: 面向对话摘要领域自适应的轻量级微调方法<ul>
+<li>论文链接：<a href="https://arxiv.org/abs/2204.04362">https://arxiv.org/abs/2204.04362</a></li>
+<li>代码链接：<a href="https://github.com/Zeng-WH/DOP-Tuning">https://github.com/Zeng-WH/DOP-Tuning</a></li>
+</ul>
+</li>
+</ul>
+<p><strong>客服通话文本摘要比赛</strong></p>
+<ul>
+<li><a href="https://datafountain.cn/competitions/536">比赛传送门</a></li>
+<li><a href="https://aistudio.baidu.com/projectdetail/4903667?channelType=0&amp;channel=0">中文文本摘要，用这个就够了！</a></li>
+<li><a href="https://aistudio.baidu.com/projectdetail/5282296?channelType=0&amp;channel=0">客服通话文本摘要提取</a></li>
+<li><a href="https://www.datafountain.cn/competitions/536">客服通话文本摘要提取 Competitions - DataFountain</a></li>
+</ul>
+<p><strong>对话摘要数据集</strong></p>
+<ul>
+<li><a href="https://briefgpt.xyz/a/2105.06762">DialogSum</a>：一个真实场景下的对话摘要数据集</li>
+<li>SAMSUM：闲聊对话领域最重要的数据集，主要来自于社交软件，主要是书写的，而不是口语化的</li>
+<li><a href="https://github.com/xiaolinAndy/CSDS">CSDS</a>：客服对话摘要数据集（Datasets for Customer Service Dialogue Summarization）</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="GwVqQS2BvLPdn8To.html">坐席辅助——话术推荐</a></span><span><a href="hrwlOG4xH9fA7NnI.html">下一篇：智能辅助——猜你想问</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

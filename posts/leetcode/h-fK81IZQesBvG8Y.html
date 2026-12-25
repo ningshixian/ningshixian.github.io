@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>DP-最长递增子序列 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / DP 进阶</p>
+<h1 class="title">DP-最长递增子序列</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-03-28<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>DP 进阶</p>
+<article class="article"><h2 id="_1">动态规划设计：最长递增子序列</h2>
+<p>也许有读者问：找到了问题的「状态」，明确了 dp 数组/函数的含义，定义了 base case；但是不知道如何确定「选择」，也就是不到状态转移的关系，依然写不出动态规划解法，怎么办？</p>
+<p>不要担心，动态规划的难点本来就在于寻找正确的状态转移方程，本文就借助经典的「最长递增子序列问题」来讲一讲设计动态规划的通用技巧：<strong>数学归纳思想</strong>。  </p>
+<p>最长递增子序列（Longest Increasing Subsequence，简写 LIS）是非常经典的一个算法问题，比较容易想到的是动态规划解法，时间复杂度 O(N^2)，我们借这个问题来由浅入深讲解如何找状态转移方程，如何写出动态规划解法。比较难想到的是利用二分查找，时间复杂度是 O(NlogN)，我们通过一种简单的纸牌游戏来辅助理解这种巧妙的解法。  </p>
+<p>力扣第 300 题「最长递增子序列」就是这个问题：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648395194126-7f2f222f-a80a-4290-8911-66838e327eef.png" />  </p>
+<p>注意「子序列」和「子串」这两个名词的区别，子串一定是连续的，而子序列不一定是连续的。下面先来设计动态规划算法解决这个问题。</p>
+<h3 id="_2">一、动态规划解法</h3>
+<p>动态规划的核心设计思想是数学归纳法。</p>
+<p>相信大家对数学归纳法都不陌生，高中就学过，而且思路很简单。比如我们想证明一个数学结论，那么<strong>我们先假设这个结论在**** <strong><strong>k‹n</strong></strong> <strong><strong>时成立，然后根据这个假设，想办法推导证明出</strong></strong> <strong><strong>k=n</strong></strong> ****的时候此结论也成立</strong>。如果能够证明出来，那么就说明这个结论对于 k 等于任何数都成立。</p>
+<p>类似的，我们设计动态规划算法，不是需要一个 dp 数组吗？我们可以假设 dp[0...i-1] 都已经被算出来了，然后问自己：怎么通过这些结果算出 dp[i]？</p>
+<p>直接拿最长递增子序列这个问题举例你就明白了。不过，首先要定义清楚 dp 数组的含义，即 dp[i] 的值到底代表着什么？  </p>
+<p>**我们的定义是这样的：<strong><strong>dp[i]</strong></strong> <strong><strong>表示以</strong></strong> <strong><strong>nums[i]</strong></strong> **<strong>这个数结尾的最长递增子序列的长度。</strong></p>
+<p>PS：为什么这样定义呢？这是解决子序列问题的一个套路，后文动态规划之子序列问题解题模板 总结了几种常见套路。你读完本章所有的动态规划问题，就会发现 dp 数组的定义方法也就那几种。</p>
+<p>根据这个定义，我们就可以推出 base case：dp[i] 初始值为 1，因为以 nums[i] 结尾的最长递增子序列起码要包含它自己。</p>
+<p>举两个例子：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648395194799-36d2747a-f003-4599-994e-6d7a3c0c2f69.png" />  </p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648395194819-d0f030fb-8b38-4b19-8d38-9ad8f82f2770.png" /></p>
+<p>算法演进的过程是这样的，：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1648395193724-6ac245b1-7281-4e11-bc42-221049d50a1b.gif" /></p>
+<p>根据这个定义，我们的最终结果（子序列的最大长度）应该是 dp 数组中的最大值。</p>
+<pre><code class="language-python">int res = 0;
+for (int i = 0; i ‹ dp.size(); i++) {
+    res = Math.max(res, dp[i]);
+}
+return res;
+</code></pre>
+<p>读者也许会问，刚才的算法演进过程中每个 dp[i] 的结果是我们肉眼看出来的，我们应该怎么设计算法逻辑来正确计算每个 dp[i] 呢？  </p>
+<p>这就是动态规划的重头戏了，要思考如何设计算法逻辑进行状态转移，才能正确运行呢？这里就可以使用数学归纳的思想：</p>
+<p><strong>假设我们已经知道了</strong>** <strong><strong>dp[0..4]</strong></strong> <strong><strong>的所有结果，我们如何通过这些已知结果推出</strong></strong> <strong><strong>dp[5]</strong></strong> ****呢**？</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648395194799-726d4678-4853-4ac1-b466-e04a6df75df5.png" />  </p>
+<p>根据刚才我们对 dp 数组的定义，现在想求 dp[5] 的值，也就是想求以 nums[5] 为结尾的最长递增子序列。</p>
+<p><strong>nums[5] = 3****，既然是递增子序列，我们只要找到前面那些结尾比 3 小的子序列，然后把 3 接到最后，就可以形成一个新的递增子序列，而且这个新的子序列长度加一</strong>。</p>
+<p>显然，可能形成很多种新的子序列，但是我们只选择最长的那一个，把最长子序列的长度作为 dp[5] 的值即可。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1648395194558-2f17a144-4134-4cae-a765-19fd02f6352b.gif" /></p>
+<pre><code class="language-python">for (int j = 0; j ‹ i; j++) {
+    if (nums[i] › nums[j]) 
+        dp[i] = Math.max(dp[i], dp[j] + 1);
+}
+</code></pre>
+<p>当 i = 5 时，这段代码的逻辑就可以算出 dp[5]。其实到这里，这道算法题我们就基本做完了。</p>
+<p>读者也许会问，我们刚才只是算了 dp[5] 呀，dp[4], dp[3] 这些怎么算呢？类似数学归纳法，你已经可以算出 dp[5] 了，其他的就都可以算出来：</p>
+<pre><code class="language-c">for (int i = 0; i &lt; nums.length; i++) {
+    for (int j = 0; j &lt; i; j++) {
+        // 寻找 nums[0..j-1] 中比 nums[i] 小的元素
+        if (nums[i] &gt; nums[j]) {
+            // 把 nums[i] 接在后面，即可形成长度为 dp[j] + 1，
+            // 且以 nums[i] 为结尾的递增子序列
+            dp[i] = Math.max(dp[i], dp[j] + 1);
+        }
+    }
+}
+</code></pre>
+<p>结合我们刚才说的 base case，下面我们看一下完整代码：</p>
+<pre><code class="language-c">int lengthOfLIS(int[] nums) {
+    // 定义：dp[i] 表示以 nums[i] 这个数结尾的最长递增子序列的长度
+    int[] dp = new int[nums.length];
+    // base case：dp 数组全都初始化为 1
+    Arrays.fill(dp, 1);
+    for (int i = 0; i &lt; nums.length; i++) {
+        for (int j = 0; j &lt; i; j++) {
+            if (nums[i] &gt; nums[j]) 
+                dp[i] = Math.max(dp[i], dp[j] + 1);
+        }
+    }
+
+    int res = 0;
+    for (int i = 0; i &lt; dp.length; i++) {
+        res = Math.max(res, dp[i]);
+    }
+    return res;
+}
+</code></pre>
+<p>至此，这道题就解决了，时间复杂度 <span class="math-inline">\(O(N^2)\)</span>。总结一下如何找到动态规划的状态转移关系：</p>
+<p>1、明确 dp 数组的定义。这一步对于任何动态规划问题都很重要，如果不得当或者不够清晰，会阻碍之后的步骤。</p>
+<p>2、根据 dp 数组的定义，运用数学归纳法的思想，假设 dp[0...i-1] 都已知，想办法求出 dp[i]，一旦这一步完成，整个题目基本就解决了。</p>
+<p>但如果无法完成这一步，很可能就是 dp 数组的定义不够恰当，需要重新定义 dp 数组的含义；或者可能是 dp 数组存储的信息还不够，不足以推出下一步的答案，需要把 dp 数组扩大成二维数组甚至三维数组。</p>
+<p>目前的解法是标准的动态规划，但对最长递增子序列问题来说，这个解法不是最优的，可能无法通过所有测试用例了，下面讲讲更高效的解法</p>
+<h3 id="_3">作业</h3>
+<p><a href="https://leetcode-cn.com/problems/longest-increasing-subsequence">300.最长上升子序列（中等）</a></p>
+<pre><code class="language-python">class Solution:
+    def lengthOfLIS(self, nums: List[int]) -&gt; int:
+        lenth = len(nums)
+        dp = [1]*lenth
+
+        for i in range(1,len(nums)):
+            for j in range(i):
+                if nums[i]&gt;nums[j]:
+                    dp[i] = max(dp[i], dp[j]+1)
+
+        return max(dp)
+</code></pre>
+<h3 id="python">python 代码（最长递增子序列/子串）</h3>
+<pre><code class="language-python"># 最长递增子序列
+def find_longest_increasing_subsequence(s):
+    if not s:
+        return 0, &quot;&quot;
+
+    dp = [1] * len(s)
+    for i in range(len(s)):
+        for j in range(i):
+            if s[i] &gt; s[j]:
+                dp[i] = max(dp[i], dp[j] + 1)
+
+    max_length = max(dp)
+    max_subsequence = []
+    idx = dp.index(max_length)
+
+    while idx &gt;= 0:
+        max_subsequence.insert(0, s[idx])
+        idx -= 1
+        while idx &gt;= 0 and dp[idx] != dp[idx+1] - 1:
+            idx -= 1
+
+    return max_length, ''.join(max_subsequence)
+
+
+# 最长递增子串
+def find_longest_increasing_substring(s):
+    if not s:
+        return 0, &quot;&quot;
+
+    start = 0
+    max_length = 1
+    max_substring = s[0]
+
+    for i in range(1, len(s)):
+        if s[i] &gt; s[i-1]:
+            if i - start + 1 &gt; max_length:
+                max_length = i - start + 1
+                max_substring = s[start:i+1]
+        else:
+            start = i
+
+    return max_length, max_substring
+</code></pre>
+<pre><code class="language-python">s = &quot;abcddcefg&quot;
+longest_substring_length, longest_substring = find_longest_increasing_substring(s)
+longest_subsequence_length, longest_subsequence = find_longest_increasing_subsequence(s)
+
+print(&quot;最长递增子串长度为:&quot;, longest_substring_length)
+print(&quot;最长递增子串为:&quot;, longest_substring)
+print(&quot;最长递增子序列长度为:&quot;, longest_subsequence_length)
+print(&quot;最长递增子序列为:&quot;, longest_subsequence)
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="r66Mj-N-7LYHk5mv.html">DP-最长回文子序列和最长回文子串</a></span><span><a href="z-NClCL82RfwbVFk.html">下一篇：DP-最大子数组和（最大连续子序和）</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

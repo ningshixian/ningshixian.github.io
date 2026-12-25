@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>汽车领域KBQA初步探索 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">汽车领域KBQA初步探索</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-11-10<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h2 id="kbqa">KBQA 介绍</h2>
+<h3 id="kbqa_1"><mark>KBQA概念与基本原理</mark></h3>
+<p>KBQA知识图谱问答，旨在给定结构化的知识图谱结构化元组，通过解析用户自然问句，转换为查询语句，以完成单跳、多跳等问题类型。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1702887052940-bcdce59e-702c-4c63-a5ba-867c3753f538.png" /></p>
+<h3 id="_1"><mark>两类主流技术范式：语义解析与信息检索</mark></h3>
+<p>KBQA主流的解决方案可分为两种：</p>
+<ul>
+<li>基于语义解析（Semantic Parsing-based，SP）：对问句进行深度句法解析，并将解析结果组合成可执行的逻辑表达式（SparQL），直接从图数据库中查询答案；这种方案的范式是“解析-执行”</li>
+<li>基于信息抽取（Information Retrieval-based，IR）：先解析出问句的主实体，再从KG中查询出主实体关联的多个三元组，组成子图路径（也称多跳子图），之后分别对问句和子图路径编码、排序，返回分数最高的路径作为答案；这种方案的范式是“检索-排序”</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1706251002945-f30dca98-4cb3-44be-b90a-e2bdf07575e8.png" /></p>
+<p>本质上来看，这两种方案的思想是一致的。只不过，SP的方案在语义解析层面做的更细致，所以在查询答案时，搜索空间更小，由于涉及深度的语义解析，这种方案偏linguistic，也往往涉及很多手工规则；而IR的方案在语义解析层面做的工作很少，更多的工作体现在后续的检索、排序阶段，这种方案更偏端到端一些。</p>
+<h3 id="_2"><strong><mark>可支持的问题类型与能力范围</mark></strong></h3>
+<p>KBQA所能支持的问题类型是与给定的结构化知识库直接相关的，得益于知识图谱的结构特性，可以进一步靠上图这一特定，完成多跳、多限定、序数、是否、计数等类型</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1702887052951-d975b2ba-c408-4d55-9b70-f9ee77b40ade.png" /></p>
+<h3 id="_3">适用场景和数据要求</h3>
+<p>KBQA作为一种结构化的问答方式，其有着十分严苛的强依赖，需要事先将数据结构化为结构化形式，才能进行问答，并且在问答类型上，一定会有所问、有所不问，要求问题必须是与数据库直接相关的。也就是说，其问答场景必须是可控的、并且预先知道问题边界的场景。</p>
+<p>KBQA问答需要事先给定结构化的知识元组数据，例如结构化三元组、neo4j等图数据库等。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1702887053441-b5dc5f46-ea56-49bb-b80c-95fadcdadd4c.png" /></p>
+<h2 id="kbqa_2">KBQA 实践</h2>
+<h3 id="_4">项目总体架构设计</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1703172750875-208c50d2-f62d-4e8c-95f8-5038637250d5.png" /></p>
+<h3 id="schema">Schema 设计流程</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1705383955947-1cffff61-dcd4-426b-b589-e1afbc37a658.png" /></p>
+<h4 id="_5">语义类型设计</h4>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="汽车知识图谱语义类型设计" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1705385888580-2935cf58-fa37-4da2-9dac-6f1694c03abb.png" /></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="汽车之家" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1705386994445-b810e1b4-b040-4b13-b382-5607b6608a5f.png" /></p>
+<p>长宽高是个指标，包括轴距、轮距、车身结构等抽象成‘尺寸’或者‘xx指标’就是概念实体；把结构化数据里面的字段抽象出我们的实体对象（就是我们的本体）</p>
+<p>车门数–座位 座位数–座椅 油箱容积–油箱 行李箱容积—行李箱，整备质量是属性不是实体对象 整备质量可以作为指标抽取出来</p>
+<h4 id="_6">语义关系设计</h4>
+<h3 id="_7"><img referrerpolicy="no-referrer" loading="lazy" alt="汽车知识图谱语义关系抽象" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1705387320039-7f01b8d7-5c72-4a87-9b33-f2ae0a73771a.png" /></h3>
+<p>实体与实体，实体与事件，均可以在上图找到对应关系！</p>
+<h4 id="_8">实体对象设计</h4>
+<p>...</p>
+<h3 id="_9">汽车售后服务包括哪些内容</h3>
+<ol>
+<li>安装和调试产品：为消费者提供安装和调试服务，确保汽车能够正常运行。 </li>
+<li>技术指导：根据消费者的要求，提供相关的技术指导，帮助消费者解决使用过程中的问题。 </li>
+<li>维修备件供应：确保维修所需的备件能够及时供应，以便进行维修服务。 </li>
+<li>产品三包服务：包括包修、包换、包退，以保障消费者的权益。 </li>
+<li>处理消费者咨询：通过各种方式收集消费者对产品质量的意见，并及时改进，以提升产品质量。 </li>
+<li>新车售后保修：整车保修和动力总成保修，按部件进行保修，以保障消费者的权益。 </li>
+<li>养护、检测、维修、美容、改装等服务：包括定期更换润滑油、轮胎、易损件等，对发动机、变速器等部件进行检测，以及汽车生产商质量保修外的故障修理。 </li>
+<li>汽车美容装饰用品的销售和安装：如各种坐垫、转向盘套、地毯、车用香水、车上的小饰件等。 </li>
+<li>汽车故障救援服务：包括车辆故障的临时加油服务、现场故障诊断和抢修服务、拖车服务、交通事故报案和协助公安交通管理部门处理交通事故等。 </li>
+<li>汽车租赁服务：向短期或临时性的汽车用户提供使用车辆，并以计时或计程方式收取相应租金，满足临时用户和有证无车用户的需求。 </li>
+<li>汽车保险服务：保险公司向汽车用户销售汽车保险产品，为车主提供金融保险服务。 </li>
+<li>二手车交易：满足汽车车主及二手车需求者交易二手车的需求。 </li>
+</ol>
+<h3 id="_10">信息抽取</h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2024/png/8420697/1705454998968-f7a0fdba-8ba3-433a-bf5b-fb2b26656349.png" /></p>
+<h3 id="_11">数据清洗</h3>
+<p>清洗数据，去除脏数据，保留资料较为全面的属性，切分并录入符合Neo4J导入要求的csv文件</p>
+<h3 id="py2neo">py2neo 建图</h3>
+<p><a href="https://www.6aiq.com/article/1660275230621">汽车之家｜面向推荐的汽车知识图谱构建</a></p>
+<p>基本组成单位是【实体-关系-实体】，【实体-属性-属性值】的三元组（Triplet），实体之间通过关系相互联结，从而构成语义网络。</p>
+<p>前置工作</p>
+<pre><code class="language-plain">#下载 neo4j
+wget -c http://dist.neo4j.org/neo4j-community-3.4.5-unix.tar.gz
+
+# 解压安装：
+tar -axvf neo4j-community-3.4.5-unix.tar.gz
+
+# 在安装目录下找到conf目录下的neo4j.conf文件，修改相应配置
+# https://www.cnblogs.com/TheGCC/p/14471559.html
+
+# 进入bin目录执行
+~/neo4j/neo4j-community-3.4.5/bin/neo4j start
+
+# web访问测试 
+# http://服务器ip地址:7474/browser/
+# user=&quot;neo4j&quot;, password=&quot;12345678&quot;
+
+# 可以在neo4j中执行以下语句，查看图谱
+MATCH p=()-[x:param]-()-[r:relation]-&gt;() RETURN p LIMIT 100
+</code></pre>
+<p>使用py2neo库导入三元组数据</p>
+<pre><code class="language-python">pip install py2neo
+#初始化账号密码都是neo4j
+</code></pre>
+<pre><code class="language-python"># step 1：导包
+from py2neo import Graph, Node, Relationship
+from py2neo import NodeMatcher, RelationshipMatcher
+
+# step 2：连接 neo4j
+g = Graph('http://localhost:7474/browser/', auth=('neo4j', 'neo4j'), name=&quot;neo4j&quot;)
+g = Graph(host=&quot;server ip&quot;, user=&quot;neo4j&quot;, password=&quot;12345678&quot;)
+
+# 删除数据库中以前的图
+g.delete_all()
+
+# step 3：创建节点
+qiang=Node(&quot;Person&quot;,name=&quot;闫强&quot;,age=24)
+xiong=Node(&quot;Person&quot;,name=&quot;熊高雄&quot;,age=23)
+ming=Node(&quot;Drink&quot;,name=&quot;小明&quot;,calories=90)
+hong=Node(&quot;Drink&quot;,name=&quot;小红&quot;,calories=0)
+g.create(qiang|xiong|ming|hong)
+
+# step 4：创建边
+g.create(Relationship(qiang,&quot;合作&quot;,ming))
+g.create(Relationship(xiong,&quot;合作&quot;,hong))
+# 提交transaction，将所有的节点创建操作固化到数据库中
+# g.commit()
+</code></pre>
+<p>从CSV文件批量导入大量数据，适合初次大批量导入数据</p>
+<pre><code class="language-python"># 导入汽车品牌表
+LOAD CSV WITH HEADERS FROM &quot;file:///bank.csv&quot; AS line
+CREATE (:Bank{name:line.bank, count:line.count})
+
+# 导入品牌系列表
+LOAD CSV WITH HEADERS FROM &quot;file:///series.csv&quot; AS line
+CREATE (:Series{name:line.series, count:line.count})
+
+# 导入关系表【这里关系表和品牌系列表一样】
+LOAD CSV WITH HEADERS FROM &quot;file:///series.csv&quot; AS line
+MATCH (entity1: Bank{name:line.bank}), (entity2: Series{name:line.series})
+CREATE (entity1) - [:Subtype{type:line.relation}] -&gt; (entity2)
+</code></pre>
+<p>节点/关系查询</p>
+<pre><code class="language-python">macher1 = NodeMatcher(g)
+macher2 = RelationshipMatcher(g)
+node1 = macher1.match(&quot;Person&quot;, ID=&quot;123&quot;)  # 匹配ID为123的节点
+node2 = macher2.match(r_type=&quot;KNOWS&quot;).limit(25)  # 找出关系类型为KNOWS的前25个关系
+
+result1 = list(node1)
+print(result1)
+result2 = list(node2)
+print(result2)
+</code></pre>
+<p>复杂查询采用 Cypher</p>
+<pre><code class="language-python">#两跳查询
+cursor = g.run(&quot;MATCH (p:Person)-[:FRIEND]-&gt;(:Person {name:'xx'})-[:FRIEND]-&gt;(friend_of_friend) RETURN friend_of_friend.name&quot;)
+with cursor.forward():
+    record = cursor.current
+    print(record)
+
+#模糊查询-关系
+cursor = g.run(&quot;MATCH (p:Person{name:'xx'})-[r:FRIEND]-&gt;(answer) WHERE r.relation CONTAINS 'xx' RETURN answer.name as a&quot;)
+with cursor.forward():
+    record = cursor.current
+    print(record)
+
+#模糊查询-实体
+cypyer_ = &quot;&quot;&quot;
+MATCH (p:Person{name:'xx'})-[r:FRIEND]-&gt;(answer) 
+WHERE ANY (x in keys(p) WHERE fuzzyMatch(p[x], 'entity', 0.8))
+RETURN answer.name as a
+&quot;&quot;&quot;
+cursor = g.run(cypher_)
+with cursor.forward():
+    record = cursor.current
+    print(record)
+</code></pre>
+<p>删除所有节点和关系</p>
+<pre><code class="language-python">def del_all_graph(graph):
+    #删除节点
+    # 图中所有节点及关系都删除
+    y = input(&quot;请确认是否要删除图库中所有节点及关系（y/n）：&quot;)
+    if y == 'y':
+        graph.delete_all()
+        print(&quot;已确认删除图库所有节点和关系\n&quot;)
+    elif y == 'n':
+        print(&quot;已确认不删除图库所有节点和关系\n&quot;)
+        pass
+    else:
+        print(&quot;=========请输入正确的提示引导=========\n&quot;)
+        del_all_graph(graph)
+
+ del_all_graph(graph)
+</code></pre>
+<h3 id="_12">问句解析</h3>
+<p>包括命名实体识别和关系映射，首先构建实体的AC自动机，当用户输入时，快速匹配实体。如果匹配到多个实体，则根据语义混合相似度计算找到最相似的实体。如果未匹配到实体，则对问句分词，去除停用词后，将剩余实体与词典中的实体一一进行语义混合相似度的计算，返回最相似的匹配结果。</p>
+<h3 id="_13">图谱问答</h3>
+<p>根据实体和关系，生成相应数据库查询语句，得到相应回答。</p>
+<p>查询是neo4j图数据库的基础功能，运行Cypher图数据库查询语言，在库内按操作者的意愿进行检索，以点、线组成的平面图显示检索结果。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="XMnt-Ccjbne_2wL4.html">Chatbot 开源项目汇总</a></span><span><a href="OZJ5i1.html">下一篇：NL2SQL：BI-Copilot项目梳理</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

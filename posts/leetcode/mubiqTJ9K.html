@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>常见排序算法 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / 基础</p>
+<h1 class="title">常见排序算法</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-05-13<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>基础</p>
+<article class="article"><blockquote>
+<p><a href="https://zhuanlan.zhihu.com/p/409134402">十大经典排序算法实现（Python版 带动图）</a></p>
+<p><a href="https://mp.weixin.qq.com/s/2xGJidSEcOKtwBzdksQSMQ">https://mp.weixin.qq.com/s/2xGJidSEcOKtwBzdksQSMQ</a>
+</p>
+</blockquote>
+<p>常见的内部排序算法有：<strong>插入排序、希尔排序、选择排序、冒泡排序、归并排序、快速排序、堆排序、基数排序</strong>等。用一张图概括：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1672222957233-a6866d44-8e14-42c3-9628-92888d09b469.png" /></p>
+<p>冒泡排序、插入排序、选择排序这三种排序算法，它们的时间复杂度都是 O(n2)，比较高，适合小规模数据的排序。<strong>归并排序</strong>和<strong>快速排序</strong> 的时间复杂度为 O(nlogn) ，适合大规模的数据排序，比上面讲的那三种排序算法要更常用。</p>
+<p>归并排序和快速排序都用到了分治思想，非常巧妙。我们可以借鉴这个思想，来解决非排序的问题，比如：</p>
+<ol>
+<li><strong>基于快排解决所有TopK问题，“如何在 O(n) 的时间复杂度内查找一个无序数组中的第 K 大元素？”</strong></li>
+<li><strong>基于归并排序解决「逆序对」问题</strong></li>
+</ol>
+<h2 id="1">1、<a href="https://link.segmentfault.com/?enc=%2FzYWpRWfmb%2BV9EPo05UsZQ%3D%3D.%2FfjjOyAd3R84GbYLhzFvbiDNxtb75TfdJU5kAUMTGlSeYk20gGXs6ofLR9N2H%2FUU">冒泡排序</a></h2>
+<h3 id="_1">描述</h3>
+<p>冒泡排序（Bubble Sort）也是一种简单直观的排序算法。它重复地走访过要排序的数列，<u>一次比较两个元素</u><u>，看是否满足大小关系要求</u>。如果不满足就让它俩互换。一次冒泡会让至少一个元素移动到它应该在的位置，重复 n 次，就完成了 n 个数据的排序工作。</p>
+<h3 id="_2"><strong>动图演示</strong></h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1672223401117-6cfc0838-9df9-4976-9e8d-2c72b99a7955.gif" /></p>
+<h3 id="_3">代码实现</h3>
+<pre><code class="language-python"># 冒泡排序
+def bubble_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        for j in range(n - 1 - i):
+            if arr[j] &gt; arr[j + 1]:
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    return arr
+</code></pre>
+<h2 id="2">2、<a href="https://link.segmentfault.com/?enc=B3HZL7XRuLkKdfW4uOYagg%3D%3D.YQ%2FyDPGUKAodZ5AelUZ973oq8GYd0cx22bKCmyL3v61a8kFFMpdWTm%2BBUGkeEZ9O">插入排序</a></h2>
+<h3 id="_4">描述</h3>
+<p>插入排序的原理应该是最容易理解的了，因为只要打过扑克牌的人都应该能够秒懂。它的工作原理是<u>通过构建有序序列，对于未排序数据，在已排序序列中从后向前扫描，找到相应位置并插入</u>，从而得到一个新的、个数加一的有序数据，算法适用于少量数据的排序，时间复杂度为<span class="math-inline">\(O(n^2)\)</span>。</p>
+<p>插入排序是<u>稳定的</u>排序方法。首先，我们将数组中的数据分为两个区间，<strong>已排序区间</strong>和<strong>未排序区间</strong>。初始已排序区间只有一个元素，就是数组的第一个元素。插入算法的核心思想是取未排序区间中的元素，在已排序区间中找到合适的插入位置将其插入，并保证已排序区间数据一直有序。重复这个过程，直到未排序区间中元素为空，算法结束。</p>
+<h3 id="_5"><strong>动图演示</strong></h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1672224105317-0a8e7582-9cd3-4e81-ab1f-8e5db8036219.gif" /></p>
+<h3 id="_6">代码实现</h3>
+<pre><code class="language-python">def insertionSort(arr):
+    for i in range(len(arr)):
+        preIndex = i-1
+        current = arr[i]
+        while preIndex &gt;= 0 and arr[preIndex] &gt; current:
+            arr[preIndex+1] = arr[preIndex]
+            preIndex-=1
+        arr[preIndex+1] = current
+    return arr
+</code></pre>
+<h2 id="3">3、选择排序</h2>
+<h3 id="_7">描述</h3>
+<p>选择排序是一种简单直观的排序算法，无论什么数据进去都是 O(n²) 的时间复杂度。<u>选择排序每次会从未排序区间中找到最小的元素，将其放到已排序区间的末尾（</u>和前面的元素交换位置，破坏了稳定性）。</p>
+<h3 id="_8"><strong>动图演示</strong></h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1672223819771-47c652f0-11e3-4645-af71-152a9da2dd5a.gif" /></p>
+<h3 id="_9">算法实现</h3>
+<p>基本思想：第1趟，在待排序记录r[1] ~ r[n]中选出最小的记录，将它与r[1]交换；第2趟，在待排序记录r[2] ~ r[n]中选出最小的记录，将它与r[2]交换；以此类推，第i趟在待排序记录r[i] ~ r[n]中选出最小的记录，将它与r[i]交换，使有序序列不断增长直到全部排序完毕。</p>
+<pre><code class="language-python"># 选择排序
+def selection_sort(arr):
+    n = len(arr)
+    for i in range(n - 1):
+        min_index = i
+        for j in range(i + 1, n):
+            if arr[j] &lt; arr[min_index]:
+                min_index = j
+        arr[i], arr[min_index] = arr[min_index], arr[i]
+    return arr
+</code></pre>
+<h2 id="4">4、<a href="https://link.segmentfault.com/?enc=Twuy1qdQ1CNzb4wl8APMsA%3D%3D.553OvyNRvKGgIV4cUY3NyKKqe0HfhYPpH4BpCj5fjRrhAHlqWIHx8UYN3ehr9ZPE">希尔排序</a></h2>
+<h3 id="_10">描述</h3>
+<p>希尔排序，也称递减增量排序算法，是插入排序的一种更高效的改进版本。但希尔排序是非稳定排序算法。</p>
+<p>希尔排序是基于插入排序的以下两点性质而提出改进方法的：</p>
+<ul>
+<li>插入排序在对几乎已经排好序的数据操作时，效率高，即可以达到线性排序的效率；</li>
+<li>但插入排序一般来说是低效的，因为插入排序每次只能将数据移动一位；</li>
+</ul>
+<p>希尔排序的基本思想是：先将整个待排序的记录序列分割成为若干子序列分别进行直接插入排序，待整个序列中的记录“基本有序”时，再对全体记录进行依次直接插入排序。</p>
+<h3 id="_11">代码实现</h3>
+<pre><code class="language-python"># 希尔排序
+def shell_sort(arr):
+    n = len(arr)
+    gap = n // 2
+
+    while gap &gt; 0:
+        for i in range(gap, n):
+            temp = arr[i]
+            j = i
+            while j &gt;= gap and arr[j - gap] &gt; temp:
+                arr[j] = arr[j - gap]
+                j -= gap
+            arr[j] = temp
+        gap //= 2
+
+    return arr
+</code></pre>
+<h2 id="5">5、️<a href="https://writings.sh/post/quick-sort-and-merge-sort#%E5%BD%92%E5%B9%B6%E6%8E%92%E5%BA%8F">归并排序</a>⭐</h2>
+<h3 id="_12">描述</h3>
+<p>归并排序（Merge sort）是建立在归并操作上的一种有效的排序算法。该算法是采用分治法（Divide and Conquer）的一个非常典型的应用。分治，顾名思义，就是分而治之，将一个大问题分解成小的子问题来解决。小的子问题解决了，大问题也就解决了。</p>
+<p>归并排序的核心思想还是蛮简单的。如果要排序一个数组，我们先把数组从中间分成前后两部分，然后对前后两部分分别排序，再将排好序的两部分合并在一起，这样整个数组就都有序了。</p>
+<h3 id="_13">步骤图解</h3>
+<p>分： 不断将数组从中点位置划分开（即二分法），将整个数组的排序问题转化为子数组的排序问题；</p>
+<p>治： 划分到子数组长度为 1 时，开始向上合并，不断将 较短排序数组 合并为 较长排序数组，直至合并至原数组时完成排序；</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1770691509710-17416c29-94ab-49c6-b3a2-6c1304581377.png" /></p>
+<h3 id="_14">代码实现</h3>
+<pre><code class="language-python"># 合并操作
+def merge(left, right):
+    i, j = 0, 0
+    result = []
+    while i &lt; len(left) and j &lt; len(right):
+        if left[i] &lt;= right[j]:
+            result.append(left[i])
+            i += 1
+        else:
+            result.append(right[j])
+            j += 1
+    result += left[i:]
+    result += right[j:]
+    return result
+
+# 归并排序
+def merge_sort(lists):
+    if len(lists) &lt;= 1:
+        return lists
+    num = len(lists) // 2
+    left = merge_sort(lists[:num])
+    right = merge_sort(lists[num:])
+    return merge(left, right)
+</code></pre>
+<h3 id="_15">性能分析</h3>
+<ol>
+<li>归并排序稳不稳定，关键要看归并过程是否保证了值相同的元素，在合并前后的先后顺序不变。所以，归并排序是一个<strong>稳定的排序算法</strong></li>
+<li>归并的过程是合并两个有序子数组，时间复杂度是 O(n)；归并排序的时间复杂度等同于二叉树的树高，也即O(nlogn)。归并排序的执行效率与要排序的原始数组的有序程度无关，所以其时间复杂度是非常稳定的，不管是最好情况、最坏情况，还是平均情况，<strong>时间复杂度都是 O(nlogn)</strong></li>
+<li>归并排序不是原地排序算法。在合并两个有序数组为一个有序数组时，需要借助额外的存储空间，但在合并完成之后，临时开辟的内存空间就被释放掉了。所以，<strong>空间复杂度是 O(n)</strong></li>
+</ol>
+<hr />
+<h2 id="6">6、️<a href="https://writings.sh/post/quick-sort-and-merge-sort#%E5%BF%AB%E9%80%9F%E6%8E%92%E5%BA%8F">快速排序</a>⭐</h2>
+<h3 id="_16">描述</h3>
+<p>快速排序的名字起的是简单粗暴，因为一听到这个名字你就知道它存在的意义，就是快，而且效率高！它是处理大数据最快的排序算法之一了。</p>
+<ul>
+<li>最优和平均时间复杂度：O(nlogn)</li>
+<li>最坏时间复杂度：O(n^2)   --- 极少数情况下</li>
+<li>稳定性：不稳定</li>
+<li>空间复杂度：O(1)，快排是原地排序算法</li>
+</ul>
+<p>快速排序的最坏运行情况是 O(n²)，比如说顺序数列的快排。但它的平摊期望时间是 O(nlogn)，且 O(nlogn) 记号中隐含的常数因子很小，比复杂度稳定等于 O(nlogn) 的归并排序要小很多。所以，对绝大多数顺序性较弱的随机数列而言，快速排序总是优于归并排序。</p>
+<h3 id="_17">步骤图解</h3>
+<p>① 从数列中挑出一个元素，称为 “基准”（pivot）;</p>
+<p>② 重新排序数列，所有元素比基准值小的摆放在基准前面，所有元素比基准值大的摆在基准的后面（相同的数可以到任一边）。在这个分区退出之后，该基准就处于数列的中间位置。这个称为分区（partition）操作；</p>
+<p>③ 递归地（recursive）把小于 pivot 的子数列和大于 pivot 的子数列排序，直到区间缩小为 1，就说明所有的数据都有序了；</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="https://leetcode.cn/problems/kth-largest-element-in-an-array/solutions/1507044/by-flix-amc8/" src="https://cdn.nlark.com/yuque/0/2023/png/8420697/1692190709648-c4f438f0-6145-4793-a5e8-804297f4cc54.png" /></p>
+<h3 id="_18">代码实现</h3>
+<pre><code class="language-python"># 分区（partition）操作
+def partition(nums, left, right):
+    pivot = nums[left]#初始化一个待比较数据
+    i,j = left, right
+    while(i &lt; j):
+        while(i&lt;j and nums[j]&gt;=pivot): #从后往前查找，直到找到一个比pivot更小的数
+            j-=1
+        nums[i] = nums[j] #将更小的数放入左边
+        while(i&lt;j and nums[i]&lt;=pivot): #从前往后找，直到找到一个比pivot更大的数
+            i+=1
+        nums[j] = nums[i] #将更大的数放入右边
+    #循环结束，i与j相等
+    nums[i] = pivot #待比较数据放入最终位置 
+    return i #返回待比较数据最终位置
+
+#快速排序
+def quick_sort(nums, left, right):
+    # 递归的退出条件
+    if left &gt;= right:
+        return nums
+
+    index = partition(nums, left, right)
+    quicksort(nums, left, index-1)
+    quicksort(nums, index+1, right)
+
+nums = [2,3,4,18,1,3,45,7]
+quick_sort(nums, 0, len(nums)-1)
+print(nums)
+</code></pre>
+<p>高级代码实现</p>
+<pre><code class="language-python">def quick_sort(collection: list) -&gt; list:
+    if len(collection) &lt; 2:
+        return collection
+    pivot = collection.pop()  # Use the last element as the first pivot
+    greater: list[int] = []  # All elements greater than pivot
+    lesser: list[int] = []  # All elements less than or equal to pivot
+    for element in collection:
+        (greater if element &gt; pivot else lesser).append(element)
+    return quick_sort(lesser) + [pivot] + quick_sort(greater)
+</code></pre>
+<h2 id="7">7、<a href="https://link.segmentfault.com/?enc=PDtUSL%2FQ1DALAoyjMPRojg%3D%3D.fQDCjCd3SJpOZPBF9DMhhlFVXM7MFq67eCT4h7TsKl1ju%2BzQrr6sXr60WEHJgBR%2F">堆排序</a>⭐</h2>
+<h3 id="_19">描述</h3>
+<p>堆排序（Heapsort）是指利用堆这种数据结构所设计的一种排序算法，常被用于<u>经典的TopK算法、小顶堆用于实现优先级队列</u>。堆积是一个近似完全二叉树的结构，并同时满足堆积的性质：即子结点的键值或索引总是小于（或者大于）它的父节点。堆排序可以说是一种利用堆的概念来排序的选择排序。分为两种方法：</p>
+<ol>
+<li>大顶堆：每个节点的值都大于或等于其子节点的值，在堆排序算法中用于升序排列；</li>
+<li>小顶堆：每个节点的值都小于或等于其子节点的值，在堆排序算法中用于降序排列；</li>
+</ol>
+<p>堆排序包括<strong>建堆和排序</strong>两个操作，建堆过程的时间复杂度是 O(n)，排序过程的时间复杂度是 O(nlogn)，所以，堆排序整体的时间复杂度是 <u>O(nlogn)</u>。</p>
+<p>堆排序不是稳定的排序算法，因为在排序的过程，存在将堆的最后一个节点跟堆顶节点互换的操作，所以就有可能改变值相同数据的原始相对顺序。</p>
+<h3 id="_20"><strong>算法步骤图解</strong></h3>
+<p>对于完全二叉树，用数组来存储完全二叉树是非常节省存储空间的。因为我们不需要存储左右子节点的指针，单纯地通过数组的下标，就可以找到一个节点的左右子节点和父节点。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="从图中我们可以看到，数组中下标为 i 的节点的左子节点，就是下标为 i*2 的节点，右子节点就是下标为 i*2+1 的节点，父节点就是下标为 i/2 的节点。" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1660296296417-7c736c6a-0cab-473e-9cc1-b7ea44408636.jpeg" /></p>
+<p>往堆中插入一个元素，然后从下往上调整堆，让其重新满足堆的特性，这个过程叫做堆化（heapify）。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1660296584192-1a4d5dce-8622-4184-b3a0-5b8a41675e31.jpeg" /></p>
+<p>删除堆顶元素，然后我们把最后一个节点放到堆顶，并从上往下调整堆（堆化）</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1660296723843-132e6657-8ed0-48a3-9227-aa16e9b9bca4.jpeg" /></p>
+<p>往堆中插入一个元素和删除堆顶元素的时间复杂度跟树的高度成正比，也就是 O(logn)</p>
+<h3 id="_21">代码实现</h3>
+<pre><code class="language-python"># 调整堆
+def heapify(arr, n, i):
+    largest = i
+    left = 2 * i + 1
+    right = 2 * i + 2
+
+    if left &lt; n and arr[left] &gt; arr[largest]:
+        largest = left
+
+    if right &lt; n and arr[right] &gt; arr[largest]:
+        largest = right
+
+    if largest != i:
+        arr[i], arr[largest] = arr[largest], arr[i]
+        heapify(arr, n, largest)
+
+# 堆排序
+def heap_sort(arr):
+    n = len(arr)
+    # 建堆：升序排序用大顶堆
+    for i in range(n // 2 - 1, -1, -1):
+        heapify(arr, n, i)
+    # 排序
+    for i in range(n - 1, 0, -1):
+        arr[i], arr[0] = arr[0], arr[i]
+        heapify(arr, i, 0)
+    return arr
+</code></pre>
+<p>高级 Python 代码</p>
+<pre><code class="language-python">from heapq import *
+def heap_sort(iterable):
+    h = []
+    for value in iterable:
+        heappush(h, value)
+    # h = heapq.heapify(iterable)
+    return [heappop(h) for _ in range(len(h))]
+</code></pre>
+<h2 id="8bucket-sort"><strong>8、桶排序（Bucket sort）</strong></h2>
+<p>桶排序，顾名思义，会用到“桶”，核心思想是<u>将要排序的数据分到几个有序的桶里，每个桶里的数据再单独进行排序</u>。桶内排完序之后，再把每个桶里的数据按照顺序依次取出，组成的序列就是有序的了。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1660062341843-ecab1d34-3b60-4abd-b4aa-7db8ddb06afe.jpeg" /></p>
+<ul>
+<li>桶排序的时间复杂度是 O(n) ？</li>
+</ul>
+<p>如果要排序的数据有 n 个，我们把它们均匀地划分到 m 个桶内，每个桶里就有 k=n/m 个元素。每个桶内部使用快速排序，时间复杂度为 O(k * logk)。m 个桶排序的时间复杂度就是 O(m * k * logk)，因为 k=n/m，所以整个桶排序的时间复杂度就是 O(n*log(n/m))。当桶的个数 m 接近数据个数 n 时，log(n/m) 就是一个非常小的常量，这个时候桶排序的时间复杂度接近 O(n)。</p>
+<ul>
+<li>桶排序条件？</li>
+</ul>
+<p>首先，要排序的数据需要很容易就能划分成 m 个桶，并且，桶与桶之间有着天然的大小顺序。这样每个桶内的数据都排序完之后，桶与桶之间的数据不需要再进行排序。其次，数据在各个桶之间的分布是比较均匀的。</p>
+<h3 id="_22"><strong>代码实现</strong></h3>
+<pre><code class="language-python">def bucket_sort(s):
+    &quot;&quot;&quot;桶排序&quot;&quot;&quot;
+    min_num = min(s)
+    max_num = max(s)
+    # 桶的大小
+    bucket_range = (max_num-min_num) / len(s)
+    # 桶数组
+    count_list = [ [] for i in range(len(s) + 1)]
+    # 向桶数组填数
+    for i in s:
+        count_list[int((i-min_num)//bucket_range)].append(i)
+    s.clear()
+    # 回填，这里桶内部排序直接调用了sorted
+    for i in count_list:
+        for j in sorted(i):
+            s.append(j)
+
+if __name__ == __main__ :
+    a = [3.2,6,8,4,2,6,7,3]
+    bucket_sort(a)
+    print(a) # [2, 3, 3.2, 4, 6, 6, 7, 8]
+</code></pre>
+<h2 id="9counting-sort">9、计数排序（Counting sort）</h2>
+<p><u>计数排序其实是桶排序的一种特殊情况</u>。当要排序的 n 个数据，所处的范围并不大的时候，比如最大值是 k，我们就可以把数据划分成 k 个桶。每个桶内的数据值都是相同的，省掉了桶内排序的时间。</p>
+<blockquote>
+<p>我们都经历过高考，高考查分数系统你还记得吗？我们查分数的时候，系统会显示我们的成绩以及所在省的排名。如果你所在的省有 50 万考生，如何通过成绩快速排序得出名次呢？</p>
+<p>考生的满分是 900 分，最小是 0 分，这个数据的范围很小，所以我们可以分成 901 个桶，对应分数从 0 分到 900 分。根据考生的成绩，我们将这 50 万考生划分到这 901 个桶里。桶内的数据都是分数相同的考生，所以并不需要再进行排序。我们只需要依次扫描每个桶，将桶内的考生依次输出到一个数组中，就实现了 50 万考生的排序。因为只涉及扫描遍历操作，所以时间复杂度是 O(n)。
+</p>
+</blockquote>
+<p>总结一下，<strong>计数排序只能用在数据范围不大的场景中，如果数据范围 k 比要排序的数据 n 大很多，就不适合用计数排序了。而且，计数排序只能给非负整数排序，如果要排序的数据是其他类型的，要将其在不改变相对大小的情况下，转化为非负整数。</strong></p>
+<h3 id="_23"><strong>动图演示</strong></h3>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1672280963727-6a1b9aff-dd5b-4cb1-911a-8672128ac3f4.gif" /></p>
+<h3 id="_24"><strong>代码实现</strong></h3>
+<pre><code class="language-python">def countingSort(arr, maxValue):
+    bucketLen = maxValue+1
+    bucket = [0]*bucketLen
+    sortedIndex =0
+    arrLen = len(arr)
+    for i in range(arrLen):
+        if not bucket[arr[i]]:
+            bucket[arr[i]]=0
+        bucket[arr[i]]+=1
+    for j in range(bucketLen):
+        while bucket[j]&gt;0:
+            arr[sortedIndex] = j
+            sortedIndex+=1
+            bucket[j]-=1
+    return arr
+</code></pre>
+<h2 id="10radix-sort"><strong>10、基数排序（Radix sort）</strong></h2>
+<p>基数排序是一种非比较型整数排序算法，<u>其原理是将整数按位数切割成不同的数字，然后按每个位数分别比较</u>。</p>
+<p>假设我们有 10 万个手机号码，希望将这 10 万个手机号码从小到大排序，你有什么比较快速的排序方法呢？我们之前讲的快排，时间复杂度可以做到 O(nlogn)，还有更高效的排序算法吗？桶排序、计数排序能派上用场吗？手机号码有 11 位，范围太大，显然不适合用这两种排序算法。针对这个排序问题，有没有时间复杂度是 O(n) 的算法呢？现在我就来介绍一种新的排序算法，基数排序。</p>
+<p>刚刚这个问题里有这样的规律：假设要比较两个手机号码 a，b 的大小，如果在前面几位中，a 手机号码已经比 b 手机号码大了，那后面的几位就不用看了。</p>
+<p><strong>借助<strong><strong>稳定排序算法</strong></strong>，这里有一个巧妙的实现思路。先按照最后一位来排序手机号码，然后，再按照倒数第二位重新排序，以此类推，最后按照第一位重新排序。经过 11 次排序之后，手机号码就都有序了。</strong></p>
+<p>手机号码稍微有点长，画图比较不容易看清楚，我用字符串排序的例子，画了一张基数排序的过程分解图，你可以看下。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/jpeg/8420697/1660062550823-4a5ada8f-3b19-4279-8ebf-fde974eac5be.jpeg" /><br />
+根据每一位来排序，我们可以用刚讲过的桶排序或者计数排序，它们的时间复杂度可以做到 O(n)。如果要排序的数据有 k 位，那我们就需要 k 次桶排序或者计数排序，总的时间复杂度是 O(k*n)。当 k 不大的时候，比如手机号码排序的例子，k 最大就是 11，<strong>所以基数排序的时间复杂度就近似于 O(n)。</strong></p>
+<h3 id="_25">代码实现</h3>
+<pre><code class="language-python">def radix_sort(arr):
+    # Find the maximum number of digits in the list
+    max_digits = max([len(str(x)) for x in arr])
+
+    # Set the base (radix) to 10
+    base = 10
+
+    # Create a list of bins to store the digits
+    bins = [[] for _ in range(base)]
+
+    # Iterate through each digit, starting with the least significant
+    for i in range(0, max_digits):
+        # Iterate through the elements in the list
+        for x in arr:
+            # Extract the i-th digit from the element
+            # (starting from the rightest digit)
+            digit = (x // base ** i) % base
+            # Add the element to the bin for the i-th digit
+            bins[digit].append(x)
+        # Combine the bins back into the list, starting with the elements in the 0 queue
+        arr = [x for queue in bins for x in queue]
+        # Clear the bins for the next iteration
+        bins = [[] for _ in range(base)]
+
+    return arr
+
+
+# Test the function
+print(radix_sort([38, 2, 100, 5, 276, 42]))
+
+</code></pre>
+<hr />
+<h2 id="_26">作业</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题目</th>
+<th>技巧</th>
+<th>难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://leetcode.cn/problems/sort-an-array/description">✅912. 排序数组</a></td>
+<td>API、归并排序、快排（随机piovt+三路优化）、堆排序</td>
+<td>🌟🌟</td>
+</tr>
+<tr>
+<td><a href="https://leetcode.cn/problems/shu-zu-zhong-de-ni-xu-dui-lcof/description">✅剑指 Offer 51. 数组中的<strong>逆序对</strong></a></td>
+<td>同上，归并排序</td>
+<td>🌟🌟🌟</td>
+</tr>
+<tr>
+<td><a href="https://leetcode.cn/problems/count-of-range-sum/description">✅327. 区间和的个数</a></td>
+<td>前缀和+归并排序</td>
+<td>🌟🌟🌟</td>
+</tr>
+<tr>
+<td><a href="https://leetcode.cn/problems/kth-largest-element-in-an-array/description">✅215. 数组中的第K个最大元素</a></td>
+<td>优先队列；基于快速选择的快排</td>
+<td>🌟🌟</td>
+</tr>
+</tbody>
+</table></div></article>
+<nav class="pn"><span>← 上一篇：<a href="Bp4hO2Ytzh-EnNBP.html">图论-拓扑排序（Topological sort）</a></span><span><a href="9maaxjBxaOm1bqxc.html">下一篇：字符串匹配(KMP/AC自动机)</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

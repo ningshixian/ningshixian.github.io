@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>day03-差分数组技巧 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / 21 天日程</p>
+<h1 class="title">day03-差分数组技巧</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-03-28<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>21 天日程</p>
+<article class="article"><h2 id="_1">差分数组技巧</h2>
+<p>前文写过的前缀和技巧是非常常用的算法技巧，<strong>前缀和主要适用的场景是原始数组不会被修改的情况下，频繁查询某个区间的累加和</strong>。</p>
+<p>本文讲一个和前缀和思想非常类似的算法技巧「差分数组」，<strong>差分数组的主要适用场景是频繁对原始数组的某个区间的元素进行增减</strong>。</p>
+<p>比如说，我给你输入一个数组 <code>nums</code>，然后又要求给区间 <code>nums[2..6]</code> 全部加 1，再给 <code>nums[3..9]</code> 全部减 3，再给 <code>nums[0..4]</code> 全部加 2，再给...</p>
+<p>一通操作猛如虎，然后问你，最后 <code>nums</code> 数组的值是什么？</p>
+<p>常规的思路很容易，你让我给区间 <code>nums[i..j]</code> 加上 <code>val</code>，那我就一个 for 循环给它们都加上呗，还能咋样？</p>
+<pre><code class="language-plain">void increment(int[] nums, int i, int j, int val) {
+    for (int k = i; k ‹= j; k++) {
+        nums[k] += val;
+    }
+}
+</code></pre>
+<p>这种思路的时间复杂度是 O(N)，由于这个场景下对 <code>nums</code> 的修改非常频繁，所以效率会很低下，而我们差分数组技巧可以利用一个差分数组，使得这个操作的时间复杂度为 O(1)。</p>
+<h3 id="_2">差分数组实现</h3>
+<p>这里就需要差分数组的技巧，类似前文前缀和技巧构造的 <code>preSum</code> 数组，我们先对 <code>nums</code> 数组构造一个 <code>diff</code> 差分数组，<code>**diff[i]**</code> <strong>就是</strong> <code>**nums[i]**</code> <strong>和</strong> <code>**nums[i-1]**</code> <strong>之差</strong>：</p>
+<pre><code class="language-plain">int[] diff = new int[nums.length];
+// 构造差分数组
+diff[0] = nums[0];
+for (int i = 1; i ‹ nums.length; i++) {
+    diff[i] = nums[i] - nums[i - 1];
+}
+</code></pre>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648435732176-ae37d49b-19a1-4d64-b156-9e31ae1d0ef7.png" /></p>
+<p>通过这个 <code>diff</code> 差分数组是可以反推出原始数组 <code>nums</code> 的，代码逻辑如下：</p>
+<pre><code class="language-plain">int[] res = new int[diff.length];
+// 根据差分数组构造结果数组
+res[0] = diff[0];
+for (int i = 1; i ‹ diff.length; i++) {
+    res[i] = res[i - 1] + diff[i];
+}
+</code></pre>
+<p><strong>这样构造差分数组</strong> <code>**diff**</code><strong>，就可以快速进行区间增减的操作</strong>，如果你想对区间 <code>nums[i..j]</code> 的元素全部加 3，那么只需要让 <code>diff[i] += 3</code>，然后再让 <code>diff[j+1] -= 3</code> 即可：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648435732174-95657499-397b-4da8-9b04-153efcc02e52.png" /></p>
+<p><strong>原理很简单，回想</strong> <code>**diff**</code> <strong>数组反推</strong> <code>**nums**</code> <strong>数组的过程，</strong><code>**diff[i] += 3**</code> <strong>意味着给</strong> <code>**nums[i..]**</code> <strong>所有的元素都加了 3，然后</strong> <code>**diff[j+1] -= 3**</code> <strong>又意味着对于</strong> <code>**nums[j+1..]**</code> <strong>所有元素再减 3，那综合起来，是不是就是对</strong> <code>**nums[i..j]**</code> <strong>中的所有元素都加 3 了</strong>？</p>
+<p>只要花费 O(1) 的时间修改 <code>diff</code> 数组，就相当于给 <code>nums</code> 的整个区间做了修改。多次修改 <code>diff</code>，然后通过 <code>diff</code> 数组反推，即可得到 <code>nums</code> 修改后的结果。</p>
+<p>现在我们把差分数组抽象成一个类，包含 <code>increment</code> 方法和 <code>result</code> 方法：</p>
+<pre><code class="language-plain">class Difference {
+    // 差分数组
+    private int[] diff;
+
+    public Difference(int[] nums) {
+        assert nums.length › 0;
+        diff = new int[nums.length];
+        // 构造差分数组
+        diff[0] = nums[0];
+        for (int i = 1; i ‹ nums.length; i++) {
+            diff[i] = nums[i] - nums[i - 1];
+        }
+    }
+
+    /* 给闭区间 [i,j] 增加 val 或减少 val（val 是负数） */
+    public void increment(int i, int j, int val) {
+        diff[i] += val;
+        if (j + 1 ‹ diff.length) {
+            diff[j + 1] -= val;
+        }
+    }
+
+    public int[] result() {
+        int[] res = new int[diff.length];
+        // 根据差分数组构造结果数组
+        res[0] = diff[0];
+        for (int i = 1; i ‹ diff.length; i++) {
+            res[i] = res[i - 1] + diff[i];
+        }
+        return res;
+    }
+}
+</code></pre>
+<p>这里注意一下 <code>increment</code> 方法中的 if 语句：</p>
+<pre><code class="language-plain">public void increment(int i, int j, int val) {
+    diff[i] += val;
+    if (j + 1 ‹ diff.length) {
+        diff[j + 1] -= val;
+    }
+}
+</code></pre>
+<p>当 <code>j+1 ›= diff.length</code> 时，说明是对 <code>nums[i]</code> 及以后的整个数组都进行修改，那么就不需要再给 <code>diff</code> 数组减 <code>val</code> 了。</p>
+<h3 id="_3">差分数组的运用</h3>
+<p>首先，力扣 <a href="https://leetcode-cn.com/problems/range-addition/description/">370. 区间加法</a> 就直接考察了差分数组技巧：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648435730930-6eefd1f4-170e-4cc6-9abe-b8f277ba057d.png" /></p>
+<pre><code class="language-python">class Solution:
+    def getModifiedArray(self, length: int, updates: List[List[int]]) -&gt; List[int]:
+        # 构造差分数组
+        res = [0] * (length + 1)
+        for x, y, z in updates:
+            res[x] += z
+            res[y + 1] -= z
+        # 根据差分数组构造结果数组
+        for i in range(1, length):
+            res[i] += res[i - 1] 
+        return res[:-1]
+</code></pre>
+<p>不过，这道题目是 VIP 题目，但我相信你应该是会做的，可以直接用我们之前实现的 <code>Difference</code> 类，对 <code>updates</code> 数组里面的三元组直接调用 <code>increment</code> 方法就行了。</p>
+<hr />
+<p>接下来，看几道其他题目，力扣 <a href="https://leetcode-cn.com/problems/car-pooling/">1094. 拼车</a>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648435731373-4686be75-cf8a-45a1-9c0a-f3c336d8d2bd.png" /></p>
+<pre><code class="language-python">class Solution:
+    def carPooling(self, trips: List[List[int]], capacity: int) -&gt; bool:
+        diff = [0] * 10000
+        for t in trips:
+            n,i,j = t[0], t[1], t[2]
+            if n&gt;capacity:
+                return False
+            diff[i] += n
+            diff[j] -= n
+
+        res = [diff[0]]
+        for k in range(1, len(diff)):
+            res.append(res[k-1] + diff[k])
+        return max(res) &lt;= capacity
+</code></pre>
+<p>说白了，题目就是让你对一个初始全为 0 的数组进行区间操作嘛，你可以利用差分数组技巧解决这个问题。</p>
+<hr />
+<p>这里再看一下力扣第 <a href="https://leetcode.cn/problems/corporate-flight-bookings/description/">1109 题「航班预订统计」</a>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648435731001-126bf395-ac22-4490-be09-a0a99209ba70.png" /></p>
+<pre><code class="language-python"></code></pre>
+<p>函数签名如下：</p>
+<pre><code class="language-plain">int[] corpFlightBookings(int[][] bookings, int n)
+</code></pre>
+<p>这个题目就在那绕弯弯，其实它就是个差分数组的题，我给你翻译一下：</p>
+<p>给你输入一个长度为 <code>n</code> 的数组 <code>nums</code>，其中所有元素都是 0。再给你输入一个 <code>bookings</code>，里面是若干三元组 <code>(i,j,k)</code>，每个三元组的含义就是要求你给 <code>nums</code> 数组的闭区间 <code>[i-1,j-1]</code> 中所有元素都加上 <code>k</code>。请你返回最后的 <code>nums</code> 数组是多少？</p>
+<p>PS：因为题目说的 <code>n</code> 是从 1 开始计数的，而数组索引从 0 开始，所以对于输入的三元组 <code>(i,j,k)</code>，数组区间应该对应 <code>[i-1,j-1]</code>。</p>
+<p>这么一看，不就是一道标准的差分数组题嘛？这道题也留作今天的作业。</p>
+<h3 id="_4">作业</h3>
+<p><a href="https://leetcode-cn.com/problems/car-pooling/">1094. 拼车</a></p>
+<h3 id="_5">附加题</h3>
+<p><a href="https://leetcode-cn.com/problems/corporate-flight-bookings">1109.航班预订统计</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="2bLWf4tqLAcu3HD2.html">day04-回文串判断技巧</a></span><span><a href="wLuLCQK0UGEgRSaU.html">下一篇：day02-前缀和技巧</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

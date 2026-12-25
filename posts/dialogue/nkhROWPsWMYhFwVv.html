@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>LLM-enhanced Chatbot · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / 框架</p>
+<h1 class="title">LLM-enhanced Chatbot</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-05-20<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>框架</p>
+<article class="article"><h1 id="_1">一、技术栈的坍塌与新生</h1>
+<p><strong>现状：</strong> 传统对话系统（Chatbot）的技术壁垒被打破。通用聊天应用开发成本骤降，但企业级应用的复杂度依然存在。</p>
+<p><strong>误区：</strong> “大模型能解决一切”。</p>
+<p><strong>真相：</strong> 大模型解决了“听懂”和“会说”的问题，但“做对事”和“守规矩”依然需要系统工程来保障。</p>
+<h1 id="_2">二、痛点解析：上一代对话系统为何“凉凉”？</h1>
+<p>传统对话系统（基于BERT+规则/FSM）面临三大无法突破的<strong>认知天花板</strong>：</p>
+<ol>
+<li><strong>上下文断层 (Contextual Gap)：</strong>
+   * <em>旧瓶颈：</em> 只能机械记忆槽位（Slot），无法理解指代（如“它”）、省略和跨多轮的隐含意图。
+   * <em>本质：</em> 缺乏对对话流的整体建模能力。</li>
+<li><strong>口语逻辑 理解匮乏 (Logic Deficit)：</strong>
+   * 用户的表达往往不规范，有时包含省略、隐喻、反问、语气转折等
+   * 这要求系统不仅能“听懂字面意思”，还要理解话里的逻辑结构、推理关系。</li>
+<li><strong>任务履行僵化</strong>
+   * 旧瓶颈： 一旦用户需求超出预设的有限状态机（FSM）路径，系统即报错或陷入死循环。
+   * 本质： 缺乏泛化能力和自主规划能力。</li>
+</ol>
+<p><mark>这三项，很难吗？难！</mark></p>
+<ul>
+<li>理想很美好，现实很骨感。NLU的天花板（暂且不提难度更大的DM)一直悬在头顶，不管怎么跳，已有方法始终无法突破这层障碍。</li>
+</ul>
+<p><mark>为什么难？</mark>上一代对话系统技术栈遇到瓶颈，难以突破。</p>
+<ul>
+<li>人们对话的本质是思维交换，而远不只是明文上的识别和基于识别的回复。机器如果只停留在“听懂字面意思”，就无法实现真正的智能对话。</li>
+<li>人的思想是高维复杂系统（包含情感、背景知识、隐含逻辑），语言是它的低维表达。而机器需要用数学模型、符号或数据结构去解析这种低维表达，还原背后的高维结构，这本身就是高度挑战的任务。</li>
+<li>对话智能的核心价值在内容，而不是交互；1️⃣能产出高质量、有意义的内容、2️⃣成为一个有用的“智能助手”，比如查资料、做简单推理、执行重复任务</li>
+</ul>
+<h1 id="pipeline">三、 技术栈重构：大模型对Pipeline的冲击</h1>
+<p>大模型（LLM）并非完全取代Pipeline（流水线）架构，而是重塑了其中的核心组件：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>组件</strong></th>
+<th style="text-align: left;"><strong>传统功能</strong></th>
+<th style="text-align: left;"><strong>LLM时代的演变</strong></th>
+<th style="text-align: left;"><strong>状态</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>NLU</strong> (理解)</td>
+<td style="text-align: left;">意图分类、槽位抽取</td>
+<td style="text-align: left;"><strong>已沦陷</strong>。LLM通过Prompt即可实现Few-shot甚至Zero-shot的意图识别和复杂实体抽取。</td>
+<td style="text-align: left;"><strong>升级</strong>：从“分类”变为“推理”。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>DM</strong> (管理)</td>
+<td style="text-align: left;">状态跟踪(DST)、策略(DP)、序列建模(chat)</td>
+<td style="text-align: left;"><strong>部分重构</strong>。简单多轮对话由LLM上下文记忆接管；复杂业务逻辑演变为<strong>Agent Workflow（智能体工作流）</strong>。</td>
+<td style="text-align: left;"><strong>核心</strong>：FSM进化为SOP（标准作业程序）编排。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>NLG</strong> (生成)</td>
+<td style="text-align: left;">模板填充</td>
+<td style="text-align: left;"><strong>已沦陷</strong>。LLM具备极强的角色扮演和流畅回复能力。</td>
+<td style="text-align: left;"><strong>升级</strong>：需配合RAG解决幻觉问题。</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>KB</strong> (知识)</td>
+<td style="text-align: left;">结构化图谱/FAQ库</td>
+<td style="text-align: left;"><strong>融合</strong>。通用知识靠模型参数，领域知识靠微调和 <strong>RAG 植入。</strong></td>
+<td style="text-align: left;"><strong>互补</strong>：非结构化文档直接可用。</td>
+</tr>
+</tbody>
+</table></div>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750162399997-496fc8a2-61d5-4280-9de5-c70403958a89.png" /></p>
+<h1 id="hybrid-architecture">四、 新时代架构：混合驱动策略 (Hybrid Architecture)</h1>
+<p>在工业界落地中，**纯End-to-End（端到端）**的大模型直接生成虽然灵活，但不可控。</p>
+<p><strong>最佳实践是：核心DM采用Pipeline思想管控，具体能力由LLM驱动。</strong>如论文: <a href="https://aclanthology.org/2023.sigdial-1.21/"><strong>Are Large Language Models All You Need for Task-Oriented Dialogue?</strong></a></p>
+<h2 id="1-llm">1. 为什么不能完全依赖LLM做对话管理？</h2>
+<p>（<a href="https://mp.weixin.qq.com/s?__biz=MzIzMzYwNzY2NQ==\&amp;mid=2247488120\&amp;idx=1\&amp;sn=75c83a60c8b3f9555028267294b39fb9\&amp;scene=21#wechat_redirect">前沿重器[25] | 聊聊对话系统：多轮对话</a>）这篇文章有提到，对话管理这个事在多轮对话里非常重要，而在大模型的场景下，经过实验同样发现，对话管理依旧很重要，尤其是业务场景对流程推进的规范性比较高，或者是本身对话主动性要求比较足的场景，我说这么几个我感受到的原因：</p>
+<ul>
+<li><strong>流程盲区：</strong> LLM难以感知复杂的业务SOP（如：必须先验资，再推荐理财产品）。</li>
+<li><strong>状态迷失：</strong> 在超长多轮对话中，LLM容易遗忘当前处于业务流程的哪个节点。</li>
+<li><strong>被动性：</strong> LLM倾向于回答问题，而非主动推进业务流程（如追问细节）。</li>
+</ul>
+<h2 id="2-routing-decomposition">2. 解决方案：路由与拆解 (Routing &amp; Decomposition)</h2>
+<p>:::warning
+对话系统不是简单的 <code><strong>User -&gt; LLM -&gt; Bot</strong></code>，而是 <code><strong>User -&gt; [Router] -&gt; [Agent/Workflow] -&gt; [Tools/RAG] -&gt; Bot</strong></code></p>
+<p>:::</p>
+<p>将“大模型”拆解为多个“小职能”，通过**语义路由（Semantic Router）**进行分发：</p>
+<ul>
+<li><strong>第一层：语义路由 (The Brain)</strong></li>
+<li>判断用户意图是闲聊、咨询还是办理业务。</li>
+<li>借助路由的方式是可以引导大模型给出特定的回复的</li>
+<li><em>技术点：</em> 使用 Bert分类 或轻量级LLM进行快速分流。</li>
+<li><strong>第二层：任务拆解 (The Hands)</strong></li>
+<li>大胆拆解大模型的功能。</li>
+<li>（<a href="https://mp.weixin.qq.com/s?__biz=MzIzMzYwNzY2NQ==\&amp;mid=2247489281\&amp;idx=1\&amp;sn=0273bf49530a93df16ecf5cb5fbc8f65\&amp;scene=21#wechat_redirect">前沿重器[37] | 大模型对任务型对话的作用研究</a>）文章有提及某些功能是可以拆解的，例如query理解、意图识别、槽位抽取、对话策略、话术生产等</li>
+<li>不要让大模型一次性完成所有的功能，分步逐步完成。</li>
+<li><strong>第三层：执行与生成 (The Mouth)</strong></li>
+<li><strong>Function Call (工具调用)：</strong> LLM输出结构化指令，调用外部API 来完成特定功能。</li>
+<li><strong>受控生成：</strong> 依据API返回结果，限制LLM仅根据事实生成回复（Grounding）。</li>
+<li>子任务的执行不用拘泥于大模型本身，可以根据自己的需求来定</li>
+</ul>
+<h1 id="_3">五、落地实战</h1>
+<h2 id="_4">经验建议：去粗取精</h2>
+<ol>
+<li><strong>不要迷信大模型全能：</strong>
+   * 对于高频、低容错的意图（如“转账”、“退款”），<strong>小模型（如BERT微调）<strong><strong>或</strong></strong>&#x89C4;则</strong>依然是速度最快、成本最低、最可控的方案。</li>
+<li><strong>对话管理的“新形态”：</strong>
+   * 从“写死代码”转变为**“编写SOP Prompt”**。让LLM扮演一个“不仅会聊天，还要按手册办事”的业务员。</li>
+<li><strong>数据飞轮：</strong>
+   * 利用大模型生成的数据去蒸馏（Distill）小模型，实现线上推理的降本增效。</li>
+</ol>
+<h2 id="_5">所面临的挑战</h2>
+<p>从业务视角看，「LLM-based 客服助手」落地面临的问题可以总结为以下：</p>
+<p><strong>2.1 幻觉问题****(Reliability)</strong></p>
+<p>模型一本正经胡说八道。<a href="https://www.yuque.com/ningshixian/llm/qfr1zgoxiilp7tr1">LLM幻觉问题</a></p>
+<ul>
+<li><strong>✅</strong>** 解法 1 - <strong><a href="http://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==\&amp;mid=2247538935\&amp;idx=1\&amp;sn=c61995829543a0873b8390eeb92f3291\&amp;chksm=e92a65f8de5decee944041518ae9e4dacdbc3510637d5e9ec5b9e3d9f862f73b8beb2eec2a7e\&amp;scene=21#wechat_redirect"><strong>RAG优化方案与实践</strong></a></strong>：** 定期更新和维护知识库，并在 Prompt 中严格限制“仅根据参考信息回答，不知道就说不知道”。</li>
+<li><strong>✅</strong>** 解法 2 - 上下文注入 (Memory)：** 将用户画像、对业务判断有益的信息直接注入 Prompt，防止模型瞎猜。</li>
+<li><strong>✅</strong>** 解法 3 - Query 改写：** 用户问“保质期多久？”，系统自动结合上文改写为“<em>用户购买的XX牌绿豆糕</em>的保质期多久？”，提升检索精准度。</li>
+</ul>
+<p><strong>2.2 限定回答领域 / 毒性检测</strong></p>
+<blockquote>
+<p><a href="https://v11enp9ok1h.feishu.cn/wiki/PwQ1wnrrwi2qHskyMQRcKhdVn5j">https://v11enp9ok1h.feishu.cn/wiki/PwQ1wnrrwi2qHskyMQRcKhdVn5j</a></p>
+</blockquote>
+<p>毒性检测 (Safety)：防止 LLM 回答仇恨、暴力、政治敏感相关的问题，或跳出业务范围。</p>
+<ul>
+<li><strong>✅</strong>** 解法 1 - 预判分类器：** 训练一个轻量级二分类模型，先判断问题是否属于“业务范围”，不属于直接拦截。将业务 FAQ 数据视为正例，只需构建负例（闲聊/暴力/色情/政治/其他）即可。</li>
+<li><strong>✅</strong>** 解法 2 - 对齐训练 (RLHF/DPO)：** 通过强化学习让模型学会“有所不为”。</li>
+</ul>
+<p><strong>2.3 工程稳定性保障</strong></p>
+<p>LLM 输出不稳定，导致下游系统崩坏。</p>
+<ul>
+<li><strong>✅</strong>** 解法 1 - 结构化输出：** 强制要求 JSON 格式，并增加代码层的容错（如处理中文引号、丢失的花括号...）。<a href="https://www.yuque.com/ningshixian/llm/tndorbwmsepzgi3i">LLM结构化输出</a></li>
+<li><strong>✅</strong>** 解法 2 - 兜底机制：** 设定最大循环轮数/时间上限/异常重试次数（防止死循环）。<a href="https://www.yuque.com/ningshixian/llm/sw5hg8egreyfdgwu">LLM过度思考🤔如何进行高效推理</a></li>
+<li><strong>✅</strong>** 解法 3 - 人机协作 (Copilot to Autopilot)：** 设置置信度阈值，低置信度时自动转人工坐席接管。</li>
+</ul>
+<p><strong>2.4 提示词工程不好整</strong></p>
+<p>Prompt 难以维护，且效果玄学。</p>
+<ul>
+<li><strong>✅</strong>** 解法：用 AI 调优 AI。** 让更强的模型（如 GPT-4o/Claude 3.5）充当“Prompt 优化师”，利用自动评估框架来迭代 Prompt，而不是靠人肉试错。</li>
+</ul>
+<p><strong>2.5 领域知识集成和质量问题</strong></p>
+<p>企业文档往往混乱、碎片化。</p>
+<ul>
+<li>✅ 解法：数据合成闭环：<a href="https://www.yuque.com/ningshixian/llm/thbomskzueg8t0pi">数据合成-调研</a>、<a href="https://www.yuque.com/ningshixian/xa7g6q/ec0rvypogw8y61i7">问答知识自动构造</a></li>
+<li>参考 Kimi K2 策略（<a href="https://mp.weixin.qq.com/s/m7DZSsFLxQqc7iJMU1SBtA">Kimi K2背后的冷门绝招：海量语料“重写”如何榨干每个token？</a>）：对高质量、信息丰富的<strong>知识类语料</strong>，只训练一个 epoch 非常浪费，因此可以尝试 prompt 进行多风格、多视角改写（需保证准确性） </li>
+</ul>
+<p><strong>2.6 响应速度的问题</strong></p>
+<p>大模型太慢，用户等不及。</p>
+<ul>
+<li><strong>✅</strong>** 解法 1 - 各种推理加速方案：** 比如模型量化、KV Cache 优化</li>
+<li><strong>✅</strong>** 解法 2 - 蒸馏 (Distillation)：** 用大参数模型（Teacher）教会小参数模型（Student），线上运行小模型以提升速度。</li>
+</ul>
+<h1 id="_6">🦖进化：从“问答工具”到“对话助手”</h1>
+<h2 id="_7">能力质变</h2>
+<p><strong>旧时代：</strong> 问答工具。只能回答预设问题，缺乏上下文理解。\
+<strong>新时代：</strong> 基于LLM，具备<strong>意图推理</strong>、<strong>主动交互</strong>、<strong>长期记忆</strong>和<strong>情感共情</strong>能力。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1761827313064-6b99df94-7084-4b3e-9136-b7f447b1bb4c.png" /></p>
+<h2 id="_8">模块升级：技术栈重构</h2>
+<h3 id="_9">意图识别：从“分类”到“推理”</h3>
+<p><strong>意图识别的挑战</strong></p>
+<blockquote>
+<p><a href="https://wqw547243068.github.io/llm_intent#agent-%E6%84%8F%E5%9B%BE%E8%AF%86%E5%88%AB%E9%9A%BE%E9%A2%98">大模型意图识别-Intent Detection on LLM</a></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>挑战</th>
+<th>示例</th>
+<th>分析</th>
+<th>解决方案</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户表达含糊、歧义、不完整，字面含义与真是意图脱节</td>
+<td>苹果多少钱：水果还是手机？   订明天的票：机票/火车票/电影票   太吵了：关音乐/调小空调/换安静环境</td>
+<td>字面意思无法定位意图,需要结合语境/外部知识消歧</td>
+<td>深度语义建模+知识融合   上下文工程辅助大模型理解用户表达的深层逻辑，如：订明天的票，结合用户历史出行记录，推断出高铁票   引入领域知识图谱：实体关联业务知识，辅助消解指代、多义，如：乔丹很厉害，图谱中乔丹曾效力于公牛队，识别出迈克尔乔丹，而不是演员乔丹   高歧义表达设置规则校验，订票场景，根据出发目的地距离判断类型，地铁票/机票</td>
+</tr>
+<tr>
+<td>历史对话中早期信息容易遗忘</td>
+<td>周三去北京，改造周五，两句话间隔越远（超过5轮），越容易淹没</td>
+<td>动态追踪上下文，提取关键信息</td>
+<td>会话状态跟踪（DST）+长上下文压缩   DST记录关键实体（北京,周三）, 检索历史会话补全意图，改造周五→时间改造周五   长对话使用上下文压缩技术，保留核心实体与意图，transformer注意力机制   引入记忆网络，对话历史存储为记忆槽位，历史会话有“过敏”，“这个要能吃吗”关联“无过敏成分”校验</td>
+</tr>
+<tr>
+<td>用户在单轮/多轮中，同时表达多个意图，需要拆解、排序</td>
+<td>“查下订单，没发货就取消”包含两个意图   “订上海机票，再查后天天气”</td>
+<td>多意图区分主次顺序，避免遗漏/误判</td>
+<td>多标签分类+图神经网络（GNN）   多标签分类模型输出多意图概率，查询订单（0.95）,取消订单（0.8）   GNN建模意图顺序关系，“订单查询”是“取消订单”的前提，优先处理   复合意图按任务依赖拆解子步骤，依次处理</td>
+</tr>
+<tr>
+<td>高频意图数据过剩（查天气），而低频意图样本稀缺，长尾意图（颐和园停车场容量）</td>
+<td>电商客服：退货/改地址，占80%，保税仓发货时间/发票抬头修改，占20%，新上线的宠物托运业务没标注数据</td>
+<td>新业务缺乏标注数据，模型难以适配</td>
+<td>少样本学习+数据合成   prompt tuning, 长尾/新意图设计提示模版   大模型合成数据，扩充数据集   新业务预设基础意图体系，宠物托运包含证件查询+价格咨询，结合用户反馈不断迭代，“狗能托运吗”</td>
+</tr>
+<tr>
+<td>超出范围的意图，需得体拒绝，而不强行匹配</td>
+<td>问天气机器人，“如何修电脑”</td>
+<td>明确区分域内/域外意图，生成合理拒绝话术</td>
+<td>专门分类器+置信度阈值   域内/域外分类器，用域外样本增强识别能力   对识别结果设置阈值：过低（&lt;0.7）触发拒绝机制,”这个问题暂时无法回答”   结合用户反馈优化阈值：用户频繁问“修电脑”，人工设置高频域外意图，拒绝话术</td>
+</tr>
+<tr>
+<td>语言背后潜藏真实意图，需要读懂弦外之音</td>
+<td>最近有点忙→找代办事项代理   这个方案不太对→修改方案   孩子明天上学→订早起闹钟</td>
+<td>规则/基础模型难以捕捉开放域隐含意图，预设类别无法覆盖所有可能性</td>
+<td>大模型推理+行为序列分析   GPT-4/Claude深度推理，通过因果链分析挖掘隐含意图，忙→没时间处理→需要代办   结合用户行为序列，如多次设置闹钟、查上学路线，将上学与闹钟意图关联   低置信度隐含意图，通过多轮追问澄清，“最近很忙，是要帮忙安排日程吗”</td>
+</tr>
+<tr>
+<td>金融/医疗等垂类意图识别需要专业术语/规则，模型缺乏会出错</td>
+<td>金融领域，“赎回理财”要区分“定期理财”/”活期理财”   .=医疗场景，“查报告”要关联业务规则“检验项目→科室→出报告时间”</td>
+<td>如何让大模型获得并遵循领域知识</td>
+<td>融合知识图谱+领域微调   构建领域知识图谱：金融“产品类型-赎回规则”，医疗里“检验项目-科室”，意图识别结合知识检索，领域知识作为上下文，改写原文   领域数据微调：金融对话、医疗病例，预训练、微调模型（bert→finbert），强化术语理解   加入合规校验模块：金融领域需要反洗钱规则过滤，避免推荐高风险操作</td>
+</tr>
+<tr>
+<td>用户意图动态变化，甚至前后矛盾，需要实时调整方向</td>
+<td>“我想定明天上海机票”，接着“算了还是高铁吧”，“下周走也行”   “能不能改下，感觉哪里不对” 未明确修改标题/封面/内容</td>
+<td>模型要跟踪意图变化，避免被旧意图束缚</td>
+<td>增量学习+引导式对话   增量学习：弹性权重巩固（EWC）学习新意图时（改高铁）保留旧意图（订机票）关键参数，避免学新忘旧   引导式提问，拆解模糊意图：“你想改标题，还是封面”，复杂意图拆解成清晰的任务路径   会话状态动态更新：实时刷新用户目标，确保匹配最新意图，“出行方式机票→高铁，时间明天→下周”</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>LLM升级方案：</strong><a href="https://arxiv.org/pdf/2410.01627">arxiv - Intent Detection in the Age of LLMs</a></p>
+<ul>
+<li><strong>能力跃迁：</strong> 1️⃣利用LLM的泛化能力，实现Zero-shot/Few-shot意图识别，能处理复杂语义、隐喻和指代消解；2️⃣长上下文能力在跨轮次对话意图、隐式意图理解等方面表现出色。</li>
+<li><strong>落地路径：</strong></li>
+<li><strong>方案A（轻量级）：</strong> <code><strong>基模 + CoT Prompt</strong></code>。通过思维链（Chain of Thought）引导模型推理意图，输出JSON格式。</li>
+<li><strong>方案B（高性能）：</strong> <code><strong>小模型SFT（监督微调）</strong></code>。用大模型生成数据（用户输入+意图标签），蒸馏给小模型（如BERT/RoBERTa），兼顾速度与精度。</li>
+</ul>
+<p>以下展示了阿里云的意图识别解决方案：基于LLM（如通义千问Qwen1.5）的完整开发流程，包括数据准备、模型训练（微调）、评估和部署 <a href="https://help.aliyun.com/zh/pai/use-cases/llm-based-intent-recognition-solution">阿里云PAI文档：基于LLM的意图识别解决方案</a>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="Methodology for adaptive ICL and CoT based intent detection using LLMs." src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750152852747-4d6c224e-a4e3-4f0d-9db9-0b10b7026aaa.png" /></p>
+<h3 id="nlg-ctg">NLG：从“模板”到“可控生成 (CTG)”</h3>
+<blockquote>
+<p>TOD场景可控对话生成</p>
+</blockquote>
+<p><strong>传统痛点：</strong> 回复僵硬，缺乏个性化。</p>
+<p><strong>LLM升级方案：</strong></p>
+<ul>
+<li><strong>目标：</strong> 实现<strong>可控文本生成（CTG）</strong>，即在保持流畅性的同时，严格遵守业务约束（如不承诺收益、不使用敏感词）。</li>
+<li><strong>控制手段：</strong></li>
+<li><strong>硬控制（Prompt工程）：</strong> 在Prompt中明确指令（如“请用敬语”、“回复不超过50字”）。</li>
+<li><strong>软控制（解码干预）：</strong> 在推理阶段（Decoding-time），通过分类器或奖励模型实时调整词表概率，确保输出安全合规。比如：<ul>
+<li>PPLM（<a href="https://arxiv.org/abs/1912.02164">[ICLR 2020] Plug and Play Language Models</a>）方法使用一个外部分类器在生成过程中逐步调整每个词的生成概率，以实现情感或主题的控制。</li>
+<li><a href="https://mp.weixin.qq.com/s/ZvQbg0sHdSQz0kBwxm-9dg"><strong>思维干预 (Thinking Intervention)</strong></a>** **在模型生成推理链（Thought）时插入特定的Token，直接引导模型的内部思考过程。<em>优势：</em> 比单纯Prompt更稳定，比微调更灵活。</li>
+<li>另外，还有一种「<strong>受限解码</strong>」方法可用于控制模型的格式化输出（JSON）或按照前缀树的路径进行生成。</li>
+</ul>
+</li>
+</ul>
+<p>CTG（Controllable Text Generation）</p>
+<ul>
+<li>通过<strong>干预和引导</strong>，来控制生成文本的属性、风格、关键信息等，从而使得生成符合预期的、安全的和有用的内容，从而提高其在实际应用中的可靠性和有效性。</li>
+</ul>
+<p>CTG 控制范围一般包括：</p>
+<ul>
+<li>内容控制（硬控制）：对具体内容与形式的明确约束，需严格遵循。如：内容结构、长度、词汇（关键词包含、禁用术语）等</li>
+<li>属性控制（软控制）：对抽象特性与语用效果的调节，允许一定灵活性。如：安全性、情感、风格、主题等</li>
+</ul>
+<p><strong><u>补充：「思维干预」方法详解</u></strong></p>
+<blockquote>
+<p>来自普林斯顿大学和英伟达的2025最新研究：思维干预 <a href="https://mp.weixin.qq.com/s/ZvQbg0sHdSQz0kBwxm-9dg">Effectively Controlling Reasoning Models through Thinking Intervention</a></p>
+<p><strong>基于论文实现的思维干预技术，GitHub 在</strong><a href="https://github.com/shibing624/thinking-intervention"><strong>shibing624/thinking-intervention</strong></a></p>
+</blockquote>
+<p>原理：思维干预方法通过<mark>在推理阶段插入或修改特定的思考标记（token）序列，直接引导模型的内部思考过程</mark>。与传统提示工程不同，思维干预不是在模型生成前优化整个输入上下文，而是在模型实时生成推理链时进行干预，这种动态干预机制可以灵活应对不同的推理轨迹，同时不破坏模型的自然推理流程，从而实现更精细、更透明的控制。</p>
+<p><strong>实现方法：具体实现可分为三种策略：推理开始干预（在推理开始时注入指导）、推理结束干预（在推理结束前加强关键点）以及推理过渡干预（在中间阶段提示模型重新考虑或纠正错误）。</strong></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1761890961487-5fafce29-eef0-482a-abfb-99a2eaee0eb7.png" /></p>
+<h3 id="dm">DM：从“状态机”到“智能体编排”</h3>
+<blockquote>
+<p><a href="https://wqw547243068.github.io/multi-turn">大模型多轮会话 - 鹤啸九天</a></p>
+<p><a href="https://zhuanlan.zhihu.com/p/661558522">大模型时代，对话系统何去何从？</a></p>
+</blockquote>
+<p><strong>传统痛点：</strong> 依赖显式DST（对话状态追踪），逻辑死板，维护成本高。</p>
+<p><strong>LLM升级方案：</strong></p>
+<p>LLM天然地在内部“隐式追踪”了对话状态（通过上下文记忆），使传统显式DST模块不再必要。 但在任务型系统中，仍可能保留可解释的状态结构用于调用外部工具/API。</p>
+<ul>
+<li><strong>浅多轮：</strong> 依靠LLM的上下文记忆（In-context Learning），隐式维护状态。</li>
+<li><strong>简单逻辑：</strong> 使用 **Function Calling **来替代 DST。将业务流程抽象为函数，由LLM自主决定调用时机和参数。可参考<a href="https://arxiv.org/abs/2402.10466">Large Language Models as Zero-shot Dialogue State Tracker through Function Calling</a></li>
+<li><strong>复杂逻辑（COTA框架理念）：</strong></li>
+<li>节点跳转逻辑明确: <strong>FSM（有限状态机）</strong>升级为 <code>Workflow</code>工作流。通过可视化界面组合<code>Prompt</code>、<code>插件</code>、<code>LLM</code>、<code>代码块</code>和<strong>其他功能</strong>，来编排复杂且稳定的业务流程（如旅行计划、报告分析）</li>
+<li>节点跳转逻辑不明: 借鉴<a href="https://www.yuque.com/ningshixian/xa7g6q/qisubfoohzvim8k8"><strong>COTA</strong></a>框架理念，放弃复杂的图编排，通过**“标注思维链”<strong>来定义策略。具体来说，开发者只需要编写对话示例（“用户输入 -&gt; 思维过程 -&gt; 执行动作”），无需手写复杂的状态机代码，即可实现</strong>DPL（对话策略学习）。**</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="简单逻辑：使用 Function Calling 来替代 DST" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1761881935175-73cd2058-d93f-4072-83a0-b2635ea642d9.png" /></p>
+<p><strong>优势对比</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>传统方法 (基于状态/规则)</th>
+<th>大模型方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>对话状态</td>
+<td>显式结构化的状态表 (Slot + Intent)</td>
+<td>隐式非结构化的对话历史 (Prompt)</td>
+</tr>
+<tr>
+<td>策略决策</td>
+<td>规则 / RL</td>
+<td>Prompt决策 / Function calling</td>
+</tr>
+<tr>
+<td>数据依赖</td>
+<td>标注数据</td>
+<td>Few-shot / In-context Learning</td>
+</tr>
+<tr>
+<td>可解释性</td>
+<td>强</td>
+<td>弱（但可通过结构化输出增强）</td>
+</tr>
+<tr>
+<td>泛化能力</td>
+<td>弱，领域依赖强</td>
+<td>强，零样本泛化</td>
+</tr>
+<tr>
+<td>工程复杂度</td>
+<td>高（模块多）</td>
+<td>简化（统一模型驱动）</td>
+</tr>
+<tr>
+<td><strong>优点</strong></td>
+<td>可控、可解释、计算开销小</td>
+<td>灵活、强大、无需人工编写规则、能处理更复杂的指代</td>
+</tr>
+<tr>
+<td><strong>缺点</strong></td>
+<td>僵硬、维护成本高、易出错</td>
+<td>速度慢、可解释性差、依赖上下文窗口长度、计算开销大</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_10">关键技术：多轮对话效果优化</h2>
+<blockquote>
+<p><a href="https://developer.volcengine.com/articles/7528000272124411923">如何实现AI多轮对话功能及解决对话记忆持久化问题</a></p>
+</blockquote>
+<h3 id="_11">核心挑战：为什么多轮对话很难？</h3>
+<p>在单轮对话中，模型只需处理当前输入；而在多轮对话中，系统面临“信息熵增”的挑战：<strong><mark>为什么多轮语义理解很难？</mark></strong></p>
+<ol>
+<li>**跨轮次上下文理解：**指代消解困难（如用户说“它多少钱”中的“它”指代前三轮的某个商品）。</li>
+<li><strong>记忆漂移（Memory Drift）</strong>：随着对话拉长，早期关键约束被遗忘或被后续无关信息冲淡。</li>
+<li><strong>状态迷失（Lost in the Middle）</strong>：模型对位于Context中间的信息关注度下降，导致指令遵循能力变弱。</li>
+<li><strong>长程依赖（Long-term Dependency）</strong>：跨越数十轮对话的逻辑关联难以维持。</li>
+</ol>
+<h3 id="_12">上下文理解增强</h3>
+<blockquote>
+<p>【2025-8-26】<a href="https://mp.weixin.qq.com/s/yGEfpOL-s6b4Yg4xmiQJCQ">LLM 在多轮对话中表现出“对话迷失”现象</a></p>
+</blockquote>
+<p>在模型推理之前，对输入进行预处理是性价比最高的优化手段。</p>
+<ol>
+<li>**上下文查询重写 (Contextual Query Rewriting)\
+   **用户在多轮对话中常使用省略句。直接将省略句喂给模型会导致检索失败或回答偏差。
+   * <strong>方法</strong>：使用一个轻量级模型（或专门的Prompt）将“当前Query”结合“历史Context”重写为独立完整的句子。<a href="https://www.yuque.com/ningshixian/xa7g6q/td77zy2i51ka1pma">上下文Query改写</a></li>
+<li>**上下文压缩与剪枝 (Context Compression)\
+   **当Context Window有限或Token成本过高时，需对历史信息进行无损或低损压缩。
+   * <strong>滑动窗口：</strong> 仅保留最近N轮对话，防止Token溢出。
+   * <strong>摘要法 (Summarization)</strong>：每隔N轮，触发一次Summary Agent，将前N轮对话压缩为一段200字以内的摘要，作为System Prompt的一部分。
+   * <strong>关键实体提取</strong>：只保留对话中的关键实体（时间、地点、人名、约束条件），丢弃寒暄语。
+   * <strong>Selective Context</strong>：基于自注意力机制计算Token的重要性（Perplexity），剪枝掉低信息量的Token（如停用词、废话）。</li>
+</ol>
+<h3 id="hierarchical-memory">分层记忆系统架构 (Hierarchical Memory)</h3>
+<blockquote>
+<p><a href="https://juejin.cn/post/7462677468446326836?searchId=20251102113926277F13475A976C05ECB5">AI Agent的记忆系统实现：从短期对话到长期知识</a></p>
+</blockquote>
+<p>借鉴人类认知模型，将记忆划分为三层：<strong>短期记忆、工作记忆、长期记忆</strong>。</p>
+<ol>
+<li><mark>短期记忆 (Sensory/Short-term Memory)</mark>
+   * <strong>定义</strong>：直接的对话流，维持字面连贯性。
+   * <strong>实现策略</strong>：<strong>滑动窗口 (Sliding Window)</strong>。
+   * <strong>机制</strong>：<ul>
+<li>保留最近 <span class="math-inline">\(K\)</span> 轮（如 <span class="math-inline">\(K=5\)</span>）对话。</li>
+<li>或保留最近 <span class="math-inline">\(N\)</span> 个Token（如 2000 tokens）。</li>
+<li><em>FIFO (First-In-First-Out)</em> 策略，新对话挤出旧对话。</li>
+</ul>
+</li>
+<li><mark>工作记忆 (Working Memory / State Tracking)</mark>
+   * <strong>定义</strong>：维护当前任务的状态、槽位（Slot）和未完成的子任务。
+   * <strong>数据结构</strong>：<strong>栈 (Stack)</strong> 或 <strong>结构化JSON对象</strong>。</li>
+<li><mark>长期记忆 (Long-term Memory / Knowledge Base)</mark>
+   * <strong>定义</strong>：跨Session的用户偏好、历史事实、业务知识。
+   * <strong>实现策略</strong>：结构化存储（外部记忆系统）
+   * <strong>技术栈</strong>：Embedding模型+ 向量数据库 (Milvus, Qdrant, Weaviate)
+   * <strong>存取逻辑</strong>：<ul>
+<li><strong>Write</strong>: 对话结束或关键节点时，异步提取“事实 (Fact)”和“偏好 (Preference)”，向量化存储。</li>
+<li><strong>Read</strong>: 每轮对话开始时，检索Top-K相关历史片段，注入Prompt。</li>
+<li><strong>衰减机制 (Time Decay)</strong>：引入时间权重，旧记忆的检索分数应随时间降低，除非频繁被访问。</li>
+</ul>
+</li>
+</ol>
+<p><strong>示例代码 → HelloAgent 课程</strong></p>
+<ul>
+<li><a href="https://www.yuque.com/ningshixian/llm/xvk3seuqknzl8med#rx678">第五章 记忆与检索🔍</a></li>
+</ul>
+<h3 id="robustness-error-handling">交互鲁棒性设计 (Robustness &amp; Error Handling)</h3>
+<p>多轮对话中易出现误解或用户非预期输入，别指望模型永远正确，工程上需设计“兜底”机制。</p>
+<ol>
+<li><strong>明确的澄清机制 (Disambiguation)</strong>：
+   * 当检索结果置信度低，或意图分类模棱两可时，强制Agent反问。
+   * <em>Example</em>: "您是指‘苹果公司’还是‘苹果水果’？"</li>
+<li><strong>指令修复 (Instruction Repair)</strong>：
+   * 允许用户通过自然语言修正Agent的错误记忆。
+   * <em>User</em>: "不对，我刚说的是下周三。" -&gt; <em>System Action</em>: 更新 <code>slots['date']</code>。</li>
+<li><strong>兜底策略与人工介入</strong>：
+   * 遇到无法处理的复杂逻辑，自动切换到规则引擎或人工坐席，并生成摘要传递给人工。</li>
+</ol>
+<h3 id="llm">LLM 的多轮对话训练策略（科普）</h3>
+<blockquote>
+<p><a href="https://github.com/yubol-bobo/Awesome-Multi-Turn-LLMs">Awesome-Multi-Turn-LLMs</a></p>
+</blockquote>
+<p><strong>方法：</strong> 通过<strong>拼接 (Packing)</strong> 和 <strong>掩码 (Masking)</strong> 技术，一次前向传播即可计算所有轮次的Loss，训练效率最大化，且模型能学习到完整的对话流转逻辑。</p>
+<ul>
+<li>输入格式：将整个对话拼接为一个长序列\
+  <code><strong><s>User1</s>Assistant1</s>User2</s>Assistant2</s></strong></code>\
+  一个需要注意的点，训练的时候，需要在每个Assistant的回复后面都添加</s>，作为此轮对话生成结束的标识符。否则推理的时候，模型很难采样到</s>，从而无法结束生成。</li>
+<li>对话掩码：在生成input_ids的时候，我们还会生成一个target_mask，取值为0或1，用来标记每个token是否属于target部分，即是否需要模型进行预测。其中“<strong>Assistant</strong>”部分的target_mask均为1，其他部分均为0。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1762093088980-f3cb428a-40c0-4914-b164-62073be173ce.webp" /></p>
+<ul>
+<li><strong>Loss计算策略</strong>：</li>
+<li><strong>Causal Mask</strong>: 确保预测 <span class="math-inline">\(t\)</span> 时刻只能看 <span class="math-inline">\(t\)</span> 之前的信息（标准GPT逻辑）。</li>
+<li><strong>Label Masking (关键点)</strong>：计算Loss时，<strong>只计算Assistant回复部分的Loss</strong>，将User的输入部分Mask掉（设为 <code>ignore_index</code>）。</li>
+<li><em>原因</em>：我们希望模型学习如何“回答”，而不是学习如何“提问”或模拟用户语调。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/webp/8420697/1762092855137-b3471500-68f8-48dc-af0b-e76c96143552.webp" /></p>
+<p><strong>代码实现核心逻辑 (PyTorch)</strong></p>
+<pre><code class="language-python">class TargetLMLoss(nn.Module):
+    def __init__(self, ignore_index=-100):
+        super().__init__()
+        self.ignore_index = ignore_index
+        self.loss_fn = nn.CrossEntropyLoss(ignore_index=ignore_index)
+
+    def forward(self, logits, input_ids, target_mask):
+        &quot;&quot;&quot;
+        logits: [batch, seq_len, vocab_size]
+        input_ids: [batch, seq_len]
+        target_mask: [batch, seq_len] (1 for Assistant tokens, 0 for User tokens)
+        &quot;&quot;&quot;
+        # 错位预测：用 t 预测 t+1
+        shift_logits = logits[..., :-1, :].contiguous()
+        shift_labels = input_ids[..., 1:].contiguous()
+        shift_mask = target_mask[..., 1:].contiguous()
+
+        # 将不需要计算loss的地方设为 ignore_index
+        # 只有 target_mask=1 的部分才参与梯度更新
+        labels = shift_labels.clone()
+        labels[shift_mask == 0] = self.ignore_index
+
+        loss = self.loss_fn(shift_logits.view(-1, shift_logits.size(-1)), labels.view(-1))
+        return loss
+</code></pre>
+<p><strong>引入特殊Token</strong></p>
+<p>训练时必须引入明确的角色标识符（如 ChatML 格式的 <code>&lt;|im_start|&gt;user</code>, <code>&lt;|im_end|&gt;</code>），这能显著降低模型在多轮对话中“角色混淆”或“自言自语”的概率。</p>
+<hr />
+<h1 id="agent">⚙️究极进化：从“对话助手”到“智能Agent”</h1>
+<h2 id="ai-agent">什么是 AI Agent</h2>
+<blockquote>
+<p>详细介绍参见 <a href="https://www.yuque.com/ningshixian/epwt8c/vdzo9srgcfiv9wrr">第一章 初识Agent</a></p>
+</blockquote>
+<p><strong>定义：</strong></p>
+<ul>
+<li>Anthropic 在 <a href="https://www.anthropic.com/engineering/building-effective-agents">building-effective-agents</a> 对「智能体」的最新定义是：一个真正的智能体必须在内部独立完成任务：<strong>「智能体能够动态地决定自己的执行流程和工具使用方式，自主掌控任务的完成过程」</strong>；</li>
+<li>如果公式化表达：</li>
+</ul>
+<p><strong>Agent = LLM（大脑）+ Memory（记忆）+ Planning（规划）+ Tools（工具/手脚）</strong></p>
+<p><strong>一个成熟的客服 Agent 具备四大核心能力：</strong></p>
+<ul>
+<li><strong>深度理解：</strong> 不仅识别关键词，更能通过上下文理解用户的复杂语境、情绪甚至潜在需求。</li>
+<li><strong>自主规划：</strong> 根据目标（如“帮客户退款”）拆解任务，自主决定先查订单、再算金额、最后调用退款接口。</li>
+<li><strong>个性化记忆：</strong> 记住用户的历史偏好与数据，提供“懂你”的个性化服务。</li>
+<li><strong>自我进化：</strong> 在互动中通过反馈机制（Feedback Loop）不断优化服务流程。</li>
+</ul>
+<h2 id="_13">研发范式的变革：从“人肉堆砌”到“原子化组装”</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>维度</strong></th>
+<th><strong>传统研发逻辑</strong></th>
+<th><strong>Agent 时代研发逻辑</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>流程</strong></td>
+<td>业务提需 → 产品排期 → 研发写代码 → 测试 → 上线（周期：周/月）</td>
+<td>开发原子化工具 → 业务人员通过 Prompt/Workflow 组装（周期：小时/天）</td>
+</tr>
+<tr>
+<td><strong>痛点</strong></td>
+<td>业务不懂技术，技术不懂业务，沟通成本高，返工率高。</td>
+<td>业务逻辑与代码解耦，业务人员直接定义流程。</td>
+</tr>
+<tr>
+<td><strong>数据交互</strong></td>
+<td>需要硬编码复杂的入参/出参转换逻辑（ETL）。</td>
+<td><strong>LLM 自动适配</strong>：模型根据 API Schema 自动转换输入输出格式，极大简化“胶水代码”。</td>
+</tr>
+<tr>
+<td><strong>交互形态</strong></td>
+<td>主要是文本/GUI 点击。</td>
+<td><strong>多模态交互</strong>：文本、语音、GUI 融合，甚至通过 <strong>MCP (Model Context Protocol)</strong> 统一连接万物。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>优势总结：</strong></p>
+<ol>
+<li>我们的一种理想状态是说**开发人员负责开发模块化或原子化的 API，把它包装成现在最火的 MCP **Server 给业务同学，业务与客服同学只需要选择他们需要用的工具，然后按照需求和业务流程，通过 Prompt 或 Workflow 组装成 Agent，就可以为他自己所用。</li>
+<li>第二个优势是** Agent 可以简化业务的复杂流程**。做 ToB 时，很多业务的 Workflow 非常复杂，流程编排起来错综复杂。一个简单的例子，比如说我调用 API Tools，原来我在调度 Tools 之前和之后，都要做非常多的预处理和后处理，比如你的参数要求是这种类型的输入结构，我必须要把我的参数转换成你这种结构，然后去调你，然后你输出结果我还要做解析转换，然后再执行下一步。。。。而 LLM 可以根据 API Schema 自动转换输入输出格式，极大简化“胶水代码”。</li>
+<li>第三个优势，Agent 的交互也是非常多样性的。虽然 Agent 是基于大模型，一提到大模型就会感觉像 App 一样一定是一种文本的交互，但实际上现在有非常多的 Agent 已经走向了基于 <strong>GUI</strong> 的方式。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1755761534885-e21fc782-a21f-45fd-9bc9-adaf01e9c3e4.png" /></p>
+<h2 id="_14">提示词工程 → 上下文工程</h2>
+<p>要让 RAG/Agentic RAG 在真实复杂场景中稳定地“思考”与“行动”，我们还需要一套工程化方法，持续、系统地为模型构造恰当的“上下文”。</p>
+<p>最早的做法称为 “提示工程”（prompt engineering），通常聚焦系统提示如何写得清晰、有效，如下图所示。具体介绍在 <a href="https://www.yuque.com/ningshixian/llm/uup4u674gkrdkf1w?singleDoc#">Prompt Engineering</a></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762841331336-2bdc738d-f5cb-4a5b-ab85-db3271b5c025.png" /></p>
+<p>而进阶的方法称为“上下文工程”（context engineering），它不再只是找对提示词里的句式和措辞，而是要回答一个更宏观的问题：**什么样的上下文配置，最有可能让模型产出我们期望的行为？**核心在于：<mark>在有限的上下文窗口中，选取最有价值的子集！</mark>具体介绍在 <a href="https://www.yuque.com/ningshixian/llm/xndimdhhwl06gyw4?singleDoc#">第六章 上下文工程</a>，在推断时动态策划和维护 “最优信息集” ，不仅包含提示，还包含工具、外部数据、消息历史、模型上下文协议（MCP）、环境状态等</p>
+<ul>
+<li>压缩整合（Compaction）：当对话接近上下文上限时，对其进行高保真总结，并用该摘要重启一个新的上下文窗口，以维持长程连贯性。</li>
+<li><strong>结构化笔记（Structured note-taking）：</strong>以固定频率将关键信息写入<strong>上下文外的持久化存储</strong>，在后续阶段按需拉回。</li>
+<li><strong>子代理架构（Sub-agent architectures）：</strong>由主代理负责高层规划与综合，多个专长子代理在“干净的上下文窗口”中各自深挖、调用工具并探索，最后仅回传<strong>凝练摘要</strong></li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1762841352232-d4f6569e-4aee-4d36-9761-db39676e6cbe.png" /></p>
+<h2 id="agent_1">客服 Agent 落地实战指南</h2>
+<p>客服领域的 Agent 落地有非常多的可控性要求，<strong>“可控性”永远是第一优先级，</strong>大多情况下适合用 Workflow 的预编排类 Agent。</p>
+<ul>
+<li>对于<strong>核心业务</strong>，坚持使用 <strong>Workflow</strong> 确保流程严谨。</li>
+<li>对于<strong>知识咨询</strong>，利用 <strong>FAQ + RAG</strong> 互补，兼顾精准与覆盖。</li>
+<li>对于<strong>复杂诊断</strong>，逐步引入 <strong>Agentic</strong> 能力，让模型学会“思考”和“使用工具”。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="传统智能客服 vs. Agent 智能客服" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1750644486652-0dff7dc5-d923-478c-b6b2-2106cfa01a68.png" /></p>
+<h3 id="_15">四种落地形态与适用场景</h3>
+<p>客服 Agent 的落地绝非简单的“大模型一把梭”，需要根据业务对容错率和灵活性的不同要求进行适配；</p>
+<p>客服 Agent 主要分为四种架构形态：</p>
+<p><mark>📌</mark><mark> 形态一：静态 Workflow（预编排模式）</mark></p>
+<ul>
+<li><strong>原理：</strong> 类似传统的 IVR（交互式语音应答）或 BPM（业务流程管理）。由人工预先绘制好流程图（DAG），大模型仅负责意图识别和参数提取，执行逻辑严格受限。</li>
+<li><strong>优点：</strong> 100% 可控，无幻觉，每一步清晰可见。</li>
+<li><strong>缺点：</strong> 灵活性低，无法应对未预设的情况。</li>
+<li><strong>适用场景</strong>：<strong>高确定性、强约束、零容错</strong>。</li>
+<li><em>案例</em>：订单退款金额计算、财务审核、排班提醒、敏感业务办理。</li>
+</ul>
+<p><mark>📌</mark><mark> 形态二：自主规划模式</mark></p>
+<ul>
+<li>**原理：**基于 <strong>ReAct (Reason + Act)</strong> 范式。给定一个高层目标，由 LLM 自主拆解任务、选择工具（API）、规划步骤并执行。</li>
+<li><strong>优点：</strong> 极其灵活，能解决长尾复杂问题。</li>
+<li><strong>缺点：</strong> 不可控，容易“跑偏”或陷入死循环。</li>
+<li><strong>适用场景：问题模糊、多维度、需要动态探索</strong></li>
+<li><em>案例：复杂故障诊断（如“数据库慢”，Agent 需自主检查 CPU、SQL、内存等多个方向）。</em></li>
+</ul>
+<p><mark>📌</mark><mark> 形态三：混合模式（Workflow + LLM）—— </mark><em><mark>企业落地主流</mark></em></p>
+<ul>
+<li><strong>原理</strong>：“外部可控，内部灵活”。在宏观层面使用 Workflow 锁定关键节点（如身份验证、最终操作），在微观节点（如信息收集、安抚话术）交给 LLM 自主发挥。</li>
+<li><strong>优点</strong>：兼顾了业务的严肃性与交互的灵活性。</li>
+<li><strong>适用场景</strong>：<strong>半结构化、流程长但细节多变</strong>。</li>
+<li><em>案例</em>：邮箱故障排查（流程框架固定，但用户描述五花八门）、复杂客诉处理。</li>
+</ul>
+<p><mark>📌</mark><mark> 形态四：Agentic RAG（动态检索增强）</mark></p>
+<ul>
+<li>**原理：**区别于传统 RAG 的“检索一次即回答”。Agentic RAG 具备反思能力，它会判断检索到的资料是否充足，如果不足会自主修改搜索词（Deep Search）进行多轮检索，甚至调用工具获取实时数据，最后综合推理。</li>
+<li><strong>适用场景：知识不完备、长尾咨询、需逻辑推理</strong>。</li>
+<li><em>案例</em>：跨文档的技术咨询（答案分散在多份手册中，需组合推理）。</li>
+</ul>
+<h3 id="vs">场景匹配方法论：可控 vs 智能</h3>
+<p>核心挑战在于如何在**业务确定性（可控）与大模型灵活性（智能）**之间找到平衡点。</p>
+<p>在落地时，应遵循以下决策矩阵：</p>
+<ul>
+<li><strong>Workflow → 高确定性场景</strong>（标准化、强约束、低容错）</li>
+<li><strong>大模型自主规划 → 高不确定性场景</strong>（模糊、多维度、动态探索）</li>
+<li><strong>Agentic RAG → 知识不完备场景</strong>（长尾、文档驱动、深度检索）</li>
+<li><strong>混合模式 → 半结构化场景</strong>（部分可规则，部分需探索）</li>
+</ul>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;"><strong>场景特征</strong></th>
+<th style="text-align: left;"><strong>典型案例</strong></th>
+<th style="text-align: left;"><strong>推荐架构</strong></th>
+<th style="text-align: left;"><strong>核心策略</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>流程标准化、强约束、可穷举、错误极度敏感</strong></td>
+<td style="text-align: left;">订单状态查询、退费计算</td>
+<td style="text-align: left;"><strong>静态 Workflow</strong></td>
+<td style="text-align: left;">规则驱动，保证流程可控   LLM 仅作润色</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>半结构化、多分支</strong></td>
+<td style="text-align: left;">账号申诉、邮箱故障诊断</td>
+<td style="text-align: left;"><strong>混合 / 动态 Workflow</strong></td>
+<td style="text-align: left;">框架定死，节点灵活</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>复杂模糊、探索性、无法穷举</strong></td>
+<td style="text-align: left;">复杂系统故障诊断</td>
+<td style="text-align: left;"><strong>自主规划 Agent</strong></td>
+<td style="text-align: left;">给定目标，允许试错</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>知识长尾、分散、不完备、问题多变</strong></td>
+<td style="text-align: left;">产品使用咨询、政策解读</td>
+<td style="text-align: left;"><strong>Agentic RAG</strong></td>
+<td style="text-align: left;">自主查询，深度检索，多源推理</td>
+</tr>
+</tbody>
+</table></div>
+<p>客服场景与之对应的适配模式图解：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/__mermaid_v3/4bfc01ce7671600fae2555b14363a483.svg" /></p>
+<h3 id="rag">RAG 在客服中的进阶应用</h3>
+<p>RAG 的进化趋势是往「智能思考」方向走，将重心从检索增强的「生成」转到模型驱动的规划、反思和工具调用。体感上...chatbot 不仅能“说”，更能“做”，主动调用工具、整合信息，成为解决实际问题的Agentic助手</p>
+<p>因此产生了一个更 agentic 的范式：<a href="https://www.yuque.com/ningshixian/epwt8c/nxd5s2nme774qnvh">第六章 Agentic RAG · 语雀</a></p>
+<ol>
+<li><strong><mark>智能解析与查询重写</mark></strong><mark>：系统接收到用户查询后，不再是直接检索，而是先由智能体进行分析。它可能会对用户问题进行</mark><strong><mark>语义澄清、子任务分解与检索式重写</mark></strong>，提高检索-生成的可控性与命中率<a href="https://cloud.tencent.com/developer/article/2505910">[1]</a><a href="https://www.cnblogs.com/JCpeng/p/19140935">[3]</a>。</li>
+<li><strong><mark>规划与</mark>****动态检索</strong><mark>：针对分解后的任务，智能体会</mark><strong><mark>自主规划行动步骤</mark></strong><mark>，</mark>根据查询的复杂性决定<strong>--&gt; <strong>具体包括：</strong>1️⃣</strong>是否需要检索信息，避免不必要的检索；2️⃣选择合适的检索器/数据源与调用顺序（如内部知识库、互联网搜索、业务 API<mark>....</mark>。<mark>这个过程通常是</mark><strong><mark>并行迭代</mark></strong><mark>的，智能体会根据上一轮检索的结果，决定下一步要查找什么信息，直到它认为已经收集到足够全面的信息</mark><a href="https://www.cnblogs.com/JCpeng/p/19140935">[3]</a><mark>。</mark></li>
+<li><strong><mark>反思与生成</mark></strong><mark>：</mark>对证据充分性、相互矛盾与幻觉风险进行自评，必要时回退补检索或切换策略，最终生成结构化、可溯源的答案<a href="https://cloud.tencent.com/developer/article/2505910">[1]</a><a href="https://www.cnblogs.com/JCpeng/p/19140935">[3]</a>。</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1760606638544-4876fd17-54f0-484b-9b24-b2552a8ec3da.png" /></p>
+<p><strong><mark>核心转变</mark></strong></p>
+<ul>
+<li>RAG 融合了传统搜索/推荐系统的检索链路（<code>QU -&gt; Rewrite -&gt; Retrieve -&gt; Rerank</code>）与 LLM 的生成能力。<a href="https://www.yuque.com/ningshixian/xa7g6q/xxw371i6tvkav33l">All-in-RAG 技术全栈指南</a></li>
+<li><strong>Agentic RAG</strong>：Plan -&gt; Reason -&gt; Act -&gt; Reflect（规划、推理、行动、反思）。</li>
+<li><mark>动态决策流程</mark>，将智能体置于系统中枢，使系统从“被动检索”进化为“自主规划、反思回溯、工具调用”的检索-生成体系 <code>Plan -&gt; Reason -&gt; Act -&gt; Reflect</code>（规划、推理、行动、反思）。</li>
+</ul>
+<p><strong>升级差异对比</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: left;">特征维度</th>
+<th style="text-align: left;">🤖 传统RAG</th>
+<th style="text-align: left;">🧠 Agentic RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>核心流程</strong></td>
+<td style="text-align: left;">线性固定：检索 → 生成</td>
+<td style="text-align: left;"><strong>动态规划</strong>：基于对问题的理解，自主规划并执行多步骤检索与验证流程</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>决策能力</strong></td>
+<td style="text-align: left;">无或基于静态规则</td>
+<td style="text-align: left;"><strong>自主决策</strong>：能判断是否需要检索、选择哪个检索器、是否调用外部工具等</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>数据源灵活性</strong></td>
+<td style="text-align: left;">通常基于单一或固定的数据源/索引</td>
+<td style="text-align: left;"><strong>多源融合</strong>：可灵活协调多个、不同类型的数据源和检索器（如向量数据库、知识图谱、API等）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>自我优化</strong></td>
+<td style="text-align: left;">通常不支持，检索结果不理想时难以自我修正</td>
+<td style="text-align: left;"><strong>反思与修正</strong>：具备自我评估能力，会检查检索结果的质量，并在信息不足或不准时主动重新检索</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>工具使用</strong></td>
+<td style="text-align: left;">通常不支持</td>
+<td style="text-align: left;"><strong>工具增强</strong>：可自主调用外部工具（如搜索引擎、计算器、代码解释器）来弥补自身的能力边界</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="agent_2">落地案例参考：事件驱动型 Agent</h3>
+<p>来看一个案例《<a href="https://aws.amazon.com/cn/solutions/case-studies/zhichi/">智齿科技基于亚马逊云的 AI Agent 智能客服</a>》（客观来说只能算是 RAG+workflow）</p>
+<ul>
+<li>引入 <code>RAG</code> 技术，将外部知识库与大模型结合，有效减少模型的“幻觉”，提高了问题回复的精准度</li>
+<li><strong>事件驱动</strong><code><strong>智能任务流程</strong></code><strong>：</strong>智能体不仅被动响应用户问题，还能根据业务事件（比如流量异常、用户拖单、订单纠纷）进行主动沟通、任务执行或引入人工坐席；</li>
+</ul>
+<p>:::warning
+ReAct = Reason+Act = 推理+动作 = LLM+Tools</p>
+<p>:::</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="智齿科技基于亚马逊云的 AI Agent 流程图" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1755756818576-2204c962-cff7-4dba-926c-9654b7571c50.png" /></p>
+<h1 id="_16">未来趋势</h1>
+<blockquote>
+<p><a href="https://arxiv.org/abs/2402.18013">~~A Survey on Recent Advances in LLM-Based Multi-turn Dialogue Systems~~</a></p>
+<p><a href="https://weibo.cn/sinaurl?u=https%3A%2F%2Farxiv.org%2Fabs%2F2503.19213">~~A Survey of Large Language Model Agents for Question Answering ~~</a></p>
+</blockquote>
+<p>站在大模型的肩膀上，对话系统的未来图景更加广阔。技术演进的脉络日益清晰，创新火花持续迸发：</p>
+<p><strong>1. 迈向多模态融合：</strong> 未来的对话将不再局限于文本，而是融合语音、图像、视频等多模态信息，实现更丰富、更沉浸的交互体验。大模型正朝着这个方向快速演进，赋予对话系统全方位的感知与表达能力</p>
+<p><strong>2. 深度个性化与情感智能：</strong> 通过更精细的用户画像建模和情感计算，对话系统将能提供高度个性化、富有同理心的交流。它们不仅理解你的话，更懂你的心，成为真正的智能伙伴（<a href="https://cloud.baidu.com/article/3211786">来源：百度智能云</a>）。</p>
+<p><strong>3. 可控性、可解释性与效率的平衡：</strong> 如何确保大模型生成内容的安全可控、提升其决策过程的透明度与可解释性，同时在巨大的算力需求下寻求更高效的训练与推理方案，是当前研究的核心挑战与关键突破口（<a href="https://zhuanlan.zhihu.com/p/671044768">来源：知乎专栏</a>；<a href="https://developer.baidu.com/article/details/2660856">来源：Baidu Developer</a>）。</p>
+<p><strong>4. Agent智能体的崛起：</strong> 结合LLM的规划与执行能力，对话系统正朝着能够自主完成复杂任务的智能体（Agent）方向发展。它们不仅能“说”，更能“做”，主动调用工具、整合信息，成为解决实际问题的得力助手（<a href="https://zhuanlan.zhihu.com/p/675869000">来源：知乎专栏</a>）。</p>
+<h1 id="_17">参考</h1>
+<ul>
+<li>
+<p><a href="/fc279c95733742008aa662bfa8788ee6?pvs=25">大模型对话系统的内功与外功</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2311.16789">A Survey of Language Model-based Dialogue System</a> 🔥🔥🔥🔥🔥 we write a blog for better understanding: <code><mark>TOD</mark></code> <code><mark>ODD</mark></code> <code><mark>PLM</mark></code> <code><mark>LLM</mark></code> click <a href="https://candle-walker-56d.notion.site/810f553406cb42558c41d00a560467cf">综述 | 大模型对话系统的前世今生</a></p>
+</li>
+<li>
+<p>【2023-10-16】如何用大模型升级对话系统：<a href="https://zhuanlan.zhihu.com/p/661558522">大模型时代，对话系统何去何从？</a></p>
+</li>
+<li>
+<p>【2024-11-14】大模型升级对话系统的方案和案例：<a href="https://zhuanlan.zhihu.com/p/6871393700">大模型时代对话系统（续）</a></p>
+</li>
+<li>
+<p><a href="https://zhuanlan.zhihu.com/p/15446999399">三大行业案例：AI大模型+Agent实践全景 - TsingtaoAI的文章 - 知乎</a></p>
+</li>
+<li>
+<p><a href="https://www.xinfinite.net/t/topic/5216">大模型的AI工程实践思考：盒马智能客服 Agent落地的稳定性探讨</a></p>
+</li>
+<li>
+<p><a href="https://www.infoq.cn/article/vxqmohtlz9oasln733rg">阿里云客服 Agent 业务提效实践：灵活可控的落地方法论</a></p>
+</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="IxMOgTDxt5egMaHy.html">cota 对话系统-标注式策略学习</a></span><span><a href="GsvAvU31ek_xu36q.html">下一篇：基于RASA搭建自己的对话系统</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

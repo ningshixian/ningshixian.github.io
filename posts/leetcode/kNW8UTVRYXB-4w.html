@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>day14-Union-Find 算法详解 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / 21 天日程</p>
+<h1 class="title">day14-Union-Find 算法详解</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-03-28<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>21 天日程</p>
+<article class="article"><blockquote>
+<p><a href="https://mp.weixin.qq.com/s/mFLCL_Dyz5-CtZMZJmOXKw">https://mp.weixin.qq.com/s/mFLCL_Dyz5-CtZMZJmOXKw</a></p>
+</blockquote>
+<p>今天讲讲 Union-Find 算法，也就是常说的并查集算法，主要是解决图论中「动态连通性」问题的。名词很高端，其实特别好理解，等会解释，另外这个算法的应用都非常有趣。</p>
+<p>说起这个 Union-Find，应该算是我的「启蒙算法」了，因为《算法4》的开头就介绍了这款算法，可是把我秀翻了，感觉好精妙啊！</p>
+<p>后来刷了 LeetCode，并查集相关的算法题目都非常有意思，而且《算法4》给的解法竟然还可以进一步优化，只要加一个微小的修改就可以把时间复杂度降到 O(1)。</p>
+<p>废话不多说，直接上干货，先解释一下什么叫动态连通性吧。</p>
+<h3 id="_1">一、问题介绍</h3>
+<p>简单说，动态连通性其实可以抽象成给一幅图连线。比如下面这幅图，总共有 10 个节点，他们互不相连，分别用 0~9 标记：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436302352-43fae857-648e-4aa1-9b1a-c174506ed724.png" /></p>
+<p>现在我们的 Union-Find 算法主要需要实现这两个 API：</p>
+<pre><code class="language-plain">class UF {
+    /* 将 p 和 q 连接 */
+    public void union(int p, int q);
+    /* 判断 p 和 q 是否连通 */
+    public boolean connected(int p, int q);
+    /* 返回图中有多少个连通分量 */
+    public int count();
+}
+</code></pre>
+<p>这里所说的「连通」是一种等价关系，也就是说具有如下三个性质：</p>
+<p>1、自反性：节点 <code>p</code> 和 <code>p</code> 是连通的。</p>
+<p>2、对称性：如果节点 <code>p</code> 和 <code>q</code> 连通，那么 <code>q</code> 和 <code>p</code> 也连通。</p>
+<p>3、传递性：如果节点 <code>p</code> 和 <code>q</code> 连通，<code>q</code> 和 <code>r</code> 连通，那么 <code>p</code> 和 <code>r</code> 也连通。</p>
+<p>比如说之前那幅图，0～9 任意两个<strong>不同</strong>的点都不连通，调用 <code>connected</code> 都会返回 false，连通分量为 10 个。</p>
+<p>如果现在调用 <code>union(0, 1)</code>，那么 0 和 1 被连通，连通分量降为 9 个。</p>
+<p>再调用 <code>union(1, 2)</code>，这时 0,1,2 都被连通，调用 <code>connected(0, 2)</code> 也会返回 true，连通分量变为 8 个。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436302171-5c7e07ca-e055-4eb6-9d61-29ddade3e1f6.png" /></p>
+<p>判断这种「等价关系」非常实用，比如说编译器判断同一个变量的不同引用，比如社交网络中的朋友圈计算等等。</p>
+<p>这样，你应该大概明白什么是动态连通性了，Union-Find 算法的关键就在于 <code>union</code> 和 <code>connected</code> 函数的效率。那么用什么模型来表示这幅图的连通状态呢？用什么数据结构来实现代码呢？</p>
+<h3 id="_2">二、基本思路</h3>
+<p>注意我刚才把「模型」和具体的「数据结构」分开说，这么做是有原因的。因为我们使用森林（若干棵树）来表示图的动态连通性，用数组来具体实现这个森林。</p>
+<p>怎么用森林来表示连通性呢？我们设定树的每个节点有一个指针指向其父节点，如果是根节点的话，这个指针指向自己。比如说刚才那幅 10 个节点的图，一开始的时候没有相互连通，就是这样：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436301627-4fa8d6c2-1cc7-4b3a-9d95-d8588621dcec.png" /></p>
+<pre><code class="language-plain">class UF {
+    // 记录连通分量
+    private int count;
+    // 节点 x 的节点是 parent[x]
+    private int[] parent;
+
+    /* 构造函数，n 为图的节点总数 */
+    public UF(int n) {
+        // 一开始互不连通
+        this.count = n;
+        // 父节点指针初始指向自己
+        parent = new int[n];
+        for (int i = 0; i ‹ n; i++)
+            parent[i] = i;
+    }
+
+    /* 其他函数 */
+}
+</code></pre>
+<p><strong>如果某两个节点被连通，则让其中的（任意）一个节点的根节点接到另一个节点的根节点上</strong>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436302170-0be6e0a7-fbbe-4b6d-b13d-ac8b217cf758.png" /></p>
+<pre><code class="language-plain">public void union(int p, int q) {
+    int rootP = find(p);
+    int rootQ = find(q);
+    if (rootP == rootQ)
+        return;
+    // 将两棵树合并为一棵
+    parent[rootP] = rootQ;
+    // parent[rootQ] = rootP 也一样
+    count--; // 两个分量合二为一
+}
+
+/* 返回某个节点 x 的根节点 */
+private int find(int x) {
+    // 根节点的 parent[x] == x
+    while (parent[x] != x)
+        x = parent[x];
+    return x;
+}
+
+/* 返回当前的连通分量个数 */
+public int count() { 
+    return count;
+}
+</code></pre>
+<p><strong>这样，如果节点</strong> <code>**p**</code> <strong>和</strong> <code>**q**</code> <strong>连通的话，它们一定拥有相同的根节点</strong>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436302359-7bacb426-85ef-4f1f-88b9-e417c8561391.png" /></p>
+<pre><code class="language-plain">public boolean connected(int p, int q) {
+    int rootP = find(p);
+    int rootQ = find(q);
+    return rootP == rootQ;
+}
+</code></pre>
+<p>至此，Union-Find 算法就基本完成了。是不是很神奇？竟然可以这样使用数组来模拟出一个森林，如此巧妙的解决这个比较复杂的问题！</p>
+<p>那么这个算法的复杂度是多少呢？我们发现，主要 API <code>connected</code> 和 <code>union</code> 中的复杂度都是 <code>find</code> 函数造成的，所以说它们的复杂度和 <code>find</code> 一样。</p>
+<p><code>find</code> 主要功能就是从某个节点向上遍历到树根，其时间复杂度就是树的高度。我们可能习惯性地认为树的高度就是 <code>logN</code>，但这并不一定。<code>logN</code> 的高度只存在于平衡二叉树，对于一般的树可能出现极端不平衡的情况，使得「树」几乎退化成「链表」，树的高度最坏情况下可能变成  <code>N</code>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436304022-e1f8f04f-87b1-4879-9b6b-1ce3f4dfda88.png" /></p>
+<p>所以说上面这种解法，<code>find</code> , <code>union</code> , <code>connected</code> 的时间复杂度都是 O(N)。这个复杂度很不理想的，你想图论解决的都是诸如社交网络这样数据规模巨大的问题，对于 <code>union</code> 和 <code>connected</code> 的调用非常频繁，每次调用需要线性时间完全不可忍受。</p>
+<p><strong>问题的关键在于，如何想办法避免树的不平衡呢</strong>？只需要略施小计即可。</p>
+<h3 id="_3">三、平衡性优化</h3>
+<p>我们要知道哪种情况下可能出现不平衡现象，关键在于 <code>union</code> 过程：</p>
+<pre><code class="language-plain">public void union(int p, int q) {
+    int rootP = find(p);
+    int rootQ = find(q);
+    if (rootP == rootQ)
+        return;
+    // 将两棵树合并为一棵
+    parent[rootP] = rootQ;
+    // parent[rootQ] = rootP 也可以
+    count--;
+</code></pre>
+<p>我们一开始就是简单粗暴的把 <code>p</code> 所在的树接到 <code>q</code> 所在的树的根节点下面，那么这里就可能出现「头重脚轻」的不平衡状况，比如下面这种局面：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436305190-5b9862b8-55e6-4b93-ba22-17dac79c41b4.png" /></p>
+<p>长此以往，树可能生长得很不平衡。<strong>我们其实是希望，小一些的树接到大一些的树下面，这样就能避免头重脚轻，更平衡一些</strong>。解决方法是额外使用一个 <code>size</code> 数组，记录每棵树包含的节点数，我们不妨称为「重量」：</p>
+<pre><code class="language-plain">class UF {
+    private int count;
+    private int[] parent;
+    // 新增一个数组记录树的“重量”
+    private int[] size;
+
+    public UF(int n) {
+        this.count = n;
+        parent = new int[n];
+        // 最初每棵树只有一个节点
+        // 重量应该初始化 1
+        size = new int[n];
+        for (int i = 0; i ‹ n; i++) {
+            parent[i] = i;
+            size[i] = 1;
+        }
+    }
+    /* 其他函数 */
+}
+</code></pre>
+<p>比如说 <code>size[3] = 5</code> 表示，以节点 <code>3</code> 为根的那棵树，总共有 <code>5</code> 个节点。这样我们可以修改一下 <code>union</code> 方法：</p>
+<pre><code class="language-plain">public void union(int p, int q) {
+    int rootP = find(p);
+    int rootQ = find(q);
+    if (rootP == rootQ)
+        return;
+
+    // 小树接到大树下面，较平衡
+    if (size[rootP] › size[rootQ]) {
+        parent[rootQ] = rootP;
+        size[rootP] += size[rootQ];
+    } else {
+        parent[rootP] = rootQ;
+        size[rootQ] += size[rootP];
+    }
+    count--;
+}
+</code></pre>
+<p>这样，通过比较树的重量，就可以保证树的生长相对平衡，树的高度大致在 <code>logN</code> 这个数量级，极大提升执行效率。</p>
+<p>此时，<code>find</code> , <code>union</code> , <code>connected</code> 的时间复杂度都下降为 O(logN)，即便数据规模上亿，所需时间也非常少。</p>
+<h3 id="_4">四、路径压缩</h3>
+<p>这步优化特别简单，所以非常巧妙。我们能不能进一步压缩每棵树的高度，使树高始终保持为常数？</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436949606-4f5b2a53-3724-44b7-9b47-f58a2cdbd5dd.png" /></p>
+<p>这样 <code>find</code> 就能以 O(1) 的时间找到某一节点的根节点，相应的，<code>connected</code> 和 <code>union</code> 复杂度都下降为 O(1)。</p>
+<p>要做到这一点，非常简单，只需要在 <code>find</code> 中加一行代码：</p>
+<pre><code class="language-plain">private int find(int x) {
+    while (parent[x] != x) {
+        // 进行路径压缩
+        parent[x] = parent[parent[x]];
+        x = parent[x];
+    }
+    return x;
+}
+</code></pre>
+<p>这个操作有点匪夷所思，看个 GIF 就明白它的作用了（为清晰起见，这棵树比较极端）：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/gif/8420697/1648436303698-d30bbc8f-3430-42ef-9b90-6b00d236d0a3.gif" /></p>
+<p>可见，调用 <code>find</code> 函数每次向树根遍历的同时，顺手将树高缩短了，最终所有树高都不会超过 3（<code>union</code> 的时候树高可能达到 3）。</p>
+<p>PS：读者可能会问，这个 GIF 图的find过程完成之后，树高恰好等于 3 了，但是如果更高的树，压缩后高度依然会大于 3 呀？不能这么想。这个 GIF 的情景是我编出来方便大家理解路径压缩的，但是实际中，每次find都会进行路径压缩，所以树本来就不可能增长到这么高，你的这种担心应该是多余的。</p>
+<h3 id="_5">五、最后总结 &amp; 完整代码</h3>
+<p>Union-Find 并查集算法主要是解决图论中的「动态连通性」问题，算法的关键在于 <code>union</code>和<code>find</code>函数。理解下面三句话，并查集就学会了：</p>
+<ul>
+<li><strong>“并”的意思是合并（Union），把两个处在同一个连通分量的结点给并到一起.</strong></li>
+<li><strong>“查”的意思是查询（Find），查找一个结点的根节点.</strong></li>
+<li><strong>“并”的时候需要用到“查”</strong></li>
+</ul>
+<p>我们来看一下完整代码：</p>
+<pre><code class="language-python">class UnionFind:
+    def __init__(self, n):
+        self.parent = list(range(n))  # 初始时，每个元素的父节点指向自身
+        self.rank = [0] * n  # 记录每个集合的秩（树的高度）
+        self.count = n # 连通分量个数（可选）
+
+    def find(self, x):
+        while x != self.parent[x]:
+            # 优化：路径压缩
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x] # 假设根节点是当前节点的父节点，即往树的上面走一层
+        return x
+
+    # def find(self, x):
+    #     &quot;&quot;&quot;递归版find(x)&quot;&quot;&quot;
+    #     if self.parent[x] != x:
+    #         self.parent[x] = self.find(self.parent[x])  # 优化：路径压缩
+    #     return self.parent[x]
+
+    def union(self, x, y):
+        root_x = self.find(x)
+        root_y = self.find(y)
+
+        # 已经属于同一个集合，加入该边会形成环
+        if root_x == root_y:
+            return False
+
+        # 优化：平衡性优化（按秩合并）
+        if self.rank[root_x] &lt; self.rank[root_y]:
+            self.parent[root_x] = root_y
+        elif self.rank[root_x] &gt; self.rank[root_y]:
+            self.parent[root_y] = root_x
+        else:
+            self.parent[root_y] = root_x
+            self.rank[root_x] += 1  #被挂的那个根节点的rank值需要+
+
+        # 两个连通分量合并成一个连通分量
+        self.count -= 1
+        return True
+
+</code></pre>
+<p>并使用有向图表示树结构</p>
+<pre><code class="language-python">def draw_union_find(uf, n):
+    G = nx.DiGraph()  # 使用有向图表示树结构
+    for i in range(n):
+        G.add_node(i)
+    for i in range(n):
+        parent = uf.find(i)
+        if parent != i:
+            uf.parent_list[i] = parent  # 更新parent_list
+            G.add_edge(i, parent)  # 添加从子节点到父节点的边
+
+    # 使用树布局绘制
+    pos = nx.spring_layout(G)
+    nx.draw(G, pos, with_labels=True, node_color='lightblue', node_size=500, font_size=10, font_weight='bold', arrows=True)
+    plt.title(&quot;Union-Find Visualization&quot;)
+    plt.show()
+</code></pre>
+<p>测试</p>
+<pre><code class="language-python"># 7*7 matrix
+sim_matrix = [
+    [1, 0.9, 0, 0.9, 0, 0, 0],
+    [0.9, 1, 0.9, 0, 0, 0.9, 0],
+    [0, 0, 1, 0, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 1],
+]
+
+df_merge = []
+thredshold = 0.85   # 阈值0.75
+for i in range(len(sim_matrix)):
+    for j in range(i+1, len(sim_matrix)):
+        if sim_matrix[i][j] &gt; thredshold:
+            df_merge.append([i, j, sim_matrix[i][j]])
+
+# 通过并查集合并同类项
+uf = UnionFindSet(len(sim_matrix))
+for k in range(len(df_merge)):
+    # print(df_merge[k][0], df_merge[k][1])
+    uf.union(df_merge[k][0], df_merge[k][1])
+
+print(uf.parent_list)
+draw_union_find(uf, n=7)    # 进一步调整&amp;压缩 并查集
+print(uf.parent_list)
+</code></pre>
+<p>Union-Find 算法的复杂度可以这样分析：构造函数初始化数据结构需要 O(N) 的时间和空间复杂度；连通两个节点 <code>union</code>、判断两个节点的连通性 <code>connected</code>、计算连通分量 <code>count</code> 所需的时间复杂度均为 O(1)。</p>
+<p>好了，本文就讲到这里，相信你已经掌握了 Union-Find 算法的核心逻辑。</p>
+<h3 id="_6">作业</h3>
+<p><a href="https://leetcode-cn.com/problems/satisfiability-of-equality-equations/">990.等式方程的可满足性（中等）</a></p>
+<p>提示：这道题核心思想是，<strong>将</strong> <code>**equations**</code> <strong>中的算式根据</strong> <code>**==**</code> <strong>和</strong> <code>**!=**</code> <strong>分成两部分，先处理</strong> <code>**==**</code> <strong>算式，使得他们通过相等关系各自形成连通分量；然后处理</strong> <code>**!=**</code> <strong>算式，检查不等关系是否破坏了相等关系的连通性</strong>。</p></article>
+<nav class="pn"><span>← 上一篇：<a href="B7ngYtBlQwaIHB0I.html">day15-LRU 算法实现</a></span><span><a href="tdob4HdPTXJblB1x.html">下一篇：day13-BFS +DFS 算法</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

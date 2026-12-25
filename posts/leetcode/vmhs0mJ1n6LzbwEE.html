@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>DP-正则表达 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / DP 进阶</p>
+<h1 class="title">DP-正则表达</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2023-05-10<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>DP 进阶</p>
+<article class="article"><p>读完本文，你不仅学会了算法套路，还可以顺便解决如下题目：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th style="text-align: center;">LeetCode</th>
+<th style="text-align: center;">力扣</th>
+<th style="text-align: center;">难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><a href="https://leetcode.com/problems/regular-expression-matching/">10. Regular Expression Matching</a></td>
+<td style="text-align: center;"><a href="https://leetcode.cn/problems/regular-expression-matching/">10. 正则表达式匹配</a></td>
+<td style="text-align: center;">🔴</td>
+</tr>
+<tr>
+<td style="text-align: center;">-</td>
+<td style="text-align: center;"><a href="https://leetcode.cn/problems/zheng-ze-biao-da-shi-pi-pei-lcof/">剑指 Offer 19. 正则表达式匹配</a></td>
+<td style="text-align: center;">🔴</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>-----------</strong></p>
+<p>正则表达式是一个非常强力的工具，本文就来具体看一看正则表达式的底层原理是什么。力扣第 10 题「正则表达式匹配」就要求我们实现一个简单的正则匹配算法，包括「.」通配符和「*」通配符。</p>
+<p>这两个通配符是最常用的，其中点号「.」可以匹配任意一个字符，星号「*」可以让之前的那个字符重复任意次数（包括 0 次）。</p>
+<p>比如说模式串 <code>".a*b"</code> 就可以匹配文本 <code>"zaaab"</code>，也可以匹配 <code>"cb"</code>；模式串 <code>"a..b"</code> 可以匹配文本 <code>"amnb"</code>；而模式串 <code>".*"</code> 就比较牛逼了，它可以匹配任何文本。</p>
+<p>题目会给我们输入两个字符串 <code>s</code> 和 <code>p</code>，<code>s</code> 代表文本，<code>p</code> 代表模式串，请你判断模式串 <code>p</code> 是否可以匹配文本 <code>s</code>。我们可以假设模式串只包含小写字母和上述两种通配符且一定合法，不会出现 <code>*a</code> 或者 <code>b**</code> 这种不合法的模式串，</p>
+<p>函数签名如下：</p>
+<pre><code class="language-cpp">bool isMatch(string s, string p);
+</code></pre>
+<p>对于我们将要实现的这个正则表达式，难点在那里呢？</p>
+<p>点号通配符其实很好实现，<code>s</code> 中的任何字符，只要遇到 <code>.</code> 通配符，无脑匹配就完事了。主要是这个星号通配符不好实现，一旦遇到 <code>*</code> 通配符，前面的那个字符可以选择重复一次，可以重复多次，也可以一次都不出现，这该怎么办？</p>
+<p>对于这个问题，答案很简单，对于所有可能出现的情况，全部穷举一遍，只要有一种情况可以完成匹配，就认为 <code>p</code> 可以匹配 <code>s</code>。那么一旦涉及两个字符串的穷举，我们就应该条件反射地想到动态规划的技巧了。</p>
+<h3 id="_1">一、思路分析</h3>
+<p>我们先脑补一下，<code>s</code> 和 <code>p</code> 相互匹配的过程大致是，两个指针 <code>i, j</code> 分别在 <code>s</code> 和 <code>p</code> 上移动，如果最后两个指针都能移动到字符串的末尾，那么久匹配成功，反之则匹配失败。</p>
+<p><strong>如果不考虑 <strong><code></strong></strong><em></code></em>* 通配符，面对两个待匹配字符 <strong><code></strong>s[i]<strong></code></strong> 和 <strong><code></strong>p[j]<strong></code></strong>，我们唯一能做的就是看他俩是否匹配**：</p>
+<pre><code class="language-cpp">bool isMatch(string s, string p) {
+    int i = 0, j = 0;
+    while (i &lt; s.size() &amp;&amp; j &lt; p.size()) {
+        // 「.」通配符就是万金油
+        if (s[i] == p[j] || p[j] == '.') {
+            // 匹配，接着匹配 s[i+1..] 和 p[j+1..]
+            i++; j++;
+        } else {
+            // 不匹配
+            return false;
+        }
+    }
+    return i == j;
+}
+</code></pre>
+<p>那么考虑一下，如果加入 <code>*</code> 通配符，局面就会稍微复杂一些，不过只要分情况来分析，也不难理解。</p>
+<p><strong>当 <strong><code></strong>p[j + 1]</strong></code>** 为 <strong><code></strong><em><strong></code></strong> 通配符时，我们分情况讨论下</em>*：</p>
+<p>1、如果 <code>s[i] == p[j]</code>，那么有两种情况：</p>
+<p>1.1 <code>p[j]</code> 有可能会匹配多个字符，比如 <code>s = "aaa", p = "a*"</code>，那么 <code>p[0]</code> 会通过 <code>*</code> 匹配 3 个字符 <code>"a"</code>。</p>
+<p>1.2 <code>p[i]</code> 也有可能匹配 0 个字符，比如 <code>s = "aa", p = "a*aa"</code>，由于后面的字符可以匹配 <code>s</code>，所以 <code>p[0]</code> 只能匹配 0 次。</p>
+<p>2、如果 <code>s[i] != p[j]</code>，只有一种情况：<code>p[j]</code> 只能匹配 0 次，然后看下一个字符是否能和 <code>s[i]</code> 匹配。比如说 <code>s = "aa", p = "b*aa"</code>，此时 <code>p[0]</code> 只能匹配 0 次。</p>
+<p>综上，可以把之前的代码针对 <code>*</code> 通配符进行一下改造：</p>
+<pre><code class="language-cpp">if (s[i] == p[j] || p[j] == '.') {
+    // 匹配
+    if (j &lt; p.size() - 1 &amp;&amp; p[j + 1] == '*') {
+        // 有 * 通配符，可以匹配 0 次或多次
+    } else {
+        // 无 * 通配符，老老实实匹配 1 次
+        i++; j++;
+    }
+} else {
+    // 不匹配
+    if (j &lt; p.size() - 1 &amp;&amp; p[j + 1] == '*') {
+        // 有 * 通配符，只能匹配 0 次
+    } else {
+        // 无 * 通配符，匹配无法进行下去了
+        return false;
+    }
+}
+</code></pre>
+<p>整体的思路已经很清晰了，但现在的问题是，遇到 <code>*</code> 通配符时，到底应该匹配 0 次还是匹配多次？多次是几次？</p>
+<p>你看，这就是一个做「选择」的问题，要把所有可能的选择都穷举一遍才能得出结果。动态规划算法的核心就是「状态」和「选择」，<strong>「状态」无非就是 <strong><code></strong>i</strong></code>** 和 <strong><code></strong>j<strong></code></strong> 两个指针的位置，「选择」就是 <strong><code></strong>p[j]<strong></code></strong> 选择匹配几个字符**。</p>
+<h3 id="_2">二、动态规划解法</h3>
+<p>根据「状态」，我们可以定义一个 <code>dp</code> 函数：</p>
+<pre><code class="language-c">class Solution {
+public:
+    map&lt;string, bool&gt; memo;
+    bool isMatch(string s, string p) {
+        // 指针 i，j 从索引 0 开始移动
+        return dp(s, 0, p, 0);
+    }
+
+    /* 计算 p[j..] 是否匹配 s[i..] */
+    bool dp(string&amp; s, int i, string&amp; p, int j) {
+        int m = s.size(), n = p.size();
+        // base case
+        if (j == n) {
+            return i == m;
+        }
+        if (i == m) {
+            if ((n - j) % 2 == 1) {
+                return false;
+            }
+            for (; j + 1 &lt; n; j += 2) {
+                if (p[j + 1] != '*') {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        // 记录状态 (i, j)，消除重叠子问题
+        string key = to_string(i) + &quot;,&quot; + to_string(j);
+        if (memo.count(key)) return memo[key];
+
+        bool res = false;
+
+        if (s[i] == p[j] || p[j] == '.') {
+            if (j &lt; n - 1 &amp;&amp; p[j + 1] == '*') {
+                res = dp(s, i, p, j + 2)
+                || dp(s, i + 1, p, j);
+            } else {
+                res = dp(s, i + 1, p, j + 1);
+            }
+        } else {
+            if (j &lt; n - 1 &amp;&amp; p[j + 1] == '*') {
+                res = dp(s, i, p, j + 2);
+            } else {
+                res = false;
+            }
+        }
+        // 将当前结果记入备忘录
+        memo[key] = res;
+
+        return res;
+    }
+};
+</code></pre>
+<h3 id="python">Python 解法</h3>
+<p><a href="https://leetcode.cn/problems/regular-expression-matching/solution/by-flix-musv/">https://leetcode.cn/problems/regular-expression-matching/solution/by-flix-musv/</a></p>
+<pre><code class="language-c">class Solution:
+    def isMatch(self, s: str, p: str) -&gt; bool:
+
+        m, n = len(s), len(p)
+        dp = [[False] * (n+1) for _ in range(m+1)]
+
+        # 初始化
+        dp[0][0] = True
+        for j in range(1, n+1):
+            if p[j-1] == '*':
+                dp[0][j] = dp[0][j-2]
+
+        # 状态更新
+        for i in range(1, m+1):
+            for j in range(1, n+1):
+                if s[i-1] == p[j-1] or p[j-1] == '.':
+                    dp[i][j] = dp[i-1][j-1]
+                elif p[j-1] == '*':     # 【题目保证'*'号不会是第一个字符，所以此处有j&gt;=2】
+                    if s[i-1] != p[j-2] and p[j-2] != '.':
+                        dp[i][j] = dp[i][j-2]
+                    else:
+                        dp[i][j] = dp[i][j-2] | dp[i-1][j]
+
+        return dp[m][n]
+
+</code></pre></article>
+<nav class="pn"><span>← 上一篇：<a href="z-NClCL82RfwbVFk.html">DP-最大子数组和（最大连续子序和）</a></span><span><a href="fBckpSK9ekLxSFIR.html">下一篇：动态规划之博弈问题</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

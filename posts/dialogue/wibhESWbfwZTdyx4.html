@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>第一章 文档解析&amp;分块 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 对话系统 / RAG主线</p>
+<h1 class="title">第一章 文档解析&amp;分块</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-10-27<span class="dot">|</span><b>模块：</b>对话系统<span class="dot">|</span><b>分组：</b>RAG主线</p>
+<article class="article"><ul>
+<li>数据加载 - 多格式文档处理与加载</li>
+<li>文本分块 - 文本切分策略与优化</li>
+</ul>
+<hr />
+<h1 id="_1"><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/04_data_load?id=%e4%b8%80%e3%80%81%e6%96%87%e6%a1%a3%e5%8a%a0%e8%bd%bd%e5%99%a8">一、文档加载器</a></h1>
+<p>在RAG系统中，<strong>数据加载</strong>是整个流水线的第一步，也是不可或缺的一步。文档加载器负责将各种格式的非结构化文档（如PDF、Word、Markdown、HTML等）转换为程序可以处理的结构化数据（如JSON和Markdown）。数据加载的质量会直接影响后续的索引构建、检索效果和最终的生成质量。</p>
+<h2 id="_2"><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/04_data_load?id=_11-%e4%b8%bb%e8%a6%81%e5%8a%9f%e8%83%bd">主要功能</a></h2>
+<ul>
+<li><strong>文档格式解析</strong> 将不同格式的文档（如PDF、Word、Markdown等）解析为文本内容。</li>
+<li><strong>元数据提取</strong> 在解析文档内容的同时，提取相关的元数据信息，如文档来源、页码等。</li>
+<li><strong>统一数据格式</strong> 将解析后的内容转换为统一的数据格式，便于后续处理。</li>
+</ul>
+<h2 id="_3">文档解析 两大技术流派</h2>
+<p><strong>1、模块化流水线系统</strong></p>
+<p>它将复杂的文档解析任务拆解成一系列独立的、专门化的子任务，如布局分析、文本识别、表格提取等，然后将这些模块串联起来，像一条精密的工业流水线。</p>
+<ul>
+<li><u>布局检测</u>（Layout Detection）：定位文档中的不同元素：包括图像、表格、文本、标题、公式</li>
+<li><u>内容提取</u>：不同类型的“工匠”开始对指定区域进行识别</li>
+<li>公式检测和识别：将公式图像识别为 LaTeX 源代码</li>
+<li>表格检测：识别表格的位置，对该信息进行结构化表示</li>
+<li>光学字符识别（OCR）：从图像中提取文本内容，核心能力！</li>
+</ul>
+<p><strong>2、端到端大模型方法</strong></p>
+<p>它试图用一个单一、强大的视觉语言模型（VLM）直接完成从输入文档图像到输出结构化数据的全部工作，省去了中间繁琐的步骤<strong>（olmOCR2、Nougat，monkeyocr等）</strong></p>
+<ul>
+<li>视觉语言模型的核心在于其融合视觉编码器与语言解码器的架构设计。以Donut为例，该模型直接将输入文档图像送入视觉Transformer编码器，提取出高维空间中的语义特征，随后由语言解码器自回归地生成结构化文本输出，无需任何中间标注或预定义模板。这种端到端的学习方式，使得模型能够自然捕捉图文之间的深层关联——例如，识别出图表标题与其下方数据的关系，或理解表格中行列标签的实际指向。更重要的是，VLM具备强大的零样本迁移能力，即使面对从未训练过的文档类型，也能基于已有语义知识进行合理推断。</li>
+</ul>
+<h2 id="_4"><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/04_data_load?id=_12-%e5%bd%93%e5%89%8d%e4%b8%bb%e6%b5%81rag%e6%96%87%e6%a1%a3%e5%8a%a0%e8%bd%bd%e5%99%a8">当前主流文档解析库</a></h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>工具名称</strong></th>
+<th><strong>特点</strong></th>
+<th><strong>适用场景</strong></th>
+<th><strong>性能表现</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PyMuPDF4LLM</strong></td>
+<td>PDF→Markdown转换   OCR+表格识别</td>
+<td>科研文献、技术手册</td>
+<td>开源免费，GPU加速</td>
+</tr>
+<tr>
+<td><strong>TextLoader</strong></td>
+<td>基础文本文件加载</td>
+<td>纯文本处理</td>
+<td>轻量高效</td>
+</tr>
+<tr>
+<td><strong>Unstructured</strong></td>
+<td>多格式文档解析</td>
+<td>PDF、Word、HTML等</td>
+<td>统一接口，智能解析</td>
+</tr>
+<tr>
+<td><strong>FireCrawlLoader</strong></td>
+<td>网页内容抓取</td>
+<td>在线文档、新闻</td>
+<td>实时内容获取</td>
+</tr>
+<tr>
+<td><strong>LlamaParse</strong></td>
+<td>LlamaIndex 推出<br/>深度PDF结构解析</td>
+<td>法律合同、学术论文</td>
+<td>解析精度高，商业API</td>
+</tr>
+<tr>
+<td><strong>Docling</strong></td>
+<td>模块化企业级解析</td>
+<td>企业合同、报告</td>
+<td>IBM生态兼容</td>
+</tr>
+<tr>
+<td><strong>Marker</strong></td>
+<td>专注 PDF→Markdown    布局、公式和表格识别</td>
+<td>科研文献、书籍</td>
+<td>专注PDF转换</td>
+</tr>
+<tr>
+<td><strong>MinerU</strong></td>
+<td>多模态集成解析</td>
+<td>学术文献、财务报表</td>
+<td>集成LayoutLMv3+YOLOv8</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="paddleocr">PaddleOCR 文档智能引擎</h3>
+<p>PaddleOCR 3.0 是业界领先、可直接部署的 OCR 与文档智能引擎，提供从文本识别到文档理解的全流程解决方案。和 Umi-OCR、OmniParser、MinerU、RAGFlow等头部项目的深度集成，成为构建智能文档等应用的<strong>首选解决方案</strong>。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1761535675382-1450b8d6-fe1a-4972-8ec5-4a901a2e6add.png" /></p>
+<p><strong>核心优势</strong></p>
+<ul>
+<li><a href="https://github.com/PaddlePaddle/PaddleOCR/blob/main/readme/README_cn.md#20251016-paddleocr-330-%E5%8F%91%E5%B8%83%E5%8C%85%E5%90%AB"><strong>PaddleOCR-VL-0.9B</strong></a><strong>，面向文档解析的 SOTA 视觉语言模型（VLM）</strong>。侧重于多模态（文字+图像）理解，在复杂元素（如文本、表格、公式和图表）识别表现出色<strong>，</strong>同时保持极低的资源消耗。<a href="https://www.paddleocr.ai/main/version3.x/pipeline_usage/PaddleOCR-VL.html#1">使用教程</a></li>
+<li>通用文字 OCR 检测识别：<strong>PP-OCRv5 模型</strong></li>
+<li>通用文档解析：<a href="https://www.paddleocr.ai/main/version3.x/pipeline_usage/PaddleOCR-VL.html">PaddleOCR-VL-0.9B</a> + <a href="https://www.paddleocr.ai/main/version3.x/pipeline_usage/PP-StructureV3.html">PP-StructureV3</a></li>
+<li><strong>PP-StructureV3</strong> 负责版面解析，识别和提取文档中的文本块、标题、段落、图片、表格以及其他版面元素</li>
+<li><strong>PaddleOCR-VL</strong> 文档解析的SOTA，负责文档中的元素识别设计，特别是复杂元素（如文本、表格、公式和图表）方面表现出色，同时保持极低的资源消耗。</li>
+<li>智能信息抽取：<a href="https://www.paddleocr.ai/main/version3.x/pipeline_usage/PP-ChatOCRv4.html">PP-ChatOCRv4</a></li>
+</ul>
+<p><strong>实现原理</strong></p>
+<ol>
+<li>先让一个传统视觉模型（PP-DocLayoutV2）进行布局分析，识别文档元素（文本、表格、公式...）</li>
+<li>交给PaddleOCR-VL-0.9B模型进行识别和解析，转成 json/Markdown/LaTeX</li>
+</ol>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764301733294-ea30a58c-6ec8-40d3-98b4-3f64ca0b2b57.png" /></p>
+<h3 id="unstructured"><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/04_data_load?id=%e4%ba%8c%e3%80%81unstructured%e6%96%87%e6%a1%a3%e5%a4%84%e7%90%86%e5%ba%93">Unstructured 文档处理库</a></h3>
+<blockquote>
+<p><strong>示例代码文件：</strong><a href="https://github.com/datawhalechina/all-in-rag/blob/main/code/C2/01_unstructured_example.py"><strong>01_unstructured_example.py</strong></a></p>
+<p>官方文档：<a href="https://docs.unstructured.io/open-source/core-functionality/overview">https://docs.unstructured.io/open-source/core-functionality/overview</a></p>
+</blockquote>
+<p><a href="https://docs.unstructured.io/open-source/">Unstructured</a> 目前最流行的开源非结构化数据处理库之一，旨在将任何格式的文档（PDF, HTML, Word, PPT, 图片等）转换为 LLM 可读的格式。</p>
+<p><strong>格式支持广泛</strong></p>
+<ul>
+<li>支持多种文档格式：PDF、Word、Excel、HTML、Markdown等</li>
+<li>统一的API接口，无需为不同格式编写不同代码</li>
+</ul>
+<p><strong>智能内容解析</strong></p>
+<ul>
+<li>自动识别文档结构：标题、段落、表格、列表等</li>
+<li>内置了多种分块策略（按标题、按字符数等），非常适合 RAG 流程。</li>
+<li>保留文档元数据信息</li>
+</ul>
+<p><a href="https://docs.unstructured.io/open-source/concepts/document-elements"><strong>支持的文档元素类型</strong></a></p>
+<p>Unstructured能够识别和分类以下文档元素：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>元素类型</strong></th>
+<th><strong>描述</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code><mark>Title</mark></code></td>
+<td>文档标题</td>
+</tr>
+<tr>
+<td><code><mark>NarrativeText</mark></code></td>
+<td>由多个完整句子组成的正文文本，不包括标题、页眉、页脚和说明文字</td>
+</tr>
+<tr>
+<td><code><mark>ListItem</mark></code></td>
+<td>列表项，属于列表的正文文本元素</td>
+</tr>
+<tr>
+<td><code><mark>Table</mark></code></td>
+<td>表格</td>
+</tr>
+<tr>
+<td><code><mark>Image</mark></code></td>
+<td>图像元数据</td>
+</tr>
+<tr>
+<td><code><mark>Formula</mark></code></td>
+<td>公式</td>
+</tr>
+<tr>
+<td><code><mark>Address</mark></code></td>
+<td>物理地址</td>
+</tr>
+<tr>
+<td><code><mark>EmailAddress</mark></code></td>
+<td>邮箱地址</td>
+</tr>
+<tr>
+<td><code><mark>FigureCaption</mark></code></td>
+<td>图片标题/说明文字</td>
+</tr>
+<tr>
+<td><code><mark>Header</mark></code></td>
+<td>文档页眉</td>
+</tr>
+<tr>
+<td><code><mark>Footer</mark></code></td>
+<td>文档页脚</td>
+</tr>
+<tr>
+<td><code><mark>CodeSnippet</mark></code></td>
+<td>代码片段</td>
+</tr>
+<tr>
+<td><code><mark>PageBreak</mark></code></td>
+<td>页面分隔符</td>
+</tr>
+<tr>
+<td><code><mark>PageNumber</mark></code></td>
+<td>页码</td>
+</tr>
+<tr>
+<td><code><mark>UncategorizedText</mark></code></td>
+<td>未分类的自由文本</td>
+</tr>
+<tr>
+<td><code><mark>CompositeElement</mark></code></td>
+<td>分块处理时产生的复合元素*</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>注：**** <strong><code></strong><mark>CompositeElement</mark></strong></code>** 是通过分块（chunking）处理产生的特殊元素类型，由一个或多个连续的文本元素组合而成。例如，多个列表项可能会被组合成一个单独的块。**</p>
+<h3 id="langextract">LangExtract</h3>
+<p>:::warning
+LangExtract 是 Google 推出的一个新的开源 Python 库，旨从非结构化文本数据中提取结构化信息，同时确保输出可控并基于源内容。<a href="https://github.com/google/langextract">https://github.com/google/langextract</a></p>
+<p>:::</p>
+<p><strong>LangExtract在信息提取方面的有效性</strong></p>
+<ul>
+<li><strong>精确的源定位</strong>：每个提取的实体都映射回其在源文本中的确切字符偏移量。</li>
+<li><strong>可靠的结构化输出</strong>：使用LangExtract数据表示定义您想要的输出，并提供"少量样本"示例，利用支持的模型（如Gemini）中的受控生成来确保一致的结构化输出。</li>
+<li><strong>优化的长上下文信息提取</strong>：从大型文档中检索信息可能很复杂。例如，虽然LLM在许多基准测试中表现出色，但在百万标记上下文中的大海捞针测试显示，在多事实检索场景中召回率可能会降低。LangExtract使用分块策略、并行处理和对较小、聚焦上下文的多次提取通道来处理这个问题。</li>
+<li><strong>交互式可视化</strong>：在几分钟内从原始文本转到交互式、自包含的HTML可视化。LangExtract使得在上下文中审查提取的实体变得容易，支持探索数千个注释。</li>
+<li><strong>对LLM后端的灵活支持</strong>：使用您首选的模型，无论是基于云的LLM（如Google的Gemini系列）还是开源的设备端模型。</li>
+<li><strong>跨域灵活性</strong>：只需几个精心选择的示例就可以为任何域定义信息提取任务，无需微调LLM。LangExtract"学习"您想要的输出，并可以将其应用于大型的新文本输入。查看它如何与这个药物提取示例配合工作。</li>
+</ul>
+<h1 id="chunking">二<a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=%e4%b8%80%e3%80%81%e7%90%86%e8%a7%a3%e6%96%87%e6%9c%ac%e5%88%86%e5%9d%97">、文本分块</a>（Chunking）</h1>
+<blockquote>
+<p>原文链接：<a href="https://weaviate.io/blog/Chunking-strategies-for-rag">https://weaviate.io/blog/Chunking-strategies-for-rag</a></p>
+</blockquote>
+<p>文本分块（Text Chunking）是构建RAG流程的关键步骤。其核心原理是将加载后的长篇文档，切分成更小、更易于处理的单元。这些被切分出的文本块，是后续向量检索和模型处理的<strong>基本单位</strong>。</p>
+<h2 id="1">1️⃣文本分块的重要性</h2>
+<p>将长文本分解为适当大小的片段，主要基于两大考量：模型的<strong>上下文限制</strong>和检索生成的<strong>性能需求</strong>。</p>
+<h3 id="-">- <a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_21-%e6%bb%a1%e8%b6%b3%e6%a8%a1%e5%9e%8b%e4%b8%8a%e4%b8%8b%e6%96%87%e9%99%90%e5%88%b6">满足模型上下文限制</a></h3>
+<p>将文本分块的首要原因，是为了适应RAG系统中两个核心组件的硬性限制：</p>
+<ul>
+<li><strong>嵌入模型 (Embedding Model)</strong>: 负责将文本块转换为向量。这类模型有严格的输入长度上限。例如，许多常用的嵌入模型（如 <code><mark>bge-base-zh-v1.5</mark></code>）的上下文窗口为512个token。任何超出此限制的文本块在输入时都会被截断，导致信息丢失，生成的向量也无法完整代表原文的语义。因此，文本块的大小<strong>必须</strong>小于等于嵌入模型的上下文窗口。</li>
+<li><strong>大语言模型 (LLM)</strong>: 负责根据检索到的上下文生成答案。LLM同样有上下文窗口限制（尽管通常比嵌入模型大得多，从几千到上百万token不等）。检索到的所有文本块，连同用户问题和提示词，都必须能被放入这个窗口中。如果单个块过大，可能会导致只能容纳少数几个相关的块，限制了LLM回答问题时可参考的信息广度。</li>
+</ul>
+<p>因此，分块是确保文本能够被两个模型完整、有效处理的基础。</p>
+<h3 id="-_1">- <a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_22-%e4%b8%ba%e4%bd%95%e5%9d%97%e4%b8%8d%e6%98%af%e8%b6%8a%e5%a4%a7%e8%b6%8a%e5%a5%bd">为何“块”不是越大越好</a></h3>
+<p>假设嵌入模型最多能处理8192个token，是否应该把块切得尽可能大（比如8000个token）呢？答案是否定的。<strong>块的大小并非越大越好</strong>，过大的块会严重影响RAG系统的性能。</p>
+<p><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_221-%e5%b5%8c%e5%85%a5%e8%bf%87%e7%a8%8b%e4%b8%ad%e7%9a%84%e4%bf%a1%e6%81%af%e6%8d%9f%e5%a4%b1"><strong>2.2.1 嵌入过程中的信息损失</strong></a></p>
+<p>大多数嵌入模型都基于 Transformer 编码器。其工作流程大致如下：</p>
+<ol>
+<li><strong>分词 (Tokenization)</strong>: 将输入的文本块分解成一个个 token。</li>
+<li><strong>向量化 (Vectorization)</strong>: Transformer 为<strong>每个 token</strong> 生成一个高维向量表示。</li>
+<li><strong>池化 (Pooling)</strong>: 通过某种方法（如取<code><mark>[CLS]</mark></code><a href="https://datawhalechina.github.io/all-in-rag/#fn-1"><sup>1</sup></a>位的向量、对所有token向量求平均<code><mark>mean pooling</mark></code>等），将所有 token 的向量<strong>压缩</strong>成一个<strong>单一的向量</strong>，这个向量代表了整个文本块的语义。</li>
+</ol>
+<p>在这个<code><mark>压缩</mark></code>过程中，信息损失是不可避免的。一个768维的向量需要概括整个文本块的所有信息。<strong>文本块越长，包含的语义点越多，这个单一向量所承载的信息就越稀释</strong>，导致其表示变得笼统，关键细节被模糊化，从而降低了检索的精度。</p>
+<p><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_222-%e7%94%9f%e6%88%90%e8%bf%87%e7%a8%8b%e7%9a%84%e5%a4%a7%e6%b5%b7%e6%8d%9e%e9%92%88-lost-in-the-middle"><strong>2.2.2 生成过程的“大海捞针” (Lost in the Middle)</strong></a></p>
+<p>即使将检索到的多个大块文本都塞进LLM的长上下文窗口中，也会出现关键信息被“淹没”在大量无关内容里的问题。有研究表明<a href="https://datawhalechina.github.io/all-in-rag/#fn-2"><sup>2</sup></a>，当LLM处理非常长的、充满大量信息的上下文时，它倾向于更好地记住开头和结尾的信息，而忽略中间部分的内容。</p>
+<p>如果提供给LLM的上下文块又大又杂，充满了与问题无关的噪音，模型就很难从中提取出最关键的信息来形成答案，从而导致回答质量下降或产生幻觉。</p>
+<p><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_223-%e4%b8%bb%e9%a2%98%e7%a8%80%e9%87%8a%e5%af%bc%e8%87%b4%e6%a3%80%e7%b4%a2%e5%a4%b1%e8%b4%a5"><strong>2.2.3 主题稀释导致检索失败</strong></a></p>
+<p>一个好的文本块应该聚焦于一个明确、单一的主题。如果一个块包含太多不相关的主题，它的语义就会被稀释，导致在检索时无法被精确匹配。</p>
+<p><strong>举个栗子____🌰____：</strong></p>
+<blockquote>
+<p>假设有一个关于《王者荣耀》英雄鲁班七号的攻略文档。</p>
+<ul>
+<li><strong>糟糕的分块策略</strong>：将“技能介绍”、“推荐出装”和“背景故事”这三个完全不同主题的内容，全部放在一个巨大的文本块里。</li>
+<li>当玩家查询“鲁班七号怎么出装？”时，这个大块虽然包含了出装信息，但由于被技能说明和英雄故事等无关主题严重稀释，其整体的检索相关性得分可能会很低，导致无法被召回。</li>
+<li><strong>优秀的分块策略</strong>：将“技能”、“出装”和“故事”分别切分为三个独立的、主题聚焦的块。</li>
+<li>当玩家再次查询时，“推荐出装”这个块会因为与查询高度相关而获得极高的分数，从而被精准地检索出来。</li>
+</ul>
+</blockquote>
+<p><mark>通过合理分块，可以有效提升检索的信噪比，确保了后续生成环节能得到最优质、最相关的上下文。</mark></p>
+<h2 id="2">2️⃣<a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=%e4%b8%89%e3%80%81%e5%9f%ba%e7%a1%80%e5%88%86%e5%9d%97%e7%ad%96%e7%95%a5">基础分块策略</a></h2>
+<h3 id="fixed-size-chunking">Fixed-Size Chunking（固定大小分块）</h3>
+<ul>
+<li>将文本分割成预定大小的分块</li>
+<li><strong>重叠切分（Chunk overlap）</strong>，即每个 Chunk 尾部与下一个 Chunk 首部有一部分内容重复，以弥补硬切分导致的上下文割裂。</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1764226353843-d51bb2ac-70f0-45b3-8043-334c0b5ebefa.png" /></p>
+<p><strong>代码示例：</strong></p>
+<pre><code class="language-python">from typing import List
+import re
+
+# Split the text into units (words, in this case)
+def word_splitter(source_text: str) -&gt; List[str]:
+    source_text = re.sub(&quot;\s+&quot;, &quot; &quot;, source_text)  # Replace multiple whitespces
+    return re.split(&quot;\s&quot;, source_text)  # Split by single whitespace
+
+def get_chunks_fixed_size_with_overlap(text: str, chunk_size: int, overlap_fraction: float = 0.2) -&gt; List[str]:
+    text_words = word_splitter(text)
+    overlap_int = int(chunk_size * overlap_fraction)
+    chunks = []
+    for i in range(0, len(text_words), chunk_size):
+        chunk_words = text_words[max(i - overlap_int, 0): i + chunk_size]
+        chunk = &quot; &quot;.join(chunk_words)
+        chunks.append(chunk)
+    return chunks
+</code></pre>
+<h3 id="_5">递归字符分块</h3>
+<ul>
+<li>使用分隔符的优先级列表（如段落、句子、单词）分割文本，尊重文档的自然结构。</li>
+<li><strong>默认分隔符</strong>：<code><mark>["\n\n", "\n", " ", ""]</mark></code></li>
+<li>递归切分：如果按段落切分后片段依旧过大，就进一步按句子细分，以此类推，直到 Chunk 达到预设的最佳大小。</li>
+</ul>
+<p><mark>推荐用在：非结构化文本，比如新闻、博客文章、学术论文。非常适合按内容自然组织方式来分块，结果更自然。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1757467805783-a4ed2ac8-ca72-4cdb-b20e-7884debb1a56.gif" /></p>
+<p><strong>代码示例：</strong></p>
+<pre><code class="language-python">from typing import List
+
+def recursive_chunking(text: str, max_chunk_size: int = 1000) -&gt; List[str]
+    # Base case: if text is small enough, return as single chunk
+    if len(text) &lt;= max_chunk_size:
+        return [text.strip()] if text.strip() else []
+
+    # Try separators in priority order
+    separators = [&quot;\n\n&quot;, &quot;\n&quot;, &quot;. &quot;, &quot; &quot;]
+
+    for separator in separators:
+        if separator in text:
+            parts = text.split(separator)
+            chunks = []
+            current_chunk = &quot;&quot;
+
+            for part in parts:
+                # Check if adding this part would exceed the limit
+                test_chunk = current_chunk + separator + part if current_chunk else part
+
+                if len(test_chunk) &lt;= max_chunk_size:
+                    current_chunk = test_chunk
+                else:
+                    # Save current chunk and start new one
+                    if current_chunk:
+                        chunks.append(current_chunk.strip())
+                    current_chunk = part
+
+            # Add the final chunk
+            if current_chunk:
+                chunks.append(current_chunk.strip())
+
+            # Recursively process any chunks that are still too large
+            final_chunks = []
+            for chunk in chunks:
+                if len(chunk) &gt; max_chunk_size:
+                    final_chunks.extend(recursive_chunking(chunk, max_chunk_size))
+                else:
+                    final_chunks.append(chunk)
+
+            return [chunk for chunk in final_chunks if chunk]
+
+    # Fallback: split by character limit if no separators work
+    return [text[i:i + max_chunk_size] for i in range(0, len(text), max_chunk_size)]
+</code></pre>
+<h3 id="_6">基于文档结构的分块 🔥</h3>
+<p>使用文档的固有结构，例如按 Markdown 的标题、HTML 的标签或源代码的函数分割。</p>
+<p>不同文档自身特有的结构：</p>
+<ul>
+<li><strong>Markdown</strong>：按标题（<code>#</code>、<code>##</code>）拆分，以捕捉章节或子章节。</li>
+<li><strong>HTML</strong>：按标签（<code>&lt;p&gt;</code>、<code>&lt;div&gt;</code>）拆分，以保留逻辑内容块。</li>
+<li><strong>PDF</strong>：预处理（例如OCR或转换为Markdown）后，按标题、段落、表格或其他结构元素进行拆分。</li>
+<li><strong>程序代码</strong>：按函数或类（例如Python中的<code>def</code>）拆分，以保持代码的逻辑单元。</li>
+</ul>
+<p><mark>适合场景：适合所有有明确结构分隔的文档，比如 Markdown、HTML、源代码等。这类文档采用格式分隔 Chunk 是最高效的。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1757467805835-5b1b8637-392c-4435-b286-41517c5865a8.gif" /></p>
+<p><strong>代码示例：</strong></p>
+<pre><code class="language-python">from typing import List
+import re
+
+def markdown_document_chunking(text: str) -&gt; List[str]:
+    # Split by markdown headers (# ## ### etc.)
+    header_pattern = r'^#{1,6}\s+.+$'
+    lines = text.split('\n')
+
+    chunks = []
+    current_chunk = []
+
+    for line in lines:
+        # Check if this line is a header
+        if re.match(header_pattern, line, re.MULTILINE):
+            # Save previous chunk if it has content
+            if current_chunk:
+                chunk_text = '\n'.join(current_chunk).strip()
+                if chunk_text:
+                    chunks.append(chunk_text)
+
+            # Start new chunk with this header
+            current_chunk = [line]
+        else:
+            # Add line to current chunk
+            current_chunk.append(line)
+
+    # Add final chunk
+    if current_chunk:
+        chunk_text = '\n'.join(current_chunk).strip()
+        if chunk_text:
+            chunks.append(chunk_text)
+
+    return chunks
+</code></pre>
+<h2 id="3">3️⃣进阶分块技巧</h2>
+<h3 id="_7">语义切分</h3>
+<p>语义分块（Semantic Chunking），也叫上下文感知切分，基于含义分割文本，将语义相关的句子组合在一起。</p>
+<p>其核心是：在语义主题发生显著变化的地方进行切分。这使得每个分块都具有高度的内部语义一致性。</p>
+<p><mark>强烈推荐用于：结构松散但信息密集的专业文档（如学术论文、法律文书、长篇叙述类内容），即便明面上没有分段，依然可以抓住语义脉络。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/gif/8420697/1757467806681-75ddb51c-3e28-4c86-8361-c2c30e93fb7d.gif" /></p>
+<p><strong>SemanticChunker 代码</strong>**实现原理：**</p>
+<ul>
+<li>首先把文本切割成独立句子；</li>
+<li>为每个句子生成 Embedding 向量；</li>
+<li>分析句子之间的语义相似度，判断哪里主题发生了转变；</li>
+<li>在每个语义分界处切分 Chunk。</li>
+</ul>
+<pre><code class="language-python">import os
+## os.environ[&quot;HF_ENDPOINT&quot;] = &quot;https://hf-mirror.com&quot;
+from langchain_experimental.text_splitter import SemanticChunker
+from langchain_community.embeddings import HuggingFaceEmbeddings
+from langchain_community.document_loaders import TextLoader
+
+embeddings = HuggingFaceEmbeddings(
+    model_name=&quot;BAAI/bge-small-zh-v1.5&quot;,
+    model_kwargs={'device': 'cpu'},
+    encode_kwargs={'normalize_embeddings': True}
+)
+
+# 初始化 SemanticChunker
+text_splitter = SemanticChunker(
+    embeddings,
+    breakpoint_threshold_type=&quot;percentile&quot; # 断点识别方法
+)
+
+loader = TextLoader(&quot;../../data/C2/txt/蜂医.txt&quot;)
+documents = loader.load()
+
+docs = text_splitter.split_documents(documents)
+
+</code></pre>
+<h3 id="llm">基于 LLM 的分块</h3>
+<p>使用大型语言模型智能处理文档并生成语义连贯的分块。</p>
+<p>结果往往是比传统方法更有语义指向性的 Chunk，能极大强化 RAG 的检索和问答质量。</p>
+<p><mark>适合场景：面对高价值或极其复杂的文档（比如合规条例、长篇论文、企业知识库）时用。优点是能得到被有机梳理过的 Chunk，缺点是非常依赖计算资源和强大的大语言模型，处理速度也明显更慢。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467806675-8593651a-1771-4e2f-88a0-295737dfc32d.png" /></p>
+<h3 id="_8">智能体分块</h3>
+<p>AI Agent **动态分析文档的结构和内容，为特定文档选择最佳分块策略。**比如遇到 Markdown 文档，优先用标题划分，如果发现文本过于紧凑，则采用命题化切分，还可以为每个 Chunk 自动打上丰富的元数据标签，方便后续检索。</p>
+<p><mark>适用场景：对检索表现要求极高且成本允许的关键业务，比如定制化文档、合同解析、企业知识库等，追求每份文档都能按需“分块”。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467806998-44dec0fa-6aaa-4508-b5d6-3228ac1943a0.png" /></p>
+<h3 id="hierarchical-chunking">层次分块（Hierarchical Chunking）</h3>
+<p><strong>在不同细节级别创建多层分块：</strong></p>
+<ul>
+<li>最外层给出宏观总览（如标题、摘要），然后逐层深入，对主题再细分，提炼出小节甚至单一信息点。</li>
+<li>这样，RAG 系统能先用粗粒度 overview，必要时再往下追溯细节，从全局到局部、层层递进。</li>
+</ul>
+<p><mark>适合场景：内容巨大的大型文档，如成册教材、合同、技术说明书等。既要答全局问题也要查细节时，层级切分能兼顾面面俱到。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467808284-71e74f4a-cc22-4143-b8eb-5cd35a4833a7.png" /></p>
+<h3 id="late-chunking">延迟分块（Late Chunking）</h3>
+<blockquote>
+<p>https://weaviate.io/blog/late-chunking </p>
+</blockquote>
+<p>与前面“先分块、再嵌入”的模式不同，late chunking是“先对整篇文档做嵌入，再按预设边界对 token 级嵌入进行池化形成 chunk 向量”<a href="https://forum.weaviate.io/t/late-chunking/4155">[12]</a><a href="https://www.53ai.com/news/RAG/2024121527513.html">[7]</a>。</p>
+<ul>
+<li>前面的分块方法都属于 Pre-Chunking，先将文档分块、再做 Embedding，结果每个 Chunk 都多少“割裂”了全文联系，导致跨块语义与长距离依赖丢失；</li>
+<li>而延迟分块属于 Post-Chunking，具体做法是：使用支持长上下文的嵌入模型对整篇文本进行编码，用全局视角生成每个 token 的 Embedding，然后依据句子/段落等边界，将相应的 token 嵌入在每个区间内做池化（通常是均值池化）以得到分块向量。每个 chunk 向量来自“带全局上下文的 token 嵌入”的聚合，检索更贴近真实语义、跨句跨段关联更完整<a href="https://deepwiki.com/weaviate/late-chunking-experiments/2-late-chunking-technique">[15]</a>。</li>
+</ul>
+<p><mark>建议用在：需要跨块语义连贯与更高召回质量的应用，需要理解整个文档相互关联的场景（例如学术论文、技术手册、法律文案等），更容易还原不同部分的前因后果，效果远优于直接切分。</mark></p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467807731-dff220ab-7c87-4034-b5d3-b71be5cc35dd.png" /></p>
+<p>Weaviate 提供的<strong>代码示例</strong></p>
+<ul>
+<li><a href="https://github.com/weaviate/late-chunking-experiments">late-chunking-experiments</a></li>
+<li>博文与配套笔记本以 Weaviate 的“存储层”主题文本为例，展示 late chunking 对语义搜索结果的改善，并与传统分块进行对比<a href="https://deepwiki.com/weaviate/late-chunking-experiments">[11]</a>。</li>
+</ul>
+<h2 id="3pre-chunking-vs-post-chunking">3️⃣Pre-Chunking vs Post-Chunking</h2>
+<p><strong>Pre-Chunking（预分块）</strong>： 最常见的方法，所有数据处理都在前期离线完成。</p>
+<ul>
+<li>✅ 优点：查询时检索速度极快</li>
+<li>❌ 缺点：分块策略固定，改变需要重新处理整个数据集</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467805648-a7110979-2cbf-43ba-988f-0c0ee8a26ad0.png" /></p>
+<p><strong>Post-Chunking（后分块）</strong>： 先进的实时替代方案，分块发生在文档嵌入之后。</p>
+<ul>
+<li>✅ 优点：高度灵活，可以创建特定于用户查询上下文的动态分块策略</li>
+<li>❌ 缺点：增加延迟，需要更复杂的基础设施</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2025/png/8420697/1757467805785-fc21b514-341d-4fbd-87bf-4240b895eb46.png" /></p>
+<h2 id="4">4️⃣文本分块开源框架</h2>
+<h3 id="chonkiehttpsdocschonkieaicommonopen-sourcelatechunker-rag"><code>[Chonkie](https://docs.chonkie.ai/common/open-source#latechunker)</code>：超轻量级的文本分块库，专为 RAG 优化。</h3>
+<p>提供了 8 中不同的分块算法，包括 <mark>fixed-size TokenChunker、SentenceChunker、RecursiveChunker、TableChunker、SemanticChunker、LateChunker、CodeChunker、NeuralChunker（BERT）、SlumberChunker（Agentic Chunking）</mark>\
+同时集成了 32 种实用工具，涵盖分词器、嵌入提供者、LLMs、Refineries（使用附加上下文和嵌入来增强 Chunks）、搬运工、以及向量数据库等。</p>
+<h3 id="unstructured_1">Unstructured<a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_41-unstructured%ef%bc%9a%e5%9f%ba%e4%ba%8e%e6%96%87%e6%a1%a3%e5%85%83%e7%b4%a0%e7%9a%84%e6%99%ba%e8%83%bd%e5%88%86%e5%9d%97">：基于文档元素的智能分块</a></h3>
+<p><code><mark>Unstructured</mark></code>是一个强大的文档处理工具，同样提供了实用的<a href="https://docs.unstructured.io/open-source/core-functionality/chunking">分块功能</a>。</p>
+<p>它基于文档元素进行组合，直到达到 <code><mark>max_characters</mark></code> 上限。同时增加了对“章节”的感知，将 <code><mark>Title</mark></code> 元素视为一个新章节的开始，并强制在此处开始一个新的块，确保同一个块内不会包含来自不同章节的内容。</p>
+<h3 id="chunkviz"><a href="https://datawhalechina.github.io/all-in-rag/#/chapter2/05_text_chunking?id=_43-chunkviz%ef%bc%9a%e7%ae%80%e6%98%93%e7%9a%84%e5%8f%af%e8%a7%86%e5%8c%96%e5%88%86%e5%9d%97%e5%b7%a5%e5%85%b7">ChunkViz：简易的可视化分块工具</a></h3>
+<p>在本文开头部分展示的分块图就是通过 <a href="https://chunkviz.up.railway.app/">ChunkViz</a> 生成的。可以将你的文档、分块配置作为输入，用不同的颜色块展示每个 chunk 的边界和重叠部分，方便快速理解分块逻辑。\</p>
+<h2 id="5-trick">5️⃣其他 trick</h2>
+<h3 id="_9">如何选择合适的分块策略</h3>
+<p>其实，并没有哪种分块方法一定“最优”。选对方法，关键还是回到你的实际需求。但最先要问的是：</p>
+<p><strong><em>“我的数据到底需不需要分块？”</em></strong></p>
+<p>分块主要用于处理偏长、内容松散的文档。如果你的数据本身是一条一条的独立信息（如 FAQ、产品说明、微博帖子），就不必强制分块，反而可能影响效果。分块的目标是围绕“语义单元”划分，若数据还没到长文级别，直接做 Embedding 更好。</p>
+<p>如果确定文档够长值得分块，可以围绕下列问题帮你判断：</p>
+<ul>
+<li><strong>我的文档结构是什么？</strong> 是严谨格式的代码或 JSON，还是口语化长文本？</li>
+<li><strong>我的 RAG 系统要查多细致的内容？</strong> 是快速定位细节，还是希望覆盖大主题？</li>
+<li><strong>我用什么嵌入模型？</strong> 向量维度多不多，是否可以更细粒度区分内容？</li>
+<li><strong>用户常提什么需求？</strong> 简单问答还是复杂场景，需要短小答案还是上下文丰富的分析？</li>
+</ul>
+<p>常见分块方法简表（部分内容归类展示）：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><strong>策略</strong></th>
+<th><strong>方式</strong></th>
+<th><strong>实现难度</strong></th>
+<th><strong>适用类型</strong></th>
+<th><strong>举例</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定长切分</strong></td>
+<td>按 token 或字符数划分</td>
+<td>低</td>
+<td>简单或短小文档、热点速度场景</td>
+<td>会议纪要、博客片段、邮件、FAQ</td>
+</tr>
+<tr>
+<td><strong>递归分块</strong></td>
+<td>层层递进按结构分小块</td>
+<td>中</td>
+<td>需保留一定结构同时注重效率</td>
+<td>研究报告、产品说明、简报</td>
+</tr>
+<tr>
+<td><strong>文档结构分块</strong></td>
+<td>以文档天然边界为分块点</td>
+<td>低</td>
+<td>独立短文合集</td>
+<td>新闻、客服工单、短合同</td>
+</tr>
+<tr>
+<td><strong>语义切分</strong></td>
+<td>按话题或思路转变设分界</td>
+<td>中高</td>
+<td>技术、学术、叙述类长文</td>
+<td>论文、教材、小说、白皮书</td>
+</tr>
+<tr>
+<td><strong>LLM 切分</strong></td>
+<td>用模型智能切分结构</td>
+<td>高</td>
+<td>含义明确场景下效果最优</td>
+<td>长报告、法律意见、病例记录</td>
+</tr>
+<tr>
+<td><strong>智能体切分</strong></td>
+<td>智能体动态选策略组合</td>
+<td>极高</td>
+<td>需要个性化分块难度大</td>
+<td>合规表单、复合合同、政策汇编</td>
+</tr>
+<tr>
+<td><strong>后嵌入分块</strong></td>
+<td>先 embedding 后再切分</td>
+<td>高</td>
+<td>需保留全局上下文的场合</td>
+<td>案例研究、技术手册、深度分析</td>
+</tr>
+<tr>
+<td><strong>层级切分</strong></td>
+<td>多级结构化分块</td>
+<td>中</td>
+<td>超大文档综合检索</td>
+<td>员工手册、政策法规、软件文档</td>
+</tr>
+<tr>
+<td><strong>自适应切分</strong></td>
+<td>自动调整分块与重叠</td>
+<td>高</td>
+<td>结构混杂大型数据集</td>
+<td>混合内容：博客、PDF、邮件、技术报告</td>
+</tr>
+<tr>
+<td><strong>代码块分割</strong></td>
+<td>按函数类等语法切分</td>
+<td>中</td>
+<td>源代码与技术文档</td>
+<td>Python 模块、JS 项目、API 文档、Jupyter 笔记本</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="chunk">生产环境如何调优 Chunk 大小</h3>
+<p>部署上线后如何反复打磨 Chunking？可以按如下程序操作：</p>
+<ul>
+<li>用传统 fixed-size分块先做基线对照。通常以 512 tokens 为一块，重叠 50-100 tokens，可以快速上手并与其它策略横向对比。</li>
+<li>多尝试不同分块参数与方法，逐渐找到最“合身”的块大小和重叠度。</li>
+<li>多做典型用户查询，实际测评命中率、准确率、召回率等指标，科学选型。</li>
+<li>请人工复审被检索出来的 Chunk 及大语言模型生成的回复内容，弥补指标测不准的灰区。</li>
+<li>持续监控线上 RAG 效果，一发现问题就果断调整分块方案。</li>
+</ul></article>
+<nav class="pn"><span>← 上一篇：<a href="bVB1uR.html">RAG技术全栈指南</a></span><span><a href="Nt4aS9gSh7d0_Qa0.html">下一篇：第二章 索引构建与优化</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

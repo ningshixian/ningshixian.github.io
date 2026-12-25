@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>图论-拓扑排序（Topological sort） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / 图论</p>
+<h1 class="title">图论-拓扑排序（Topological sort）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2026-02-10<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>图论</p>
+<article class="article"><p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/png/8420697/1770693933202-23e99fcc-7a2b-4f97-ae22-c2f8badde149.png" /></p>
+<h2 id="_1">什么是拓扑排序？</h2>
+<p>:::info
+把一个 有向无环图 转成 线性的排序 就叫 拓扑排序</p>
+<p>:::</p>
+<p>对于任何<strong>有向无环图</strong>而言，其拓扑排序为其<strong>所有结点的一个线性排序</strong>（对于同一个有向图而言可能存在多个这样的结点排序）。该排序满足这样的条件——对于图中的任意两个结点u和v，若存在一条有向边从u指向v，则在拓扑排序中u一定出现在v前面。</p>
+<p><mark>拓扑排序主要用来解决有向图中的依赖解析（dependency resolution）问题。比如</mark><a href="https://leetcode.cn/problems/course-schedule/"><mark>207. 课程表</mark></a></p>
+<p>举例来说，如果我们将一系列需要运行的任务构成一个有向图，<strong>图中的有向边则代表某一任务必须在另一个任务之前完成这一限制</strong>。那么运用拓扑排序，我们就能得到满足执行顺序限制条件的一系列任务所需执行的先后顺序。当然也有可能图中并不存在这样一个拓扑顺序，这种情况下我们无法根据给定要求完成这一系列任务，这种情况称为循环依赖（circular dependency）</p>
+<h2 id="_2">拓扑排序的算法和实现</h2>
+<p>拓扑排序的问题存在一个线性时间解。也就是说，若有向图中存在n个结点，则我们可以在O(n)时间内得到其拓扑排序，或在O(n)时间内确定该图不是有向无环图，也就是说对应的拓扑排序不存在。</p>
+<p>例如一个有向无环图如下：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2026/jpeg/8420697/1784197923370-adcb4da8-3ace-43fd-b0cd-f95807179e09.jpeg" /></p>
+<p>根据图中的边的方向，我们可以看出，若要满足得到其拓扑排序，则结点被遍历的顺序必须满足如下要求：</p>
+<ol>
+<li>结点1必须在结点2、3之前</li>
+<li>结点2必须在结点3、4之前</li>
+<li>结点3必须在结点4、5之前</li>
+<li>结点4必须在结点5之前</li>
+</ol>
+<p>则一个满足条件的<strong>拓扑排序为</strong><code>[1, 2, 3, 4, 5]</code>。</p>
+<p>为了说明如何得到一个有向无环图的拓扑排序，我们首先需要了解有向图有 <strong>入度</strong> 和 <strong>出度</strong> 的概念：</p>
+<ul>
+<li>如果存在一条有向边 A --&gt; B，则这条边给 A 增加了 1 个出度，给 B 增加了 1 个入度。</li>
+<li>上图中，</li>
+<li>所有顶点的入度：in_degree[1]=0，in_degree[2]=1，in_degree[3/4/5]=2</li>
+<li>所有顶点的出度：out_degree[1]=2，out_degree[2/3]=2，out_degree[4]=1，out_degree[5]=0</li>
+</ul>
+<p>在了解了入度和出度的概念之后，再根据拓扑排序的定义，我们自然就能够得出结论：</p>
+<blockquote>
+<p>要想完成拓扑排序，我们每次都应当从入度为0的结点开始遍历。因为只有入度为0的结点才能够成为拓扑排序的起点。</p>
+<p>否则根据拓扑排序的定义，只要一个结点v的入度不为0，则至少有一条边起始于其他结点而指向v，那么这条边的起点在拓扑排序的顺序中应当位于v之前，则v不能成为当前遍历的起点。</p>
+</blockquote>
+<p>由此我们可以进一步得出一个改进的深度优先遍历或广度优先遍历算法来完成拓扑排序。以广度优先遍历为例，这一改进后的算法与普通的广度优先遍历唯一的区别在于我们应当保存每一个结点对应的入度，并<u>在遍历的每一层选取入度为0的结点开始遍历</u>（而普通的广度优先遍历则无此限制）。</p>
+<p><mark></mark></p>
+<p><mark>拓扑排序算法描述如下：</mark></p>
+<ol>
+<li>初始化一个int[] inDegree，先遍历一遍有向图，保存每一个结点的入度。</li>
+<li>选取入度为0的结点开始 <code>BFS</code>，并将该节点加入队列。</li>
+<li>对于遍历过的每个结点，更新其子结点的入度（减1）</li>
+<li>重复步骤3，直到遍历完所有的结点。</li>
+<li>如果无法遍历完所有的结点，则意味着当前的图不是有向无环图。不存在拓扑排序。</li>
+</ol>
+<p><strong>广度优先遍历拓扑排序：</strong></p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th><code>python from collections import deque  def topological_sort(graph):     # 统计每个顶点的入度     in_degree = {v: 0 for v in graph}      # 计算每个顶点的入度     for v in graph:         for neighbor in graph[v]:             in_degree[neighbor] += 1      # 创建一个队列用于存储入度为0的顶点id     queue = deque([v for v in in_degree if in_degree[v] == 0])      # 存储拓扑排序的结果     result = []      while queue:         v = queue.popleft()         result.append(v)          # 将相邻顶点的入度减1，并将入度变为0的顶点加入队列         for neighbor in graph[v]:             in_degree[neighbor] -= 1             if in_degree[neighbor] == 0:                 queue.append(neighbor)      # 如果图中存在环路，则无法进行拓扑排序     if len(result) != len(graph):         raise ValueError("The graph contains a cycle.")      return result   # 邻接表存储有向图 graph = {     'A': ['B', 'C'],     'B': ['D'],     'C': ['D'],     'D': ['E'],     'E': [] } result = topological_sort(graph) print(result)    # ['A', 'C', 'B', 'D', 'E'] </code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="_3">复杂度</h2>
+<ul>
+<li>时间复杂度：<code><mark>O(n + e)</mark></code>，其中n为图中的结点数目，e为图中的边的数目</li>
+<li>空间复杂度：<code><mark>O(n)</mark></code></li>
+</ul>
+<p><mark></mark></p></article>
+<nav class="pn"><span>← 上一篇：<a href="EDHlyGSTvC7Ydwxv.html">图论-最小生成树（Kruskal和Prim）</a></span><span><a href="mubiqTJ9K.html">下一篇：常见排序算法</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

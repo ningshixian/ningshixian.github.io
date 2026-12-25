@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>背包九讲（动态规划衍生题型） · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / DP 进阶</p>
+<h1 class="title">背包九讲（动态规划衍生题型）</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-04-25<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>DP 进阶</p>
+<article class="article"><blockquote>
+<p><a href="https://www.zhihu.com/zvideo/1375068486939684864?utm_source=wechat_session&amp;utm_medium=social&amp;utm_oi=30098367447040">https://www.zhihu.com/zvideo/1375068486939684864?utm_source=wechat_session&amp;utm_medium=social&amp;utm_oi=30098367447040</a></p>
+</blockquote>
+<h2 id="dp">DP 复习</h2>
+<p>:::info
+<strong>动态规划（DP）本质上是对递归暴力搜索的一种优化。</strong></p>
+<ul>
+<li>递归采用**自顶向下（Top-down）**的计算方式；</li>
+<li>DP 负责利用<strong>子问题重复计算</strong>的性质，进行自底向上优化。DP = 递归状态转移 + 记忆化/表格化存储。</li>
+</ul>
+<p>:::</p>
+<p>我们得需要一些<strong>变量</strong>来保存历史状态，一般是用<strong>一维数组</strong>或者<a href="https://www.zhihu.com/search?q=%E4%BA%8C%E7%BB%B4%E6%95%B0%E7%BB%84\&amp;search_source=Entity\&amp;hybrid_search_source=Entity\&amp;hybrid_search_extra=%7B%22sourceType%22%3A%22answer%22%2C%22sourceId%22%3A1570410869%7D">二维数组</a>来保存。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650886166731-edd81652-a804-4b20-9edc-55dae25c4750.png" /></p>
+<ul>
+<li>状态：状态会根据不同的选择变化</li>
+<li>选择：题目提供了哪些可选项</li>
+</ul>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650886376252-8c980807-833b-4ae8-8533-f1ea249860a6.png" /></p>
+<p>重点是找出状态转移方程。当我们要计算 dp[n] 时，是可以利用 dp[n-1]，dp[n-2].....dp[1]，来推出 dp[n] 的，也就是可以利用<strong>历史数据</strong>来推出新的元素值，所以我们要找出数组元素之间的关系式，例如 dp[n] = dp[n-1] + dp[n-2]，这个就是他们的关系式了。</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1650886418357-9ea3314b-d411-4ecc-93eb-2eb26477f562.png" /></p>
+<hr />
+<h2 id="0-1">0-1 背包问题</h2>
+<blockquote>
+<p>有 N 件物品和一个容量为 V 的背包。放入第 i 件物品耗费的费用是 Ci，得到的 价值是 Wi。求解将哪些物品装入背包可使价值总和最大。</p>
+</blockquote>
+<p>解题套路：</p>
+<p>1、状态：「背包容量」和「可选择的物品」</p>
+<p>2、选择：对于第i件物品，我们有放入包内和不放入包内两种策略</p>
+<p>3、状态有两个，定义二维 dp 数组</p>
+<pre><code>- $ dp[i][v] $&lt;u&gt;：表示前 i 件物品恰放入一个容量为 v 的背包可以获得的最大价值&lt;/u&gt;
+</code></pre>
+<p>4、base case：<span class="math-inline">\(dp\[0]\[...]=0、dp\[...]\[0]=0\)</span></p>
+<p>5、状态转移方程：<span class="math-inline">\(dp\[i]\[v]=max(dp\[i-1]\[v], dp\[i-1]\[v-C_i]+W_i)\)</span></p>
+<pre><code>- 如果不放第 i 件物品，那么问题就转化为“前 i-1 件物品放入容量为 v 的背包中”，价值为$ dp[i-1][v] $
+- 如果放第 i 件物品，那么问题就转化为“前 i − 1 件物品放入剩下的容量为$ v−Ci $的背包中”，此时能获得的最大价值就是$ dp[i-1][v-C_i] $再加上通过放入第 i 件物品获得的价值 Wi；
+</code></pre>
+<p>代码框架：</p>
+<pre><code class="language-python">#要求恰好装满背包，那么在初始化时除了 F[0] 为 0，其它 F [1..V ] 均设为 −∞
+#如果并没有要求必须把背包装满，而是只希望价格尽量大，初始化时应该将 F [0..V ] 全部设为 0
+
+for i in [1,物品N]:
+    for j in [1,背包容量V]:
+        if j-Ci &lt; 0:
+            dp[i][j] = dp[i - 1][j]
+        else:
+            dp[i][j] = max(dp[i-1][j], dp[i-1][j-Ci]+Wi)
+</code></pre>
+<p>0-1背包问题的状态转移方程具有如下特点：</p>
+<ol>
+<li><code>dp[i][j]</code>的值只与上一行的值<code>dp[i-1][...]</code>有关</li>
+<li>更新<code>dp[i][j]</code>时，要用到上一行的旧值，之前的数据都不会再使用了。</li>
+</ol>
+<p>当前状态仅仅与前一状态相关时，我们可以采用一维数组进行状态压缩，将二维 dp 数组压缩为一维，节约空间复杂度。状态压缩代码框架：</p>
+<pre><code class="language-python">for i in [1,物品N]:
+    for j in [背包容量V,1]:  # 倒序更新
+        if j-Ci &gt;= 0:
+            dp[j] = max(dp[j], dp[j-Ci]+Wi)
+</code></pre>
+<p><strong>⚠️****当用一维数组表示时，</strong>由于$ dp[j] <span class="math-inline">\(可由\)</span> dp[i-1][j-Ci] <span class="math-inline">\(推出，[因此在覆盖数组时必须采用逆序遍历 j](https://blog.csdn.net/zhiyeegao/article/details/109327212)，这样才能保证计算\)</span> dp[j] <span class="math-inline">\(时\)</span> dp[j-Ci] <span class="math-inline">\(保存的是状态\)</span> dp[i − 1,j-Ci]  <span class="math-inline">\(的值。否则，会导致一个元素被多次放入，变成了“完全背包”问题。逆序更新保证了  8  仍然是**上一轮**（即考虑前一个数字时）的状态。 &lt;u&gt;举个例子&lt;/u&gt;，当你计算出\)</span> dp[0] <span class="math-inline">\(的状态并覆盖掉原来\)</span> dp[0] <span class="math-inline">\(中的值时，再要求\)</span> dp[1] <span class="math-inline">\(时，由于\)</span> dp[0] <span class="math-inline">\(的值已经发生了改变，所以你无法得到正确的\)</span> dp[1] $</p>
+<hr />
+<h2 id="_1">完全背包问题</h2>
+<blockquote>
+<p>有 N 种物品和一个容量为 V 的背包，每种物品都有无限件可用。放入第 i 种物品 的费用是 Ci，价值是 Wi。求解:将哪些物品装入背包，可使这些物品的耗费的费用总 和不超过背包容量，且价值总和最大。</p>
+</blockquote>
+<p>这个问题非常类似于 01 背包问题，所不同的是每种物品有无限件。</p>
+<p>解题套路：</p>
+<p>1、状态：「背包容量」和「可选择的物品」</p>
+<p>2、选择：对于第i件物品，我们有放入包内和不放入包内两种策略</p>
+<p>3、状态有两个，定义二维 dp 数组</p>
+<pre><code>- $ dp[i][v] $：表示前 i 件物品恰放入一个容量为 v 的背包可以获得的最大价值
+</code></pre>
+<p>4、base case：<span class="math-inline">\(dp\[0]\[...]=0、dp\[...]\[0]=0\)</span></p>
+<p>5、状态转移方程：<span class="math-inline">\(dp\[i]\[v]=max(dp\[i-1]\[v], dp\[i]\[v-C_i]+W_i)\)</span></p>
+<pre><code>- 如果不放第 i 件物品，那么问题就转化为“前 i-1 件物品放入容量为 v 的背包中”，价值为$ dp[i-1][v] $
+- 如果放第 i 件物品，那么问题就转化为“前 i − 1 件物品放入剩下的容量为$ v−Ci $的背包中”，此时能获得的最大价值就是$ dp[i][v-C_i] $再加上通过放入第 i 件物品获得的价值 Wi；
+</code></pre>
+<p>代码框架：</p>
+<pre><code class="language-python">for i in [1,物品N]:
+    for j in [1,背包容量V]:
+        if j-Ci &lt; 0:
+            dp[i][j] = dp[i - 1][j]
+        else:
+            dp[i][j] = max(dp[i-1][j], dp[i][j-Ci]+Wi)
+</code></pre>
+<p>状态压缩，一维 DP 代码框架：</p>
+<pre><code class="language-python">for i in [1,物品N]:
+    for j in [1,背包容量V]:  # 正序更新
+        if j-Ci &gt;= 0:
+            dp[j] = max(dp[j], dp[j-Ci]+Wi)
+</code></pre>
+<p>完全背包题目示例：</p>
+<ul>
+<li><a href="https://leetcode-cn.com/problems/coin-change">q322.零钱兑换（中等）</a>-找零钱的最少硬币数</li>
+<li><a href="https://leetcode-cn.com/problems/coin-change-2">q518.零钱兑换II（中等）</a>-找零钱的硬币数组合</li>
+<li>爬楼梯（求排列数多少种）</li>
+</ul>
+<p>⚠️** 注意循环顺序口诀（完全背包统计方案数）**</p>
+<ul>
+<li>✅ <mark>如果求组合数（不讲究顺序）：外层枚举物品（coin），内层枚举背包容量（金额）</mark></li>
+<li>外层遍历物品 = 固定硬币加入顺序 = 组合</li>
+<li>✅ <mark>如果求排列数（讲究顺序）：外层枚举背包容量（金额），内层枚举物品（coin）</mark></li>
+<li>外层遍历金额 = 不固定顺序 = 排列（重复）</li>
+</ul>
+<hr />
+<h2 id="_2">背包专题口诀</h2>
+<p>组合 vs. 排列</p>
+<ul>
+<li>求组合：物品在外，背包在内；</li>
+<li>求排列：背包在外，物品在内</li>
+</ul>
+<p><mark>循环顺序</mark></p>
+<ul>
+<li>0‑1**背包**：<strong>物品外层，<strong><strong><u>背包内层倒序</u></strong></strong>，防止重复选物品</strong></li>
+<li>完全背包：<strong>物品外层，<strong><strong><u>背包内层正序</u></strong></strong>，允许重复选物品</strong></li>
+</ul>
+<p>背包初始化</p>
+<ol>
+<li>求最大价值：<code>dp[0]=0</code>，其余初始 0</li>
+<li>可行性（416）：<code>dp[0]=True</code>，其余 False</li>
+<li>求最少数量（零钱兑换）：初始化为无穷大，<code>dp[0]=0</code></li>
+</ol></article>
+<nav class="pn"><span>← 上一篇：<a href="Lg9fgNfzxydavw2G.html">子序列 / 子数组（高频 LeetCode）</a></span><span><a href="YpLdslB3pwPhjAR.html">下一篇：DP-不同路径</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>

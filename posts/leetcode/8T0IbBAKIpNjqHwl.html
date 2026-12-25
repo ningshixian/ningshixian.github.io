@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<link rel="icon" href="data:,"/><title>day09-链表技巧汇总 · ning 的技术空间</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<style>
+:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
+a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
+.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+.topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
+.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
+.site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
+.main{padding:10px 38px 30px;max-width:860px}
+.crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
+h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
+.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
+.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
+.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
+.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
+.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
+.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
+.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
+.article li{margin:.3em 0}
+.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
+.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
+.article img{max-width:100%;height:auto;display:block;margin:12px auto}
+.tablewrap{overflow-x:auto;margin:1em 0}
+.article table{border-collapse:collapse;min-width:60%;font-size:14px}
+.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+.article th{background:#f4f6f8;color:var(--navy)}
+.article mark{background:#fbf5cb;padding:0 2px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
+.math-display{overflow-x:auto;padding:8px 0;text-align:center}
+.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
+@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+</style></head><body>
+<div class="wrap">
+<div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
+<header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<main class="main">
+<p class="crumb"><a href="../../index.html">首页</a> / 手撕 LeetCode / 21 天日程</p>
+<h1 class="title">day09-链表技巧汇总</h1>
+<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2022-03-28<span class="dot">|</span><b>模块：</b>手撕 LeetCode<span class="dot">|</span><b>分组：</b>21 天日程</p>
+<article class="article"><h2 id="_1">链表技巧汇总</h2>
+<p>单链表有很多巧妙的操作，本文就来总结几个常规思维不容易想到的小技巧。</p>
+<h3 id="k">单链表的倒数第 k 个节点</h3>
+<p>从前往后寻找单链表的第 <code>k</code> 个节点很简单，一个 for 循环遍历过去就找到了，但是如何寻找从后往前数的第 <code>k</code> 个节点呢？</p>
+<p>那你可能说，假设链表有 <code>n</code> 个节点，倒数第 <code>k</code> 个节点就是正数第 <code>n - k</code> 个节点，不也是一个 for 循环的事儿吗？</p>
+<p>是的，但是算法题一般只给你一个 <code>ListNode</code> 头结点代表一条单链表，你不能直接得出这条链表的长度 <code>n</code>，而需要先遍历一遍链表算出 <code>n</code> 的值，然后再遍历链表计算第 <code>n - k</code> 个节点。</p>
+<p>也就是说，这个解法需要遍历两次链表，遍历 <code>n + n - k</code> 个节点，才能得到出倒数第 <code>k</code> 个节点。</p>
+<p>那么，我们能不能<strong>只遍历一次链表</strong>，即只遍历 <code>n</code> 个节点，就算出倒数第 <code>k</code> 个节点？</p>
+<p>可以的，这就比较巧妙了，假设 <code>k = 2</code>，思路如下：</p>
+<p>首先，我们先让一个指针 <code>p1</code> 指向链表的头节点 <code>head</code>，然后走 <code>k</code> 步：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436060207-33df545d-45d8-4e1c-b129-e995c256cbac.png" /></p>
+<p>现在的 <code>p1</code>，只要再走 <code>n - k</code> 步，就能走到链表末尾的空指针了对吧？</p>
+<p>趁这个时候，再用一个指针 <code>p2</code> 指向链表头节点 <code>head</code>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436060245-d91c1fa3-73ee-4f96-affb-d5aedec59e90.png" /></p>
+<p>接下来就很显然了，让 <code>p2</code> 跟着 <code>p1</code> 同时向前走，<code>p1</code> 走到链表末尾的空指针时走了 <code>n - k</code> 步，<code>p2</code> 也走了 <code>n - k</code> 步，也就是链表的倒数第 <code>k</code> 个节点：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436060357-4fd63b8e-d1e9-4011-b0b7-5e1b149635ed.png" /></p>
+<p>这样，只遍历了一次链表，就获得了倒数第 <code>k</code> 个节点 <code>p2</code>。</p>
+<p>没想到吧？上述逻辑的代码如下：</p>
+<pre><code class="language-plain">// 返回链表的倒数第 k 个节点
+ListNode findFromEnd(ListNode head, int k) {
+    ListNode p1 = head;
+    // p1 先走 k 步
+    for (int i = 0; i ‹ k; i++) {
+        p1 = p1.next;
+    }
+    ListNode p2 = head;
+    // p1 和 p2 同时走 n - k 步
+    while (p1 != null) {
+        p2 = p2.next;
+        p1 = p1.next;
+    }
+    // p2 现在指向第 n - k 个节点
+    return p2;
+}
+</code></pre>
+<p>很多链表相关的算法题都会用到这个技巧，如果你知道了这个套路就手到擒来，我就不一一列举了，浪费篇幅。</p>
+<p>当然，如果用 big O 表示法来计算时间复杂度，无论遍历一次链表和遍历两次链表的时间复杂度都是 <code>O(N)</code>，但上述这个算法的实际速度肯定更快，也更有技巧性。</p>
+<h3 id="_2">单链表的中点</h3>
+<p>问题的关键也在于我们无法直接得到单链表的长度 <code>n</code>，常规方法也是先遍历链表计算 <code>n</code>，再遍历一次得到第 <code>n / 2</code> 个节点，也就是中间节点。</p>
+<p>如果想一次遍历就得到中间节点，也需要耍点小聪明，使用「快慢指针」的技巧：</p>
+<p>我们让两个指针 <code>slow</code> 和 <code>fast</code> 分别指向链表头结点 <code>head</code>。</p>
+<p><strong>每当慢指针</strong> <code>**slow**</code> <strong>前进一步，快指针</strong> <code>**fast**</code> <strong>就前进两步，这样，当</strong> <code>**fast**</code> <strong>走到链表末尾时，</strong><code>**slow**</code> <strong>就指向了链表中点</strong>。</p>
+<p>上述思路的代码实现如下：</p>
+<pre><code class="language-plain">ListNode middleNode(ListNode head) {
+    // 快慢指针初始化指向 head
+    ListNode slow = head, fast = head;
+    // 快指针走到末尾时停止
+    while (fast != null &amp;&amp; fast.next != null) {
+        // 慢指针走一步，快指针走两步
+        slow = slow.next;
+        fast = fast.next.next;
+    }
+    // 慢指针指向中点
+    return slow;
+}
+</code></pre>
+<p>需要注意的是，如果链表长度为偶数，也就是说中点有两个的时候，我们这个解法返回的节点是靠后的那个节点。</p>
+<p>力扣第 876 题「链表的中间结点」就可以直接套这个解法。</p>
+<p>另外，这段代码稍加修改就可以直接用到判断链表成环的算法题上。</p>
+<h3 id="_3">判断链表是否包含环</h3>
+<p>判断链表是否包含环属于经典问题了，解决方案也是用快慢指针：</p>
+<p>每当慢指针 <code>slow</code> 前进一步，快指针 <code>fast</code> 就前进两步。</p>
+<p>如果 <code>fast</code> 最终遇到空指针，说明链表中没有环；如果 <code>fast</code> 最终和 <code>slow</code> 相遇，那肯定是 <code>fast</code> 超过了 <code>slow</code> 一圈，说明链表中含有环。</p>
+<p>只需要把寻找链表中点的代码稍加修改就行了：</p>
+<pre><code class="language-plain">boolean hasCycle(ListNode head) {
+    // 快慢指针初始化指向 head
+    ListNode slow = head, fast = head;
+    // 快指针走到末尾时停止
+    while (fast != null &amp;&amp; fast.next != null) {
+        // 慢指针走一步，快指针走两步
+        slow = slow.next;
+        fast = fast.next.next;
+        // 快慢指针相遇，说明含有环
+        if (slow == fast) {
+            return true;
+        }
+    }
+    // 不包含环
+    return false;
+}
+</code></pre>
+<p>当然，这个问题还有进阶版：如果链表中含有环，如何计算这个环的起点？这个留作作业。</p>
+<h3 id="_4">两个链表是否相交</h3>
+<p>这个问题有意思，也是力扣第 160 题「相交链表」函数签名如下：</p>
+<pre><code class="language-plain">ListNode getIntersectionNode(ListNode headA, ListNode headB);
+</code></pre>
+<p>给你输入两个链表的头结点 <code>headA</code> 和 <code>headB</code>，这两个链表可能存在相交。</p>
+<p>如果相交，你的算法应该返回相交的那个节点；如果没相交，则返回 null。</p>
+<p>比如题目给我们举的例子，如果输入的两个链表如下图：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436059456-9fe20c5b-0241-4ebb-935f-de7704e560f8.png" /></p>
+<p>那么我们的算法应该返回 <code>c1</code> 这个节点。</p>
+<p>这个题直接的想法可能是用 <code>HashSet</code> 记录一个链表的所有节点，然后和另一条链表对比，但这就需要额外的空间。</p>
+<p>如果不用额外的空间，只使用两个指针，你如何做呢？</p>
+<p>难点在于，由于两条链表的长度可能不同，两条链表之间的节点无法对应：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436060374-b7471de9-ce52-4767-8d1a-807f164cfb8b.png" /></p>
+<p>如果用两个指针 <code>p1</code> 和 <code>p2</code> 分别在两条链表上前进，并不能<strong>同时</strong>走到公共节点，也就无法得到相交节点 <code>c1</code>。</p>
+<p><strong>所以，解决这个问题的关键是，通过某些方式，让</strong> <code>**p1**</code> <strong>和</strong> <code>**p2**</code> <strong>能够同时到达相交节点</strong> <code>**c1**</code>。</p>
+<p>所以，我们可以让 <code>p1</code> 遍历完链表 <code>A</code> 之后开始遍历链表 <code>B</code>，让 <code>p2</code> 遍历完链表 <code>B</code> 之后开始遍历链表 <code>A</code>，这样相当于「逻辑上」两条链表接在了一起。</p>
+<p>如果这样进行拼接，就可以让 <code>p1</code> 和 <code>p2</code> 同时进入公共部分，也就是同时到达相交节点 <code>c1</code>：</p>
+<p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://cdn.nlark.com/yuque/0/2022/png/8420697/1648436060969-a1553a60-fce7-44e5-8f6b-e4a97c63ced2.png" /></p>
+<p>那你可能会问，如果说两个链表没有相交点，是否能够正确的返回 null 呢？</p>
+<p>这个逻辑可以覆盖这种情况的，相当于 <code>c1</code> 节点是 null 空指针嘛，可以正确返回 null。</p>
+<p>按照这个思路，可以写出如下代码：</p>
+<pre><code class="language-plain">ListNode getIntersectionNode(ListNode headA, ListNode headB) {
+    // p1 指向 A 链表头结点，p2 指向 B 链表头结点
+    ListNode p1 = headA, p2 = headB;
+    while (p1 != p2) {
+        // p1 走一步，如果走到 A 链表末尾，转到 B 链表
+        if (p1 == null) p1 = headB;
+        else            p1 = p1.next;
+        // p2 走一步，如果走到 B 链表末尾，转到 A 链表
+        if (p2 == null) p2 = headA;
+        else            p2 = p2.next;
+    }
+    return p1;
+}
+</code></pre>
+<p>这样，这道题就解决了，空间复杂度为 <code>O(1)</code>，时间复杂度为 <code>O(N)</code>。</p>
+<p>好了，本文就讲到这里，相信你已经掌握了链表一系列操作的核心逻辑。</p>
+<h3 id="_5">作业</h3>
+<p><a href="https://leetcode-cn.com/problems/linked-list-cycle">141.环形链表（简单）</a></p>
+<p><a href="https://leetcode-cn.com/problems/middle-of-the-linked-list/">876. 链表的中间结点</a></p>
+<h3 id="_6">附加题</h3>
+<p><a href="https://leetcode-cn.com/problems/intersection-of-two-linked-lists/">160. 相交链表</a></p>
+<p><a href="https://leetcode-cn.com/problems/linked-list-cycle-ii">142.环形链表II（简单）</a></p>
+<p><a href="https://leetcode-cn.com/problems/remove-nth-node-from-end-of-list">19.删除链表倒数第 N 个元素（中等）</a></p></article>
+<nav class="pn"><span>← 上一篇：<a href="7puMPRHMwUdocRQf.html">day10-单调栈与单调队列</a></span><span><a href="m7lsJkIh0OEs_c0T.html">下一篇：day08-队列实现栈|栈实现队列</a> →</span></nav>
+</main>
+<footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+</body></html>
