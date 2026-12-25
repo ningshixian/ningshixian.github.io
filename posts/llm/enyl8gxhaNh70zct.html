@@ -3,51 +3,100 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
 <link rel="icon" href="data:,"/><title>9.RL优化算法-GRPO进阶 · ning 的技术空间</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/styles/github-dark.min.css"/>
 <style>
-:root{--ink:#2b2b2b;--muted:#8a8f94;--navy:#12264a;--orange-dark:#c24e08;--green:#5f9e33;--line:#d9dde1}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:15.5px;line-height:1.8}
-a{color:#1c5fa8;text-decoration:none}a:hover{color:var(--orange-dark);text-decoration:underline}
-.wrap{max-width:1024px;margin:0 auto;background:#fff;box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
+:root{--ink:#2b2b2b;--muted:#7d838a;--navy:#12264a;--navy2:#1d3a6e;--gold:#c99700;--gold-soft:#e8c96a;--orange-dark:#c24e08;--green:#5f9e33;--line:#e2e6ea;--paper:#fff;--soft:#f6f8fa}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:linear-gradient(180deg,#33373c,#26292d);background-attachment:fixed;color:var(--ink);font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Source Han Sans SC",sans-serif;font-size:16.5px;line-height:1.85}
+a{color:#1c5fa8;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:3px}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold-soft));z-index:60;transition:width .08s linear}
+.wrap{max-width:1180px;margin:0 auto;background:var(--paper);box-shadow:0 0 34px rgba(0,0,0,.55);min-height:100vh}
 .topbar{background:#1d2126;color:#c9ced4;font-size:12.5px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;justify-content:space-between;padding:6px 22px}
-.topbar .motto{color:#e8c96a;letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff;text-decoration:none}
+.topbar .motto{color:var(--gold-soft);letter-spacing:.06em}.topbar a{color:#c9ced4;padding:4px 7px;display:inline-block;min-height:28px;line-height:20px}.topbar a:hover{color:#fff}
 .site-head{padding:22px 38px 14px;background:linear-gradient(180deg,#fffdf4,#fff 78%);border-bottom:3px double #cfd4d9}
 .site-head .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:30px;font-weight:700;letter-spacing:.05em;background:linear-gradient(175deg,#8a5f06,#c99700 34%,#e9c95e 52%,#a87c08 78%,#7d5a05);-webkit-background-clip:text;background-clip:text;color:transparent}
-.main{padding:10px 38px 30px;max-width:860px}
+.layout{display:flex;align-items:flex-start;gap:8px}
+.main{flex:1 1 auto;min-width:0;padding:10px 38px 34px;max-width:860px}
 .crumb{font-size:13px;color:var(--muted);margin:14px 0 0}
-h1.title{font-size:28px;line-height:1.4;color:var(--navy);margin:8px 0 6px}
-.meta{font-size:12.5px;color:var(--muted);border-bottom:2px solid var(--navy);padding-bottom:12px;margin:0 0 20px}
-.meta b{color:#6b7280}.meta .dot{margin:0 7px;color:#cfd4d9}
-.article h1{font-size:24px;color:var(--navy);margin:1.4em 0 .6em}
-.article h2{font-size:21px;color:var(--navy);margin:1.5em 0 .6em;padding-bottom:4px;border-bottom:1px solid var(--line)}
-.article h3{font-size:18px;color:#1d3a6e;margin:1.3em 0 .5em}
-.article h4,.article h5,.article h6{font-size:16px;color:#333;margin:1.1em 0 .4em}
-.article p{margin:.7em 0}.article ul,.article ol{margin:.6em 0;padding-left:1.6em}
-.article li{margin:.3em 0}
-.article blockquote{margin:1em 0;padding:10px 16px;background:#f4f6f8;border-left:4px solid var(--green);color:#444}
-.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#f2f3f5;padding:1px 5px;border-radius:3px;color:#b03a5b}
-.article pre{background:#1d2126;color:#e8edf5;padding:14px 16px;border-radius:6px;overflow-x:auto;line-height:1.6}
+.crumb a:hover{color:var(--orange-dark)}
+h1.title{font-size:29px;line-height:1.42;color:var(--navy);margin:10px 0 12px;letter-spacing:.01em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:16px;margin:0 0 24px}
+.chip{font-size:12.5px;line-height:1.5;color:var(--navy2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:3px 12px}
+.chip b{color:var(--muted);font-weight:600;margin-right:5px}
+.chip.date{background:#fdf6dd;border-color:#ecd98f}
+.article{overflow-wrap:break-word}
+.article h1{font-size:24px;color:var(--navy);margin:1.5em 0 .6em}
+.article h2{font-size:21.5px;color:var(--navy);margin:1.7em 0 .65em;padding:2px 0 6px 13px;border-left:4px solid var(--gold);border-bottom:1px solid var(--line);scroll-margin-top:18px;line-height:1.45}
+.article h3{font-size:18.5px;color:var(--navy2);margin:1.45em 0 .5em;scroll-margin-top:18px;line-height:1.5}
+.article h4,.article h5,.article h6{font-size:16.5px;color:#333;margin:1.2em 0 .4em;scroll-margin-top:18px}
+.article h2 .anchor,.article h3 .anchor{opacity:0;margin-left:8px;font-size:.72em;color:var(--gold);text-decoration:none;transition:opacity .15s}
+.article h2:hover .anchor,.article h3:hover .anchor,.article h2 .anchor:focus-visible,.article h3 .anchor:focus-visible{opacity:1}
+.article p{margin:.85em 0}
+.article ul,.article ol{margin:.7em 0;padding-left:1.65em}
+.article li{margin:.38em 0}
+.article li>p{margin:.35em 0}
+.article a{color:#1c5fa8;text-decoration:underline;text-decoration-color:rgba(28,95,168,.35);text-underline-offset:3px}
+.article a:hover{color:var(--orange-dark);text-decoration-color:var(--orange-dark)}
+.article blockquote{margin:1.1em 0;padding:12px 18px;background:#f3f7ee;border-left:4px solid var(--green);border-radius:0 8px 8px 0;color:#3d4a38}
+.article blockquote p{margin:.45em 0}
+.article code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.87em;background:#f2f3f5;padding:1px 6px;border-radius:4px;color:#b03a5b}
+.codewrap{position:relative;margin:1.1em 0;border-radius:10px;overflow:hidden;box-shadow:0 2px 10px rgba(18,38,74,.14)}
+.codebar{display:flex;justify-content:space-between;align-items:center;background:#161a1f;color:#9aa7b4;font-size:12px;padding:5px 12px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.copybtn{background:transparent;border:1px solid #3a434d;color:#c9ced4;border-radius:5px;font-size:12px;padding:2px 10px;cursor:pointer;line-height:1.6}
+.copybtn:hover{color:#fff;border-color:var(--gold)}
+.article pre{background:#1d2126;color:#e8edf5;padding:15px 17px;margin:0;overflow-x:auto;line-height:1.62;font-size:13.5px}
 .article pre code{background:none;color:inherit;padding:0;font-size:13.5px}
-.article img{max-width:100%;height:auto;display:block;margin:12px auto}
-.tablewrap{overflow-x:auto;margin:1em 0}
-.article table{border-collapse:collapse;min-width:60%;font-size:14px}
-.article th,.article td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
-.article th{background:#f4f6f8;color:var(--navy)}
-.article mark{background:#fbf5cb;padding:0 2px}
-.article hr{border:0;border-top:1px dashed #c9ced4;margin:2em 0}
-.math-display{overflow-x:auto;padding:8px 0;text-align:center}
-.pn{display:flex;justify-content:space-between;gap:16px;border-top:1px dashed #c9ced4;margin-top:36px;padding-top:16px;font-size:14px;flex-wrap:wrap}
+.article pre code.hljs{background:transparent;padding:0}
+.article img{max-width:100%;height:auto;display:block;margin:16px auto;border:1px solid var(--line);border-radius:10px;box-shadow:0 3px 14px rgba(18,38,74,.10);cursor:zoom-in;background:#fff}
+.tablewrap{overflow-x:auto;margin:1.1em 0;border:1px solid var(--line);border-radius:10px}
+.article table{border-collapse:collapse;min-width:60%;width:100%;font-size:14.5px;line-height:1.65}
+.article th,.article td{padding:8px 12px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.article thead th{background:var(--navy);color:#fff;font-weight:600;white-space:nowrap}
+.article tbody tr:nth-child(even){background:var(--soft)}
+.article tbody tr:hover{background:#fdf6dd}
+.article mark{background:#fdf0b8;padding:0 3px;border-radius:3px}
+.article hr{border:0;border-top:1px dashed #c9ced4;margin:2.2em 0}
+.math-display{overflow-x:auto;padding:10px 0;text-align:center}
+.pn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:42px}
+.pn a{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:var(--soft);transition:transform .15s,box-shadow .15s,border-color .15s}
+.pn a:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(18,38,74,.13);border-color:var(--gold-soft);text-decoration:none}
+.pn .pn-label{font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+.pn .pn-title{display:block;margin-top:4px;color:var(--navy);font-weight:600;line-height:1.55;font-size:15.5px}
+.pn .next{text-align:right}
+.pn .empty{border:1px dashed var(--line);border-radius:12px}
+.toc{flex:0 0 248px;position:sticky;top:0;max-height:100vh;overflow-y:auto;padding:34px 22px 30px 6px;font-size:13.5px;line-height:1.55;display:none}
+.toc-title{font-weight:700;color:var(--navy);letter-spacing:.14em;font-size:12.5px;margin-bottom:10px;padding-bottom:8px;border-bottom:2px solid var(--gold-soft)}
+.toc a{display:block;color:#5b636b;padding:4px 8px;border-left:2px solid transparent;border-radius:0 6px 6px 0;text-decoration:none}
+.toc a.lv3{padding-left:22px;font-size:13px}
+.toc a:hover{color:var(--orange-dark);background:var(--soft)}
+.toc a.active{color:var(--navy);font-weight:600;border-left-color:var(--gold);background:#fdf6dd}
+@media(min-width:1180px){.toc.has{display:block}}
+#tocToggle{display:none}
+#toTop{position:fixed;right:22px;bottom:26px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--navy);font-size:19px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s;z-index:55}
+#toTop.show{opacity:1;pointer-events:auto}
+#toTop:hover{border-color:var(--gold);color:var(--orange-dark)}
+#lightbox{position:fixed;inset:0;background:rgba(16,19,23,.88);display:none;align-items:center;justify-content:center;z-index:70;cursor:zoom-out;padding:24px}
+#lightbox.open{display:flex}
+#lightbox img{max-width:96vw;max-height:92vh;border-radius:8px;box-shadow:0 10px 44px rgba(0,0,0,.5)}
 footer.site-foot{background:#20262c;color:#aeb6bd;text-align:center;padding:20px;font-size:13px;line-height:1.9}
-footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:#e8c96a;letter-spacing:.08em}
-@media(max-width:880px){.main{padding:6px 20px 24px}.site-head{padding:18px 20px 10px}h1.title{font-size:23px}}
+footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;font-size:19px;color:var(--gold-soft);letter-spacing:.08em}
+@media(max-width:1179px){
+  .toc.has{position:fixed;top:0;right:0;bottom:0;width:min(320px,84vw);max-height:none;background:#fff;z-index:65;box-shadow:-8px 0 30px rgba(0,0,0,.28);padding:26px 20px;transform:translateX(105%);transition:transform .22s;display:block}
+  .toc.has.open{transform:none}
+  #tocToggle{display:inline-block;position:fixed;right:22px;bottom:82px;z-index:55;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-size:13.5px;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+}
+@media(max-width:880px){.main{padding:6px 20px 26px}.site-head{padding:18px 20px 10px}h1.title{font-size:23.5px}body{font-size:16px}.pn{grid-template-columns:1fr}.pn .next{text-align:left}}
 </style></head><body>
+<div id="progress" aria-hidden="true"></div>
 <div class="wrap">
 <div class="topbar"><span class="motto">格物致知 · 以代码验算理解</span><nav><a href="../../index.html">← 返回首页</a></nav></div>
 <header class="site-head"><a href="../../index.html"><span class="brand">ning 的技术空间</span></a></header>
+<div class="layout">
 <main class="main">
 <p class="crumb"><a href="../../index.html">首页</a> / LLM / RL与后训练</p>
 <h1 class="title">9.RL优化算法-GRPO进阶</h1>
-<p class="meta"><b>作者：</b>ning<span class="dot">|</span><b>日期：</b>2025-03-13<span class="dot">|</span><b>模块：</b>LLM<span class="dot">|</span><b>分组：</b>RL与后训练</p>
+<p class="chips"><span class="chip"><b>作者</b>ning</span><span class="chip date"><b>日期</b>2025-03-13</span><span class="chip"><b>模块</b>LLM</span><span class="chip"><b>分组</b>RL与后训练</span></p>
 <article class="article"><blockquote>
 <p>参考文章 <a href="https://www.mlpod.com/1066.html">PPO、DPO、GRPO及其变体（Dr. GRPO、GSPO、GMPO、LitePPO）策略优化算法综述</a></p>
 </blockquote>
@@ -99,10 +148,10 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p><span class="math-inline">\(\hat{A}*t^{\mathrm{GAE}(\gamma, \lambda)} = \sum*{l=0}^\infty (\gamma\lambda)^l\delta\_{t+l}\)</span></p>
 <p><span class="math-inline">\(\delta_t=R_t+\gamma V(s\_{t+1}) - V(s_t)\)</span></p>
 <p>GAE 的计算通常是<strong>倒序</strong>进行的，利用递归公式提高效率：\
-<span class="math-inline">\(\hat{A}*t=\delta_t+(\gamma\lambda)\hat{A}*{t+1}\)</span>。这使得我们可以在$ O(N) $的时间内计算出一条轨迹上所有时刻的优势值。</p>
+<span class="math-inline">\(\hat{A}*t=\delta_t+(\gamma\lambda)\hat{A}*{t+1}\)</span>。这使得我们可以在<span class="math-inline">\(O(N)\)</span>的时间内计算出一条轨迹上所有时刻的优势值。</p>
 <p><img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://github.com/changyeyu/LLM-RL-Visualized/raw/master/images_chinese/png_small/%E3%80%90%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96%E6%9E%B6%E6%9E%84%E7%AE%97%E6%B3%95%E5%8F%8A%E5%85%B6%E8%A1%8D%E7%94%9F%E3%80%91GAE%EF%BC%88%E5%B9%BF%E4%B9%89%E4%BC%98%E5%8A%BF%E4%BC%B0%E8%AE%A1%EF%BC%89%E7%AE%97%E6%B3%95.png" /></p>
 <ol start="4">
-<li><strong>return</strong>:[实际收益] 借助GAE 估算出了一个很好的优势估计$ A^t <span class="math-inline">\(，那么把它加回当前的基准价值\)</span> V_t $，就得到了一个修正后的、更好的回报估计。</li>
+<li><strong>return</strong>:[实际收益] 借助GAE 估算出了一个很好的优势估计<span class="math-inline">\(A^t\)</span>，那么把它加回当前的基准价值<span class="math-inline">\(V_t\)</span>，就得到了一个修正后的、更好的回报估计。</li>
 </ol>
 <p><span class="math-inline">\(G_t (Return)≈Q(s,a)=  A(s,a)+V(s)\)</span></p>
 <p>这部分值是不会随着off policy过程中改变，主要是为了训练critic。Critic 网络的目标 <span class="math-inline">\(V_t^{target}\)</span> 就是要尽可能去拟合这个 <span class="math-inline">\(G_t\)</span>。</p>
@@ -139,10 +188,10 @@ footer.site-foot .brand{font-family:"STKaiti","Kaiti SC","KaiTi","楷体",serif;
 <p>为了鼓励策略进行充分的探索，避免过早地收敛到次优的确定性策略，PPO的目标函数中通常会加入一个熵奖励项。熵<span class="math-inline">\(S[\pi\_\theta](s_t)\)</span>衡量了策略在状态<span class="math-inline">\(s_t\)</span>下输出动作的随机性。最大化熵等同于让策略的概率分布更平坦，从而探索更多可能性。</p>
 <p><strong>1.2.4. 最终复合目标</strong></p>
 <p>PPO的最终优化目标是上述三个部分的加权和。策略网络和价值网络可以共享部分参数，并通过一个统一的损失函数进行端到端的优化：</p>
-<p>$ L^{\mathrm{PPO}}(\theta,\psi)=\hat{\mathbb{E}}_t
+<p><div class="math-display">\[L^{\mathrm{PPO}}(\theta,\psi)=\hat{\mathbb{E}}\_t
 \begin{bmatrix}
-L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta</a>
-\end{bmatrix} $</p>
+L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S[\pi\_\theta](s_t)
+\end{bmatrix}\]</div></p>
 <p>其中，c1 和 c2 是用于平衡各项损失重要性的超参数。在每个优化步骤中，算法通过最大化这个<span class="math-inline">\(L^{\mathrm{PPO}}\)</span>来更新模型参数<span class="math-inline">\(\theta\)</span>和<span class="math-inline">\(\psi\)</span>。</p>
 <h3 id="2-dpo"><strong>第2节：直接偏好优化 (DPO)：绕过奖励模型</strong></h3>
 <blockquote>
@@ -188,7 +237,7 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <ol>
 <li><strong>KTO</strong>（<a href="https://arxiv.org/abs/2402.01306">Kahneman-Tversky 优化</a>）：不是成对，KTO 根据样本是否标记为期望/不期望来分配更新，借鉴人类决策制定的想法，以及参考点 <span class="math-inline">\(z_0\)</span> 和类似奖励的对数比率项。</li>
 <li><strong>ORPO</strong>（<a href="https://arxiv.org/abs/2403.07691">odds ratio 偏好优化</a>）：通过将 PO 与 SFT 结合，通过整合的 odds ratio 项加入交叉熵损失。这使其计算效率更高，因为不需要使用 DPO 中用于计算 <span class="math-inline">\(r\_\theta(x,y)\)</span> 的单独参考模型。</li>
-<li><strong>APO</strong>（<a href="https://arxiv.org/abs/2408.06266">锚定偏好优化</a>）：不是只优化 DPO 中 <span class="math-inline">\(y^+\)</span> 和 <span class="math-inline">\(y^-\)</span> 之间的差异，<strong>APO-zero</strong> 强制 <span class="math-inline">\(y^+\)</span> 上升和 <span class="math-inline">\(y^-\)</span> 下降，而 <strong>APO-down</strong> 将 <span class="math-inline">\(y^+, y^-\)</span> 都推下（如果$ y^+ $ 的质量低于当前模型则有用）</li>
+<li><strong>APO</strong>（<a href="https://arxiv.org/abs/2408.06266">锚定偏好优化</a>）：不是只优化 DPO 中 <span class="math-inline">\(y^+\)</span> 和 <span class="math-inline">\(y^-\)</span> 之间的差异，<strong>APO-zero</strong> 强制 <span class="math-inline">\(y^+\)</span> 上升和 <span class="math-inline">\(y^-\)</span> 下降，而 <strong>APO-down</strong> 将 <span class="math-inline">\(y^+, y^-\)</span> 都推下（如果<span class="math-inline">\(y^+\)</span> 的质量低于当前模型则有用）</li>
 </ol>
 <p>Hugging Face 发现 APO-zero 具有最佳的整体域外性能。</p>
 <h4 id="kto"><a href="https://www.yuque.com/ningshixian/llm/fgpn4dc5rx0u9xpx"><mark>KTO</mark></a><mark>原理：免去偏好对数据</mark></h4>
@@ -318,7 +367,7 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <hr />
 <p><strong>通过最大化</strong>**目标函数**<strong>来更新策略模型</strong><span class="math-inline">\(\pi\_{\theta}\)</span></p>
 <ul>
-<li>$ \pi_{\theta_{old}} <span class="math-inline">\(为采样时的模型参数，\)</span> \pi_{\theta} <span class="math-inline">\(为RL训练时的模型参数，**&lt;font style=&quot;color:rgb(62, 76, 163);&quot;&gt;采样&lt;/font&gt;**，用\)</span> \pi_{\theta_{old}} <span class="math-inline">\(去拟合\)</span> \pi_{\theta} $</li>
+<li><span class="math-inline">\(\pi\_{\theta\_{old}}\)</span>为采样时的模型参数，<span class="math-inline">\(\pi\_{\theta}\)</span>为RL训练时的模型参数，<strong>采样</strong>，用<span class="math-inline">\(\pi\_{\theta\_{old}}\)</span>去拟合<span class="math-inline">\(\pi\_{\theta}\)</span></li>
 <li>**KL 估计**作为正则项放到 loss 中，确保新策略<span class="math-inline">\(π_θ\)</span>不会偏离参考策略<span class="math-inline">\(π\_{ref}\)</span>太远，有助于防止模型过度更新，保持策略的平稳过渡。<span class="math-inline">\(\beta\)</span>控制 KL 正则项的影响力度。</li>
 <li><strong>裁剪目标 (Clipped Objective)</strong>：限制策略更新幅度，以避免剧烈变化导致模型崩溃。</li>
 </ul>
@@ -366,11 +415,10 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <ul>
 <li><strong>问题诊断</strong>: GRPO的目标函数本质上是在优化token级别重要性加权奖励的<strong>算术平均值</strong>。算术平均值的一个众所周知的弱点是它对异常值（outliers）非常敏感。在RL训练中，某些token可能会因为策略的剧烈波动而产生极端的重要性采样比率，这些异常值会主导整个梯度更新，导致策略更新不稳定。</li>
 <li><strong>解决方案</strong>: GMPO (Geometric-Mean Policy Optimization) 提出用<strong>几何平均值</strong>来替代算术平均值。几何平均值在数学上对极端大值不那么敏感。虽然相关论文摘要中未提供GMPO目标函数的精确数学形式，但其核心思想可以进行概念性对比：</li>
-<li>$
-    \begin{aligned}
-    &amp; \text{ GRPO (算术平均): }J_{\mathrm{GRPO}}\propto\frac{1}{T}\sum_{t=1}^{T}r_{t}(\theta)\hat{A} \
-    &amp; \text{ GMPO (几何平均,推断): }J_{\mathrm{GMPO}}\propto\left(\prod_{t=1}^{T}r_{t}(\theta)\hat{A}\right)^{1/T}
-    \end{aligned} $\
+<li><div class="math-display">\[\begin{aligned}
+    &amp; \text{ GRPO (算术平均): }J\_{\mathrm{GRPO}}\propto\frac{1}{T}\sum\_{t=1}^{T}r\_{t}(\theta)\hat{A} \\
+    &amp; \text{ GMPO (几何平均,推断): }J\_{\mathrm{GMPO}}\propto\left(\prod\_{t=1}^{T}r\_{t}(\theta)\hat{A}\right)^{1/T}
+    \end{aligned}\]</div>\
     由于几何平均值涉及乘积和开方，单个极大的项对最终结果的影响会被其他项“拉平”，从而使得整体目标函数对异常的token奖励更具鲁棒性。</li>
 <li><strong>影响</strong>: GMPO使得重要性采样比率在训练过程中保持在一个更稳定的范围内，减少了极端值的出现。这不仅提高了训练稳定性，还允许使用更大的截断范围<span class="math-inline">\((\epsilon)\)</span>，从而促进了更充分的策略探索。实验表明，GMPO在多个数学和多模态推理基准上均优于GRPO。</li>
 </ul>
@@ -648,11 +696,87 @@ L^{\mathrm{CLIP}}(\theta)-c_1L^{\mathrm{VF}}(\psi)+c_2S<a href="s_t">\pi_\theta<
 <li>你想做强化学习（RL），但显存不够加载 Critic 模型。</li>
 </ul>
 <p><strong>一句话概括区别：</strong> DPO 是<strong>静态的对比模仿</strong>，GRPO 是<strong>动态的群体竞争进化</strong>。</p></article>
-<nav class="pn"><span>← 上一篇：<a href="5Vw9JYwYZA_kBq8s.html">DAPO</a></span><span><a href="LjJ6pd0JZBcoM87F.html">下一篇：7 GRPO 🔥</a> →</span></nav>
+<nav class="pn" aria-label="上一篇下一篇"><a href="5Vw9JYwYZA_kBq8s.html"><span class="pn-label">← 上一篇</span><span class="pn-title">DAPO</span></a><a class="next" href="LjJ6pd0JZBcoM87F.html"><span class="pn-label">下一篇 →</span><span class="pn-title">7 GRPO 🔥</span></a></nav>
 </main>
+<aside class="toc" id="toc" aria-label="文章目录"><div class="toc-title">目录</div><nav id="tocNav"></nav></aside>
+</div>
 <footer class="site-foot"><div class="brand">ning 的技术空间</div><div>© 2026 ning 的技术空间 · Notes on Post-training, Agents &amp; RAG</div></footer>
 </div>
+<button id="tocToggle" type="button" aria-label="打开目录">目录</button>
+<button id="toTop" type="button" aria-label="回到顶部">↑</button>
+<div id="lightbox" role="dialog" aria-label="图片预览"><img alt=""/></div>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script>renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});</script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.9.0/lib/highlight.min.js"></script>
+<script>
+(function(){
+  var bar=document.getElementById('progress'),toTop=document.getElementById('toTop');
+  function onScroll(){
+    var h=document.documentElement,max=h.scrollHeight-h.clientHeight;
+    bar.style.width=(max>0?(h.scrollTop/max*100):0)+'%';
+    toTop.classList.toggle('show',h.scrollTop>600);
+  }
+  document.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  toTop.addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});
+  var heads=[].slice.call(document.querySelectorAll('.article h2,.article h3'));
+  var toc=document.getElementById('toc'),nav=document.getElementById('tocNav'),toggle=document.getElementById('tocToggle');
+  var used={};
+  heads.forEach(function(hd,i){
+    if(!hd.id||used[hd.id]){hd.id='sec-'+(i+1);}
+    used[hd.id]=1;
+    var a=document.createElement('a');
+    a.className='anchor';a.href='#'+hd.id;a.textContent='#';a.setAttribute('aria-label','链接到本节');
+    hd.appendChild(a);
+  });
+  if(heads.length>=3){
+    toc.classList.add('has');
+    heads.forEach(function(hd){
+      var a=document.createElement('a');
+      a.href='#'+hd.id;a.textContent=hd.textContent.replace(/#$/,'').trim();
+      if(hd.tagName==='H3')a.className='lv3';
+      a.addEventListener('click',function(){toc.classList.remove('open');});
+      nav.appendChild(a);
+    });
+    var links=[].slice.call(nav.children);
+    var spy=new IntersectionObserver(function(es){
+      es.forEach(function(e){
+        if(e.isIntersecting){
+          links.forEach(function(l){l.classList.toggle('active',l.getAttribute('href')==='#'+e.target.id);});
+        }
+      });
+    },{rootMargin:'-10% 0px -75% 0px'});
+    heads.forEach(function(hd){spy.observe(hd);});
+  }else if(toggle){toggle.style.display='none';}
+  if(toggle){toggle.addEventListener('click',function(){toc.classList.toggle('open');});}
+  document.querySelectorAll('.article pre').forEach(function(pre){
+    var code=pre.querySelector('code');
+    var lang='';
+    if(code){var m=(code.className||'').match(/language-([\w+-]+)/);if(m)lang=m[1];}
+    var wrap=document.createElement('div');wrap.className='codewrap';
+    var barEl=document.createElement('div');barEl.className='codebar';
+    var lab=document.createElement('span');lab.textContent=lang||'code';
+    var btn=document.createElement('button');btn.className='copybtn';btn.type='button';btn.textContent='复制';
+    btn.setAttribute('aria-label','复制代码');
+    btn.addEventListener('click',function(){
+      var txt=code?code.innerText:pre.innerText;
+      function done(){btn.textContent='已复制';setTimeout(function(){btn.textContent='复制';},1600);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done,done);}
+      else{var ta=document.createElement('textarea');ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}ta.remove();done();}
+    });
+    barEl.appendChild(lab);barEl.appendChild(btn);
+    pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(barEl);wrap.appendChild(pre);
+  });
+  if(window.hljs){hljs.highlightAll();}
+  var lb=document.getElementById('lightbox'),lbImg=lb.querySelector('img');
+  document.querySelectorAll('.article img').forEach(function(img){
+    img.addEventListener('click',function(){lbImg.src=img.currentSrc||img.src;lb.classList.add('open');});
+  });
+  function closeLb(){lb.classList.remove('open');lbImg.removeAttribute('src');}
+  lb.addEventListener('click',closeLb);
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeLb();toc.classList.remove('open');}});
+  if(window.renderMathInElement){
+    renderMathInElement(document.body,{delimiters:[{left:"\\[",right:"\\]",display:true},{left:"\\(",right:"\\)",display:false}],throwOnError:false});
+  }
+})();
+</script>
 </body></html>
