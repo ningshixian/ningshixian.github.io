@@ -1,0 +1,139 @@
+name: Yuque Sync v3 (Gated & Guarded)
+
+on:
+  workflow_dispatch:
+  # 如需启用每 2 小时自动兜底，取消下面两行注释（当前按 SYNC-RULES.md 默认手动快照触发）：
+  # schedule:
+  #   - cron: '0 */2 * * *'
+
+concurrency:
+  group: yuque-sync-group
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  # 单容器完成拉取 -> 飞书私有同步 -> 脱敏导出公开子集 docs/
+  # 私有原文始终停留在 .sync_runtime/ 临时目录，绝不入库、绝不上传至公开 Actions Artifact！
+  sync_pipeline:
+    runs-on: ubuntu-latest
+    container: ghcr.io/ningshixian/yuque-sync:latest
+    outputs:
+      has_changes: ${{ steps.gate.outputs.has_changes }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Metadata Gate, Raw Pull & Public Subset Export
+        id: gate
+        env:
+          YUQUE_BOOK_URL: ${{ secrets.YUQUE_BOOK_URL }}
+          YUQUE_TOKEN: ${{ secrets.YUQUE_TOKEN }}
+          FEISHU_TOKEN_KEY: ${{ secrets.FEISHU_TOKEN_KEY }}
+        run: |
+          python3 scripts/toc_gate.py
+
+      - name: Keepalive Feishu OAuth Token (user mode only)
+        if: steps.gate.outputs.has_changes != 'true' && vars.FEISHU_AUTH_MODE == 'user'
+        env:
+          FEISHU_AUTH_MODE: user
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_TOKEN_KEY: ${{ secrets.FEISHU_TOKEN_KEY }}
+        run: |
+          if [ -f feishu_token.enc ]; then
+            python3 scripts/feishu_auth.py --keepalive
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git pull --rebase origin main || true
+            git add feishu_token.enc
+            git diff --cached --quiet || (git commit -m "chore(auth): refresh feishu token [skip ci]" && git push origin HEAD:main)
+          fi
+
+      - name: Preprocess Public Docs & Assert Clean
+        if: steps.gate.outputs.has_changes == 'true'
+        run: |
+          node scripts/prepare_vitepress.mjs
+          python3 scripts/sync_rules.py --assert-public
+
+      - name: Async 4-Stage Feishu Sync (Private Mirror)
+        if: steps.gate.outputs.has_changes == 'true'
+        env:
+          FEISHU_AUTH_MODE: ${{ vars.FEISHU_AUTH_MODE || 'tenant' }}
+          FEISHU_APP_ID: ${{ secrets.FEISHU_APP_ID }}
+          FEISHU_APP_SECRET: ${{ secrets.FEISHU_APP_SECRET }}
+          FEISHU_TOKEN_KEY: ${{ secrets.FEISHU_TOKEN_KEY }}
+          FEISHU_SPACE_ID: ${{ secrets.FEISHU_SPACE_ID }}
+          FEISHU_ARCHIVE_NODE_TOKEN: ${{ secrets.FEISHU_ARCHIVE_NODE_TOKEN }}
+          MAX_DOCS_PER_RUN: '0'
+        run: |
+          python3 scripts/sync_feishu.py
+
+      - name: Commit Public Docs & Encrypted State Only
+        if: always() && steps.gate.outputs.has_changes == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git pull --rebase origin main || true
+          python3 scripts/sync_rules.py --assert-public
+          git add -A -- docs/
+          if [ -f sync_state.enc ]; then
+            git add -- sync_state.enc
+          fi
+          if [ -f feishu_token.enc ]; then
+            git add -- feishu_token.enc
+          fi
+          git diff --cached --quiet || (git commit -m "chore(sync): cloud sync public docs & encrypted state [skip ci]" && git push origin HEAD:main)
+
+      - name: Notify Feishu on Failure
+        if: failure()
+        env:
+          WEBHOOK: ${{ secrets.FEISHU_ALERT_WEBHOOK }}
+        run: |
+          if [ -n "$WEBHOOK" ]; then
+            curl -sf -X POST "$WEBHOOK" \
+              -H "Content-Type: application/json" \
+              -d '{"msg_type":"text","content":{"text":"[语雀同步告警] 云端 sync_pipeline 执行失败，请检查日志或 _yuque_session Cookie。"}}' || true
+          fi
+
+  # 仅基于已脱敏提交的公开 docs/ 构建并部署 GitHub Pages
+  deploy_pages:
+    needs: sync_pipeline
+    if: needs.sync_pipeline.outputs.has_changes == 'true'
+    runs-on: ubuntu-latest
+    container: ghcr.io/ningshixian/yuque-sync:latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout public docs
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Restore VitePress Cache
+        uses: actions/cache@v4
+        with:
+          path: docs/.vitepress/cache
+          key: vitepress-cache-${{ hashFiles('docs/.vitepress/config.mjs') }}
+          restore-keys: vitepress-cache-
+
+      - name: Build VitePress Site
+        run: vitepress build docs
+
+      - name: Assert Built HTML Clean
+        run: python3 scripts/sync_rules.py --assert-public --dist
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/.vitepress/dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

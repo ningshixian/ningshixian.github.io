@@ -1,8 +1,26 @@
-.DS_Store
-Thumbs.db
-*.swp
-*.tmp
-.vscode/
-.idea/
+# 本地密钥与环境变量（严禁提交）
+.env
+.env.local
+.env.*.local
+
+# 依赖与构建产物
+node_modules/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# 运行期临时文件与私有明文中间态（严禁提交到公开仓库）
+.sync_runtime/
+sync_state.json
+sync_state.wal.jsonl
 __pycache__/
 *.py[cod]
+*.tmp.*
+*.tmp
+*.swp
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 注意：公开仓库仅跟踪 sync_state.enc（Fernet 加密密文）、sync_rules.json、
+# 以及脱敏过滤后的公开子集 docs/（如切换为 user 鉴权模式，还会跟踪 feishu_token.enc）。
