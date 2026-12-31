@@ -1,5 +1,5 @@
-const CACHE = "rehab-v8";
-const ASSETS = ["./", "./index.html", "./assets/main.js", "./assets/main.css", "./manifest.webmanifest", "./assets/a0.js", "./assets/a1.js", "./assets/a2.js", "./assets/a3.js", "./assets/a4.js", "./assets/a5.js", "./assets/a6.js", "./assets/a7.js", "./assets/a8.js", "./assets/a9.js"];
+const CACHE = "rehab-v9";
+const ASSETS = ["./", "./index.html", "./assets/main.js", "./assets/main.css", "./manifest.webmanifest", "./assets/a0.js", "./assets/a1.js", "./assets/a2.js", "./assets/a3.js", "./assets/a4.js", "./assets/a5.js", "./assets/a6.js", "./assets/a7.js", "./assets/a8.js", "./assets/a9.js", "./assets/a10.js"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
