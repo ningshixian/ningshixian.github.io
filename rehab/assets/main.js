@@ -143,7 +143,7 @@
   flex: 1; min-height: 3rem; border-radius: 12px; padding: 0.75rem;
   background: var(--surface2); font-weight: 700;
 }
-.toggle-row button[aria-pressed="true"] { background: var(--amber); color: #000; }
+.toggle-row button[aria-pressed="true"] { background: var(--amber); color: #fff; }
 .toggle-row button[aria-pressed="true"].accent-on { background: var(--accent); color: var(--on-accent); }
 
 /* \u8981\u9886\u5361 / \u8C03\u6574 */
@@ -159,7 +159,7 @@
 .dir-trio { margin-top: 0.7rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.55rem; }
 .dir-trio figure { margin: 0; border-radius: 14px; overflow: hidden; text-align: center; background: var(--surface); }
 .dir-trio .diagram { width: 100%; height: auto; }
-.dir-trio figcaption { font-size: 13px; font-weight: 900; color: var(--paper-ink); padding: 0.25rem 0 0.15rem; }
+.dir-trio figcaption { font-size: 13px; font-weight: 900; color: var(--text); padding: 0.25rem 0 0.15rem; }
 .guide-section { margin-top: 0.7rem; }
 .guide-section h3 { color: var(--accent-ink); font-weight: 900; display: flex; align-items: center; gap: 0.5rem; }
 .guide-section ul { margin-top: 0.5rem; line-height: 1.7; }
@@ -202,7 +202,16 @@
 
 
 /* \u56FE\u89E3 / \u4E13\u6CE8\u53CC\u6A21\u5F0F */
-.follow[data-mode="diagram"] { --phase-bg: #f7f3ea; --phase-ink: #1b1915; --phase-dim: #7a7568; --phase-track: #e3ddcf; --phase-fill: #f06414; }
+/* \u56FE\u89E3\u5C4F\u5E95\u8272\u6052\u4E3A\u6D45\u7C73\u8272\uFF1A\u6574\u5957\u4E3B\u9898\u4EE4\u724C\u4E00\u5E76\u5BF9\u9F50\u6D45\u8272\uFF0C\u5426\u5219\u6DF1\u8272\u4E3B\u9898\u4E0B
+   \u5B8C\u6210\u9875\u7684\u75BC\u75DB\u8BC4\u5206\u5361/\u51B0\u6577\u63D0\u793A/\u89D2\u5EA6\u6846/\u8FD4\u56DE\u94AE\u4ECD\u662F\u8FD1\u9ED1\u5E95+\u6DF1\u8272\u5B57\uFF0C\u770B\u4E0D\u6E05 */
+.follow[data-mode="diagram"] {
+  color-scheme: light;
+  --bg: #f7f3ea; --surface: #ffffff; --surface2: #efeadf;
+  --text: #1b1915; --dim: #6f6a5e; --border: #e2ddd0;
+  --accent: #f06414; --accent-ink: #c44e08; --on-accent: #ffffff;
+  --blue: #2f4fe0; --amber: #b45309; --red: #b91c1c; --red-bg: #fef2f2;
+  --phase-bg: #f7f3ea; --phase-ink: #1b1915; --phase-dim: #7a7568; --phase-track: #e3ddcf; --phase-fill: #f06414;
+}
 .follow[data-mode="diagram"][data-phase="relax"] { --phase-fill: #2f4fe0; }
 .follow[data-mode="diagram"] .guide-box { box-shadow: 0 2px 14px rgba(60,45,20,0.12); }
 .follow[data-mode="diagram"] .phase-word { color: #f06414; }
